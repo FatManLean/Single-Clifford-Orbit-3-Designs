@@ -1,0 +1,300 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.91in,top=0.97in,bottom=0.97in,headheight=15pt,headsep=19pt,footskip=32pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{172E46}
+\definecolor{teal}{HTML}{00695F}
+\definecolor{ice}{HTML}{EEF6F5}
+\hypersetup{colorlinks=true,allcolors=teal,pdftitle={One Clifford orbit in 53 prime dimensions},pdfauthor={FatManLean project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
+\fancyhead[R]{\small\sffamily\color{navy}One particle \quad $\cdot$ \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{navy}Prime orbits \quad / \quad December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\parttitle}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}{\color{teal}\sffamily\bfseries #1}\par\vspace{1pt}{\color{navy}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\color{teal}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\boxnote}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-20pt}{#1}}\endgroup\par\medskip}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Sym}{\mathrm{sym}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_\infty}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\eqend}{\hfill$\square$}
+\raggedbottom
+\begin{document}
+\pdfbookmark[1]{Results}{results}
+{\sffamily\color{teal}\bfseries COMPLEX PROJECTIVE 3-DESIGNS}\par\vspace{4pt}
+{\sffamily\fontsize{25}{29}\selectfont\bfseries\color{navy}One Clifford orbit in 53 prime dimensions\par}
+{\sffamily\large\color{teal}Sparse real fiducials, exact certificates and local families\par}
+\vspace{3pt}
+{\small Project directed by FatManLean. ChatGPT developed the arguments and computations. This revised working paper and its accompanying data await independent review.}\par
+\sub{The question}
+Can one fixed pure state, randomized by a single-qudit Clifford operation, reproduce the third moment of a Haar-random pure state? The three copies receive the same operation. For a unit vector $z\in\C^p$ and the projective Clifford group $G_p$ of the cyclic Weyl system, the required identity is
+\begin{equation}
+ \frac{1}{|G_p|}\sum_{U\in G_p}(Uzz^\dagger U^\dagger)^{\otimes3}
+ =\frac{\Pi_{\Sym}}{\binom{p+2}{3}}. \tag{1}
+\end{equation}
+Here $\Pi_{\Sym}$ projects onto the symmetric cube. Each ray in an orbit has the same number of preimages. Thus (1) gives equal weights on the distinct rays.
+\boxnote{\textbf{Theorem 1 (computer-assisted).} For every prime $5\le p\le257$, put $m=\lfloor p/6\rfloor+2$. There is a real unit solution of (1) with exactly $m$ nonzero computational coordinates for $p=5$ and $p\ge13$. At $p=7,11$ the certified solutions have four nonzero coordinates. At each certified solution the $m$ equations including normalization have independent real differentials.}
+\textbf{Consequences.} Each certified point belongs to a real solution manifold of dimension $p-m$. Every support size from the certified size through $p$ occurs. There are full-support real solutions with trivial projective Clifford stabilizer, hence with $p^3(p^2-1)$ distinct rays per orbit.
+\sub{How sparse can a solution be?}
+\textbf{Theorem 2.} The minimum support, even allowing complex coordinates, is as follows.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Prime $p$ & $5,7$ & $11,13,17$ & $19,23$\\
+\midrule
+Minimum support & 2 & 4 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+The cases through 17 have short analytic constructions. Five-point existence at 19 and 23 uses Theorem 1. Four points are impossible for every prime $p\ge19$.
+ 
+\textbf{Scope.} An equivalent orbit criterion appears in Zhu, Mao and Yi [2, Proposition 6]. We give a Weyl-coordinate derivation, sparse witnesses and proofs of their consequences. We make no priority claim. The finite range leaves the uniform orbit-count problem open. No many-particle threshold enters the proof.
+
+\parttitle{01 \quad / \quad SYMMETRY}{Which averages determine the moment?}
+Take a prime $p\ge5$, work over $\F$ and set $\omega=e^{2\pi i/p}$. Write $X\ket j=\ket{j+1}$, $Z\ket j=\omega^j\ket j$ and, for $u=(a,b)$ and $v=(c,h)$, put
+\[
+ D_u=\omega^{ab/2}X^a Z^b,\qquad [u,v]=bc-ah,\qquad
+ D_uD_v=\omega^{[u,v]/2}D_{u+v}.
+\]
+Division by two is in the field. The $D_u$ form an orthogonal matrix basis with $D_u^\dagger=D_{-u}$ and $\Tr D_u=p\,\mathbf1_{u=0}$. For a unit vector $z$, define
+\[
+ f(u)=z^\dagger D_u z,\qquad g(u,v)=f(u)f(v)f(-u-v).
+\]
+Orthogonality gives $\sum_u |f(u)|^2=p\Tr((zz^\dagger)^2)=p$.
+\sub{The invariant operators}
+The group is the unitary normalizer of the Weyl group modulo scalar phases. Conjugating by $D_w$ multiplies $D_u$ by $\omega^{[w,u]}$. Thus the three-copy operators fixed by every displacement are spanned by
+\[
+ D_u\otimes D_v\otimes D_{-u-v}.
+\]
+Indeed a product of three such characters is trivial precisely when the labels sum to zero. Every Clifford induces an additive bijection of labels preserving commutators, hence an element of $\SL_2(\F)$. Conversely each such relabeling respects multiplication and adjoints, so it extends to a star automorphism of the full matrix algebra and is implemented by a unitary. Any remaining phases form a character and cancel on the displayed triples.
+
+Consequently sums over simultaneous $\SL_2$ orbits form a basis of the invariant operators. Both sides of (1) are invariant. Testing their difference against that basis suffices, since the adjoint of the difference also lies in the invariant space. On each orbit the test is exactly the sum of $g$ compared with its Haar average.
+\sub{Three types of pairs}
+\textbf{Zero.} The pair $(0,0)$ contributes one.
+
+\textbf{Dependent.} Each remaining dependent pair has the form $(\alpha u,\beta u)$ with $u\ne0$. A projective ratio $[\alpha:\beta]$ specifies one orbit, by transitivity on nonzero vectors. To see transitivity, complete each vector to a basis of determinant one.
+
+\textbf{Independent.} Each nonzero $w=[u,v]$ specifies one orbit. The unique map sending one ordered basis to another of equal alternating product has determinant one.
+
+This gives $1+(p+1)+(p-1)=2p+1$ tests before exploiting the pure tensor structure. We next show how a single Fourier transform recovers every independent-pair sum.
+
+\parttitle{02 \quad / \quad FOURIER REDUCTION}{Recovering the independent pairs}
+For a nonzero coefficient triple of sum zero, define
+\[
+ L(\alpha,\beta,\gamma)=\sum_{u\in\F^2} f(\alpha u)f(\beta u)f(\gamma u).
+\]
+The origin contributes one. If one coefficient vanishes, purity gives $L=p$. Otherwise the Haar target is
+\[
+ 1+(p^2-1)\frac{2}{(p+1)(p+2)}=\frac{3p}{p+2}.
+\]
+Indeed the Haar moment is the sum of the six permutation operators divided by $p(p+1)(p+2)$. At $u\ne0$ all terms with a singleton cycle vanish. The two three-cycles each give trace $p$ since the displacements commute and multiply to the identity.
+\sub{A Fourier identity}
+For $t\in\F$, $r=1/2+t$ and $\ell=1-r$, we claim
+\begin{equation}
+ K_t=\sum_{u,v}\omega^{t[u,v]}g(u,v)=pL(r,\ell,-1). \tag{2}
+\end{equation}
+Expand $f(a,b)=\sum_i z_i\overline{z_{i+a}}\omega^{b(i+a/2)}$. Use input indices $i,j,k$ for the factors of $g$. Summation over $b,h$ contributes $p^2$ precisely when
+\[
+ i=k-a-rc,\qquad j=k-c-\ell a.
+\]
+The output indices are $k-rc,k-\ell a,k-a-c$. Exchange the first two outputs in the product of conjugates. With $q=a+c$ the reordered outputs are
+\[
+ i+rq,\qquad j+\ell q,\qquad k-q.
+\]
+In the line sum on the right, summation over the single clock label contributes $p$ precisely under the condition
+\[
+ ri+\ell j-k+(r^2+\ell^2+1)q/2=0.
+\]
+The formulas for $i,j$ imply this condition. Conversely, given $i,j,k,q$ satisfying it, take $a=j-i+\ell q$ and $c=q-a$. Substitution recovers both original equations. This bijection and the ratio of clock factors prove (2), including $r=0,1$. \eqend
+\sub{Inversion}
+If all dependent tests agree with Haar, (2) and linearity give the Haar values of all $K_t$. Now
+\[
+ \sum_{[u,v]=w}g(u,v)=p^{-1}\sum_t \omega^{-tw}K_t .
+\]
+For $w\ne0$ this is a whole orbit. Together with the dependent tests it proves (1). Necessity follows from invariance. The proof of (2) alone works modulo any odd integer, since it divides only by two.
+
+\parttitle{03 \quad / \quad EQUATIONS}{From line sums to sextic polynomials}
+Scaling all coefficients by a nonzero scalar or permuting them leaves $L$ unchanged. Normalize the triple to $v_s=(1,s,-1-s)$ with $s\ne0,-1$. Each transposition fixes one ratio, and each three-cycle fixes the roots of $s^2+s+1=0$. If there are $b$ roots, Burnside's lemma gives
+\[
+ \frac{p-2+3+2b}{6}=\lfloor p/6\rfloor+1=m-1,
+ \qquad b=\begin{cases}2&p\equiv1\pmod3,\\0&p\equiv2\pmod3.\end{cases}
+\]
+Use the least positive ratio in each class. Put $R_s=L(v_s)/p$. Summing the clock label gives
+\begin{equation}
+ R_s=\sum_{a,i,j} z_i z_j z_k\,
+ \overline{z_{i+a} z_{j+sa} z_{k-(1+s)a}},\qquad
+ k=\frac{i+sj+(1+s+s^2)a}{1+s}. \tag{3}
+\end{equation}
+Equivalently, the input and output triples $A,B$ satisfy
+\begin{equation}
+ B-A=a v_s,\qquad v_s\cdot(A+B)=0. \tag{4}
+\end{equation}
+This is symmetric under swapping $A,B$, hence $R_s$ is real. For real $x$ we solve
+\[
+ F_s(x)=(p+2)R_s(x)-3=0,\qquad F_*(x)=\sum_i x_i^2-1=0.
+\]
+\sub{Relation to the existing criterion}
+In the notation of [2, Proposition 6], the tests are $\kappa(z,\mathcal T)=3/(p+2)$ on nonsymmetric stochastic Lagrangians. For one particle their expectation is the sum of $z_{A_1}z_{A_2}z_{A_3}\overline{z_{B_1}z_{B_2}z_{B_3}}$ over the corresponding pairs. Relation (4) defines such a three-dimensional subspace, with equal sums and equal quadratic norms, containing $(\mathbf1,\mathbf1)$. It is not a permutation graph since its difference space is a line with no zero coordinate in a generator.
+
+For clarity, any such Lagrangian has difference image in $\mathbf1^\perp$ by polarization. If its image has dimension two, take a pair with difference $(1,-1,0)$. Equal norms force the first two entries to be exchanged. Swapping these two output slots therefore gives a diagonal kernel of dimension at least two, counting $(\mathbf1,\mathbf1)$. This operation preserves the expectation. Zero image gives the identity graph. For a line image spanned by $v$, equal norms imply $v\cdot(A+B)=0$ on all pairs with nonzero difference and hence by linearity on the kernel as well. Dimension gives equality with (4) using $v$. A zero coordinate of $v$ gives a transposition graph. All remaining cases reduce to $v_s$. This identifies the tests without a novelty assumption.
+
+\parttitle{04 \quad / \quad CERTIFICATION}{Why an integer witness proves existence}
+In each record let $S$ be the ordered support. Restrict (3) to $S$ by discarding every product with a factor outside $S$. Of the coordinates in $S$, vary only the $m$ entries indexed by the zero-based list \texttt{active}. Freeze all other entries. Write $y$ for these variables, $y_0$ for their center and $J=DF(y_0)$ for the square Jacobian. All norms below are maximum vector norms or maximum absolute row sums.
+\sub{A bound on an entire box}
+Set $D=10^{34}$, $L_0=10^{16}$ and $\rho=1/L_0$. The integers in \texttt{center} and \texttt{C} represent $x_0$ and $C$ after division by $D$. The programs check $\rho<|x_{0,i}|<1-\rho$ on $S$. Thus the closed box $\norm{y-y_0}\le\rho$ stays strictly inside the coordinate unit cube and preserves the support.
+
+Let $n_s$ count the retained ordered terms of (3), including multiplicity. Put
+\[
+ H=\max\{2m,\ 30(p+2)\max_s n_s\}.
+\]
+Each sextic has 30 ordered pairs of distinct factor positions. Each remaining product in its second derivatives has modulus at most one. The norm row has Hessian $2I_m$, of total absolute entry sum $2m$. Thus the sum of absolute Hessian entries in each equation is at most $H$. Integration gives $\norm{DF(y)-J}\le H\rho$.
+\sub{The contraction}
+The first verifier establishes
+\begin{equation}
+ \norm{CF(y_0)}<\rho/4,\qquad
+ \norm{I-CJ}+\norm C H\rho<1/2. \tag{5}
+\end{equation}
+For $T(y)=y-CF(y)$ the second bound gives a Lipschitz constant below $1/2$ throughout the box. Hence $\norm{T(y)-y_0}<3\rho/4$. The contraction theorem gives a fixed point $y_*$. Since $\norm{I-CJ}<1$, both $CJ$ and $C$ are invertible. Thus $F(y_*)=0$. Moreover $\norm{I-CDF(y_*)}<1/2$, so the selected Jacobian remains invertible at the exact solution. Uniqueness here refers only to the fixed slice inside this box. \eqend
+\sub{Integer form}
+Let $A,B,N$ be the integer norms of $D^7CF(y_0)$, $D^6(I-CJ)$ and $DC$. The residual and Jacobian are evaluated at scales $D^6,D^5$, including the rescaled norm row. The strict comparisons are
+\[
+ 4L_0 A<D^7,\qquad 2(L_0 B+NH D^5)<L_0D^6 .
+\]
+Repeated indices count separately in derivatives. Division by a center numerator removes one factor exactly. No floating-point rounding bound enters the proof.
+
+\parttitle{05 \quad / \quad LOCAL STRUCTURE}{What else follows from the certificates?}
+\sub{Nearby exact solutions}
+The selected minor is nonsingular at $x_*$. Restoring all $p$ real coordinates, the implicit function theorem makes the zero set locally the graph of a real analytic function of the other $p-m$ variables. In particular, the initially absent coordinates can be independently set to sufficiently small values. The occupied coordinates stay nonzero by continuity. This proves every intermediate support size in Theorem 1.
+
+There is a corresponding complex statement. The $R_s$ are real polynomials in real and imaginary parts by (4), and the same real minor remains invertible. In $\C^p$ the normalized solution manifold therefore has real dimension $2p-m$ locally. Removing the overall phase gives local projective dimension $2p-m-1$, for instance by fixing one nonzero entry to be positive real.
+\sub{The largest possible orbit}
+Each symplectic action on labels has $p^2$ projective lifts. Indeed the phases relating two lifts are a character, realized by a unique displacement by nondegeneracy. A unitary commuting with every displacement is scalar. There are $p^2-1$ choices of nonzero first column in $\SL_2(\F)$ and $p$ choices of second column with determinant one. Hence
+\[
+ |G_p|=p^3(p^2-1).
+\]
+For a nonscalar Clifford $U$ inducing a nonidentity matrix on labels, conjugation on the matrix space has trace $|\Tr U|^2$. In the Weyl basis this is a sum of phases over fixed labels. There are at most $p$ such labels, since the fixed space has dimension at most one. If the induced matrix is the identity, $U$ is a nontrivial displacement up to phase and has trace zero. In both cases $|\Tr U|\le\sqrt p$.
+
+If one eigenvalue has multiplicity $e$, the triangle inequality gives $2e-p\le|\Tr U|$. Consequently
+\[
+ e\le(p+\sqrt p)/2 < p-m+1 \qquad (p\ge5).
+\]
+The last inequality holds directly at $5,7$ and follows from $m\le p/6+2$ for $p\ge11$.
+ 
+Suppose an open patch of the real solution manifold lies in a complex eigenspace. At any point of the patch, that eigenspace contains the position vector and $p-m$ independent real tangent vectors perpendicular to it by normalization. These real vectors remain independent over $\C$, contradicting the bound on $e$.
+
+Each such eigenspace therefore cuts out a closed set of empty interior in the patch. There are finitely many projective elements and eigenspaces. Their union cannot contain the nonempty open subset of full-support solutions. The remaining points have trivial projective stabilizer, giving full orbit size. As $p-m>0$, this supplies infinitely many different orbits. \eqend
+
+\parttitle{06 \quad / \quad SPARSE EXAMPLES}{Constructions through dimension 17}
+Write $q_i=|z_i|^2$, $P=\sum_i q_i^3$. Every pair in (4) has equal coordinate sums and equal sums of squares. If the two triples share an entry, cancel it. The remaining pairs have equal sums and equal products, hence the same multiset. Even without a shared entry, on at most three support points the multiplicities agree by the Vandermonde system for degrees $0,1,2$ (multiplicities are at most $3<p$).
+\sub{Counting one unordered triple}
+In the absence of distinct multisets with equal invariants, the constant triples give $P$. A triple with exactly two equal entries cannot contribute. Zero shift would force all three entries equal since no coefficient vanishes, and a nonzero shift changes every slot, impossible for a permutation with a repeated entry.
+
+For each three-element subset $\{i,j,k\}$, the zero-shift test $v_s\cdot(i,j,k)=0$ picks one projective class, represented by $(j-k,k-i,i-j)$. For a nonzero shift the output must be a three-cycle. For either cyclic ordering, the shift triple is a signed permutation of those differences. As the six input orderings run through all permutations, each of the three possibilities (identity and two cycles) hits a given ratio in that class exactly $h_s$ times, where $h_s$ is the projective stabilizer order in $S_3$. Thus add $3h_s q_iq_jq_k$ in that class only. Here $h_s$ is 2 for the repeated-coefficient class, 3 for a cube-root class and 1 otherwise.
+
+Support one gives $1$. With two entries every test is $t^3+(1-t)^3$ for masses $t,1-t$. Its range $[1/4,1]$ includes $3/(p+2)$ exactly for $p=5,7$ among the primes considered. For $p\ge11$, three entries give a positive correction in just one of at least two classes, proving impossibility.
+\sub{Four explicit masses}
+Use masses $(a,b,c,d)$ in support order, divided by $M=a+b+c+d$. The tests have common part $(a^3+b^3+c^3+d^3)/M^3$. The table gives their additional numerators in representative order.
+\begin{center}
+\small
+\begin{tabular}{cllll}
+\toprule
+$p$ & Support & $s=1$ & $s=2$ & $s=3$\\
+\midrule
+11 & $0,1,2,3$ & $6bc(a+d)$ & $3ad(b+c)$ & ---\\
+13 & $0,1,2,4$ & $6ac(b+d)$ & $3bcd$ & $9abd$\\
+17 & $0,1,2,6$ & $6abc$ & $3ad(b+c)$ & $3bcd$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For these sets there are no distinct multisets with equal invariants. One can check the 20 sorted triples in each case, or use the two possible collision types on the next page. The table then follows by assigning each omitted point's complementary triple to its class.
+
+\parttitle{07 \quad / \quad SUPPORT BOUNDS}{Why four coordinates stop at 17}
+In each row below substitution makes the preceding corrections equal for every indicated $t$. The last columns give the resulting common test at the two endpoints.
+\begin{center}
+\small
+\begin{tabular}{clccc}
+\toprule
+$p$ & $(a,b,c,d)$ & Interval & Left & Right\\
+\midrule
+11 & $(t,1,1,t/(t-1))$ & $[2,4]$ & $7/36$ & $1355/5324$\\
+13 & $(1,t,3,2t/(t-2))$ & $[4,8]$ & $25/144$ & $5069/21296$\\
+17 & $(1,t,t/(t-1),2)$ & $[2,4]$ & $1/7$ & $2899/15625$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The target $3/(p+2)$ lies strictly between the endpoints. Continuity and positive square roots of the normalized masses give the claimed real vectors.
+\sub{Excluding four points for every prime at least 19}
+First suppose there are no collisions between distinct multisets. Four triples must cover all classes, since any missed class has value $P$ while some class has a positive addition. For $p\ge29$ there are at least five classes. For $19,23$ each of four classes must occur once. If point $i$ is omitted from the triple in class $s$, its correction is $3h_s(\prod_j q_j)/q_i$. Equality forces $q_i$ proportional to $h_s$. For $19$ the weights are $(2,3,1,1)$ up to order, giving $55/343\ne3/21$. For $23$ they are $(2,1,1,1)$, giving $17/125\ne3/25$.
+
+Now a collision requires disjoint multisets using all four points. There are only two splits by number of distinct values. Translate by the common mean, possible since $p\ne3$.
+
+\textbf{Two plus two.} The triples are $(u,u,-2u)$ and $(v,v,-2v)$ up to permutation. Equal squares imply $v=-u$ by disjointness. Scale to the set $\{\pm1,\pm2\}$. The collision shifts are permutations of $(2,2,-4)$ or $(2,-1,-1)$ up to sign. Only the repeated-coefficient class is affected. Negation pairs the four ordinary triples into at most two classes, neither repeated-coefficient since there is no arithmetic progression for $p\ge19$. Thus some class still has value $P$ and another has a strictly positive correction.
+
+\textbf{One plus three.} One triple is $(0,0,0)$. The other has zero sum and pairwise product sum zero, so its three entries are roots of $X^3-c$ with $c\ne0$. Scale to $\{0,1,w,w^2\}$ with $w$ a primitive cube root. Collision shifts and the triple omitting zero belong to the cube-root class. The other triples form one class by scaling by $w$. It is different, since $(0,1,w)$ centered at its mean has sum of squared deviations $-4w/3\ne0$, whereas a cube-root triple has zero. Again there is a missed class and a strictly positive correction. The splits cannot coexist since only the latter set contains its centroid. This rules out arbitrary complex phases and completes Theorem 2. \eqend
+
+\parttitle{08 \quad / \quad BEYOND THE TABLE}{A support bound for arbitrary primes}
+Here is a separate necessary condition that does not require any certificates. Let $K$ be the number of occupied computational coordinates of any solution of (1). Then
+\begin{equation}
+ K\ \ge\ \left\lceil\frac{p+1}{2+\sqrt{2p(p-1)/(p+2)}}\right\rceil . \tag{6}
+\end{equation}
+It applies in any Weyl eigenbasis. For example, at $257$ it gives $K\ge11$, while the certificate uses $44$. There is room to improve both bounds.
+\sub{From two moments to a support constraint}
+Each of the $p+1$ lines in $\F^2$ supplies a joint eigenbasis of its commuting Weyl operators. The vertical line gives the computational basis, and all others are Clifford translates by transitivity. Distinct lines give distinct bases because generators from different lines do not commute. A uniform Clifford thus sends the computational basis uniformly to these bases, disregarding phases and permutations.
+
+For a basis $B$ put $q_i(B)=|\langle b_i,z\rangle|^2$, $Q_B=\sum_i q_i(B)^2$ and $P_B=\sum_i q_i(B)^3$. The third moment and its partial trace imply
+\[
+ \sum_B Q_B=2,\qquad \sum_B P_B=\frac{6}{p+2}.
+\]
+Indeed the Haar moment of one outcome probability to power $j$ is $1/\binom{p+j-1}{j}$ for $j=2,3$, by the symmetric projector formula. Sum over the $p$ outcomes and multiply by $p+1$.
+ 
+Cauchy--Schwarz gives $P_B\ge Q_B^2$ since $\sum_i q_i(B)=1$. Write $Q$ for the computational value. Applying the same inequality to the other $p$ bases yields
+\[
+ Q^2+\frac{(2-Q)^2}{p}\ \le\ \frac{6}{p+2}.
+\]
+The upper root of this quadratic bounds $Q$ above, and $Q\ge1/K$ proves (6). \eqend
+\sub{What fails at composite moduli?}
+The clock sums and bijection in (2) use only character orthogonality and the inverse of two. At an odd composite modulus $d$, each unit alternating product still gives a single orbit of ordered bases. But equality of alternating products need not decide orbit membership for nonunits. For example, modulo 9 take the two ordered pairs
+\[
+ ((1,0),(0,3)),\qquad ((3,0),(0,1)).
+\]
+Both have alternating product $-3$, yet the first vectors have different additive orders, 9 and 3. No invertible linear map relates the pairs. Fourier inversion controls the combined sum at this value. An additional argument is needed to separate the constituent orbits.
+
+\parttitle{09 \quad / \quad REPRODUCIBILITY}{What the programs establish}
+Run \texttt{python3 -B replay.py} in the extracted folder using Python 3.10 or later. Only the standard library is required. Each verifier also runs on its own. The data were regenerated for this revision using numerical searches on coordinate subsets, followed by support reduction, Newton refinement and integer rounding. The proof checks the final integers directly.
+\sub{Two implementations}
+\textbf{\texttt{verify.py}} enumerates (3) by shift and input pairs, collecting equal monomials. It checks the prime list, support, active coordinates, box, residual, derivative and (5). The table gives selected rows. The last column bounds $\norm C H\rho$ in units of $10^{-12}$, rounded upward.
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$p$ & Support & Distinct monomials & $H$ & Variation units\\
+\midrule
+5 & 2 & 2 & 420 & 1\\
+19 & 5 & 31 & 14\,490 & 4\\
+23 & 5 & 30 & 12\,750 & 3\\
+97 & 18 & 1\,191 & 712\,800 & 1\,546\\
+179 & 31 & 6\,036 & 3\,735\,840 & 16\,423\\
+257 & 44 & 17\,750 & 11\,950\,260 & 284\,209\\
+\bottomrule
+\end{tabular}
+\end{center}
+Across the 53 records, $\norm{CF(y_0)}\le10^{-30}$, $\norm{I-CJ}\le10^{-28}$ and $\norm C H\rho\le284209\cdot10^{-12}$. There are 221\,222 distinct monomials counted separately by dimension and equation, excluding normalization.
+
+\textbf{\texttt{midpoint.py}} instead indexes ordered pairs by their difference and sum, imposing (4) directly. It differentiates ordered terms with prefix and suffix products, ignores the stored inverse candidates and constructs new ones by integer Gauss--Jordan arithmetic at scale $10^{40}$. Each row must satisfy motion below $\rho/3$ and derivative bound below $1/3$. These also imply contraction into the box. The two programs share the centers and underlying mathematics.
+\sub{Further checks and references}
+\texttt{audit.py} compares the coefficients with a third enumeration by equal sums and equal sums of squares. It checks the small examples, enumerates normalized four-sets for 19 and 23, compares Fourier coefficient counts for odd moduli 5 through 31, and rejects two corrupted certificates. Direct Weyl sums through 23 test rounded centers only. These checks supplement the exact proof.
+ 
+{\small
+[1] D. Gross, S. Nezami and M. Walter, \emph{Schur--Weyl duality for the Clifford group with applications}, Commun. Math. Phys. \textbf{385}, 1325--1393 (2021), \S6. \href{https://doi.org/10.1007/s00220-021-04118-7}{doi:10.1007/s00220-021-04118-7}.\par
+[2] H. Zhu, C. Mao and C. Yi, \emph{Third moments of qudit Clifford orbits and 3-designs based on magic orbits}, Commun. Math. Phys. \textbf{407}, 242 (2026). See \href{https://arxiv.org/abs/2410.13575v1}{arXiv:2410.13575v1}, Proposition 6 and \S X.3.}
+\end{document}
