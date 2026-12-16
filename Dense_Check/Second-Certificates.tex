@@ -1,0 +1,72 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.91in,top=0.97in,bottom=0.97in,headheight=15pt,headsep=19pt,footskip=32pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{172E46}
+\definecolor{teal}{HTML}{00695F}
+\definecolor{ice}{HTML}{EEF6F5}
+\hypersetup{colorlinks=true,allcolors=teal,pdftitle={Full-support certificates and mixed tests},pdfauthor={FatManLean project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
+\fancyhead[R]{\small\sffamily\color{navy}Supplement \quad $\cdot$ \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{navy}Full-support certificates \quad / \quad December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\parttitle}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}{\color{teal}\sffamily\bfseries #1}\par\vspace{1pt}{\color{navy}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\color{teal}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\boxnote}[1]{\par\medskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{ice}{\parbox{\dimexpr\linewidth-20pt}{#1}}\endgroup\par\medskip}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Sym}{\mathrm{sym}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_\infty}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\eqend}{\hfill$\square$}
+\raggedbottom
+\begin{document}
+{\sffamily\bfseries\color{teal}FATMANLEAN RESEARCH \quad / \quad 16 DECEMBER 2026}\par
+{\sffamily\bfseries\LARGE\color{navy}A second set of exact existence certificates\par}
+{\sffamily\large\color{teal}Full-support Clifford orbit 3-designs in 53 prime dimensions\par}
+{\small Supplement to \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs}{\emph{One Clifford orbit in 53 prime dimensions}}. Claude supplied the numerical vectors and selected columns in a research archive. ChatGPT developed this integer verification and note for FatManLean. Independent review is pending.}
+\boxnote{\textbf{Finite theorem.} At every prime $5\le p\le257$, a real unit vector with no zero entry generates a single Clifford orbit that is an exact complex projective 3-design. Such a vector exists within $10^{-12}$ in maximum norm of each corresponding supplied center.}
+The main paper already gives full-support existence by local deformation of sparse solutions. Here the centers are different and have full support from the start. Their 6,333 coordinates are encoded exactly as dyadic rationals in \texttt{centers.json}. The existence proof uses integer arithmetic throughout. No accuracy model for an optimizer or numerical singular value decomposition is needed.
+\sub{The equations being certified}
+For each projective permutation class of $(1,s,-1-s)$ with $s\ne0,-1$, set $u=(1,s,-1-s)$. In the following sum the indices are in $\F$, while the products of amplitudes are real:
+\[
+ R_s(z)=\sum_{\substack{a\in\F,\, i\in\F^3\\
+             \sum_{j=1}^3 u_j(2i_j+au_j)=0}}
+          \prod_{j=1}^3 z_{i_j} z_{i_j+au_j}.
+\]
+As shown in equations (1)--(4) of the main paper, the orbit condition for a real unit vector is precisely $R_s=3/(p+2)$ for each representative. An equivalent criterion appears in \href{https://arxiv.org/html/2410.13575v1}{Zhu, Mao and Yi, Proposition 6}. Write $F_s=(p+2)R_s-3$ and append the norm equation $\sum_i z_i^2-1=0$. Vary the $m=\lfloor p/6\rfloor+2$ selected entries, fixing all others.
+\sub{An exact evaluation by cyclic convolution}
+Write $z_0=x/D$ with integer $x$. For fixed $a$ and one coefficient $u_j$, place $x_i x_{i+au_j}$ at residue $u_j(2i+au_j)$ for each $i$. This is a permutation of positions. The residue constraint picks the zero coefficient of the cyclic convolution of the three arrays. For each derivative, differentiate one slot at a time, multiplying each of its two contributions by the complementary coefficient of the convolution of the other slots. This counts repeated factors correctly. Exchanging both ends of all three pairs identifies the contributions for $a$ and $-a$.
+ 
+To multiply arrays $A,B$, add $O=D^2$ to each entry. Pack the shifted entries as digits in base $b$, a power of 256 greater than $4pO^2$. All $|x_i|<D$, so each product digit is at most $p(2O-1)^2<b-1$. Multiplication modulo $b^p-1$ gives cyclic convolution without carries. Subtract $O(\sum A+\sum B+pO)$ from each digit to undo the offset. This computes $D^6 F$ and $D^5 J$ exactly, where $J$ is the selected Jacobian at the center.
+\parttitle{02 \quad / \quad EXISTENCE}{From the integers to an exact solution}
+Set $\rho=10^{-12}$. The code checks that every center entry has modulus greater than $\rho$, and that $\|z_0\|_2^2\le1.01$ and $m\rho\le0.01$. Throughout the closed maximum-norm box of radius $\rho$ in the selected coordinates, all entries stay nonzero and
+\[
+ \|z\|_2\le\sqrt{1.01}+\sqrt m\,\rho<1.02,\qquad \|z\|_2^4<2 .
+\]
+\sub{A bound that works for dense vectors}
+Use the Weyl matrices of the main paper. For $f_{v,w}(a)=v^\dagger D_a w$, unitarity and orthogonality of the Weyl basis give
+\[
+ \max_a |f_{v,w}(a)|\le\|v\|_2\|w\|_2,\qquad
+ \sum_a|f_{v,w}(a)|^2=p\|v\|_2^2\|w\|_2^2.
+\]
+The latter identity follows by expanding $wv^\dagger$ in the matrix basis. The six-linear version of $R_s$ on real inputs equals the sum over $a\in\F^2$ of the product of three such factors at $u_1a,u_2a,u_3a$, divided by $p$, by the same clock summation as for equal inputs. Each $u_j$ permutes labels by multiplication. Bound one factor by its maximum and apply Cauchy--Schwarz to the other two. The result is at most the product of all six Euclidean norms in absolute value.
+ 
+Two derivatives give 30 ordered choices of slots. A direction of maximum norm at most one in the selected coordinates has Euclidean norm at most $\sqrt m$. Thus $H=60m(p+2)$ bounds each equation's second differential on two such directions, including the norm equation which only needs $2m$. Integration along a segment gives $\norm{DF(y)-J}\le H\rho$ in maximum absolute row sum.
+\sub{The two exact tests}
+Integer elimination chooses a matrix $C$ with denominator $10^{32}$. The tests at the center $y_0$ in the selected coordinates are
+\[
+ \norm{CF(y_0)}<\rho/4,\qquad \norm{I-CJ}+\norm C H\rho<1/2 .
+\]
+Consequently $y\mapsto y-CF(y)$ has Lipschitz constant below $1/2$ and maps the box into itself, since the center moves less than $\rho/4$. The contraction theorem gives a fixed point. The defect bound implies $CJ$ and hence $C$ are invertible, so the fixed point is a zero of $F$. This proves both existence and full support. \eqend
+\boxnote{Run \texttt{python3 -B check\_dense.py} with Python 3.10 or later. The data and the standard library suffice. The last line is \texttt{PASS 53}. Run \texttt{python3 -B crosscheck.py} to compare all 30 sextic rows through prime 31 and their selected derivatives with a direct triple sum.}
+\end{document}
