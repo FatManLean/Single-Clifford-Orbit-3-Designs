@@ -1,33 +1,32 @@
 # Exact check of 53 full-support Clifford orbit candidates
 
-**Supplementary research note, 16 December 2026.** The vectors and coordinate selections come from Claude's archive supplied by FatManLean. ChatGPT wrote this separate verification. The exact result concerns the finite list of primes. It neither certifies the archive's composite candidates nor proves a universal orbit bound.
+**Supplementary research note · 19 December 2026.** FatManLean directed the project. Claude generated the full-support vectors and selected columns. ChatGPT wrote the integer verification and supplement. All inputs for the checks are included. The result concerns the 53 primes from 5 through 257.
 
 ## Reproduce
 
 Use Python 3.10 or later in this directory. Only the standard library is needed.
 
 ~~~sh
+python3 -B compare_source.py
 python3 -B crosscheck.py
 python3 -B check_dense.py
 ~~~
 
-An optional positive integer after the second command specifies the number of worker processes. The default is two. The run can take several minutes. The last line should be **PASS 53**. Each prime is printed only after it passes. The file results.txt contains reference output, which the verifier never reads.
+An optional positive integer after the last command specifies the number of worker processes. The default is two. The run can take several minutes. The last line should be **PASS 53**. Each prime is printed only after it passes. The file results.txt contains reference output, which the verifier never reads.
 
-The separate direct sum in crosscheck.py verifies the integer residuals and selected Jacobian entries for all 30 sextic rows through prime 31. The main check uses convolution for efficiency.
+The first command should report **PASS 53 vectors, 6333 coordinates and all variable lists**. The separate direct sum in crosscheck.py verifies the integer residuals and selected Jacobian entries for all 30 sextic rows through prime 31. The main check uses convolution for efficiency.
 
 ## Data and scope
 
-The coordinates in centers.json are exact dyadic rational representations of the binary64 vectors in the archive's astra/prime_solutions directory. The text and NumPy copies agreed at binary64 precision in all 53 cases. For each record, divide x by D componentwise to obtain the center. The selected zero-based columns are the variables field from astra/prime_certificates_5_257.json. No floating-point certificate, singular value, precomputed inverse, or library trigonometric accuracy assumption enters the proof.
+The coordinates in [centers.json](centers.json) are exact dyadic representations of the binary64 inputs in [source-vectors.zip](source-vectors.zip). For each record divide the entries of x by D. The active list stores the zero-based coordinate indices in order. See [provenance](PROVENANCE.md) for the original file paths and the comparison method. The integer proof needs only centers.json and check_dense.py.
 
-The optional script compare_source.py reads the original ZIP with Python's standard library, compares every stored number with its exact binary64 rational value, and checks the selected columns. It does not execute code from the ZIP. The ZIP is not needed to verify existence.
-
-The main reference is [One Clifford orbit in 53 prime dimensions](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/blob/main/Prime-Orbits.pdf), equations (1) through (5). See also [Zhu, Mao and Yi, Proposition 6](https://arxiv.org/html/2410.13575v1). This supplement uses different vectors from the sparse witnesses in the main paper. It supplies a second set of existence certificates. The sparse support and minimum-support assertions in the paper have separate arguments.
+The main reference is [One Clifford orbit in 53 prime dimensions](../Prime-Orbits.pdf), equations (1) through (5). See also [Zhu, Mao and Yi, Proposition 6 in arXiv v1](https://arxiv.org/abs/2410.13575v1). The sparse witnesses and minimum-support arguments belong to the main paper. This supplement proves existence around a separate list of full-support centers.
 
 ## What the calculation proves
 
 For each listed prime $p$, write $m=\lfloor p/6\rfloor+2$. The center is $x/D$ in $\mathbb R^p$. Fix the unselected coordinates and vary the $m$ listed coordinates in a closed maximum-norm box of radius $\rho=10^{-12}$. Every center coordinate has absolute value greater than $\rho$, so every point of the box has full support.
 
-For the ratio representatives of the paper let $F_s=(p+2)R_s-3$, with the normalization equation $\|z\|_2^2-1$ last. This is equivalent at a zero to the normalized system in Claude's archive. The paper proves that a zero gives the required single-orbit complex projective 3-design.
+For the ratio representatives of the paper let $F_s=(p+2)R_s-3$, with the normalization equation $\|z\|_2^2-1$ last. The paper proves that a zero gives the required single-orbit complex projective 3-design.
 
 ### Evaluation by cyclic convolution
 
@@ -46,7 +45,7 @@ $$
 \sum_u |f_{v,w}(u)|^2=p\|v\|_2^2\|w\|_2^2.
 $$
 
-The second statement follows by expanding the rank-one matrix $wv^\dagger$ in that basis. Multiplication by any of the three line coefficients permutes the labels. Bound one factor of the line sum by its maximum, apply Cauchy–Schwarz to the other two and divide by $p$. The six-slot multilinear version of $R_s$ on real vectors is bounded by the product of the six Euclidean norms. This argument also underlies the curvature estimate in Claude's note.
+The second statement follows by expanding the rank-one matrix $wv^\dagger$ in that basis. Multiplication by any of the three line coefficients permutes the labels. Bound one factor of the line sum by its maximum, apply Cauchy–Schwarz to the other two and divide by $p$. The six-slot multilinear version of $R_s$ on real vectors is bounded by the product of the six Euclidean norms.
 
 Differentiating in two directions gives 30 ordered choices of slots. For directions of maximum norm at most one, restricted to $m$ coordinates, each Euclidean norm is at most $\sqrt m$. Each row's second differential is therefore bounded by $H=60m(p+2)$ in those directions. This also bounds the normalization row, which needs only $2m$. Integration along a line segment gives $\|DF(y)-J\|_\infty\le H\rho$ for the induced maximum row-sum norm.
 
@@ -61,8 +60,9 @@ $$
 
 The last two output columns bound these two left sides, rounded upward in units of $10^{-18}$ and $10^{-9}$ respectively. The map $y\mapsto y-CF(y)$ is a strict contraction, taking the closed box into itself because the center motion plus half the radius is less than the radius. The defect bound implies $CJ$ is invertible and hence $C$ is invertible. The fixed point solves $F=0$ exactly. Its selected Jacobian is nonsingular by the same bound. This proves an exact full-support real solution within maximum distance $10^{-12}$ of each supplied center.
 
-## Other material
+## Further reading
 
-- [Second-Certificates.pdf](Second-Certificates.pdf) is the two-page mathematical supplement. The editable source is included.
-- [mixed-tests.md](mixed-tests.md) gives a proof of the mixed-test criterion for odd squarefree dimensions. That statement concerns completeness of a test family only.
-- To check provenance separately, run `python3 -B compare_source.py path/to/one_particle_research_v2.zip`. The script expects the exact original archive. The data alone suffice for the mathematical proof.
+- [A second set of exact existence certificates](Second-Certificates.pdf) contains the proof. The [LaTeX source](Second-Certificates.tex) is included.
+- [Mixed tests](mixed-tests.md) gives a separate criterion for odd squarefree dimensions.
+- [Replay the numerical experiment](hybrid49/README.md) for dimension 49. This optional computation uses NumPy and a C compiler.
+- [License terms](../LICENSE) distinguish the programs, data and written works.

@@ -5,7 +5,7 @@
 \definecolor{navy}{HTML}{172E46}
 \definecolor{teal}{HTML}{00695F}
 \definecolor{ice}{HTML}{EEF6F5}
-\hypersetup{colorlinks=true,allcolors=teal,pdftitle={Full-support certificates and mixed tests},pdfauthor={FatManLean project}}
+\hypersetup{colorlinks=true,allcolors=teal,pdftitle={A second set of exact existence certificates},pdfauthor={FatManLean project}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{teal} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
 \fancyhead[R]{\small\sffamily\color{navy}Supplement \quad $\cdot$ \quad Research draft}
@@ -30,11 +30,11 @@
 \newcommand{\eqend}{\hfill$\square$}
 \raggedbottom
 \begin{document}
-{\sffamily\bfseries\color{teal}FATMANLEAN RESEARCH \quad / \quad 16 DECEMBER 2026}\par
+{\sffamily\bfseries\color{teal}FATMANLEAN RESEARCH \quad / \quad 19 DECEMBER 2026}\par
 {\sffamily\bfseries\LARGE\color{navy}A second set of exact existence certificates\par}
 {\sffamily\large\color{teal}Full-support Clifford orbit 3-designs in 53 prime dimensions\par}
-{\small Supplement to \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs}{\emph{One Clifford orbit in 53 prime dimensions}}. Claude supplied the numerical vectors and selected columns in a research archive. ChatGPT developed this integer verification and note for FatManLean. Independent review is pending.}
-\boxnote{\textbf{Finite theorem.} At every prime $5\le p\le257$, a real unit vector with no zero entry generates a single Clifford orbit that is an exact complex projective 3-design. Such a vector exists within $10^{-12}$ in maximum norm of each corresponding supplied center.}
+{\small Supplement to \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs}{\emph{One Clifford orbit in 53 prime dimensions}}. FatManLean directed the project. Claude generated the vectors and column choices included with this note. ChatGPT developed the integer verifier and drafted the text. Independent review is pending.}
+\boxnote{\textbf{Finite theorem.} At every prime $5\le p\le257$, there exists a real unit vector with no zero entry whose orbit under the Clifford group is an exact complex projective 3-design. Its distance from the corresponding center is at most $10^{-12}$ in the maximum norm.}
 The main paper already gives full-support existence by local deformation of sparse solutions. Here the centers are different and have full support from the start. Their 6,333 coordinates are encoded exactly as dyadic rationals in \texttt{centers.json}. The existence proof uses integer arithmetic throughout. No accuracy model for an optimizer or numerical singular value decomposition is needed.
 \sub{The equations being certified}
 For each projective permutation class of $(1,s,-1-s)$ with $s\ne0,-1$, set $u=(1,s,-1-s)$. In the following sum the indices are in $\F$, while the products of amplitudes are real:
@@ -43,7 +43,7 @@ For each projective permutation class of $(1,s,-1-s)$ with $s\ne0,-1$, set $u=(1
              \sum_{j=1}^3 u_j(2i_j+au_j)=0}}
           \prod_{j=1}^3 z_{i_j} z_{i_j+au_j}.
 \]
-As shown in equations (1)--(4) of the main paper, the orbit condition for a real unit vector is precisely $R_s=3/(p+2)$ for each representative. An equivalent criterion appears in \href{https://arxiv.org/html/2410.13575v1}{Zhu, Mao and Yi, Proposition 6}. Write $F_s=(p+2)R_s-3$ and append the norm equation $\sum_i z_i^2-1=0$. Vary the $m=\lfloor p/6\rfloor+2$ selected entries, fixing all others.
+As shown in equations (1)--(4) of the main paper, the orbit condition for a real unit vector is precisely $R_s=3/(p+2)$ for each representative. An equivalent criterion appears in \href{https://arxiv.org/abs/2410.13575v1}{Zhu, Mao and Yi, Proposition 6 (arXiv v1)}. Write $F_s=(p+2)R_s-3$ and append the norm equation $\sum_i z_i^2-1=0$. Vary the $m=\lfloor p/6\rfloor+2$ selected entries, fixing all others.
 \sub{An exact evaluation by cyclic convolution}
 Write $z_0=x/D$ with integer $x$. For fixed $a$ and one coefficient $u_j$, place $x_i x_{i+au_j}$ at residue $u_j(2i+au_j)$ for each $i$. This is a permutation of positions. The residue constraint picks the zero coefficient of the cyclic convolution of the three arrays. For each derivative, differentiate one slot at a time, multiplying each of its two contributions by the complementary coefficient of the convolution of the other slots. This counts repeated factors correctly. Exchanging both ends of all three pairs identifies the contributions for $a$ and $-a$.
  
@@ -68,5 +68,5 @@ Integer elimination chooses a matrix $C$ with denominator $10^{32}$. The tests a
  \norm{CF(y_0)}<\rho/4,\qquad \norm{I-CJ}+\norm C H\rho<1/2 .
 \]
 Consequently $y\mapsto y-CF(y)$ has Lipschitz constant below $1/2$ and maps the box into itself, since the center moves less than $\rho/4$. The contraction theorem gives a fixed point. The defect bound implies $CJ$ and hence $C$ are invertible, so the fixed point is a zero of $F$. This proves both existence and full support. \eqend
-\boxnote{Run \texttt{python3 -B check\_dense.py} with Python 3.10 or later. The data and the standard library suffice. The last line is \texttt{PASS 53}. Run \texttt{python3 -B crosscheck.py} to compare all 30 sextic rows through prime 31 and their selected derivatives with a direct triple sum.}
+\boxnote{In \texttt{Dense\_Check}, run \texttt{python3 -B check\_dense.py} with Python 3.10 or later. The data and the standard library suffice. The last line is \texttt{PASS 53}. Run \texttt{python3 -B crosscheck.py} to compare all 30 sextic rows through prime 31 and their selected derivatives with a direct triple sum. Run \texttt{python3 -B compare\_source.py} to check the bundled inputs.}
 \end{document}

@@ -1,4 +1,4 @@
-"""Optional provenance check. Pass the original one_particle_research_v2.zip path."""
+"""Check bundled inputs by default. Also accepts the unmodified original research ZIP."""
 import ast
 import hashlib
 import json
@@ -11,8 +11,11 @@ from check_dense import require
 
 
 def compare(path):
-    require(hashlib.sha256(path.read_bytes()).hexdigest() ==
-            '8d3f23e209604ade19f4223ad15218db481f438adaba011e98bb22c696b4c462', 'ZIP digest')
+    allowed = {
+        'e42d9c04be12fd3fd61c7df00cec55be2ca38602fcf54c937de0950105946531',  # bundled subset
+        '8d3f23e209604ade19f4223ad15218db481f438adaba011e98bb22c696b4c462',  # original
+    }
+    require(hashlib.sha256(path.read_bytes()).hexdigest() in allowed, 'ZIP digest')
     source = 'one_particle_research_v2/astra/'
     data = json.loads(Path(__file__).with_name('centers.json').read_text())
     count = 0
@@ -40,4 +43,7 @@ def compare(path):
 
 
 if __name__ == '__main__':
-    compare(Path(sys.argv[1]))
+    if len(sys.argv) > 2:
+        raise SystemExit('usage: python3 -B compare_source.py [archive.zip]')
+    compare(Path(sys.argv[1]) if len(sys.argv) == 2 else
+            Path(__file__).with_name('source-vectors.zip'))
