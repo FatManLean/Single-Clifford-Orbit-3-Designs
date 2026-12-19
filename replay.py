@@ -1,4 +1,4 @@
-"""Run every verification in a fresh interpreter and compare reference output."""
+"""Run the sparse checks in a fresh interpreter and compare reference output."""
 import hashlib
 import subprocess
 import sys
@@ -8,17 +8,55 @@ ROOT = Path(__file__).resolve().parent
 
 
 def check_inventory():
-    names = {'Prime-Orbits.pdf', 'Prime-Orbits.tex', 'README.md', 'audit.py',
-             'audit.txt', 'midpoint.py', 'midpoint.txt', 'replay.py',
-             'verification.txt', 'verify.py', 'witnesses.json'}
+    check_manifest(ROOT, {
+        'LICENSE',
+        'LICENSE-MIT',
+        'Prime-Orbits.pdf',
+        'Prime-Orbits.tex',
+        'README.md',
+        'SUBMISSION.md',
+        'audit.py',
+        'audit.txt',
+        'midpoint.py',
+        'midpoint.txt',
+        'replay.py',
+        'verification.txt',
+        'verify.py',
+        'witnesses.json',
+        'Dense_Check/SHA256SUMS',
+    })
+    check_manifest(ROOT / 'Dense_Check', {
+        'PROVENANCE.md',
+        'README.md',
+        'Second-Certificates.pdf',
+        'Second-Certificates.tex',
+        'centers.json',
+        'check_dense.py',
+        'compare_source.py',
+        'crosscheck.py',
+        'hybrid49/README.md',
+        'hybrid49/astra/mixed_tests.py',
+        'hybrid49/astra/mixed_tests_hybrid.py',
+        'hybrid49/htables_49.json',
+        'hybrid49/ope_fast.py',
+        'hybrid49/orbit_labels.c',
+        'hybrid49/replay49.py',
+        'hybrid49/threshold.py',
+        'mixed-tests.md',
+        'results.txt',
+        'source-vectors.zip',
+    })
+
+
+def check_manifest(folder, names):
     seen = set()
-    for line in (ROOT/'SHA256SUMS').read_text(encoding='ascii').splitlines():
+    for line in (folder/'SHA256SUMS').read_text(encoding='ascii').splitlines():
         expected, name = line.split('  ', 1)
         if name not in names or name in seen:
             raise ValueError('unexpected entry in SHA256SUMS')
         seen.add(name)
-        data = (ROOT/name).read_bytes()
-        if name.endswith(('.py', '.md', '.tex', '.json', '.txt')):
+        data = (folder/name).read_bytes()
+        if not name.endswith(('.pdf', '.zip')):
             data = data.replace(b'\r\n', b'\n')
         if hashlib.sha256(data).hexdigest() != expected:
             raise ValueError('checksum mismatch for '+name)

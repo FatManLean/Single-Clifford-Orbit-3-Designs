@@ -5,7 +5,7 @@
 \definecolor{navy}{HTML}{172E46}
 \definecolor{teal}{HTML}{00695F}
 \definecolor{ice}{HTML}{EEF6F5}
-\hypersetup{colorlinks=true,allcolors=teal,pdftitle={One Clifford orbit in 53 prime dimensions},pdfauthor={FatManLean project}}
+\hypersetup{hypertexnames=false,colorlinks=true,allcolors=teal,pdftitle={One Clifford orbit in 53 prime dimensions},pdfauthor={FatManLean project}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{teal} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
 \fancyhead[R]{\small\sffamily\color{navy}One particle \quad $\cdot$ \quad Research draft}
@@ -35,14 +35,16 @@
 {\sffamily\fontsize{25}{29}\selectfont\bfseries\color{navy}One Clifford orbit in 53 prime dimensions\par}
 {\sffamily\large\color{teal}Sparse real fiducials, exact certificates and local families\par}
 \vspace{3pt}
-{\small Project directed by FatManLean. ChatGPT developed the arguments and computations. This revised working paper and its accompanying data await independent review.}\par
-\sub{The question}
-Can one fixed pure state, randomized by a single-qudit Clifford operation, reproduce the third moment of a Haar-random pure state? The three copies receive the same operation. For a unit vector $z\in\C^p$ and the projective Clifford group $G_p$ of the cyclic Weyl system, the required identity is
+{\small FatManLean directed this project. ChatGPT developed the arguments, code and draft. Independent review is pending. Revised 19 December 2026.}\par
+\sub{One orbit in place of two}
+For $p\equiv2\pmod3$, $p\ge5$, Zhu, Mao and Yi [2, \S X.C] combine a stabilizer orbit and a magic orbit with different weights for one qudit. We certify a single orbit with equal weights on its rays for every prime from 5 through 257, including $p\equiv1\pmod3$.
+
+We apply the same Clifford operation to three copies of a unit vector $z\in\C^p$. For the projective Clifford group $G_p$ of the cyclic Weyl system, matching the Haar third moment means
 \begin{equation}
  \frac{1}{|G_p|}\sum_{U\in G_p}(Uzz^\dagger U^\dagger)^{\otimes3}
  =\frac{\Pi_{\Sym}}{\binom{p+2}{3}}. \tag{1}
 \end{equation}
-Here $\Pi_{\Sym}$ projects onto the symmetric cube. Each ray in an orbit has the same number of preimages. Thus (1) gives equal weights on the distinct rays.
+Here $\Pi_{\Sym}$ projects onto the symmetric cube. Each orbit ray has equally many preimages.
 \boxnote{\textbf{Theorem 1 (computer-assisted).} For every prime $5\le p\le257$, put $m=\lfloor p/6\rfloor+2$. There is a real unit solution of (1) with exactly $m$ nonzero computational coordinates for $p=5$ and $p\ge13$. At $p=7,11$ the certified solutions have four nonzero coordinates. At each certified solution the $m$ equations including normalization have independent real differentials.}
 \textbf{Consequences.} Each certified point belongs to a real solution manifold of dimension $p-m$. Every support size from the certified size through $p$ occurs. There are full-support real solutions with trivial projective Clifford stabilizer, hence with $p^3(p^2-1)$ distinct rays per orbit.
 \sub{How sparse can a solution be?}
@@ -58,7 +60,7 @@ Minimum support & 2 & 4 & 5\\
 \end{center}
 The cases through 17 have short analytic constructions. Five-point existence at 19 and 23 uses Theorem 1. Four points are impossible for every prime $p\ge19$.
  
-\textbf{Scope.} An equivalent orbit criterion appears in Zhu, Mao and Yi [2, Proposition 6]. We give a Weyl-coordinate derivation, sparse witnesses and proofs of their consequences. We make no priority claim. The finite range leaves the uniform orbit-count problem open. No many-particle threshold enters the proof.
+\textbf{Prior work and scope.} At $p=3$, Gross, Nezami and Walter [1, \S6] already give a suitable fiducial for a single exact orbit (see also [2, \S X.C]). Our contribution is the finite family of sparse, regular witnesses and its consequences. The criterion is equivalent to [2, Proposition 6]. These certificates give no bound for all primes.
 
 \parttitle{01 \quad / \quad SYMMETRY}{Which averages determine the moment?}
 Take a prime $p\ge5$, work over $\F$ and set $\omega=e^{2\pi i/p}$. Write $X\ket j=\ket{j+1}$, $Z\ket j=\omega^j\ket j$ and, for $u=(a,b)$ and $v=(c,h)$, put
@@ -146,7 +148,10 @@ This is symmetric under swapping $A,B$, hence $R_s$ is real. For real $x$ we sol
 \sub{Relation to the existing criterion}
 In the notation of [2, Proposition 6], the tests are $\kappa(z,\mathcal T)=3/(p+2)$ on nonsymmetric stochastic Lagrangians. For one particle their expectation is the sum of $z_{A_1}z_{A_2}z_{A_3}\overline{z_{B_1}z_{B_2}z_{B_3}}$ over the corresponding pairs. Relation (4) defines such a three-dimensional subspace, with equal sums and equal quadratic norms, containing $(\mathbf1,\mathbf1)$. It is not a permutation graph since its difference space is a line with no zero coordinate in a generator.
 
-For clarity, any such Lagrangian has difference image in $\mathbf1^\perp$ by polarization. If its image has dimension two, take a pair with difference $(1,-1,0)$. Equal norms force the first two entries to be exchanged. Swapping these two output slots therefore gives a diagonal kernel of dimension at least two, counting $(\mathbf1,\mathbf1)$. This operation preserves the expectation. Zero image gives the identity graph. For a line image spanned by $v$, equal norms imply $v\cdot(A+B)=0$ on all pairs with nonzero difference and hence by linearity on the kernel as well. Dimension gives equality with (4) using $v$. A zero coordinate of $v$ gives a transposition graph. All remaining cases reduce to $v_s$. This identifies the tests without a novelty assumption.
+For clarity, any such Lagrangian has difference image in $\mathbf1^\perp$ by polarization. If its image has dimension two, take a pair with difference $(1,-1,0)$. Equal norms force the first two entries to be exchanged. Swapping these two output slots therefore gives a diagonal kernel of dimension at least two, counting $(\mathbf1,\mathbf1)$. This operation preserves the expectation. Zero image gives the identity graph. For a line image spanned by $v$, equal norms imply $v\cdot(A+B)=0$ on all pairs with nonzero difference and hence by linearity on the kernel as well. Dimension gives equality with (4) using $v$. A zero coordinate of $v$ gives a transposition graph. All remaining cases reduce to $v_s$.
+
+\sub{The known qutrit case}
+For $p=3$ the only ratio is $s=1$. The orbit classification and Fourier inversion still apply. For the Gross--Nezami--Walter family $z=(\cos\theta,-\sin\theta,0)$ [1, \S6], (4) requires the three input indices to sum to zero modulo three. On $\{0,1\}$ they must all coincide, and likewise for the output indices. Each pair of constant triples occurs once. Thus $R_1=(\cos^3\theta-\sin^3\theta)^2$, which varies continuously from $1$ to $0$ on $[0,\pi/4]$ and attains the target $3/5$. This gives one exact orbit [2, \S X.C] outside our certificate table.
 
 \parttitle{04 \quad / \quad CERTIFICATION}{Why an integer witness proves existence}
 In each record let $S$ be the ordered support. Restrict (3) to $S$ by discarding every product with a factor outside $S$. Of the coordinates in $S$, vary only the $m$ entries indexed by the zero-based list \texttt{active}. Freeze all other entries. Write $y$ for these variables, $y_0$ for their center and $J=DF(y_0)$ for the square Jacobian. All norms below are maximum vector norms or maximum absolute row sums.
@@ -270,7 +275,7 @@ The clock sums and bijection in (2) use only character orthogonality and the inv
 Both have alternating product $-3$, yet the first vectors have different additive orders, 9 and 3. No invertible linear map relates the pairs. Fourier inversion controls the combined sum at this value. An additional argument is needed to separate the constituent orbits.
 
 \parttitle{09 \quad / \quad REPRODUCIBILITY}{What the programs establish}
-Run \texttt{python3 -B replay.py} in the extracted folder using Python 3.10 or later. Only the standard library is required. Each verifier also runs on its own. The data were regenerated for this revision using numerical searches on coordinate subsets, followed by support reduction, Newton refinement and integer rounding. The proof checks the final integers directly.
+Run \texttt{python3 -B replay.py} in the extracted folder using Python 3.10 or later. Only the standard library is required. Each verifier also runs on its own. The witnesses were obtained by numerical searches on coordinate subsets, followed by support reduction, Newton refinement and integer rounding. The proof checks the final integers directly.
 \sub{Two implementations}
 \textbf{\texttt{verify.py}} enumerates (3) by shift and input pairs, collecting equal monomials. It checks the prime list, support, active coordinates, box, residual, derivative and (5). The table gives selected rows. The last column bounds $\norm C H\rho$ in units of $10^{-12}$, rounded upward.
 \begin{center}
@@ -295,6 +300,6 @@ Across the 53 records, $\norm{CF(y_0)}\le10^{-30}$, $\norm{I-CJ}\le10^{-28}$ and
 \texttt{audit.py} compares the coefficients with a third enumeration by equal sums and equal sums of squares. It checks the small examples, enumerates normalized four-sets for 19 and 23, compares Fourier coefficient counts for odd moduli 5 through 31, and rejects two corrupted certificates. Direct Weyl sums through 23 test rounded centers only. These checks supplement the exact proof.
  
 {\small
-[1] D. Gross, S. Nezami and M. Walter, \emph{Schur--Weyl duality for the Clifford group with applications}, Commun. Math. Phys. \textbf{385}, 1325--1393 (2021), \S6. \href{https://doi.org/10.1007/s00220-021-04118-7}{doi:10.1007/s00220-021-04118-7}.\par
-[2] H. Zhu, C. Mao and C. Yi, \emph{Third moments of qudit Clifford orbits and 3-designs based on magic orbits}, Commun. Math. Phys. \textbf{407}, 242 (2026). See \href{https://arxiv.org/abs/2410.13575v1}{arXiv:2410.13575v1}, Proposition 6 and \S X.3.}
+[1] D. Gross, S. Nezami and M. Walter, \emph{Schur--Weyl duality for the Clifford group with applications: Property testing, a robust Hudson theorem, and de Finetti representations}, Commun. Math. Phys. \textbf{385}, 1325--1393 (2021), \S6. See also \href{https://arxiv.org/abs/1712.08628}{arXiv:1712.08628}, Eq.~(6.4). \href{https://doi.org/10.1007/s00220-021-04118-7}{doi:10.1007/s00220-021-04118-7}.\par
+[2] H. Zhu, C. Mao and C. Yi, \emph{Third moments of qudit Clifford orbits and 3-designs based on magic orbits}, Commun. Math. Phys. \textbf{407}, Article 242 (2026). \href{https://doi.org/10.1007/s00220-026-05583-8}{doi:10.1007/s00220-026-05583-8}. See \href{https://arxiv.org/abs/2410.13575v1}{arXiv:2410.13575v1}, Proposition 6 and \S X.C, Eqs.~(223)--(228).}
 \end{document}

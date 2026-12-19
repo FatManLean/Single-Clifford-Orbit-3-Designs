@@ -2,20 +2,24 @@
 
 [Read the ten-page manuscript](Prime-Orbits.pdf) · [LaTeX source](Prime-Orbits.tex) · [Verification table](verification.txt)
 
-**Research draft, December 2026.** Project directed by FatManLean. ChatGPT developed the arguments and computations. Independent mathematical review is welcome. No priority claim is made.
+**Research draft · 19 December 2026.** FatManLean directed the project. ChatGPT developed the arguments, programs and manuscript. Independent mathematical review is pending.
 
-For each prime from 5 through 257, the paper gives a computer-assisted existence proof for a real unit vector whose single cyclic Clifford orbit is an equal-weight complex projective 3-design. The three copies use the same state. This is a statement about state orbits. It does not assert that the Clifford group is a unitary 3-design.
+## One orbit in place of two
 
-The proof uses a standard third-moment criterion, derived here with Weyl coordinates and a Fourier transform. See [Zhu, Mao and Yi, Proposition 6](https://arxiv.org/abs/2410.13575v1) for the equivalent criterion and [Gross, Nezami and Walter](https://doi.org/10.1007/s00220-021-04118-7) for background.
+For one qudit of prime dimension $p \geq 5$ with $p \equiv 2 \pmod 3$, Zhu, Mao and Yi construct an exact projective 3-design by combining a stabilizer orbit and a magic orbit with chosen weights. **For every prime from 5 through 257, one Clifford orbit suffices.** A single real fiducial gives the Haar third moment with equal weights on its distinct orbit rays. This also covers the primes congruent to 1 modulo 3 in that interval. The two-orbit comparison concerns the specific construction in [arXiv v1, §X.C, equations (223)–(224)](https://arxiv.org/pdf/2410.13575v1#page=41).
+
+The one-qutrit case $p=3$ was already known. [Gross, Nezami and Walter, §6, equation (6.4)](https://arxiv.org/abs/1712.08628) give the fiducial family. See also [Zhu, Mao and Yi, §X.C, equations (225)–(228)](https://arxiv.org/pdf/2410.13575v1#page=42). Page 4 of the manuscript checks the one-qutrit specialization directly. The count of 53 primes starts at 5.
+
+The orbit criterion is equivalent to Proposition 6 of [Zhu, Mao and Yi](https://doi.org/10.1007/s00220-026-05583-8), *Communications in Mathematical Physics* **407**, article 242 (2026), with numbering from [arXiv v1](https://arxiv.org/abs/2410.13575v1). The paper derives it in Weyl coordinates and supplies sparse certificates, local solution families and support bounds. The result concerns a state orbit. It does not imply a unitary 3-design for the entire group.
 
 ## Results
 
 - Each certificate has a nonsingular Jacobian minor at the exact solution. The implicit function theorem gives a real family of dimension p − floor(p/6) − 2. Nearby solutions include full-support vectors with trivial projective Clifford stabilizer.
 - The witnesses use floor(p/6) + 2 coordinates for p = 5 and for primes 13 through 257. At 7 and 11 they use four. The 257-dimensional certificate uses 44.
 - Minimum computational support, including complex vectors, is 2 for 5 and 7, 4 for 11, 13 and 17, and 5 for 19 and 23. The two-coordinate example at 7 is analytic and separate from the regular four-coordinate witness. The paper gives a general support bound and rules out four coordinates for every prime at least 19.
-- The odd-modulus Fourier identity alone does not establish the result for composite dimensions. The finite certificates do not settle a universal orbit bound. This folder is independent of the many-particle project.
+- The odd-modulus Fourier identity alone does not establish the result for composite dimensions. The finite certificates do not settle a universal orbit bound. The proof is independent of the many-particle project.
 
-## Reproduce the proof
+## Replay the sparse certificates
 
 Extract the complete folder. Use Python 3.10 or later with the standard library. No network, package installation, compiler, GPU or optimizer is needed. From this directory run
 
@@ -29,7 +33,7 @@ On Windows use `py -3 -B replay.py` with a suitable Python version. The final li
 All checks passed for 53 primes from 5 through 257.
 ```
 
-The runner checks SHA-256 digests, runs all three programs in fresh interpreters and compares stdout with the included reference logs. Text file digests use LF endings. Checksums detect accidental changes. They do not authenticate the source. To audit an edited version, run the programs separately. They read the witnesses directly and do not rely on logs or checksums.
+The runner checks both SHA-256 manifests, runs all three programs in fresh interpreters and compares their output with the included reference logs. The full-support tests run separately as described below. Text file digests use LF endings. Checksums detect accidental changes. They do not authenticate the source. To audit an edited version, run the programs separately. They read the witnesses directly and do not rely on logs or checksums.
 
 | Command | What it checks | Output |
 | --- | --- | --- |
@@ -37,11 +41,25 @@ The runner checks SHA-256 digests, runs all three programs in fresh interpreters
 | `python3 -B midpoint.py` | Separate enumeration by doubled midpoints, product-rule derivatives and new preconditioners computed from scratch | [midpoint.txt](midpoint.txt) |
 | `python3 -B audit.py` | Coefficient comparison, sparse examples, four-point exclusions at 19 and 23, Fourier checks, direct small-prime Weyl sums and two negative controls | [audit.txt](audit.txt) |
 
-The first two programs each verify the existence inequalities. They share the same centers and mathematical reduction. The third is a cross-check. Two implementations by the same author do not constitute independent peer review.
+The first two programs each verify the existence inequalities. They share the same centers and mathematical reduction. The third is a cross-check. Running both programs checks the implementation. Independent mathematical review remains necessary.
+
+## Full-support certificates and composite dimensions
+
+The [supplement](Dense_Check/Second-Certificates.pdf) uses a second set of 53 real, full-support vectors. From the repository root run the following commands with the same Python installation.
+
+~~~sh
+python3 -B Dense_Check/compare_source.py
+python3 -B Dense_Check/crosscheck.py
+python3 -B Dense_Check/check_dense.py
+~~~
+
+The three checks cover input transcription, 30 directly evaluated sextic rows and the 53 exact contraction tests, respectively. See [Dense_Check](Dense_Check/README.md) for outputs and details. No external research archive is needed.
+
+The [odd squarefree criterion](Dense_Check/mixed-tests.md) and the [optional dimension-49 numerical experiment](Dense_Check/hybrid49/README.md) are separate from the prime proofs. Only the experiment needs NumPy and a C compiler.
 
 ## Reading the certificates
 
-[The data](witnesses.json) are newly generated for this revision. Use a parser with arbitrary-precision integers. Converting the data through floating-point JSON software can destroy the certificates.
+[The data](witnesses.json) are the original sparse witnesses. Use a parser with arbitrary-precision integers. Converting the data through floating-point JSON software can destroy the certificates.
 
 | Field | Meaning |
 | --- | --- |
@@ -63,6 +81,10 @@ The direct small-prime check uses integer coefficient histograms in powers of a 
 
 The two negative controls perturb the first center and zero a preconditioner row in memory. They must fail the motion and derivative tests respectively. No data file is modified.
 
-## Building the paper
+## Building the papers
 
-The PDF is included. To regenerate it, run `pdflatex Prime-Orbits.tex` twice in a copy with a standard LaTeX installation and Latin Modern. PDF metadata may change on rebuild, so keep the distributed files for checksum replay.
+Both PDFs are included. In a copy, run pdflatex twice on each source from its own directory. Use a standard TeX Live installation with Latin Modern. Rebuilding can change PDF metadata, so retain the distributed files for checksum verification.
+
+## Reuse and release
+
+The Python and C programs use the [MIT License](LICENSE-MIT). The research data use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE) for scope, exclusions and suggested attribution. The [arXiv checklist](SUBMISSION.md) covers author identification, AI disclosure, responsibility and endorsement.
