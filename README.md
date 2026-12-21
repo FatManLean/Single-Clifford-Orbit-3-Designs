@@ -1,18 +1,45 @@
-# One Clifford orbit in 53 prime dimensions
+# Exact projective 3-designs from one Clifford orbit in infinitely many prime dimensions
 
-[Read the ten-page manuscript](Prime-Orbits.pdf) · [LaTeX source](Prime-Orbits.tex) · [Verification table](verification.txt)
+**For every prime $p \ge 5$ with $p \equiv 2 \pmod 3$, one explicit pure state generates an exact complex projective 3-design under the Clifford group.** Give each distinct ray in its orbit equal weight. The resulting ensemble has the same third moment as a uniformly random pure state.
 
-**Research draft · 19 December 2026.** FatManLean directed the project. ChatGPT developed the arguments, programs and manuscript. Independent mathematical review is pending.
+[Read the proof (pages 1–4)](PhaseDesigns.pdf) · [LaTeX source](PhaseDesigns.tex) · [Verification code](PhaseChecks.py)
 
-## One orbit in place of two
+**Research draft. Independent mathematical review is pending.** The results concern one qudit. Whether a single orbit suffices for every prime dimension remains open in this project.
 
-For one qudit of prime dimension $p \geq 5$ with $p \equiv 2 \pmod 3$, Zhu, Mao and Yi construct an exact projective 3-design by combining a stabilizer orbit and a magic orbit with chosen weights. **For every prime from 5 through 257, one Clifford orbit suffices.** A single real fiducial gives the Haar third moment with equal weights on its distinct orbit rays. This also covers the primes congruent to 1 modulo 3 in that interval. The two-orbit comparison concerns the specific construction in [arXiv v1, §X.C, equations (223)–(224)](https://arxiv.org/pdf/2410.13575v1#page=41).
+## What the construction gives
 
-The one-qutrit case $p=3$ was already known. [Gross, Nezami and Walter, §6, equation (6.4)](https://arxiv.org/abs/1712.08628) give the fiducial family. See also [Zhu, Mao and Yi, §X.C, equations (225)–(228)](https://arxiv.org/pdf/2410.13575v1#page=42). Page 4 of the manuscript checks the one-qutrit specialization directly. The count of 53 primes starts at 5.
+| Prime dimensions | Result | Evidence |
+| --- | --- | --- |
+| $p \ge 5$ with $p \equiv 2 \pmod 3$ | One exact Clifford orbit | [Theorem 1 and proof](PhaseDesigns.pdf), pages 1–4 |
+| $p \ge 5$ with $p \equiv 1 \pmod 3$ | An exact equal mixture of three orbit measures | [Theorem 1](PhaseDesigns.pdf), using one coefficient from each coset of the nonzero cubes |
+| All 53 primes from 5 through 257, including both classes | One exact orbit in each dimension | [Sparse certificates](Prime-Orbits.pdf) and [full-support certificates](Dense_Check/Second-Certificates.pdf) |
 
-The orbit criterion is equivalent to Proposition 6 of [Zhu, Mao and Yi](https://doi.org/10.1007/s00220-026-05583-8), *Communications in Mathematical Physics* **407**, article 242 (2026), with numbering from [arXiv v1](https://arxiv.org/abs/2410.13575v1). The paper derives it in Weyl coordinates and supplies sparse certificates, local solution families and support bounds. The result concerns a state orbit. It does not imply a unitary 3-design for the entire group.
+The two certificate sets cover **the same 53 dimensions**. Of these, 28 fall in the single-orbit class of Theorem 1 and 25 in the other class. The certificates give single orbits in those 25 cases too.
 
-## Results
+The cubic construction changes the amplitude at zero and fixes its size using the unique positive root of a cubic polynomial. When $p \equiv 2 \pmod 3$, every nonzero field element is a cube. A Clifford permutation therefore takes any choice of the nonzero cubic coefficient to any other. The average over coefficients reduces to one orbit. For comparison, [Zhu, Mao and Yi, §X.C, equations (223)–(224) of the PDF](https://arxiv.org/pdf/2410.13575v1#page=41) combine a stabilizer orbit and a magic orbit in this case.
+
+**Part II** studies quartic phases for $p \equiv 1 \pmod 3$. It gives a first-order correction in two residue classes and a one-step reduction in the error norm for every prime in this family with $p \ge 1213$. It leaves convergence to an exact single-orbit solution unresolved.
+
+## Check the phase calculations
+
+Run the commands from the repository root with Python 3.10 or later. Install NumPy in your Python environment if needed.
+
+```sh
+python3 -m pip install numpy
+python3 -B PhaseChecks.py
+```
+
+[PhaseChecks.py](PhaseChecks.py) needs no external data. It checks polynomial coefficients by integer enumeration, tests the third-moment formula numerically, and checks constants and identities used in Part II. The last line should read `All comparisons passed`. The “failed pairs” count reports exceptions to a sufficient rank test. The comparison checks that two methods identify the same exceptions. These tests do not establish a proof for every prime.
+
+## The 53 certified dimensions
+
+[Original manuscript](Prime-Orbits.pdf) · [LaTeX source](Prime-Orbits.tex) · [Verification table](verification.txt) · [Full-support supplement](Dense_Check/Second-Certificates.pdf)
+
+The one-qutrit case $p=3$ was already known. [Gross, Nezami and Walter, §6, equation (6.4)](https://arxiv.org/abs/1712.08628) give the fiducial family. See also [Zhu, Mao and Yi, §X.C, equations (225)–(228)](https://arxiv.org/pdf/2410.13575v1#page=42). Page 4 of [the original manuscript](Prime-Orbits.pdf) checks the one-qutrit specialization directly. The count of 53 primes starts at 5.
+
+The orbit criterion is equivalent to Proposition 6 of [Zhu, Mao and Yi](https://doi.org/10.1007/s00220-026-05583-8), *Communications in Mathematical Physics* **407**, article 242 (2026), with numbering from [arXiv v1](https://arxiv.org/abs/2410.13575v1). The original manuscript derives it in Weyl coordinates and supplies sparse certificates, local solution families and support bounds. The result concerns a state orbit. It does not imply a unitary 3-design for the entire group.
+
+### Additional finite results
 
 - Each certificate has a nonsingular Jacobian minor at the exact solution. The implicit function theorem gives a real family of dimension p − floor(p/6) − 2. Nearby solutions include full-support vectors with trivial projective Clifford stabilizer.
 - The witnesses use floor(p/6) + 2 coordinates for p = 5 and for primes 13 through 257. At 7 and 11 they use four. The 257-dimensional certificate uses 44.
@@ -33,7 +60,7 @@ On Windows use `py -3 -B replay.py` with a suitable Python version. The final li
 All checks passed for 53 primes from 5 through 257.
 ```
 
-The runner checks both SHA-256 manifests, runs all three programs in fresh interpreters and compares their output with the included reference logs. The full-support tests run separately as described below. Text file digests use LF endings. Checksums detect accidental changes. They do not authenticate the source. To audit an edited version, run the programs separately. They read the witnesses directly and do not rely on logs or checksums.
+The runner checks [SHA256SUMS](SHA256SUMS), including the phase PDF, source and script, and the [full-support manifest](Dense_Check/SHA256SUMS). It runs the three sparse programs below in fresh interpreters and compares their output with the reference logs. Run the phase and full-support calculations separately. Text file digests use LF endings. Checksums detect accidental changes. They do not authenticate the source. To audit an edited version, run the programs separately. They read the witnesses directly and do not rely on logs or checksums.
 
 | Command | What it checks | Output |
 | --- | --- | --- |
@@ -55,7 +82,7 @@ python3 -B Dense_Check/check_dense.py
 
 The three checks cover input transcription, 30 directly evaluated sextic rows and the 53 exact contraction tests, respectively. See [Dense_Check](Dense_Check/README.md) for outputs and details. No external research archive is needed.
 
-The [odd squarefree criterion](Dense_Check/mixed-tests.md) and the [optional dimension-49 numerical experiment](Dense_Check/hybrid49/README.md) are separate from the prime proofs. Only the experiment needs NumPy and a C compiler.
+The [odd squarefree criterion](Dense_Check/mixed-tests.md) and the [optional dimension-49 numerical experiment](Dense_Check/hybrid49/README.md) are separate from the prime proofs. The dimension-49 experiment requires NumPy and a C compiler.
 
 ## Reading the certificates
 
@@ -83,7 +110,20 @@ The two negative controls perturb the first center and zero a preconditioner row
 
 ## Building the papers
 
-Both PDFs are included. In a copy, run pdflatex twice on each source from its own directory. Use a standard TeX Live installation with Latin Modern. Rebuilding can change PDF metadata, so retain the distributed files for checksum verification.
+All three manuscripts include their LaTeX source. Use TeX Live with Latin Modern. Build in a separate copy so regenerated PDF metadata will not affect checksum verification. For the phase manuscript run
+
+```sh
+pdflatex -halt-on-error PhaseDesigns.tex
+pdflatex -halt-on-error PhaseDesigns.tex
+```
+
+Use the same two passes for [Prime-Orbits.tex](Prime-Orbits.tex) from the root and [Second-Certificates.tex](Dense_Check/Second-Certificates.tex) from inside `Dense_Check`.
+
+## Research contributions
+
+FatManLean directed the project. The project credits the single-orbit cubic construction in Theorem 1 to Theorem A of an earlier extension generated with Claude. Its parameter is $u_{\mathrm{ext}}=p/(p+q)$ in the notation of the phase manuscript. That earlier extension and its extra certificate files are separate from this repository.
+
+Claude also generated the full-support numerical inputs, selected variable indices and contributed the exploratory mixed tests. ChatGPT developed the derivation presented in the phase manuscript, the quartic analysis, the sparse certificate work, the verification programs and the manuscript drafts. See [submission notes](SUBMISSION.md) for the contribution record and review checklist.
 
 ## Reuse and release
 

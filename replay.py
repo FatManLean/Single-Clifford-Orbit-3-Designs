@@ -11,6 +11,9 @@ def check_inventory():
     check_manifest(ROOT, {
         'LICENSE',
         'LICENSE-MIT',
+        'PhaseChecks.py',
+        'PhaseDesigns.pdf',
+        'PhaseDesigns.tex',
         'Prime-Orbits.pdf',
         'Prime-Orbits.tex',
         'README.md',

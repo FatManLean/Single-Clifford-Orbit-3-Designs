@@ -1,0 +1,953 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,top=.97in,bottom=.94in,headheight=16pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F49}
+\definecolor{jade}{HTML}{00665E}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,allcolors=jade,hypertexnames=false,pdftitle={Cubic and quartic phases for Clifford orbit 3-designs},pdfauthor={FatManLean project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{jade} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
+\fancyhead[R]{\small\sffamily\color{ink} One qudit \quad $\cdot$ \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{ink}Clifford orbit 3-designs \quad / \quad Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{jade}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus .5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\partpage}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}{\small\color{jade}\sffamily\bfseries #1}\par\vspace{1pt}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{jade}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\HH}{H_{\rm Haar}}
+\newcommand{\ep}{e_p}
+\newcommand{\Av}{\mathop{\rm Av}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ud}{\mathrm d}
+\newcommand{\qed}{\hfill$\square$}
+\raggedbottom
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\epsilon}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\V}{\mathcal V}
+\newcommand{\pH}{\mathsf H}
+\newcommand{\del}{\delta}
+\newcommand{\om}{\omega}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\ii}{{\rm i}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\fr}[1]{\norm{#1}_{\rm F}}
+\newcommand{\pr}{\mathbb{RP}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\PP}{\mathbb P}
+
+\linespread{1.065}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\LLL}{\mathcal{L}}
+\newcommand{\prj}{\mathbb{P}}
+\newcommand{\pp}{\mathbb P}
+\newcommand{\K}{\mathcal K}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\bv}{\boldsymbol v}
+\newcommand{\al}{\alpha}
+\newcommand{\ta}{\tau}
+
+\begin{document}
+\pdfbookmark[1]{Main result}{start}
+{\small\sffamily\bfseries\color{jade}FATMANLEAN \quad / \quad RESEARCH SUPPLEMENT}\par
+{\sffamily\fontsize{25}{28}\selectfont\bfseries\color{ink}Cubic and quartic phases for\\Clifford orbit 3-designs\par}
+{\large\sffamily\color{jade}An exact single orbit for an infinite class of primes\par}
+{\small FatManLean directed the research. The project credits Theorem A of an earlier extension generated with Claude for the single-orbit cubic construction in Theorem 1. ChatGPT developed the derivation presented here, the quartic analysis, the verification code and the draft. Independent mathematical review is pending.\par}
+
+\sub{The exact construction}
+Can a single fixed pure state, acted on by a uniformly chosen Clifford operation, reproduce the third moment of a Haar-random state? For any prime $p\ge5$ write $\ep(t)=\exp(2\pi i t/p)$ on $\F$. For $c\ne 0$ and $q\ge0$, consider
+\[
+ z_{c,q}(x)=\frac{\ep(-cx^3)+i\sqrt q\,\one_{x=0}}{\sqrt{p+q}},
+ \qquad x\in\F.
+\]
+\callout{\textbf{Theorem 1.} Let $q$ be the unique positive root of
+\[
+ (p-1)q^3-6(p-1)q^2+18pq-p^2(p-4)=0.
+\]
+For $p\equiv2\pmod3$, every $z_{c,q}$ generates a single exact Clifford orbit projective 3-design. For $p\equiv1\pmod3$, the equal mixture of three orbit measures, one for each coset of the cubes in $\F^\times$, is exact.}
+
+The parameter in the earlier construction is $u_{\rm ext}=p/(p+q)$. Equivalently, the two terms in the state have coefficients $\sqrt{u_{\rm ext}/p}$ and $i\sqrt{1-u_{\rm ext}}$.
+
+For $p\equiv2\pmod3$, the construction of Zhu, Mao and Yi [1, \S X.C, equations (223)--(224)] combines a stabilizer orbit and a magic orbit with chosen weights. Here a single fiducial suffices, with equal weights on the distinct rays of its orbit. We compare these specific constructions without asserting priority over all other work.
+
+\sub{What changes for the other primes}
+For $p\equiv1\pmod3$ the cubic calculation yields a mixture. Part II studies a different starting state with quartic phases. It gives an exact bound on the first-order correction for two residue classes and an explicit nonlinear decrease in the total error for all four classes once $p\ge1213$. A single exact orbit for every prime remains an open goal of this project.
+
+\sub{How to read this supplement}
+Pages 2--4 prove Theorem 1. Part II starts on page 5. Appendices A, C, R and S treat individual phases, curvature, rank and resultants. The last page describes the checks in \texttt{PhaseChecks.py}.
+
+The original \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/blob/main/Prime-Orbits.pdf}{53-prime manuscript} and its verification data stand separately. The known qutrit case is due to Gross, Nezami and Walter [2]. Throughout, the design is a state orbit under the Clifford group.
+\partpage{P1 \quad / \quad ORBIT CRITERION}{Reducing the third moment to line sums}
+Let $G$ be the projective Clifford group of the cyclic Weyl system in prime dimension $p\ge5$. Write $M(z)=\Av_{U\in G}(Uzz^\dagger U^\dagger)^{\otimes3}$ for a unit vector $z$. The target is $\HH=\Pi_{\rm sym}/\binom{p+2}{3}$, the normalized projector onto the symmetric cube. Orbit averaging gives equal weights on distinct rays.
+
+All divisions in phase exponents are in $\F$. For $u=(a,b)$ set $D_u=\ep(ab/2)X^a Z^b$, where $X\ket j=\ket{j+1}$, $Z\ket j=\ep(j)\ket j$. Put $f(u)=z^\dagger D_u z$ and $g(u,v)=f(u)f(v)f(-u-v)$. For $s\in\F\setminus\{0,-1\}$ write $v_s=(1,s,-1-s)$. Define
+\begin{equation}
+ R_s(z)=\sum_{\substack{A,B\in\F^3,\ B-A=a v_s\text{ for some }a\\ v_s\cdot(A+B)=0}}
+ z_{A_1}z_{A_2}z_{A_3}\overline{z_{B_1}z_{B_2}z_{B_3}} .
+\end{equation}
+\textbf{Criterion [1,3].} The condition $M(z)=\HH$ is equivalent to $R_s(z)=3/(p+2)$ for every $s$. The same tests determine equality between any two mixtures of orbit moments.
+
+\sub{Proof and normalizations}
+Define $L(\alpha,\beta,\gamma)=\sum_{u\in\F^2} f(\alpha u)f(\beta u)f(\gamma u)$ for nonzero coefficient triples of sum zero. Summing the clock coordinate gives $L(v_s)=pR_s$. A zero coefficient gives $L=p$ by Weyl orthogonality. For three nonzero coefficients, the Haar expectation of $L$ is $1+2(p^2-1)/[(p+1)(p+2)]=3p/(p+2)$. In the six-permutation formula for the Haar moment only the two three-cycles survive for a nonzero label, each giving trace $p$.
+
+Displacement invariance leaves only $D_u\otimes D_v\otimes D_{-u-v}$. The remaining Clifford action permutes these by $\mathrm{SL}_2(\F)$, since it preserves the alternating form and every such relabeling preserves the Weyl multiplication and adjoint laws, hence is unitarily implemented. Character phases cancel. Orbit sums span the invariants. The zero pair and dependent pairs are covered by $L$ and normalization. Independent ordered pairs form one orbit per nonzero value of $[u,v]=bc-ah$ for $v=(c,h)$.
+
+For $r=1/2+t$ and $\ell=1-r$ the remaining tests follow by Fourier inversion using
+\[
+ \sum_{u,v}\ep(t[u,v])g(u,v)=pL(r,\ell,-1).
+\]
+Indeed expanding $f(a,b)=\sum_i z_i\bar z_{i+a}\ep(b(i+a/2))$, the two clock sums force $i=k-a-rc$ and $j=k-c-\ell a$. Exchange the first two conjugated factors. Their shifts and the third shift become $(r,\ell,-1)Q$ with $Q=a+c$, and $ri+\ell j-k+(r^2+\ell^2+1)Q/2=0$. Conversely $a=j-i+\ell Q$ and $c=Q-a$ recover the original indices. The clock factors are $p^2$ versus $p$. Fourier inversion now gives every alternating-product sum. Equality on this invariant basis gives equality of moments, since their difference is invariant. \qed
+
+\partpage{P2 \quad / \quad THE CUBIC PHASE}{A count independent of the ratio}
+Fix $v=v_s$, $V=v_1v_2v_3\ne0$ and $w=(v_2-v_3,v_3-v_1,v_1-v_2)$. In (1) use
+\[
+ A=h\one+bw-av/2,\qquad B=h\one+bw+av/2,
+ \qquad (h,b,a)\in\F^3.
+\]
+Here $\one=(1,1,1)$. The two vectors $\one,w$ form a basis of $v^\perp$, even when $v\cdot v=0$. Indeed $w$ is nonzero, has sum zero and is perpendicular to $v$. Thus each allowed pair occurs exactly once. Write $\Delta_k=\sum_j(B_j^k-A_j^k)$. Expansion gives
+\begin{equation}
+ \Delta_1=\Delta_2=0,\qquad
+ \Delta_3=\frac{3V}{4}a(a-6b)(a+6b),\qquad
+ \Delta_4=4h\Delta_3 .
+\end{equation}
+For the cubic use $\sum v_j^3=3V$ and $\sum v_jw_j^2=-9V$. The last identity also follows from Newton's identities, since the triples share the first two elementary symmetric functions and have sum $3h$.
+\sub{Averaging the cubic coefficient}
+Let $\Av_c$ denote uniform averaging over $c\in\F^\times$. For $d\in\F$,
+\[
+ \Av_c\ep(cd)=\frac{p\,\one_{d=0}-1}{p-1}.
+\]
+The union of the three lines in (2) contains $3p-2$ points. Hence $\Av_c\sum_{a,b}\ep(c\Delta_3)=2p$. With the free variable $h$ the sum becomes $2p^2$.
+\sub{What a change at zero does}
+For $z_{c,q}$ the unnormalized summand is $\ep(c\Delta_3)$ times
+\[
+ \prod_{j=1}^3(1+i\sqrt q\,\one_{A_j=0})
+ \prod_{j=1}^3(1-i\sqrt q\,\one_{B_j=0}).
+\]
+After averaging the exponential, the weight is real and symmetric in $A,B$. Thus all odd total degrees in $\sqrt q$ cancel. For degree two we need only the following counts.
+
+\textbf{One zero on each side.} Each of the nine pairs of constraints $A_i=B_j=0$ cuts out a line of $p$ points. The equations are independent since $v_i+v_j\ne0$. The remaining two entries on either side have equal sums and equal sums of squares, hence the same multiset. Thus $\Delta_3=0$ throughout.
+
+\textbf{Two zeros on the same side.} Each such constraint pair also cuts out a line, since $w_i-w_j=\pm3v_k\ne0$ for distinct indices. Only the origin has $\Delta_3=0$ on this line. In fact the first three power sums would then force both triples to have the same multiset. A permutation of a triple with two zeros fixes at least one zero position, so $a=0$. The remaining entry vanishes by $v\cdot A=0$. The averaged sum on this line is therefore zero.
+
+\partpage{P3 \quad / \quad EXACT CONSTRUCTION}{From the average to one orbit}
+\textbf{At least four zeros.} The constraints include zeros on both sides and at least two on one side. The two arguments on the preceding page force the origin. At the origin the whole product is $(1+q)^3$, so the terms of degrees four and six in $\sqrt q$ contribute $3q^2+q^3$. Combining all degrees proves the exact identity
+\begin{equation}
+ \Av_c R_s(z_{c,q})=\frac{2p^2+9pq+3q^2+q^3}{(p+q)^3}.
+\end{equation}
+In particular this calculation does not discard the isotropic ratios $s^2+s+1=0$. At those ratios, setting all three inputs to zero can leave a whole line. The term of degree three cancels because the shift of the zero amplitude is purely imaginary.
+
+\sub{The unique positive parameter}
+Clearing denominators against $3/(p+2)$ gives the polynomial $P_p(q)$ in Theorem 1. We have $P_p(0)=-p^2(p-4)<0$ and
+\[
+ P'_p(q)=3(p-1)(q-2)^2+6(p+2)>0.
+\]
+Since $P_p(q)\to+\infty$, the positive root exists and is unique. This describes the required parameter exactly without rounding a phase or solving a system numerically.
+
+\sub{Why only the cubic coset matters}
+The basis permutation $x\mapsto r x$ for $r\in\F^\times$ is Clifford. It sends $z_{c,q}$ to $z_{c/r^3,q}$. Thus the average in (3) is an equal mixture over the cosets of $(\F^\times)^3$. There is one coset if $p\equiv2\pmod3$ and three if $p\equiv1\pmod3$. Applying P1 proves Theorem 1. \qed
+
+\sub{A real fiducial for the one-coset primes}
+In this case $v\cdot v=2(s^2+s+1)\ne0$, since a root would have order three. Replace $i\sqrt q$ by a real $u\ge0$ and normalize by $\sqrt{p+2u+u^2}$. A single zero constraint fixes $h$, contributing $2p$ before its factor $u$. Any three marked zeros now force the origin, including three on the same side since $v\cdot v\ne0$. The same counts give the common value
+\[
+ \frac{2p^2+12pu+9pu^2+20u^3+15u^4+6u^5+u^6}{(p+2u+u^2)^3}.
+\]
+This starts at $2/p<3/(p+2)$ and tends to 1. Choose a positive solution by continuity. For this real adjustment, $z(-x)=\operatorname{conj}(z(x))$ because the cubic phase changes sign and the amplitude at zero is real. Pairing $x$ with $-x$ in each Fourier sum gives complex conjugate terms. The Fourier transform is therefore real and belongs to the same Clifford orbit.
+
+\partpage{PART II \quad / \quad QUARTIC PHASES}{The common error in the line tests}
+\textit{We now take $p\equiv1\pmod3$. Section and equation numbers restart here.}
+\sub{What can now be controlled}
+At a quartic phase all third-moment tests miss the Haar target by exactly the same amount. This note bounds the cost of removing that particular error to first order. It also gives a dimension-independent improvement for the actual nonlinear equations at a single pure state.
+
+\callout{\textbf{Theorem A.} For every prime $p\equiv7,19\pmod{24}$ and every quartic phase $w_c$, there is a horizontal vector $z$ satisfying
+\[
+ DF(w_c)z=-F(w_c),\qquad \norm z\le\frac{0.472}{\sqrt p}.
+\]
+All equations, including both exceptional classes, occur here. No lower bound on the smallest singular value is assumed.}
+
+\sub{A nonlinear improvement for every remaining prime}
+\textbf{Theorem B.} Let $p\equiv1\pmod3$ be prime, $p\ge1213$. For some $c\ne0$, a single explicit step from $w_c$, followed by normalization, gives a pure state $x$ with the following bound on the Euclidean norm of the complete vector of errors.
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+$p\bmod24$ & $7,19$ & $13$ & $1$\\
+\midrule
+$\norm{F(x)}/\norm{F(w_c)}$ at most & $0.958$ & $0.970$ & $0.981$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The bound is for the norm. Individual errors may change by different amounts.
+
+\sub{Two additional restrictions on a possible obstruction}
+Section 7 bounds the rank defect by $O(p^{2/3})$ in the last unresolved rank class. Appendix A treats each phase separately and gives a negative resultant for any prescribed small set of tests, including the exceptional ones.
+
+\callout{\textbf{Open question.} Theorem A concerns the derivative at the starting point. Theorem B gives one step. We do not know how to repeat either estimate up to a zero of the full system. The universal single-orbit sign remains open.}
+
+\partpage{01 \quad / \quad SETUP}{The derivative and its phase classes}
+Take $p=6r+1$ prime. Put $e(t)=\exp(2\pi\ii t/p)$ on $\F$, and use the real Euclidean metric on $\C^p$. Write $C(v)=v_1v_2v_3$ on $\mathcal H=\{v:\sum v_i=0\}$. Choose one $v=(1,s,-1-s)$ per permutation and scaling class with $s\ne0,-1$. Write $U=v\cdot v/2$, $V=C(v)$. The $n=r+1$ classes have one repeated-entry row, one isotropic row $U=0$, and $r-1$ ordinary rows.
+
+Use the real homogeneous sextics of P1 and quartic phases
+\[
+ F_v(x)=p\!\!\sum_{\substack{B=A+av\\v\cdot(A+B)=0}}\prod_{j=1}^3 x_{A_j}\bar x_{B_j}
+             -\frac{3p}{p+2}\norm x^6,\qquad
+ (w_c)_j=p^{-1/2} e(-cj^4),\quad c\in\F^\times .
+\]
+A nonzero common zero normalizes to an exact one-orbit projective 3-design. The target sign is a negative homogeneous resultant on some real $n$-plane, with the resultant of the coordinate sixth powers normalized to $+1$ (C1 and Appendix S).
+
+\sub{An exact differential}
+Let $J_c=DF(w_c)|_{w_c^{\perp_\C}}$, $G_c=J_cJ_c^\top/36$, $\bar G=\Av_{c\ne0}G_c$. Use the cubic sums below
+\[
+ B_v(q)=\sum_{\substack{u\in\mathcal H\\ V C(u)=q}} e(v\cdot u/6).
+\]
+For $t\ne0$ set $d_t(j)=(w_c)_j e(tj)$. The $d_t,\ii d_t$ are a real orthonormal basis of the horizontal space. For $q=2t^4/(3c)$ their derivative entries are $6\Rea B_v(q)/p$ and $-6\operatorname{Im}B_v(q)/p$.
+
+Indeed write $A=h\one+b(v_2-v_3,v_3-v_1,v_1-v_2)-av/2$ and $u=(a-6b,a+6b,-2a)$. Then $\sum(B_i^4-A_i^4)=-3hVC(u)/2$ and $6(A_1-h)=(v_3,v_2,v_1)\cdot u$. Summing $h$ with one marked input imposes $VC(u)=2t/(3c)$. Scale $u$ by $t$ and permute its entries. Sum the three marks and their conjugates. Without a mark, the $3p-2$ choices with $C(u)=0$ give
+\[
+ F(w_c)=\delta\one,\qquad \delta=\frac{4(p-1)}{p(p+2)}.
+\]
+Fourth-power scaling and negation of $c$ preserve $G_c$ by dilation and conjugation. There are $d=1,2,4$ equally weighted classes for $p\bmod24$ equal to $7$ or $19$, $13$, and $1$, respectively.
+
+\partpage{02 \quad / \quad THE TRANSFORM}{An exact factorization by integer counts}
+Let $a_v$ equal one for the repeated row and zero otherwise. Define
+\[
+ P_v(t)=\prod_i(1+t/v_i)=1+\frac{t^3-Ut}{V},\qquad
+ M_v(z)=\#\{t\in\F:P_v(t)=z\}.
+\]
+Write $b_v=2-pa_v$, and for $z\ne0$ set
+\[
+ D_v(z)=M_v(z)-\frac{p-3+a_v}{p-1}.
+\]
+Since $M_v(0)=3-a_v$, the subtracted number is exactly the mean on nonzero $z$.
+
+\callout{\textbf{Gram identity.} With columns indexed by $z\in\F^\times$ and one last scalar column, set
+\[
+ L=\left[\,\frac{D}{\sqrt p}\ \ \frac{b}{p\sqrt{p-1}}\,\right].
+ \qquad\text{Then}\qquad \bar G=LL^\top . \tag{1}
+\]}
+
+\sub{Proof by multiplicative Fourier transformation}
+By Section 1 and $B_v(-q)=\overline{B_v(q)}$,
+\[
+ p^2\bar G_{vw}=\sum_{q\ne0} B_v(q)\overline{B_w(q)}.
+\]
+For a multiplicative character $\chi$ write $\widehat B_v(\chi)=\sum_{q\ne0}\chi(q)B_v(q)$. At the trivial character this equals $-B_v(0)=b_v$. In fact $C(u)=0$ consists of three lines, exactly $a_v$ of which have zero phase. Their origin is counted three times. The sum over the full plane is zero.
+
+For $\chi\ne1$, let $g_\chi=\sum_{x\ne0}\chi(x)e(x/6)$. Insert the constraint on $\sum u_i$ by additive orthogonality to obtain
+\[
+\begin{aligned}
+ \widehat B_v(\chi)
+ &=\frac{\chi(V)}p \sum_t
+       \prod_{i=1}^3\sum_{u_i\ne0}\chi(u_i)e((v_i+t)u_i/6)\\
+ &=\frac{g_\chi^3}{p}\sum_{z\ne0}\bar\chi(z) M_v(z).
+\end{aligned}
+\]
+For vanishing frequency the inner sum is zero, exactly excluding $P_v(t)=0$. Now $|g_\chi|^2=p$. Multiplicative Parseval with factor $1/(p-1)$ gives (1), since centering removes exactly the trivial Fourier mode. \qed
+
+This computation retains the exceptional rows, where a direct comparison of generic cubic sections would need separate boundary terms.
+
+\partpage{03 \quad / \quad THE COMMON ERROR}{Two columns give the entire correction}
+The identity $P_v(-t)=2-P_v(t)$ gives $M_v(2)=M_v(0)=3-a_v$. Thus
+\[
+ D_v(2)=\frac{p(2-a_v)}{p-1},\qquad D_v(2)-\frac{b_v}{p-1}=2 .
+\]
+In $L$ choose a vector $h$ supported on column $z=2$ and the last column, with coefficients $\sqrt p/2$ and $-p/(2\sqrt{p-1})$, respectively. Then
+\[
+ Lh=\one,\qquad \norm h^2=\frac{p(2p-1)}{4(p-1)}=:K_p.
+\]
+Consequently the full matrix satisfies the rank-one lower bound
+\[
+ \boxed{\quad \bar G\succeq K_p^{-1}\one\one^\top .\quad} \tag{2}
+\]
+Indeed $|y^\top\one|^2=|y^\top Lh|^2\le K_p y^\top\bar G y$. This rules out a null direction with nonzero sum for the averaged Gram matrix. It also bounds alignment with every small eigenvalue.
+
+\sub{Proof of Theorem A}
+When $d=1$ we have $G_c=\bar G$ separately for every $c$. Then $\one$ belongs to the range of $J_c$ and
+\[
+ z=-\delta J_c^\dagger\one,\qquad
+ p\norm z^2=\frac{p\delta^2}{36}\one^\top G_c^\dagger\one
+ \le\frac{p\delta^2 K_p}{36}
+ =\frac{(p-1)(2p-1)}{9(p+2)^2}<\frac29 .
+\]
+Here $\dagger$ on real matrices is the Moore--Penrose inverse. The inequality follows by inserting $y=G_c^\dagger\one$ in (2). This proves Theorem A even if there were zero singular values orthogonal to the error. \qed
+
+For the spectral projector $\Pi_\lambda$ of $\bar G$ onto eigenvalues at most $\lambda$, (2) implies
+\[
+ \frac{\norm{\Pi_\lambda\one}^2}{n}\le\frac{K_p}{n}\lambda<3\lambda .
+\]
+Apply (2) to $y=\Pi_\lambda\one$. In particular, at most three percent of the squared common error can lie at eigenvalues below $0.01$ for $\bar G$.
+
+\sub{Why the other phases require care}
+For $d>1$, (2) applies to the average. Even a positive definite average of two matrices can arise from orthogonal rank-one projectors with disjoint ranges. We will use the average to select a single state for a weaker nonlinear conclusion.
+\partpage{04 \quad / \quad THE UPPER BOUND}{All rows from one cubic}
+For $U\ne0$ let $T=U^3/V^2$ and define $N(y)=\#\{x:x(x-1)^2=y\}$. For $z\ne1$ we have
+\[
+ M_v(z)=N\big((z-1)^2/T\big).
+\]
+Indeed put $x=t^2/U$ and recover $t=V(z-1)/(U(x-1))$. The labels $T$ are distinct. If two agree then $(V'/V)/(U'/U)$ has square $U'/U$ and cube $V'/V$, so rescaling identifies the elementary symmetric functions and the triples. Also $M_v(1)-1$ is the quadratic character of $U$.
+
+On $\F^\times$ the function $N-1$ has trivial Fourier coefficient $-1$ and nontrivial coefficients
+\[
+ \sum_{x\ne0,1}\chi(x)\chi^2(1-x)=J(\chi,\chi^2).
+\]
+Their moduli are at most $\sqrt p$, and at most one for characters of order two or three, by the Gauss and Jacobi identities [4]. Convolution with $N-1$ therefore has Euclidean operator norm at most $\sqrt p$.
+
+\sub{Including the isotropic row}
+On the nonisotropic rows put
+\[
+ Y^2=\sum_{U\ne0} y_v^2,\qquad W(s)=\sum y_v(N(s/T)-1).
+\]
+Then $\sum_{s\ne0}|W(s)|^2\le pY^2$. Passing to $s=(z-1)^2$ costs at most a factor two in squared norm. At $z=1$ the cost is at most $rY^2$. We may bound $D$ by $M-1$ on all $z$, since removal of $z=0$ and orthogonal centering can only decrease the norm.
+
+For the isotropic row $*$, $M_*(z)-1=\xi(V_*(z-1))+\bar\xi(V_*(z-1))$ with $\xi$ cubic, extended by zero. Its squared norm is $2(p-1)$. To bound the cross term, write $\xi(z-1)=\bar\xi(s)$ for $z\ne1$. Counting the two square roots by $1+\chi_2(s)$, where $\chi_2$ is quadratic, gives an inner product against each translated $N-1$ of modulus at most $2(1+\sqrt p)$, from the two cubic and two order-six characters.
+
+\callout{By Cauchy--Schwarz and $2Y|y_*|\le Y^2+y_*^2$, (1) gives, for $p\ge1213$,
+\[
+ \norm{\bar G}\le 2+\tfrac16+\frac2{\sqrt6}(1+p^{-1/2})+\frac1{p-1}<3.02 . \tag{3}
+\]
+The last term uses $\norm b^2=(p-2)^2+4r\le p^2$. Each $G_c\preceq d\bar G$ by positivity.}
+
+\partpage{05 \quad / \quad NONLINEAR CONTROL}{One descent step for a pure state}
+Put $f=\delta\one$, $e_0=\one/\sqrt n$. Column $z=2$ alone in (1) gives
+\[
+ \Av_c\norm{J_c^\top e_0}^2
+ \ \ge\ \frac{36p(2n-1)^2}{n(p-1)^2}
+ =\frac{24p(p+2)^2}{(p+5)(p-1)^2}>24 .
+\]
+Choose a single phase maximizing the left-hand summand. Thus with $J=J_c$ and $L_d=36\cdot3.02d$,
+\[
+ \norm{J^\top f}^2\ge24\norm f^2,\qquad \norm J^2\le L_d.
+\]
+Only the choice of $c$ uses this average. The corrected point uses one pure vector.
+
+\sub{A horizontal remainder bound}
+For $w=w_c$, $w^\dagger z=0$, $u=\sqrt p\,\norm z\le0.062$, the estimates of Appendix C give
+\[
+ \norm{F(w+z)-f-Jz}\le54\sqrt p\,\norm z^2. \tag{4}
+\]
+Here are the constants. Pure marks in the six slots cost $6\sqrt{p+50r}$, mixed marks off the origin $9\sqrt{2p+26r}$ and the remaining centering at most $18\sqrt r/(p+2)$ because $z$ is horizontal. Combining with the isotropic estimate in quadrature gives, for the quadratic coefficient divided by $\sqrt p$,
+\[
+ \sqrt{\left(6\sqrt{1+50/6}+9\sqrt{2+26/6}
+ +\frac{18}{(p+2)\sqrt6}\right)^2+(30+30/\sqrt p)^2}<51.31.
+\]
+The row bounds $32\sqrt p,4p,6p,2p$ for orders three through six add at most
+$\sqrt{n/p}(32u+4u^2+6u^3/34+2u^4/1213)$ to this constant. Substitution proves (4).
+
+\sub{Step size}
+Take $\epsilon=1.637$, so $\sqrt p\,\norm f\le4\sqrt{n/p}<\epsilon$. Set
+\[
+ \eta=\frac1{L_d+108\epsilon},\qquad z=-\eta J^\top f,\qquad
+ x=\frac{w+z}{\norm{w+z}} .
+\]
+Then $u\le\eta\sqrt{L_d}\epsilon<0.062$ in all three cases. Also $\norm{w+z}\ge1$ by horizontality, so normalization cannot increase the residual norm of these homogeneous sextics.
+
+\partpage{06 \quad / \quad PROOF AND LIMIT}{What survives the nonlinear terms}
+By direct expansion and $\norm J^2\le L_d$,
+\[
+ \norm{f+Jz}^2\le\norm f^2-(2\eta-\eta^2 L_d)\norm{J^\top f}^2.
+\]
+Apply the tangent-line bound for the square root and then add (4). We obtain
+\[
+ \begin{aligned}
+ \frac{\norm{F(x)}}{\norm f}
+ &\le 1-\big(\eta-\eta^2 L_d/2-54\eta^2\epsilon\big)
+                        \frac{\norm{J^\top f}^2}{\norm f^2}\\
+ &\le 1-12\eta .
+ \end{aligned}
+\]
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+$d$ & $L_d$ & upper bound on $u$ & lower bound on $12\eta$\\
+\midrule
+1 & 108.72 & 0.060 & 0.0420\\
+2 & 217.44 & 0.062 & 0.0304\\
+4 & 434.88 & 0.056 & 0.0196\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves Theorem B. In particular the global minimum of the residual is at most this explicit bound. \qed
+
+\sub{What would make the step repeatable?}
+At any unit vector let $f=F(x)$ and $J$ be the horizontal derivative. Suppose fixed constants $a>0$, $L>0$, $C>0$ and $\rho>0$ work along a sequence, with
+\[
+ \norm{J^\top f}\ge a\norm f,\qquad \norm J^2\le L,\qquad
+ \norm{F(x+z)-f-Jz}\le C\sqrt p\,\norm z^2
+\]
+for the horizontal steps of size at most $\rho/\sqrt p$. If $\sqrt p\norm f\le\epsilon$ initially, choose any fixed
+\[
+ 0<\eta\le\min\{(L+2C\epsilon)^{-1},\rho/(\epsilon\sqrt L)\}.
+\]
+The same proof gives a reduction factor at most $1-\eta a^2/2$ at each step. The steps are summable, so normalized iterates converge to a common zero. This would establish the design, with regularity still needed for the simple-crossing sign argument.
+
+The cubic identity supplies a lower bound on the initial gradient in the actual direction of the error. Away from the quartic phase neither the count identity nor equality of the errors is known to persist. Reusing the initial bound there would be circular.
+\partpage{07 \quad / \quad THE FOURTH CLASS}{Bounding the possible rank defect}
+Consider $p=12a+1\equiv1\pmod{24}$, so $a$ is even and $n=2a+1$. Define in $\F$
+\[
+ t_0=1,\qquad
+ \frac{t_{j+1}}{t_j}=
+ \frac{(6j+2)(6j+4)}{(6j+1)(6j+5)},\qquad 0\le j<3a/2-1.
+\]
+Put $N(X)=(6X+1)(16X+5)$ and let
+\[
+ D_0(X)=-2(3X+1)(8X+1),\qquad
+ D_1(X)=2(3X+1)(16X+11).
+\]
+Let $f_p$ count the indices $0\le j<3a/2$ where
+\[
+ t_j D_i(j)=N(j),\qquad i=0\ \text{if }j<a/2,\quad i=1\ \text{otherwise}.
+\]
+
+\callout{\textbf{Theorem C.} Every quartic phase has
+\[
+ n-\rank J_c\le f_p\le 2+\frac{3a}{2(H+1)}+2H^2+10H
+\]
+for each integer $1\le H\le p/48$. In particular the possible rank defect is $O(p^{2/3})$. Appendix R gives full rank for the other three residue classes.}
+
+\sub{The rank input}
+Here we use the cyclotomic expansion and leading-pair calculation of Appendix R. We spell out how to allow failed pairs. It suffices to work at $c=1$ because automorphisms of the cyclotomic field take the complex columns $B_v(q)$ to $B_v(b^3 q)$ by scaling the summation variables. Cubing permutes the four cosets of fourth powers. The complex rank of the columns together with their conjugates equals the real rank of the real and imaginary parts, and $-1$ is a fourth power.
+
+For clarity, write $T=U^3/V^2$ including $T=0$, $\theta=V^{-4a}$. The expansion uses a uniformizer $\tau$ at $p$ and $\lambda=\tau^{3a}$. A column with a nonzero leading residue can be divided by its power of $\tau$ before taking residues. Independent residues give independent columns in characteristic zero by a nonzero minor. The details of the two groups follow on the next page.
+
+\partpage{07A \quad / \quad THE RANK CALCULATION}{What a failed pair can cost}
+The two groups of scaled columns from Appendix R have expansions
+\[
+ \begin{array}{ll}
+ P_l(T)+\lambda^2\theta Q_{l+2a}(T)+O(\lambda^3),&0\le l<a,\\
+ \theta Q_v(T)+\lambda P_{a+v}(T)+O(\lambda^2),&0\le v<2a .
+ \end{array}
+\]
+Here $P_l,Q_l$ are the moment polynomials of Appendix R, each of degree at most $\lfloor l/2\rfloor$, unrelated to $P_v(t)$ of Section 2. These expansions in the residue field use ordinary integer lifts of the displayed coefficients. Since $p$ has valuation $12a$, the displayed cancellations occur before an ambiguity in such lifts matters.
+
+Pair consecutive indices starting with even indices. The first terms supply $P$ degrees below $a/2$ and $\theta Q$ degrees below $a$, since in every pair at least one leading coefficient in the first term is nonzero. In each pair cancel that leading coefficient, then clear the entire remaining first polynomial using strictly earlier pairs of the same group. Divide by $\lambda^2$ or $\lambda$ as appropriate. Earlier pairs can only change lower degrees of the second polynomial. Each nonzero two-by-two leading determinant therefore supplies one further independent formal degree, in $\theta Q$ from $a$ to $3a/2-1$ or in $P$ from $a/2$ to $3a/2-1$. Thus the formal span has codimension at most the number of failed pairs in the two copies of degree $<3a/2$.
+
+\sub{Why evaluation is onto}
+Let $T_i$ be the $n$ distinct values and $L(X)=\prod_i(X-T_i)$. If $c_i$ annihilates both full copies, interpolate $A(T_i)=c_i L'(T_i)$, $B(T_i)=\theta_i c_i L'(T_i)$ with degrees below $n$. Expanding $A/L$ and $B/L$ by partial fractions at infinity bounds both degrees by $a/2$. Then $B^3-A^3$ vanishes identically because it has $n>3a/2$ roots. Unless both vanish, $B=\xi A$ for one cube root $\xi$.
+
+A prescribed value of $\theta$ allows at most $4a$ choices of $V$ and hence $8a$ choices of $s$. Accounting for the two exceptional orbits gives at most $(8a+7)/6$ classes. The remaining $n-(8a+7)/6>a/2$ force $A=0$. Thus evaluation onto the $n$ rows is surjective. A subspace of codimension $f_p$ loses at most $f_p$ in rank under evaluation.
+
+\partpage{07B \quad / \quad COUNTING FAILURES}{A rational recurrence bounds the loss}
+In the leading-pair formula Appendix R set $l=2j$, $q_1=12a-3j$, $q_2=6a-3j$, $g=12a-2j$. The ratio of the two signed binomial terms is
+\[
+ t_j=\frac{(6a-3j)!(6a+j)!}{(12a-3j)!\,j!}.
+\]
+The signs agree, and $t_0=1$ modulo $p$ by $\binom{p-1}{6a}\equiv1$. Taking successive ratios and substituting $12a=-1$ gives Section 7's recurrence.
+
+The other row of the leading determinant uses $l'=2j+2a$ or $2j-a$ in the two ranges. Put $q'=6a-3l'/2$, $g'=8a-l'$. Dividing by nonzero binomial factors, vanishing is equivalent to
+\[
+ q_1t_j+q_2-\frac{g(6j+1)(6j+2)q'}{g'(3l'+1)(3l'+2)}(t_j+1)=0 .
+\]
+Substituting $12a=-1$ reduces this expression to $(N(j)-D_i(j)t_j)$ divided by $6(4j+1)^2$ or $6(8j+3)^2$, respectively. These divisors are nonzero in the indicated ranges. This proves the claimed link to $f_p$.
+
+\sub{Counting short gaps}
+For each $1\le h\le H$ write $A_h(X),B_h(X)$ for the products of the numerators and denominators of the recurrence at $X,\ldots,X+h-1$. Two failures at $j,j+h$ in a common range imply
+\[
+ A_h(j)N(j)D_i(j+h)-B_h(j)N(j+h)D_i(j)=0.
+\]
+The polynomial has degree at most $2h+4$. It is nonzero. At $X=-2/3$ the first term vanishes. In the second the factors in $B_h$ are $6k-3,6k+1$ for $0\le k<h$. The remaining factors include $6h-3$ and $(48h-17)/3$, and $D_i(-2/3)\ne0$. They are nonzero modulo $p$ for $p\ge73$ and $h\le p/48$.
+
+Order the failures separately in each range. Besides at most two initial failures there are at most $(3a/2)/(H+1)$ gaps longer than $H$. For short gaps sum the polynomial bound in both ranges, giving $2\sum_{h=1}^H(2h+4)=2H^2+10H$. Taking $H$ of order $p^{1/3}$ proves Theorem C. \qed
+\partpage{A1 \quad / \quad INDIVIDUAL PHASES}{Which weak directions can remain?}
+The following argument is independent of the recurrence. It uses a fourth-root cover of a cubic surface to estimate the separate phase classes.
+
+\callout{\textbf{Theorem D.} For $p\ge1213$ as in Section 1 and every $c\ne0$, write $I_*$ for the diagonal matrix with entries one except for two on the isotropic row. Then
+\[
+ |(G_c-I_*)_{vw}|\le \frac{C_d}{\sqrt p},
+ \qquad C_d=2.18+12(d-1). \tag{5}
+\]
+In particular a unit left null vector $y$ of $J_c$ must have
+$\norm y_1^2\ge\sqrt p/C_d$.}
+
+Indeed (5) implies $y^\top G_c y\ge\norm y^2-C_d\norm y_1^2/\sqrt p$. This rules out a null vector concentrated on a small number of tests. It allows a vector with entries spread over most of the equations.
+
+\sub{From an individual phase to a surface}
+Write $\mathcal X$ for the cubic surface $Q=VC(u)=V'C(u')$ in $\PP(\mathcal H\oplus\mathcal H)$. Both binary cubics have three simple roots so their gradients vanish only at zero. Thus $\mathcal X$ is smooth. Put
+\[
+ H=v\cdot u-v'\cdot u',\quad \mathcal D=\{H=0\},\quad
+ \mathcal B=\{Q=0\},\quad \mathcal U=\mathcal X\setminus(\mathcal D\cup\mathcal B).
+\]
+Divisors are understood on $\mathcal X$. Projection onto the coset of $2/(3c)$ modulo the subgroup generated by $-1$ and fourth powers expands $G_c$ as the mean $\bar G$ plus $d-1$ terms of modulus
+\[
+ p^{-2}\left|\sum_{q\ne0}\chi(q) B_v(q)\overline{B_{v'}(q)}\right|
+ =p^{-3/2}\left|\sum_{x\in\mathcal U(\F)}\chi(Q/H^3)(x)\right| . \tag{6}
+\]
+Here $\chi$ is nontrivial of order two or four. To see the projection formula, the real part of the inner product in Section 1 averages the evaluations at $q$ and $-q$. Then use the multiplicative character indicator of the coset. For (6), sum along rays on the cone of $\mathcal X$. The character on the scalar is $\chi^3$, so rays with $H=0$ give zero and all other rays supply a Gauss factor of modulus $\sqrt p$.
+
+\partpage{A2 \quad / \quad THE BOUNDARY}{A cubic surface with nine lines}
+The divisor $\mathcal B$ consists of nine lines joining the three $C=0$ points on each of two disjoint coordinate lines in ambient projective space. There are six ordinary triple points at the endpoints and no other intersections between these nine lines. Their tangent directions at each endpoint are distinct.
+
+\sub{Classifying the plane section}
+Use a primitive cube root of unity $\omega$ and write $v=(a+b,\omega a+\omega^2 b,\omega^2a+\omega b)$ and similarly $u$ with parameters $x,y$. Then $V=a^3+b^3$, $U=3ab$, $v\cdot u=3(ay+bx)$. On $v\cdot u=1$ the polynomial $27Q$ in $X=3bx$ is
+\[
+ X^3/\theta+(1-X)^3/(1-\theta),\qquad \theta=b^3/V
+\]
+when $ab\ne0$. The unordered parameter $\{\theta,1-\theta\}$ determines the class, as $T=27\theta(1-\theta)$. For ordinary rows its two distinct critical values are $1/(1\pm 2\sqrt{\theta(1-\theta)})$ by differentiation. For the repeated row $\theta=1/2$ the polynomial is quadratic with sole critical value $1/2$. For the isotropic row the polynomial is $1+X^3$ after choosing the free variable, with only critical value $1$.
+
+For distinct rows the two lists are disjoint. Hence $\mathcal D$ is smooth on the chart with common dot product one. At common dot product zero the two leading cubics have nonzero leading coefficients unless a row is repeated. When both leading coefficients are nonzero the points at infinity are simple. With one repeated row the local homogeneous equation is a nonzero multiple of $b_0 z^2$ plus terms of degree at least two in $b_0,z'$ at $[b_0:z:z']=[0:1:0]$, where $b_0$ denotes the common dot product. It too is smooth. Thus distinct rows give a smooth plane cubic.
+
+For equal ordinary rows the section is a line and a smooth conic meeting transversely in two points by subtracting equal cubics. For equal isotropic rows it is three concurrent lines. For two repeated rows the equation takes the form $b_0(z-z')(z+z')=0$, a triangle. These descriptions follow by translating out the quadratic term of a cubic or the linear term of a quadratic.
+
+\partpage{A3 \quad / \quad AVERAGES AND TWISTS}{The mean and the open surface}
+Writing $\# $ for the number of rational points, ray summation for the trivial character gives
+\[
+ p^2\bar G_{vv'}=1+p\#\mathcal D-\#\mathcal X-b_v b_{v'}.
+\]
+By C7, $\#\mathcal X=p^2+(5+\tau)p+1$, with $\tau=2$ if $V'/V$ is a cube and $-1$ otherwise. This follows by counting pairs in the fibers of $x^3+y^3$, using the two cubic characters and their Jacobi sums. The formula uses only $VV'\ne0$. For distinct rows $|\#\mathcal D-p-1|\le2\sqrt p$ by Hasse's bound. The three diagonal counts are $2p+2$ or $2p$ for ordinary rows, $3p+1$ for isotropic, and $3p$ for repeated. Thus
+\[
+ |\bar G_{vv'}-(I_*)_{vv'}|\le2.18/\sqrt p .
+\]
+In particular the last two diagonal entries are $2-6/p-4/p^2$ and $1-3/p-4/p^2$ respectively.
+
+\sub{The divisor of the fourth root}
+In (6) the character can be evaluated using the quartic section $QH$ in place of $Q/H^3$, since the two differ by $H^4$. Its divisor is $\mathcal B+\mathcal D$.
+
+If neither row is repeated, the plane avoids all six endpoints. It cuts the nine lines transversely at nine distinct points. For one repeated row it passes through one endpoint and no other. It cuts the three incident lines there transversely, giving one ordinary quadruple point and six other intersections. For two repeated rows the plane contains the line $L$ joining the two selected endpoints. The other two sides of the triangle each meet $L$ away from the endpoints, and each meets two further lines of $\mathcal B$ off $L$. One sees this by identifying those sides with the two graphs $u'=u$ and $u'$ equal to $u$ with the repeated positions interchanged, taking identical representatives. All new pairwise crossings off the endpoints are transverse. The line $L$ now has multiplicity two.
+
+The compactly supported Euler characteristic of $\mathcal X$ is nine, as for a smooth cubic surface over the algebraic closure. That of $\mathcal B$ is $18-12=6$. Removing $\mathcal D\setminus\mathcal B$ leaves
+\[
+ \chi_c(\mathcal U)=
+ \begin{cases}
+ 12 &\text{distinct, neither repeated},\\
+ 10 &\text{distinct with one repeated, or equal ordinary},\\
+ 8 &\text{equal isotropic},\\
+ 6 &\text{equal repeated}.
+ \end{cases}
+\]
+
+\partpage{A4 \quad / \quad THE COVER}{Why the cover has no first cohomology}
+Work geometrically over $\overline{\F}$. Blow up the six endpoints of $\mathcal B$ and, in the equal isotropic case, also the triple point of $\mathcal D$. Write $\pi:Y\to\mathcal X$ for this blowup and $H_0$ for a hyperplane class, also denoting its pullback. The divisor $D_0=\pi^*(\mathcal B+\mathcal D)$ has simple normal crossings in its support. Its exceptional multiplicities are three, except for the endpoints lying in the plane, where they are four.
+
+Let $Z$ be the normalization of the cyclic fourth-root cover of $Y$ for the section $QH$ of $4H_0$. It is geometrically connected because there is a simple branch component. For $j=0,1,2,3$ the direct image of its structure sheaf has summands
+\[
+ \mathcal O_Y(-jH_0+\lfloor jD_0/4\rfloor).
+\]
+Indeed the $j$th power of the root permits a pole of order $\lfloor jm/4\rfloor$ at a component of multiplicity $m$. Normality extends this divisorial test across the finitely many crossings. This is the cyclic-cover construction of [5].
+
+\sub{The vanishing calculation}
+We show $H^1(Z,\mathcal O_Z)=0$. The $j=0$ summand has vanishing $H^1$ since $Y$ is rational. Use Serre duality for the rest, with $K_Y=-H_0+\sum E_i$ for the exceptional curves.
+
+For $j=1$ the dual class is a sum of distinct exceptional curves, with coefficient one only above multiplicity three. These curves can be removed without changing $H^1$ by $\mathcal O_E(E)=\mathcal O_{\PP^1}(-1)$.
+
+For $j=2$, with no doubled line the dual class is $H_0$ with at most one simple point imposed, at the quadruple point if present. Linear forms impose this condition independently. With a doubled line the class is $\pi^*(H_0-L)$, since the two endpoint terms cancel. Restriction of linear forms to $L$ is onto. These classes have vanishing $H^1$, using the hypersurface sequence on the cubic.
+
+For $j=3$ with no doubled line the dual class is $2H_0$ through each triple point with multiplicity one and through the possible quadruple point with multiplicity two. The next page checks that all these conditions are independent. Here a double point means vanishing of the value and the two surface derivatives.
+\partpage{A5 \quad / \quad THE EXCEPTIONAL POINTS}{Checking independent conditions}
+By the hypersurface sequence, every quadric on the surface extends uniquely to the ambient space. This also gives $H^1(\mathcal X,\mathcal O(2))=0$. On the blowup, imposing points with multiplicity one or two amounts to the corresponding ideal sheaves downstairs, with vanishing higher direct images. This follows successively by restriction to $E_i$ and the nonnegative-degree line bundles on $E_i\simeq\PP^1$.
+
+\sub{No doubled line}
+The six endpoints lie three on each of the disjoint coordinate lines. Quadrics in $u$ alone and in $u'$ alone interpolate arbitrary values on those two triples. The four cross terms vanish there. At a quadruple point $[u:0]$ the tangent directions on the surface are precisely the two $u'$ directions in a local projective chart, since the zero of $C(u)$ on its projective line is simple. Cross terms can therefore prescribe both first derivatives independently. Interchange the two blocks for the opposite endpoint.
+
+In the equal isotropic case the seventh point is away from both coordinate lines, so some cross term is nonzero there. There is no quadruple point in this case. This verifies all the required conditions.
+
+\sub{A doubled line}
+Now the $j=3$ dual class is $\pi^*(2H_0-L)-\sum_{i=1}^6 E_i$, using the strict transform of $L$ in the floor term. Restriction of quadrics to $L$ is onto, so $2H_0-L$ on the cubic has vanishing $H^1$.
+
+Use coordinates $(a,x),(b,y)$ on the two blocks in which the equation is $a(a^2-x^2)=b(b^2-y^2)$ and $L=\{a=b=0\}$, possible by the repeated-row form in A2. Quadrics vanishing on $L$ contain $a^2,ax,b^2,by$, which prescribe the four endpoint values away from $L$ independently. To adjust the two values on $L$ as sections after removing $L$, use $bx$ and $ay$. They vanish at the four other points. At $[0:1:0:0]$ the surface equation makes $b$ a local equation of $L$, and at $[0:0:0:1]$ the same holds for $a$. Hence the two new sections adjust the two remaining values independently. This proves the required vanishing for $j=3$ and completes the calculation of $H^1(Z,\mathcal O_Z)$.
+
+\partpage{A6 \quad / \quad THE CHARACTER ESTIMATE}{Concentration in degree two}
+Use geometric $\ell$-adic cohomology over $\overline{\mathbb Q}_\ell$ for $\ell\ne2,p$. The vanishing in A5 gives $H^1(Z)=0$ by the Picard tangent-space description and Kummer sequence. Indeed the connected Picard scheme has zero tangent space and the group of components is finitely generated. Also $H^3(Z)=0$ by duality. To justify duality here, the normalized local covers of a normal crossings chart are tame quotient surfaces. After absorbing a unit \'etale locally, the equation is $t^4=x^a y^b$ and the normalization on each branch is a quotient of the smooth chart adjoining fourth roots of $x,y$ by a subgroup of $\mu_4^2$. The constant sheaf is the invariant summand of the finite direct image, and the same is true for its dual with shift and twist, since the smooth orientation class is invariant. This gives rational smoothness and duality on $Z$.
+
+\sub{The open cover}
+Let $\widetilde{\mathcal U}$ denote the inverse image of $\mathcal U$ in $Z$. It is smooth affine and is a free $\mu_4$-cover. Every geometric boundary component on $Y$ has an irreducible inverse image as a reduced curve. This is immediate at odd multiplicity by total ramification. On a multiplicity-four exceptional curve at a quadruple point, the residual fourth-root equation has a simple zero at a simple incident branch. Hence it is connected at the generic point. On the possible multiplicity-two line $L$ the residual square-root equation likewise has a simple zero at a meeting with one of the other sides of the triangle. These tests follow by removing the local equation to its indicated multiplicity before restricting the unit part to the curve.
+
+Consequently the action on $H^2$ of the boundary of $Z$ is trivial, since this group has the component classes as a basis. The localization sequence and $H^3(Z)=0$ show that the nontrivial character parts of $H_c^3(\widetilde{\mathcal U})$ vanish. The degree-four part is trivial as a representation by connectedness. The degrees below two vanish by affine vanishing and duality.
+
+\sub{The trace}
+The virtual character of compactly supported cohomology is $\chi_c(\mathcal U)$ times the regular character. Indeed all nonidentity traces vanish by the tame fixed-point formula [6], and the invariant part gives the base by finite descent. Each nontrivial character therefore contributes exactly $\chi_c(\mathcal U)\le12$ dimensions in degree two. The trace formula and the weight bound [7,8] now give an absolute bound $12p$ for the character sum in (6), using the corresponding Kummer summand. This proves (5). \qed
+
+\partpage{A7 \quad / \quad A PARTIAL SIGN}{Prescribing the equations in advance}
+\callout{\textbf{Corollary.} In the range of Theorem D, prescribe any $k\ge1$ of the original rows, including either or both exceptional rows if desired. For
+\[
+ k\le\lfloor\sqrt p/h_d\rfloor,\qquad (h_1,h_2,h_4)=(16,32,80),
+\]
+each quartic phase has a nearby regular common zero of those $k$ equations. The selected system has a negative resultant on some real $k$-plane.}
+
+For the selected horizontal derivative $J$, (5) gives
+$\sigma_{\min}(J)\ge6\sqrt{1-C_d/h_d}$. Here $\sigma_{\min}$ denotes the least row singular value. Write $x=k/p\le1/(34h_d)$. By the same bounds as Section 5 the quadratic coefficient on the selected rows has norm at most $\sqrt p\, A$ for a unit horizontal input, where
+\[
+ A=\sqrt{\left(6\sqrt{1+50x}+9\sqrt{2+26x}+0.002\right)^2
+                    +(30+30/34)^2}.
+\]
+The small constant covers $18\sqrt x/(p+2)$. For $\rho$ in the table, on the selected row space in the ball of radius $\rho/\sqrt p$ consider $z\mapsto z-J^\dagger F_{\rm sel}(w_c+z)$. The image norm divided by the radius and the derivative norm are bounded respectively by $L_0/\sigma_{\min}$ and $L_1/\sigma_{\min}$, where
+\[
+ \begin{aligned}
+ L_0&=4\sqrt x/\rho+A\rho+
+ \sqrt x(32\rho^2+4\rho^3+6\rho^4/34+2\rho^5/1213),\\
+ L_1&=2A\rho+\sqrt x(96\rho^2+16\rho^3+30\rho^4/34+12\rho^5/1213).
+ \end{aligned}
+\]
+This uses the polarized higher terms in C6A. Substitution at the upper endpoint for $x$ gives
+\begin{center}
+\begin{tabular}{ccrrr}
+\toprule
+$d$ & $\rho$ & upper $L_0$ & upper $L_1$ & lower $\sigma_{\min}$\\
+\midrule
+1 & 0.06 & 5.045 & 4.377 & 5.576\\
+2 & 0.05 & 4.240 & 3.631 & 4.477\\
+4 & 0.04 & 3.366 & 2.897 & 4.338\\
+\bottomrule
+\end{tabular}
+\end{center}
+The map contracts into the ball and gives a regular zero there. The complete intersection and transverse crossing argument of C1 gives the sign for this subset. When $\sqrt p<h_d$ the displayed range is empty. For a single prescribed row one may always choose a phase with diagonal at least its mean in A3 and use the $d=2$ radius and bounds, since $1/p\le1/(34\cdot32)$. \qed
+\partpage{C1 \quad / \quad THE EQUATIONS}{What the sign would establish}
+Let $p=6r+1\ge1213$ be prime. All label arithmetic is in $\F$, with $e(t)=\exp(2\pi\ii t/p)$. On $\C^p$ use the real Euclidean metric. Let $X$ shift basis labels by one and $Z$ multiply basis vector $j$ by $e(j)$. For $u=(a,b)$ put
+\[
+ D_u=e(ab/2)X^a Z^b,\quad f_{x,y}(u)=x^\dagger D_u y,\quad f_x=f_{x,x}.
+\]
+Choose triples $v=(1,s,-1-s)$, $s\ne0,-1$, up to scaling and permutation. Put $C(v)=v_1v_2v_3=V$, $U=v\cdot v/2=1+s+s^2$. The ordinary classes have six ratios each. The repeated class has three and the isotropic class $U=0$ has two. Thus there are $r-1$ ordinary classes and $n=r+1$ in total.
+
+The real sextics are
+\[
+ F_v(x)=\sum_{u\in\F^2}\prod_{j=1}^3 f_x(v_j u)-\frac{3p}{p+2}\norm x^6.
+\]
+The line test criterion of P1 identifies a nonzero common zero of the full family, after normalization, with a single-orbit projective 3-design. For $k$ selected rows we seek a real $2p$-by-$k$ matrix $A$ with $\Res_t F_{\rm sel}(At)<0$, setting the resultant of the coordinate sixth powers to $+1$.
+
+\sub{From a regular zero to a negative value}
+We use the complete intersection result in Appendix S. The complexified full system in $2p$ coordinates has codimension $n$. Every subset of $k$ rows has codimension $k$. Indeed a component of smaller codimension would still have codimension less than $n$ after imposing the remaining homogeneous equations, by the height bound on cones.
+
+At a regular real solution ray choose a generic real $k$-plane through it. Projection from the ray gives a variety of dimension at most $2p-1-k$ in $\PP^{2p-2}$, missed by the generic $\PP^{k-2}$. The plane also misses the tangent directions modulo the ray. Hence the ray is the sole projective zero and the derivative there has rank $k-1$ on the plane.
+
+Moving the first column, representing the ray, in a direction transverse in derivative image gives a simple crossing. Locally one solves $k-1$ independent equations and the last vanishes to first order. The resultant has a simple factor there by the Poisson formula [9]. This gives both signs. For $k=1$ the conclusion follows directly by varying the vector.
+
+\partpage{C2 \quad / \quad THE QUARTIC PHASE}{Summing the linear variable first}
+Let $w=w_c$ have coordinates $w_j=p^{-1/2}e(-cj^4)$ with $c\ne0$. Summing over the frequency $b$ gives the uncentered polynomial
+\[
+ p\sum_{B=A+av,\ v\cdot(A+B)=0}\prod_{i=1}^3 x_{A_i}\bar x_{B_i}.
+\]
+Write $d_v=(v_2-v_3,v_3-v_1,v_1-v_2)$, $A=h\one+q d_v-av/2$. The vectors $\one,d_v$ span $v^\perp$, even for $U=0$. Expansion gives
+\[
+ P_v=\sum_i(B_i^4-A_i^4)=3hVa(a-6q)(a+6q).
+\]
+The sum over $h$ leaves $3p-2$ pairs $(a,q)$. Thus $F_v(w)=4(p-1)/(p(p+2))$ in every row.
+
+\sub{Two input slots}
+In the coefficient of $t^2$ in $F_v(w+tz)$, $\norm z=1$, mark two unconjugated slots, say the first two. For $U\ne0$ one has $B=O_v A=A-(v\cdot A)v/U$. Write $A=(i,j,k)$, $b=j-i$, $y=k-i$, $T=2i+j$. The marked term is $z'^\top K_v z'$ with $z'_i=e(ci^4)z_i$ and
+\[
+ K_v(i,j)=p^{-1}\sum_k e(cP_v),\qquad P_v=(T+y)R_s(y,b),
+\]
+\[
+ R_s(y,b)=\frac{-4s(s+1)}{U^3}(b+sy)(y-(s+1)b)((s+1)y-sb).
+\]
+Indeed $a=-v\cdot A/U$, $q=d_v\cdot A/(6U)$ and $3h=T+y$. The same formulas hold after relabeling the marked slots and rescaling $v$.
+
+\callout{The change $(i,j)\mapsto(T,b)$ is invertible. Summing the Frobenius product over $T$ exactly, with the first matrix unbarred, gives
+\[
+ \langle K_v,K_{v'}\rangle_{\rm F}=
+ \frac1p\!\sum_{\substack{y,y',b\\R_s(y,b)=R_{s'}(y',b)}}
+ e\big(c(y-y')R_s(y,b)\big). \tag{C1}
+\]}
+Equation (C1) is a sum over the affine cone of a plane cubic. Its phase is homogeneous of degree four. Both facts enter the estimate.
+\partpage{C3 \quad / \quad THE CURVE ESTIMATE}{Cancellation along projective rays}
+Let $Y$ be a geometrically integral plane curve of degree $e_0\le3$ over $\F$. Write $g$ for the genus of its normalization. Let $Q$ be a homogeneous quartic with a simple zero at some smooth geometric point of $Y$. Write $N=\#Y(\F)$, let $Z$ count rational zeros of $Q$ on $Y$, and let $s_0$ count distinct geometric zeros on the normalization. Then $s_0\le4e_0$.
+
+\sub{The estimate}
+Put $L=p^{-1}\sum_{x\in{\rm cone}(Y)(\F)}e(cQ(x))$. Then
+\[
+ \left|L-\frac{1+pZ-N}{p}\right|
+ \le 3(2g-2+s_0)+\frac{9}{\sqrt p}\one_{\{Y\ {\rm singular}\}}. \tag{C2}
+\]
+Indeed, for one nonzero vector $x$ on a rational ray, its unnormalized contribution is
+\[
+ \sum_{\lambda\ne0}e(c\lambda^4 Q(x))
+ =p\one_{Q(x)=0}-1+
+ \sum_{\substack{\chi^4=1\\\chi\ne1}}G(\chi)\bar\chi(cQ(x)).
+\]
+Here characters vanish at zero, $G(\chi)=\sum_{a\ne0}\chi(a)e(a)$ and $|G(\chi)|=\sqrt p$. This follows by counting fourth roots by characters. The origin contributes one more.
+
+\sub{Why the character bound applies}
+For each nontrivial character shown, the projective summand is well defined since changing representatives multiplies $Q$ by a fourth power. On the normalization remove the $s_0$ zeros of $Q$. Divide $Q$ locally by a nonvanishing linear form to the fourth power. The resulting Kummer characters agree on overlaps since their quotients come from fourth powers. A simple zero ensures nontrivial geometric monodromy.
+
+The Weil bound for a multiplicative character on a curve gives $(2g-2+s_0)\sqrt p$ for this sum. For clarity, the rank-one local system is tame, of finite order prime to $p$. Its compactly supported cohomology in degrees zero and two vanishes by nonproperness and geometric nontriviality. The Euler characteristic formula gives dimension $2g-2+s_0$ in degree one. Frobenius eigenvalues there have modulus at most $\sqrt p$ by the curve bound, equivalently by passing to the finite cyclic cover and taking the character summand. This is the Kummer estimate underlying [10].
+
+A singular integral plane cubic has one singular point with at most two preimages. Replacing the normalized sum by the original changes each character sum by at most three. There are at most three characters. This proves (C2).
+
+\partpage{C4 \quad / \quad THE PURE TERMS}{Separating distinct triples}
+The three roots of $R_s(y,1)$ in their displayed order are
+\[
+ a_1=-1/s,\qquad a_2=s+1,\qquad a_3=s/(s+1).
+\]
+They are distinct for $U\ne0$. Each is a negative ratio of two entries of $v$, so distinct classes have disjoint root sets. Also
+\[
+ \frac{a_2-a_1}{a_3-a_1}=s+1.
+\]
+Reordering the roots acts on the ratio by the group generated by $t\mapsto1/t$ and $t\mapsto1-t$. The same two transformations on $s+1$ arise by permuting entries of $v$ and rescaling. Indeed $s\mapsto-1-s$ and $s\mapsto-s/(1+s)$ suffice. Thus root sets from distinct classes cannot be affinely equivalent, even over the algebraic closure.
+
+\sub{The off-diagonal estimate}
+The cubic $R_s(y,b)=R_{s'}(y',b)$ is geometrically integral for distinct classes. A factorization would have a linear factor. It cannot be $b$, and on $b=1$ it must involve both variables since both leading coefficients are nonzero. The resulting affine substitution would identify the root sets.
+
+On this cubic $Q=(y-y')R_s(y,b)$ has nine simple zeros at the ordered pairs of roots on $b=1$. Indeed both cubic derivatives are nonzero there, so $R_s$ is a local parameter, and $y-y'$ is nonzero. Use $g\le1$, $s_0\le12$ and $N\le 2p$ by the curve bound (also for a singular cubic by normalization). Equations (C1)--(C2) give
+\[
+ |\langle K_v,K_{v'}\rangle_{\rm F}|
+ \le 12+1/p+36+9/\sqrt p<50.
+\]
+
+\sub{The diagonal estimate}
+For equal rows the cubic splits into the line $y=y'$ and a smooth conic. Indeed after translation and scaling the cubic polynomial is $x^3+ax+d$, where $a\ne0$ since $(s+1)^2-(s+1)+1=U\ne0$. The conic is $x^2+xx'+x'^2+ab^2=0$ in homogeneous coordinates. The line contributes $p$ to (C1). The conic has six simple zeros from unequal root pairs, $g=0$, $s_0\le8$ and $N=p+1$. Its contribution has modulus at most $7+18=25$. The double-counted intersection has phase zero. Hence $\fr{K_v}^2\le p+26$.
+
+For $k$ nonisotropic rows the Gram matrix norm is at most $p+50k$ by its absolute row sums. Pair each matrix with a unit tensor of marked inputs. The three input pairs and their conjugates together cost at most $6\sqrt{p+50k}$ in Euclidean output norm.
+
+\partpage{C5 \quad / \quad THE MIXED TERMS}{A second cancellation on a conic}
+For one input and one output mark, cyclically permute the outputs to put the marks in the same position. This preserves the row class. Indeed $SO_v=S^{-1}O_vS=O_{S^{-1}v}$ for a three-cycle $S$, since on the sum-zero plane a reflection conjugates $S$ to its inverse. Rescaling the Weyl label gives a contribution
+\[
+ \sum_u f_z(u)m_\alpha(u),\quad
+ m_\alpha(u)=f_w(\alpha u)f_w((1-\alpha)u),\quad
+ \alpha=-v_j/v_i,\quad j\ne i
+\]
+for the relabeled triple. Here $f_w$ is real and even by parity, and
+\[
+ f_w(\lambda,\mu)=p^{-1}\sum_d e\big(c(4\lambda d^3+\lambda^3d)+\mu d\big).
+\]
+It vanishes at $\lambda=0,\mu\ne0$ and has modulus at most $2/\sqrt p$ away from the origin by the cubic Weil estimate.
+
+\sub{Exact correlation}
+Write $a=\alpha(1-\alpha)$ and $b=\beta(1-\beta)$. For the inner product away from the origin,
+\[
+ \langle m_\alpha,m_\beta\rangle_*=
+ \frac1{p^2}\sum_{\lambda\ne0}
+ \sum_{a(4X^2-1)=b(4Y^2-1)}
+ e\big(c\lambda^4 a(4X^2-1)((1-2\alpha)X-(1-2\beta)Y)\big).
+\]
+In the first product let the two midpoint variables have weighted mean $h=\alpha d_1+(1-\alpha)d_2$ and difference $\lambda X$. In the second use weight $\beta$ and difference $\lambda Y$. Summing over $\mu$ identifies the means and contributes $p$. Before subtraction the first phase divided by $c$, omitting frequency, is
+\[
+ 4\lambda h^3+\lambda^3h+
+ a(4X^2-1)\big(3\lambda^3h+\lambda^4(1-2\alpha)X\big).
+\]
+Subtract and sum over $h$ to get the conic and another factor $p$.
+
+\sub{Distinct parameters}
+For $a\ne b$ the conic is smooth. Homogenize the phase to degree four by multiplying the homogenized cubic by the homogenizing variable. The four points $X,Y=\pm1/2$ are simple zeros since $(1-2\alpha)^2\ne(1-2\beta)^2$. There are at most six affine zeros. On the projective conic the character sums vanish at infinity because the new quartic does. Hence (C2), summing only affine rays and omitting the origin, gives
+\[
+ |\langle m_\alpha,m_\beta\rangle_*|\le(6+3\cdot6)/p\le26/p .
+\]
+\partpage{C6 \quad / \quad CURVATURE}{Combining the second derivatives}
+For the diagonal $a=b$ take $\beta=\alpha$. The conic is $X=\pm Y$. Bounding the two lines by $p(p-1)$ each before division by $p^2$ gives $\norm{m_\alpha}_*^2\le2$. For $\alpha\ne1/2$ the second line has a cubic phase proportional to $X(4X^2-1)$. Its quartic homogenization has four simple roots. As in C5, three affine zeros and $3\cdot2$ from characters give
+\[
+ \norm{m_\alpha}_*^2\le1+10/p.
+\]
+The intersection subtracted has phase zero. Between different rows the parameters $a$ are distinct because $a$ determines the pair $\{\alpha,1-\alpha\}$, hence the triple class.
+
+\sub{Two useful estimates}
+For $k$ nonisotropic rows any one mixed pair costs at most $\sqrt{2p+26k}$ away from the origin, by the Gram row sums and $\norm{f_z}_2=\sqrt p$. For ordinary rows, the three choices of denominator give distinct $a$ within a row. Equality would give a nonidentity projective permutation symmetry of the triple, possible only in the repeated or isotropic class. Each choice occurs three times in the nine marks, once per cyclic shift. None has $\alpha=1/2$.
+
+Thus for $k$ ordinary rows the $3k$ masks together have Gram norm at most $1+78k/p$. Adding the three groups with multiplicity three costs at most $3\sqrt{3(p+78k)}$. At the origin the nine mixed terms contribute nine per row. Centering subtracts $3p(3+12u^2)/(p+2)$, $u=\Rea(w^\dagger z)$, leaving modulus at most $18/(p+2)+36u^2$.
+
+\callout{For $k$ ordinary rows and $w^\dagger z=0$, the quadratic coefficient has norm at most $\sqrt p\, A(x)$, where $x=k/p\le1/150$ and
+\[
+ A(x)=6\sqrt{1+50x}+\sqrt{27(1+78x)}+0.002 .\tag{C3}
+\]
+Indeed $18\sqrt{x}/(p+2)<0.002$.}
+
+\sub{All rows and unrestricted directions}
+In the isotropic row every pair of marks leaves an untouched $f_w$. Off the origin the other two factors have Euclidean norms $\sqrt p$, so the cost per pair is at most $2\sqrt p$. At the origin, combining centering costs at most two per pair. For all rows the norm of the quadratic coefficient divided by $\sqrt p$ is therefore at most
+\[
+ Q_0=\sqrt{\left(6\sqrt{1+50/6}+9\sqrt{2+26/6}
+      +\frac{36+18/(p+2)}{\sqrt6}\right)^2+(30+30/\sqrt p)^2}<63.664.
+\]
+\partpage{C6A \quad / \quad PERTURBATION}{Fourth norms and higher terms}
+For $M_y(a,b)=y_{a+b}y_{a-b}$ one has $\fr{M_y}=\norm y^2$. In midpoint and half-difference coordinates $D_{(a,b)}^{\otimes 2}$ acts as $D_{(a,2b)}\otimes I$. Weyl orthogonality on the first factor gives
+\[
+ \sum_u|f_{z,y}(u)|^4=p\fr{M_y M_z^\dagger}^2 .
+\]
+Up to diagonal phases $M_w$ is $p^{-1}e(-12ca^2 b^2)$. Selecting Fourier rows and columns by squares repeats each at most twice. Thus $\norm{M_w}_{\op}\le2/\sqrt p$ and $\norm{f_{w,z}}_4\le\sqrt2$ for unit $z$, also with arguments reversed. The entries of $M_wM_w^\dagger$ have modulus $1/p$ when $a^2=a'^2$, and $p^{-3/2}$ otherwise by the quadratic Gauss sum. Counting $2p-1$ pairs of the first type gives $\sum|f_w|^4=3-3/p+1/p^2$, hence $\norm{f_w}_{4,*}\le2^{1/4}$ off the origin.
+
+\sub{The Taylor coefficients}
+On $w^{\perp_\C}$ the symmetric multilinear coefficients of orders $3,4,5,6$ in each row have norms bounded by
+\[
+ 32\sqrt p,\qquad 4p,\qquad 6p,\qquad 2p.
+\]
+Indeed expand the three factors $f_w+\ell_z+f_z$ with $\ell_z=f_{w,z}+f_{z,w}$. For unit inputs $\norm{\ell_z}_2=\sqrt{2p}$ by orthogonality, $\norm{\ell_z}_4\le L=2\sqrt2$ and $\norm{f_w}_{4,*}\le K=2^{1/4}$. H\"older on $\ell^3$ and $f_z\ell f_w$ gives $(\sqrt2L^2+6LK)\sqrt p<32\sqrt p$. Order four costs at most $3p+3L^2\sqrt p+6$ by the terms $f_z^2 f_w,\ell^2 f_z$ and centering combined with zero. The last two orders follow from $\norm{\ell_z}_\infty\le2$ and $\norm{f_z}_2=\sqrt p$. These bounds persist under symmetrization since polarizing $f_z$ gives $(f_{z,z'}+f_{z',z})/2$ with the same norm bounds. The norm powers polarize by inner products.
+
+\partpage{C7 \quad / \quad THE POINT COUNTS}{The number of points on the surface}
+For $\mathcal X$ of A1 we need the count used in A3. Take a primitive cube root $\omega$ in $\F$. The substitution
+\[
+ u=(x+y,\omega x+\omega^2 y,\omega^2 x+\omega y)
+\]
+is invertible onto $\mathcal H$ and gives $C(u)=x^3+y^3$. For a cubic character $\chi$, extended by zero, the number of solutions of $VC(u)=q\ne0$ is
+\[
+ p-2+\bar\chi(q/V)J+\chi(q/V)\bar J,\qquad
+ J=\sum_t\chi(t)\chi(1-t),\qquad |J|=\sqrt p .
+\]
+Indeed expand the two cube-root multiplicities $1+\chi+\bar\chi$ and use $J(\chi,\bar\chi)=-1$. At zero the count is $3p-2$. Multiply the fiber counts for $V,V'$ and sum in $q$. By character orthogonality,
+\[
+ 1+(p-1)\#\mathcal X=(3p-2)^2+(p-1)\big[(p-2)^2+\tau p\big],
+\]
+where $\tau=\chi(V'/V)+\bar\chi(V'/V)$ equals $2$ or $-1$. Hence $\#\mathcal X=p^2+(5+\tau)p+1$.
+\partpage{R1 \quad / \quad CYCLOTOMIC REDUCTION}{Extracting rows of polynomial values}
+Here $p=6r+1$ is prime, $c=1$ and $\ep=e$. In this appendix only, $B_v(q)$ denotes the sum of Part II, Section 1 at argument $2q/3$. Thus the condition is $VC(u)=2q/3$. By the derivative formula and conjugation, the real rank of $J_1$ equals the complex rank of these columns for $q\in E=\{\pm t^4:t\ne0\}$. The symbol $\eta$ below denotes $\theta$ of Part II, Section 7A.
+
+Put $\zeta=\ep(1)$, $\pi=\zeta-1$. We use the ring $\zz[\zeta]$ localized at the ideal $(\pi)$, with residue field $\F$. The identity $p=\prod_{j=1}^{p-1}(1-\zeta^j)$ makes $p$ a unit times $\pi^{p-1}$. Put $\ta=\sum_{j=1}^{p-2}(-1)^{j+1}\pi^j/j$. This is $\pi$ times a unit. Reduction modulo $p$ therefore permits the truncated expansion
+\[
+ \zeta^a=\sum_{d=0}^{p-2} a^d\ta^d/d!\pmod{\ta^{p-1}} .
+\]
+Indeed the cyclotomic relation modulo $p$ is $(X-1)^{p-1}=0$, and the formal logarithm and exponential invert through degree $p-2$. All the denominators used here are units.
+
+\textbf{Lifting rule.} We may take linear combinations of columns, divide a column by its known power of $\ta$, then take leading residues. If the resulting residues span $\F^n$, the original columns have rank $n$ over $\C$. A determinant nonzero in the residue field is already nonzero in the fraction field. We only divide after showing the requisite lower coefficients vanish.
+
+\sub{Projective moments}
+Let $m=2r=(p-1)/3$. For $0\le l<m$ and $k=0,1,2$ define
+\[
+ S_{l,k}(v)=\sum_{\substack{[u]\in\pp(\HHH)\\C(u)\ne0}}
+ \frac{(v\cdot u)^{3l}}{C(u)^{l+km}},\qquad
+ W_{l,k}(v)=\frac{(2/3)^{l+km}}{6^{3l}(3l)!}\,
+ \frac{S_{l,k}(v)}{V^{l+km}} .
+\]
+Scaling a representative changes no summand. For a given projective direction the radial coordinate $x$ satisfies $x^3=2q/(3VC(u))$. Summing $x^d$ over the roots gives zero unless $d=3l$, when the result is $a^l(1+a^m+a^{2m})$ for $a=2q/(3VC(u))$. This proves
+\[
+ B_v(q)\equiv\sum_{l=0}^{m-1}\ta^{3l}\sum_{k=0}^2 q^{l+km}W_{l,k}(v)
+ \pmod{\ta^{6r}} .
+\]
+For $h=|E|$, take the column combination $h^{-1}\sum_{q\in E}q^{-e}B(q)$ using any integer lifts of the coefficients. It retains just $l+km\equiv e\pmod h$ to the displayed precision.
+
+\textbf{A cancellation.} $S_{l,2}=0$ for all $l<m$. Replace $C^{-l-2m}$ by $C^{m-l}$. The resulting polynomial vanishes on the omitted directions and has degree $p-1$ in two plane coordinates. Summing over the plane gives zero, since no monomial has both exponents positive multiples of $p-1$. Divide by $p-1$ for the projective sum.
+
+\partpage{R2 \quad / \quad INVARIANTS}{One coordinate separates the tests}
+Write $U=(v_1^2+v_2^2+v_3^2)/2$, $T=U^3/V^2$ and $\eta=V^{-m}$. These depend on the projective permutation class in the case of $T,\eta$. Distinct classes have different $T$. Indeed the coordinates are the three roots of $X^3-UX-V$. If $U,U'\ne0$ and $T=T'$, the scalar $(V'/V)/(U'/U)$ has square $U'/U$ and cube $V'/V$. When $U=0$, the triple is proportional to the three cube roots of unity. Also $\eta^3=1$, and $\eta$ is nonconstant since $-s(1+s)$ takes $(p-1)/2$ nonzero values, more than the size of a cube class.
+
+By symmetry and homogeneity $S_{l,k}$ is a linear combination of $U^{3j}V^{l-2j}$ for $0\le j\le\lfloor l/2\rfloor$. One may apply the symmetric polynomial theorem before restricting to the plane. Consequently
+\[
+ W_{l,0}=P_l(T),\qquad W_{l,1}=\eta Q_l(T),
+ \qquad \deg P_l,\deg Q_l\le\lfloor l/2\rfloor .
+\]
+Here and below the coefficients lie in $\F$.
+
+\sub{Leading terms in pairs}
+Take $l=2j$ with $0\le j<r$ and $k\in\{0,1\}$. Put $f=p-1-l-km$ and take $q$ from $p-1-3j$ and $(p-1)/2-3j$, omitting indices outside $[0,f]$. Define
+\[
+ A_{l,k}=\sum_q(-1)^q\binom f q,\qquad
+ D_{l,k}=\frac{\sum_q q(-1)^q\binom f q}{f(3l+1)(3l+2)} .
+\]
+The coefficients of $T^j$ in the pair $P_l,P_{l+1}$ for $k=0$, or $Q_l,Q_{l+1}$ for $k=1$, are proportional to $(A_{l,k},D_{l,k}/54)$ with nonzero proportionality factor. R3 proves the formula.
+
+For $k=1$ only the second index occurs, so $A_{l,1}\ne0$. For $k=0$ both occur. If the sum of the two nonzero terms vanishes, the weighted sum cannot vanish since the indices differ by $3r\ne0$ in $\F$. We conclude that the $P$ pairs supply a polynomial of each degree $0,\ldots,r-1$, and the $Q_{2j}$ alone do likewise.
+
+\callout{\textbf{Why pairs matter.} An individual leading coefficient can vanish. Using the adjacent odd moment restores the missing degree. This avoids assuming a generic rank or extrapolating a numerical pattern.}
+
+\partpage{R3 \quad / \quad THE ANALYTIC PROOF}{Three residue classes}
+\sub{Calculating the leading terms}
+Substitute $v=(1+z,-1+z,-2z)$. Then $U=1+3z^2$ and $V=2z(1-z^2)$. The leading coefficient in $S_{2j,k}$ is its value at $z=0$. In $S_{2j+1,k}$ it is half the coefficient of $z$. Represent $u$ by $(1,t,-1-t)$ for $t\ne0,-1$. With $y=(1-t)/(1+t)$ one has
+\[
+ v\cdot u=(1+t)(y+3z),\qquad
+ \frac{(1+t)^3}{C(u)}=\frac{-4}{1-y^2}.
+\]
+Here $y$ runs over $\F\setminus\{1,-1\}$. Hence with $l=2j$, the even value and odd linear coefficient, respectively, are
+\[
+ (-4)^{l+km}\sum_y y^{3l}(1-y^2)^f,\qquad
+ 9(l+1)(-4)^{l+1+km}\sum_y y^{3l+2}(1-y^2)^{f-1}.
+\]
+Both exponents of $1-y^2$ are positive, so extend the sums to $\F$. Only positive multiples of $p-1$ survive the power sum, each with value $-1$. In the even case the surviving binomial indices are the two candidates of R2. In the odd case they shift to $q-1$ and $\binom{f-1}{q-1}=(q/f)\binom f q$. The even sum without its prefactor is $-A_{l,k}$, and the odd sum is $(3l+1)(3l+2)D_{l,k}$. Taking half the linear coefficient and restoring the factor in $W$ gives the stated ratio, since
+\[
+ \frac{9(l+1)\cdot4}{2}\frac{2/3}{6^3(3l+3)}=\frac1{54}.
+\]
+
+\sub{Full rank when $p\not\equiv1\pmod{24}$}
+For $p\equiv7,19\pmod{24}$ one has $h=6r$. For $p\equiv13\pmod{24}$ one has $h=3r$. In either case, extraction at exponent $e=l$ for $0\le l<2r$ gives $P_l$ as the coefficient at order $3l$, with no earlier nonzero term. Indeed the $k=2$ terms vanish, and a $k=1$ term in that column with $h=3r$ would have index $l+r$ if present. At $e=2r+l$ for $0\le l<r$ one similarly obtains $\eta Q_l$.
+
+The $P_l$ yield all polynomials of degree less than $r$. The single column $\eta Q_0$ completes their span. Otherwise $\eta=\sum_{j<r}c_j T^j$ on all classes. Substitution of $U=1+s+s^2$, $V=-s(1+s)$ would give
+\[
+ 1=\sum_{j<r}c_j U^{3j} V^{2r-2j}
+\]
+at $p-2$ values of $s$. The degree is at most $6r-2<p-2$, so the identity would hold also at $s=0$, where its right side vanishes. This contradiction and the lifting rule prove the assertion. \qed
+\partpage{S1 \quad / \quad APPENDIX}{Why the dimension argument works}
+Let $P^0$ be the integral forms $(p+2)F/p$ from Part II, Section 1 on real amplitudes. Write $P^1$ for the same equations on real and imaginary components. Denote their complex projective zero sets by $X_{P^0}, X_{P^1}$.
+Reduce $P^0$ over $K=\overline{\mathbb F}_2$. Reversal pairs all terms except $A=B$. The result in row $s$ is the square of
+\[
+ \sum_{i+s j-(1+s)k=0} x_i x_j x_k+\left(\sum_i x_i\right)^3 .
+\]
+Take a primitive $p$th root $\zeta$ in $K$ and set $Y_t=\sum_j x_j\zeta^{tj}$. This is an invertible Fourier change since $p$ is odd. Character orthogonality and $1/p=1$ in $K$ cancel the zero frequency, giving the cubic
+\[
+ G_s(Y)=\sum_{t\in\F^\times}Y_tY_{st}Y_{-(1+s)t}.
+\]
+Here $Y_0$ is free. Work first in the $m=p-1=6r$ other coordinates. All label operations still take place in $\F$. The repeated row is $\sum_tY_t^2Y_{-2t}$. The other rows are squarefree in each monomial. The isotropic triples occur three times and the other distinct-entry triples once. Different rows have disjoint monomial supports, hence the cubics are independent.
+
+\sub{A symmetry bound for cubics}
+Every nonzero combination $F=\sum_s\lambda_sG_s$ is invariant under
+\[
+ Y_t\longmapsto\zeta^t Y_t,\qquad Y_t\longmapsto Y_{bt}\quad(b\ne0).
+\]
+These transformations act irreducibly on the linear forms. The first has simple spectrum, and the others are transitive on its eigenlines.
+
+\callout{\textbf{Lemma.} If a nonzero cubic in $m$ variables over $K$ has an irreducible linear symmetry group, then every component of $\{\nabla F=0\}$ has codimension at least $m/3$.}
+
+We first bound the dimension of a linear subspace on which $F$ vanishes. Then we produce such a subspace from a tangent space. The argument uses that three is invertible and permits characteristic two.
+
+\partpage{S2 \quad / \quad APPENDIX}{Proof of the symmetry bound}
+Suppose $F$ vanishes on a linear subspace of codimension $c<m/3$. Start a coordinate basis with $c$ forms cutting it out. Give these weight $m-c$ and the others weight $-c$. Every monomial contains one of the first $c$ forms and has weight at least $m-3c>0$.
+
+Among all bases and all real weight vectors of sum zero and Euclidean norm one, maximize the least weight of a monomial occurring in $F$. A maximum $\mu>0$ exists. Only finitely many monomial supports occur, and for each support the objective is continuous on a compact sphere.
+
+A weighted basis gives a decreasing filtration, the spaces spanned by forms of weight at least each threshold. The objective depends only on this weighted filtration. Changing between adapted bases can only increase the least weight by substitution, and the reverse substitution gives the other inequality.
+
+\sub{Uniqueness of the maximizing filtration}
+Any two flags admit a common adapted basis. For increasing flags $U_i,V_j$, take in each $U_i\cap V_j$ a complement to
+\[
+ (U_{i-1}\cap V_j)+(U_i\cap V_{j-1}).
+\]
+The resulting bases together split both flags by induction on $i+j$. Thus two maximizing filtrations give weights $a,b$ on the same basis. Their average still has least monomial weight at least $\mu$ by concavity. If $a\ne b$, its norm is strictly below one, and rescaling increases the objective. This proves uniqueness. Every symmetry must preserve the filtration, contradicting irreducibility since the weights are nonconstant.
+
+\sub{A tangent subspace}
+Take a smooth point $u$ of a reduced irreducible component of the gradient locus. Each tangent vector $v$ lifts to a formal arc $u+tv+t^2w+t^3q+\cdots$ on that component by smoothness over the perfect field $K$. Euler's identity gives $F=0$ along the arc. Differentiating the gradient gives $D^2F(u)v=0$. The coefficient of $t^3$ in $F$ along the arc is
+\[
+ F(v)+D^2F(u)[v,w]+DF(u)[q]=F(v).
+\]
+This follows by expansion with no division by two. Thus $F$ vanishes on the tangent vector space, whose dimension equals that of the component. The linear bound proves the lemma. \qed
+
+\partpage{S3 \quad / \quad APPENDIX}{From dimension to the sign}
+Let $c$ be the codimension of a component of $\nabla F=0$. If the coefficient $\lambda_1$ of the repeated row is nonzero, then $c\ge3r+1$. Indeed restrict to the coordinate space supported on the integer interval $[1,3r+1]$. The derivative at label $-2i$ contains $\lambda_1Y_i^2$ and terms $Y_jY_k$ with distinct $j,k$ and $j+k=2i$ modulo $p$. The interval of possible sums has width $6r<p$, so equality holds over the integers. Choose the least $i$ with $Y_i\ne0$. The distinct terms all vanish. This space therefore meets the gradient locus only at zero, giving the bound by dimension.
+
+\sub{An incidence count}
+Consider $Y$ and a projective coefficient vector $[\lambda]$ for which $\nabla F(Y)=0$. Projecting onto $Y$ gives exactly the rank loss locus of $DG$. When $\lambda_1\ne0$ the parameter dimension is $r$, so the projected codimension is at least $3r+1-r=2r+1$. Otherwise the lemma gives at least $2r-(r-1)=r+1=n$.
+
+A component of $G=0$ of codimension smaller than $n$ would lie in that rank loss locus, by considering a smooth point of its reduction. This is impossible. The height theorem now gives pure codimension $n$ and the complete intersection property.
+
+\sub{Returning to characteristic zero}
+Restore the free variable $Y_0$. Squaring the equations does not change the underlying zero set. For $P^0$ in each degree, the coefficient matrix of all monomial multiples of the generators has rank over $\mathbb Q$ at least its rank modulo two. The quotient Hilbert function in characteristic zero is thus bounded above by the one in characteristic two. Its growth gives codimension at least $n$, hence exactly $n$.
+
+Every component for $P^1$ meets $y=0$ in codimension at most $p$ within that component, by projective dimension. The section is exactly $X_{P^0}$, forcing codimension $n$ also for $P^1$. Both systems are homogeneous complete intersections. 
+\sub{Resultant parity}
+For generic real sextics on an $n$-plane the first $n-1$ equations have $6^{n-1}$ simple intersections in the chart $t_n=1$. By the homogeneous Poisson formula [9] the resultant is the product of the last equation there times a nonzero sixth power. Conjugate roots pair. Negative factors count the preimages of the negative last coordinate direction under the normalized map, hence give its degree modulo two. Continuity and homotopy extend the sign identity to any plane of nonzero resultant. In the transverse crossing of C1, remove a small ball about the unique zero in the parameter cylinder. The sum of the boundary degrees vanishes modulo two and the new sphere has degree one. The two end signs therefore differ.
+\partpage{CHECKS \quad / \quad VERIFICATION}{Checks and references}
+\sub{Reproducing the checks}
+Run \texttt{python3 PhaseChecks.py} with Python 3.10 or later and NumPy. No input files or network access are required. The script bounds the numerical constants in Sections 5--6 and A7 with rational arithmetic and upward-rounded square roots.
+
+The cubic calculation checks all coefficients of the averaged numerator by integer enumeration in the 12 prime dimensions from 5 through 43. A separate floating-point Weyl calculation evaluates the cubic formula in those dimensions and at 263 and 269. It averages all three cubic classes where required.
+
+The script computes $\bar G$ three ways. It differentiates the original Weyl sums in all real and imaginary directions, sums the cubic fibers of Section 1, and forms the integer-count factorization (1). The comparison used 20 primes from 7 through 577, listed in the script. Each maximum entrywise discrepancy was below $10^{-12}$. At 13, 37, 61, 73, 97, 109 and 193 it also compares the twisted Gram formula with direct counts on $H=1$, with discrepancy below $10^{-10}$ after multiplying the surface sum by its Gauss factor and dividing the difference by $p^{3/2}$. These are numerical checks of identities. They do not prove the theorems or test the geometric vanishing arguments.
+
+For every prime $p\equiv1\pmod{24}$ below $30000$, the failed indices from Section 7 agree exactly with the original binomial determinants. The 385 primes divide into 343 with zero failed pairs, 40 with one and 2 with two. These failures concern the sufficient test. They need not signal actual rank deficiency.
+
+\sub{References and dependencies}
+{\small
+[1] H. Zhu, C. Mao and C. Yi, \href{https://doi.org/10.1007/s00220-026-05583-8}{\emph{Third moments of qudit Clifford orbits and 3-designs based on magic orbits}}. Numbering refers to \href{https://arxiv.org/abs/2410.13575v1}{arXiv:2410.13575v1}, Proposition 6 and \S X.C.
+
+[2] D. Gross, S. Nezami and M. Walter, \href{https://arxiv.org/abs/1712.08628}{\emph{Schur--Weyl duality for the Clifford group with applications}}, Section 6, equation (6.4).
+
+[3] FatManLean project, \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/blob/main/Prime-Orbits.pdf}{\emph{One Clifford orbit in 53 prime dimensions}}, companion manuscript and original finite certificates.
+
+[4] K. Conrad, \href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/Gauss-Jacobi-sums.pdf}{\emph{Gauss and Jacobi sums on finite fields and $\mathbb Z/m\mathbb Z$}}.
+
+[5] H. Esnault and E. Viehweg, \href{https://page.mi.fu-berlin.de/esnault/books/esvibuch.pdf}{\emph{Lectures on Vanishing Theorems}}, Section 3, on integral parts and normalized cyclic coverings.
+
+[6] P. Deligne and G. Lusztig, \href{https://publications.ias.edu/sites/default/files/Number27.pdf}{\emph{Representations of reductive groups over finite fields}}, Theorem 3.2, for the tame fixed-point trace.
+
+[7] P. Deligne, \href{https://archive.numdam.org/item/PMIHES_1980__52__137_0.pdf}{\emph{La conjecture de Weil II}}, Theorem 3.3.1 on weights.
+
+[8] J. S. Milne, \href{https://www.jmilne.org/math/CourseNotes/LEC210.pdf}{\emph{Lectures on \'Etale Cohomology}}, for the basic cohomological tools. Appendix A uses the usual affine vanishing and duality theorems.
+
+[9] C. D'Andrea and M. Sombra, \href{https://arxiv.org/abs/1310.6617}{\emph{A Poisson formula for the sparse resultant}}, classical homogeneous case.
+
+[10] M. Perret, \href{https://www.math.univ-toulouse.fr/~perret/Fichiers/MCSandNLGC-Udine1991.pdf}{\emph{Multiplicative character sums and non linear geometric codes}}, Section I.2, Theorem 2. Character sums on Kummer covers.
+
+}
+\end{document}
