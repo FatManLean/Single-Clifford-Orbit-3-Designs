@@ -1,5 +1,5 @@
-Licensing for One Clifford orbit in 53 prime dimensions
-======================================================
+Licensing for Single-Clifford-Orbit-3-Designs
+=============================================
 
 FatManLean grants the following licenses to the extent of the rights
 FatManLean holds in this distribution.
@@ -17,12 +17,13 @@ Attribution 4.0 International (CC BY 4.0).
 https://creativecommons.org/licenses/by/4.0/
 Legal terms: https://creativecommons.org/licenses/by/4.0/legalcode.en
 
-This covers witnesses.json, verification.txt, midpoint.txt, audit.txt,
-Dense_Check/centers.json, Dense_Check/results.txt, the numerical files in
-Dense_Check/source-vectors.zip, and Dense_Check/hybrid49/htables_49.json.
+This covers witnesses.json, witnesses_ext.json, verification.txt,
+midpoint.txt, audit.txt, Dense_Check/centers.json, Dense_Check/results.txt,
+the numerical files in Dense_Check/source-vectors.zip, and
+Dense_Check/hybrid49/htables_49.json.
 
 Suggested attribution:
-FatManLean (2026), One Clifford orbit in 53 prime dimensions, research data.
+FatManLean (2026), Single-Clifford-Orbit-3-Designs, research data.
 https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
