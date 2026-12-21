@@ -1,4 +1,5 @@
 """Run the sparse checks in a fresh interpreter and compare reference output."""
+import argparse
 import hashlib
 import subprocess
 import sys
@@ -25,6 +26,8 @@ def check_inventory():
         'replay.py',
         'verification.txt',
         'verify.py',
+        'verify_extension.py',
+        'witnesses_ext.json',
         'witnesses.json',
         'Dense_Check/SHA256SUMS',
     })
@@ -68,6 +71,10 @@ def check_manifest(folder, names):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--extension', action='store_true',
+                        help='also prove the 55 additional sparse certificates')
+    args = parser.parse_args()
     check_inventory()
     print('Checksums PASS', flush=True)
     for src, log in [('verify.py', 'verification.txt'), ('midpoint.py', 'midpoint.txt'),
@@ -78,7 +85,11 @@ def main():
         if result.stdout != (ROOT/log).read_text(encoding='ascii'):
             raise ValueError('output differs from '+log)
         print(src, 'PASS', flush=True)
-    print('All checks passed for 53 primes from 5 through 257.')
+    print('All checks passed for 53 primes from 5 through 257.', flush=True)
+    if args.extension:
+        print('Running the 55 extension certificates', flush=True)
+        subprocess.run([sys.executable, '-B', 'verify_extension.py'], cwd=ROOT, check=True)
+        print('PASS 108 distinct prime dimensions with integer certificates.')
 
 
 if __name__ == '__main__':

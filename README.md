@@ -1,20 +1,27 @@
-# Exact projective 3-designs from one Clifford orbit in infinitely many prime dimensions
+# Exact projective 3-designs from a single Clifford orbit
 
-**For every prime $p \ge 5$ with $p \equiv 2 \pmod 3$, one explicit pure state generates an exact complex projective 3-design under the Clifford group.** Give each distinct ray in its orbit equal weight. The resulting ensemble has the same third moment as a uniformly random pure state.
+**One Clifford orbit suffices for every prime from 5 through 997 and for every larger prime $p \equiv 2 \pmod 3$.** In each such dimension, start with a suitable pure state of one qudit and give each distinct ray in its Clifford orbit equal weight. The ensemble has exactly the same third moment as a Haar-random pure state.
 
-[Read the proof (pages 1–4)](PhaseDesigns.pdf) · [LaTeX source](PhaseDesigns.tex) · [Verification code](PhaseChecks.py)
+[Infinite family and proof](PhaseDesigns.pdf) · [Original certificate method](Prime-Orbits.pdf) · [55 additional certificates](witnesses_ext.json) · [Run the checks](#replay-the-sparse-certificates)
 
-**Research draft. Independent mathematical review is pending.** The results concern one qudit. Whether a single orbit suffices for every prime dimension remains open in this project.
+**Research draft.** Independent mathematical review is pending. Among primes $p \ge 5$, the first case this project leaves open is **1009**. Existence for every prime remains an open goal.
 
-## What the construction gives
+## Which primes are covered?
 
-| Prime dimensions | Result | Evidence |
-| --- | --- | --- |
-| $p \ge 5$ with $p \equiv 2 \pmod 3$ | One exact Clifford orbit | [Theorem 1 and proof](PhaseDesigns.pdf), pages 1–4 |
-| $p \ge 5$ with $p \equiv 1 \pmod 3$ | An exact equal mixture of three orbit measures | [Theorem 1](PhaseDesigns.pdf), using one coefficient from each coset of the nonzero cubes |
-| All 53 primes from 5 through 257, including both classes | One exact orbit in each dimension | [Sparse certificates](Prime-Orbits.pdf) and [full-support certificates](Dense_Check/Second-Certificates.pdf) |
+The table counts each prime from 5 through 997 once.
 
-The two certificate sets cover **the same 53 dimensions**. Of these, 28 fall in the single-orbit class of Theorem 1 and 25 in the other class. The certificates give single orbits in those 25 cases too.
+| Prime dimensions | Count | How the single orbit is obtained |
+| --- | ---: | --- |
+| 5 through 257, both residue classes | 53 | [Sparse certificates](witnesses.json) and a second set of [full-support certificates](Dense_Check/Second-Certificates.pdf) |
+| 271 through 997 with $p \equiv 1 \pmod 3$ | 55 | [Additional sparse certificates](witnesses_ext.json) checked by [the extension verifier](verify_extension.py) |
+| Above 257 and below 1,000 with $p \equiv 2 \pmod 3$ | 58 | [Cubic construction](PhaseDesigns.pdf), Theorem 1 |
+| **All primes from 5 through 997** | **166** | **108 with integer certificates and 58 more by the analytic construction** |
+
+The analytic theorem covers all 86 primes in its residue class in this range, including 28 of the original 53. The full-support data cover the original 53 again. Neither overlap increases the total.
+
+## The infinite family
+
+For every prime $p \ge 5$ with $p \equiv 2 \pmod 3$, [Theorem 1](PhaseDesigns.pdf) gives a single orbit. When $p \equiv 1 \pmod 3$, the same formula gives an exact equal mixture of three orbit measures, one from each cubic coset. The single-orbit results in this second class come from the certificates.
 
 The cubic construction changes the amplitude at zero and fixes its size using the unique positive root of a cubic polynomial. When $p \equiv 2 \pmod 3$, every nonzero field element is a cube. A Clifford permutation therefore takes any choice of the nonzero cubic coefficient to any other. The average over coefficients reduces to one orbit. For comparison, [Zhu, Mao and Yi, §X.C, equations (223)–(224) of the PDF](https://arxiv.org/pdf/2410.13575v1#page=41) combine a stabilizer orbit and a magic orbit in this case.
 
@@ -31,11 +38,29 @@ python3 -B PhaseChecks.py
 
 [PhaseChecks.py](PhaseChecks.py) needs no external data. It checks polynomial coefficients by integer enumeration, tests the third-moment formula numerically, and checks constants and identities used in Part II. The last line should read `All comparisons passed`. The “failed pairs” count reports exceptions to a sufficient rank test. The comparison checks that two methods identify the same exceptions. These tests do not establish a proof for every prime.
 
-## The 53 certified dimensions
+## Extension to 55 additional primes
+
+**Theorem B of the extension.** For each prime $p \equiv 1 \pmod 3$ from 271 through 997 there is a real unit vector with exactly $m+10$ nonzero coordinates, where $m=\lfloor p/6\rfloor+2$. Its Clifford orbit is an exact complex projective 3-design. The selected $m$ columns of the Jacobian are independent at the solution. The minimum support for these primes remains undetermined here.
+
+**Computer-assisted proof.** Use the equations $F$ and the contraction argument of [Sections 3–4 of the original paper](Prime-Orbits.pdf). For each record, vary the $m$ active coordinates and fix the other ten on the support. At $p=997$ this means 168 equations on 168 variables and a support of size 178. Put $J=DF(y_0)$ at the center, $C$ equal to the scaled preconditioner in the record and $\rho=10^{-16}$. Use the maximum vector norm and the maximum absolute row sum for matrices.
+
+The [verifier](verify_extension.py) first requires exactly the expected primes. For each record, [verify.py](verify.py) checks the support, the box and the inequalities in integer arithmetic. Across all 55 records, its upward-rounded bounds satisfy
+
+$$
+\|CF(y_0)\|\le 10^{-30},\qquad
+\|I-CJ\|\le 10^{-28},\qquad
+\|C\|H\rho\le 0.000023892105.
+$$
+
+Here $H$ bounds the absolute sum of Hessian entries in each equation as in Section 4. The first bound is below $\rho/4$ and the last two sum to less than $1/2$. Thus $y\mapsto y-CF(y)$ contracts the closed box of radius $\rho$ into itself. The bound $\|I-CJ\|<1$ makes both $CJ$ and $C$ invertible, so the fixed point solves $F=0$. The box preserves the support and the selected Jacobian remains invertible there. The orbit criterion gives the claim.
+
+[Midpoint verification](midpoint.py) constructs a fresh preconditioner and proves contraction again. The [coefficient audit](audit.py) independently enumerates the sextic terms and compares every coefficient. These checks use the same mathematical criterion. The rounded centers alone are insufficient to prove existence.
+
+## Original certificates for 53 primes
 
 [Original manuscript](Prime-Orbits.pdf) · [LaTeX source](Prime-Orbits.tex) · [Verification table](verification.txt) · [Full-support supplement](Dense_Check/Second-Certificates.pdf)
 
-The one-qutrit case $p=3$ was already known. [Gross, Nezami and Walter, §6, equation (6.4)](https://arxiv.org/abs/1712.08628) give the fiducial family. See also [Zhu, Mao and Yi, §X.C, equations (225)–(228)](https://arxiv.org/pdf/2410.13575v1#page=42). Page 4 of [the original manuscript](Prime-Orbits.pdf) checks the one-qutrit specialization directly. The count of 53 primes starts at 5.
+The one-qutrit case $p=3$ was already known. [Gross, Nezami and Walter, §6, equation (6.4)](https://arxiv.org/abs/1712.08628) give the fiducial family. See also [Zhu, Mao and Yi, §X.C, equations (225)–(228)](https://arxiv.org/pdf/2410.13575v1#page=42). Page 4 of [the original manuscript](Prime-Orbits.pdf) checks the one-qutrit specialization directly. All counts in the table start at 5.
 
 The orbit criterion is equivalent to Proposition 6 of [Zhu, Mao and Yi](https://doi.org/10.1007/s00220-026-05583-8), *Communications in Mathematical Physics* **407**, article 242 (2026), with numbering from [arXiv v1](https://arxiv.org/abs/2410.13575v1). The original manuscript derives it in Weyl coordinates and supplies sparse certificates, local solution families and support bounds. The result concerns a state orbit. It does not imply a unitary 3-design for the entire group.
 
@@ -48,7 +73,17 @@ The orbit criterion is equivalent to Proposition 6 of [Zhu, Mao and Yi](https://
 
 ## Replay the sparse certificates
 
-Extract the complete folder. Use Python 3.10 or later with the standard library. No network, package installation, compiler, GPU or optimizer is needed. From this directory run
+Use Python 3.10 or later from the root of the complete repository. The sparse proofs need only the standard library. To verify **all 108** prime dimensions with integer certificates, run
+
+~~~sh
+python3 -B replay.py --extension
+~~~
+
+The command runs the original 53 certificates followed by the 55 additional ones. Its last line should read `PASS 108 distinct prime dimensions with integer certificates.` The extension is the longer step. It prints one row per completed prime.
+
+To run only the extension, use `python3 -B verify_extension.py`. The last line should read `PASS 55 primes: 271 to 997`. For a short test of three primes (271, 277 and 283), use `python3 -B verify_extension.py witnesses_ext.json 271 283`. A range checks only the primes in that interval.
+
+For the **original 53** alone, run
 
 ```sh
 python3 -B replay.py
@@ -60,7 +95,7 @@ On Windows use `py -3 -B replay.py` with a suitable Python version. The final li
 All checks passed for 53 primes from 5 through 257.
 ```
 
-The runner checks [SHA256SUMS](SHA256SUMS), including the phase PDF, source and script, and the [full-support manifest](Dense_Check/SHA256SUMS). It runs the three sparse programs below in fresh interpreters and compares their output with the reference logs. Run the phase and full-support calculations separately. Text file digests use LF endings. Checksums detect accidental changes. They do not authenticate the source. To audit an edited version, run the programs separately. They read the witnesses directly and do not rely on logs or checksums.
+The runner checks [SHA256SUMS](SHA256SUMS), including both witness files, both verification drivers, the phase PDF, source and script, and the [full-support manifest](Dense_Check/SHA256SUMS). It runs the three sparse programs below in fresh interpreters and compares their output with the reference logs. Run the phase and full-support calculations separately. Text file digests use LF endings. Checksums detect accidental changes. They do not authenticate the source. To audit an edited version, run the programs separately. They read the witnesses directly and do not rely on logs or checksums.
 
 | Command | What it checks | Output |
 | --- | --- | --- |
@@ -86,7 +121,7 @@ The [odd squarefree criterion](Dense_Check/mixed-tests.md) and the [optional dim
 
 ## Reading the certificates
 
-[The data](witnesses.json) are the original sparse witnesses. Use a parser with arbitrary-precision integers. Converting the data through floating-point JSON software can destroy the certificates.
+The [original witnesses](witnesses.json) and [extension witnesses](witnesses_ext.json) use the same format. Use a parser with arbitrary-precision integers. Converting the data through floating-point JSON software can destroy the certificates.
 
 | Field | Meaning |
 | --- | --- |
@@ -98,9 +133,9 @@ The [odd squarefree criterion](Dense_Check/mixed-tests.md) and the [optional dim
 
 The center generally does **not** solve the equations exactly. The proof identifies an exact root within 10^−16 in maximum coordinate norm with the other entries fixed. The rounded centers, supports, matrices, scales and logs in this release belong together. Earlier draft counts and inverse files are unnecessary.
 
-The first log reports dimension, support size, number of equations including normalization, collected monomial count excluding normalization, Hessian bound H, and three upward-rounded integer bounds. Multiply the last three columns by 10^−30, 10^−28 and 10^−12 respectively for motion, inverse defect and derivative variation. The second log reports p and H. At 257 the second verifier recomputes a 44 by 44 preconditioner without reading any entry of C.
+The original [verification table](verification.txt) and the first eight columns of the extension output report dimension, support size, number of equations including normalization, collected monomial count excluding normalization, Hessian bound H, and three upward-rounded integer bounds. Multiply the last three columns by 10^−30, 10^−28 and 10^−12 respectively for motion, inverse defect and derivative variation. The original [midpoint log](midpoint.txt) reports p and H. Extension rows also show the midpoint H and the coefficient comparison. At 257 the second verifier recomputes a 44 by 44 preconditioner without reading any entry of C.
 
-## Audit details
+## Audit details for the original 53
 
 For ordered input and output triples with equal sums and sums of squares and nonzero first shift a, divide the second shift by a to recover s. Equal sums determine the last shift. Equal sums of squares give the midpoint constraint after dividing by a. For zero first shift the line test requires identical triples. Then i + sj = (1 + s)k determines s unless j = k, which forces i = j = k. This gives a third enumeration of all 221,222 collected terms.
 
@@ -121,9 +156,9 @@ Use the same two passes for [Prime-Orbits.tex](Prime-Orbits.tex) from the root a
 
 ## Research contributions
 
-FatManLean directed the project. The project credits the single-orbit cubic construction in Theorem 1 to Theorem A of an earlier extension generated with Claude. Its parameter is $u_{\mathrm{ext}}=p/(p+q)$ in the notation of the phase manuscript. That earlier extension and its extra certificate files are separate from this repository.
+FatManLean directed the project. The supplied extension credits Claude with the cubic construction (its Theorem A) and the 55 new certificates (its Theorem B). This repository includes those records unchanged. The extension's parameter is $u_{\mathrm{ext}}=p/(p+q)$ in the notation of [the phase manuscript](PhaseDesigns.pdf). Writing the earlier state as $\psi(x)=\sqrt{1-u_{\mathrm{ext}}}\,\mathbf{1}_{x=0}+i\sqrt{u_{\mathrm{ext}}/p}\,\exp(2\pi i x^3/p)$ gives $z_{1,q}=i\overline{\psi}$. Complex conjugation preserves the design property because it normalizes the Clifford group and fixes the Haar moment.
 
-Claude also generated the full-support numerical inputs, selected variable indices and contributed the exploratory mixed tests. ChatGPT developed the derivation presented in the phase manuscript, the quartic analysis, the sparse certificate work, the verification programs and the manuscript drafts. See [submission notes](SUBMISSION.md) for the contribution record and review checklist.
+Claude also generated the full-support numerical inputs, selected variable indices and contributed the exploratory mixed tests. ChatGPT developed the derivation in the phase manuscript, the quartic analysis, the original sparse certificates, verification programs and manuscript drafts. ChatGPT adapted the extension driver to check coverage and integrated it into the replay command. See [submission notes](SUBMISSION.md) for the contribution record and review checklist.
 
 ## Reuse and release
 

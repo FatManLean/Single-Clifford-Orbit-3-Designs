@@ -33,7 +33,7 @@ os.environ['OPENBLAS_NUM_THREADS'] = '1'
 if not __debug__:
     raise RuntimeError("Run with assertions enabled")
 
-# Section 5, Section 6 and Appendix A7. Square roots rounded up throughout.
+# Sections 4-6 and Appendix A7. Square roots rounded up throughout.
 from fractions import Fraction as R
 from math import isqrt
 def sqrt(t):
@@ -49,12 +49,21 @@ r=R('.062')
 assert Q<R('51.31')
 assert Q+x*(32*r+4*r*r+6*r**3/34+2*r**4/1213)<54
 assert x*4<eps
-assert 2+R(1,6)+2*sqrt(R(1,6))*(1+sqrt(1/p))+1/(p-1)<R('3.02')
-for d,c in [(1,'.042'),(2,'.030'),(4,'.019')]:
- L=36*d*R('3.02')
- eta=1/(L+2*54*eps)
- assert sqrt(L)*eps*eta<r and 12*eta>R(c)
- print(d,float(eta),float(12*eta))
+# Section 4, equation (3). The eigenvalue bound decreases for p >= 1213.
+b_p = 2*sqrt(R(1,6))*(1+sqrt(1/p))
+gram_bound = 2+R(1,6)+sqrt(R(1,36)+b_p*b_p)+1/(p-1)
+assert gram_bound < R('3.024')
+# Use exact L_d in eta. Only the displayed L_d column is rounded up.
+for d, shown, umax, gain, ratio in [
+        (1, '108.87', '.060', '.0420', '.958'),
+        (2, '217.73', '.062', '.0304', '.970'),
+        (4, '435.46', '.056', '.0195', '.981')]:
+    L = 36*d*R('3.024')
+    assert R(shown)-R(1,100) < L <= R(shown)
+    eta = 1/(L+2*54*eps)
+    assert sqrt(L)*eps*eta < R(umax) <= r
+    assert 12*eta > R(gain) and 1-R(gain) <= R(ratio)
+    print(d,float(eta),float(12*eta))
 print('OK')
 for h,d,r,s,l0,l1 in [(16,1,'.06','5.576','5.045','4.377'),(32,2,'.05','4.477','4.240','3.631'),(80,4,'.04','4.338','3.366','2.897')]:
  r=R(r)
@@ -156,9 +165,14 @@ def identity_check(p):
         P = (1+(x**3-U*x)*pow(V,-1,p)) % p
         hist = np.bincount(P, minlength=p)
         assert hist[2] == hist[0] == 3 - int(s == 1)
+        # The z = 1 column has two extra roots precisely for nonzero squares.
         if U:
+            chi2 = 1 if pow(U, (p-1)//2, p) == 1 else -1
+            assert hist[1]-1 == 1+chi2
             T = U**3 * pow(V,-2,p) % p
             assert np.all(hist[x!=1] == cubic[(x[x!=1]-1)**2*pow(T,-1,p) % p])
+        else:
+            assert hist[1] == 1
         counts.append(hist)
         Q = (-V*x*y*(x+y)) % p
         h = ((s+2)*x + (1+2*s)*y) % p
@@ -168,6 +182,10 @@ def identity_check(p):
             planes.append(fibers)
     B = np.array(B)
     counts = np.array(counts)
+    r = (p-1)//6
+    column = counts[:,1]-1
+    assert 2*np.count_nonzero(column) <= r
+    assert column @ column <= 2*r
     D = counts[:,1:] - counts[:,1:].mean(axis=1)[:,None]
     b = 2-p*(counts[:,0] == 2).astype(float)
     L = np.column_stack([D/np.sqrt(p), b/(p*np.sqrt(p-1))])
