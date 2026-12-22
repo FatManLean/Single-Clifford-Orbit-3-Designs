@@ -17,7 +17,9 @@ Attribution 4.0 International (CC BY 4.0).
 https://creativecommons.org/licenses/by/4.0/
 Legal terms: https://creativecommons.org/licenses/by/4.0/legalcode.en
 
-This covers witnesses.json, witnesses_ext.json, verification.txt,
+This covers witnesses.json, witnesses_ext.json, witnesses_ext2_part1.json,
+witnesses_ext2_part2.json, extension2.txt, seeds_ext2.json, diagnostics_ext.json, diagnostics_ext.csv,
+diagnostics_ext-summary.txt, verification.txt,
 midpoint.txt, audit.txt, Dense_Check/centers.json, Dense_Check/results.txt,
 the numerical files in Dense_Check/source-vectors.zip, and
 Dense_Check/hybrid49/htables_49.json.

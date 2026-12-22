@@ -1,23 +1,24 @@
 # Exact projective 3-designs from a single Clifford orbit
 
-**One Clifford orbit suffices for every prime from 5 through 997 and for every larger prime $p \equiv 2 \pmod 3$.** In each such dimension, start with a suitable pure state of one qudit and give each distinct ray in its Clifford orbit equal weight. The ensemble has exactly the same third moment as a Haar-random pure state.
+**One Clifford orbit suffices for every prime from 5 through 1297 and for every larger prime $p \equiv 2 \pmod 3$.** In each such dimension, start with a suitable pure state of one qudit and give each distinct ray in its Clifford orbit equal weight. The ensemble has exactly the same third moment as a Haar-random pure state.
 
-[Infinite family and proof](PhaseDesigns.pdf) · [Original certificate method](Prime-Orbits.pdf) · [55 additional certificates](witnesses_ext.json) · [Run the checks](#replay-the-sparse-certificates)
+[Infinite family and proof](PhaseDesigns.pdf) · [Original certificate method](Prime-Orbits.pdf) · [55 additional certificates](witnesses_ext.json) · [22 more from 1009](witnesses_ext2_part1.json) · [Run the checks](#replay-the-sparse-certificates)
 
-**Research draft.** Independent mathematical review is pending. Among primes $p \ge 5$, the first case this project leaves open is **1009**. Existence for every prime remains an open goal.
+**Research draft.** Independent mathematical review is pending. Among primes $p \ge 5$, the first case this project leaves open is **1303**. Existence for every prime remains an open goal.
 
 ## Which primes are covered?
 
-The table counts each prime from 5 through 997 once.
+The table counts each prime from 5 through 1297 once.
 
 | Prime dimensions | Count | How the single orbit is obtained |
 | --- | ---: | --- |
 | 5 through 257, both residue classes | 53 | [Sparse certificates](witnesses.json) and a second set of [full-support certificates](Dense_Check/Second-Certificates.pdf) |
 | 271 through 997 with $p \equiv 1 \pmod 3$ | 55 | [Additional sparse certificates](witnesses_ext.json) checked by [the extension verifier](verify_extension.py) |
-| Above 257 and below 1,000 with $p \equiv 2 \pmod 3$ | 58 | [Cubic construction](PhaseDesigns.pdf), Theorem 1 |
-| **All primes from 5 through 997** | **166** | **108 with integer certificates and 58 more by the analytic construction** |
+| 1009 through 1297 with $p \equiv 1 \pmod 3$ | 22 | Second-extension certificates ([part 1](witnesses_ext2_part1.json), [part 2](witnesses_ext2_part2.json)) checked by [verify_extension2.py](verify_extension2.py) |
+| Above 257 and below 1,300 with $p \equiv 2 \pmod 3$ | 79 | [Cubic construction](PhaseDesigns.pdf), Theorem 1 |
+| **All primes from 5 through 1297** | **209** | **130 with integer certificates and 79 more by the analytic construction** |
 
-The analytic theorem covers all 86 primes in its residue class in this range, including 28 of the original 53. The full-support data cover the original 53 again. Neither overlap increases the total.
+The analytic theorem covers all 107 primes in its residue class in this range, including 28 of the original 53. The full-support data cover the original 53 again. Neither overlap increases the total.
 
 ## The infinite family
 
@@ -56,6 +57,24 @@ Here $H$ bounds the absolute sum of Hessian entries in each equation as in Secti
 
 [Midpoint verification](midpoint.py) constructs a fresh preconditioner and proves contraction again. The [coefficient audit](audit.py) independently enumerates the sextic terms and compares every coefficient. These checks use the same mathematical criterion. The rounded centers alone are insufficient to prove existence.
 
+## Second extension: 22 primes from 1009 through 1297
+
+**Theorem C.** For each prime $p \equiv 1 \pmod 3$ from 1009 through 1297 there is a real unit vector with exactly $m+10$ nonzero coordinates, where $m=\lfloor p/6\rfloor+2$. Its Clifford orbit is an exact complex projective 3-design.
+
+The records in [witnesses_ext2_part1.json](witnesses_ext2_part1.json) (1009 through 1153) and [witnesses_ext2_part2.json](witnesses_ext2_part2.json) (1171 through 1297) have the same format, support size, scaling and radius $\rho=10^{-16}$ as Theorem B, and the proof is the same. [verify_extension2.py](verify_extension2.py) requires exactly these 22 primes and runs [verify.py](verify.py), [midpoint.py](midpoint.py) and the [coefficient audit](audit.py) on each record. Across all 22 records the upward-rounded bounds satisfy
+
+$$
+\|CF(y_0)\|\le 7.8\cdot 10^{-24},\qquad
+\|I-CJ\|\le 1.1\cdot 10^{-9},\qquad
+\|C\|H\rho\le 0.0001385433.
+$$
+
+The first bound is below $\rho/4$ and the last two sum to less than $1/2$, so the contraction argument of Theorem B applies unchanged. These preconditioners are less polished than those of Theorem B, which only changes the size of the first two bounds. At $p=1297$ this means 218 equations on 218 variables and a support of size 228. The full output is in [extension2.txt](extension2.txt). The first prime left open is now $1303$. The certificates do not give a proof for every prime.
+
+[find_certificates.py](find_certificates.py) shows how the records were found (NumPy and SciPy, not needed for the proof). Each support is a random subset chosen by a seed, so the supports carry no structure, and each center is one point of a solution family of dimension $p-m$.
+
+**Numerical diagnostics.** [diagnostics_ext.json](diagnostics_ext.json) and [diagnostics_ext.csv](diagnostics_ext.csv) record, for all 77 extension certificates from 271 through 1297, the support pattern, coefficient sizes, the singular values of the square and full Jacobians at the center, the float residual and the contraction margins. [diagnostics_ext-summary.txt](diagnostics_ext-summary.txt) fits each quantity to a power of $p$. Rerun with `python3 diagnostics_ext.py diagnostics_ext witnesses_ext.json witnesses_ext2_part1.json witnesses_ext2_part2.json --rows extension2.txt --seeds seeds_ext2.json` (NumPy and SciPy). These numbers are not part of the proof.
+
 ## Original certificates for 53 primes
 
 [Original manuscript](Prime-Orbits.pdf) · [LaTeX source](Prime-Orbits.tex) · [Verification table](verification.txt) · [Full-support supplement](Dense_Check/Second-Certificates.pdf)
@@ -73,15 +92,15 @@ The orbit criterion is equivalent to Proposition 6 of [Zhu, Mao and Yi](https://
 
 ## Replay the sparse certificates
 
-Use Python 3.10 or later from the root of the complete repository. The sparse proofs need only the standard library. To verify **all 108** prime dimensions with integer certificates, run
+Use Python 3.10 or later from the root of the complete repository. The sparse proofs need only the standard library. To verify **all 130** prime dimensions with integer certificates, run
 
 ~~~sh
 python3 -B replay.py --extension
 ~~~
 
-The command runs the original 53 certificates followed by the 55 additional ones. Its last line should read `PASS 108 distinct prime dimensions with integer certificates.` The extension is the longer step. It prints one row per completed prime.
+The command runs the original 53 certificates followed by the 55 and then the 22 additional ones. Its last line should read `PASS 130 distinct prime dimensions with integer certificates.` The extension is the longer step. It prints one row per completed prime.
 
-To run only the extension, use `python3 -B verify_extension.py`. The last line should read `PASS 55 primes: 271 to 997`. For a short test of three primes (271, 277 and 283), use `python3 -B verify_extension.py witnesses_ext.json 271 283`. A range checks only the primes in that interval.
+To run only the extension, use `python3 -B verify_extension.py`. The last line should read `PASS 55 primes: 271 to 997`. For a short test of three primes (271, 277 and 283), use `python3 -B verify_extension.py witnesses_ext.json 271 283`. A range checks only the primes in that interval. For the second extension alone, use `python3 -B verify_extension2.py`. Its last line should read `PASS 22 primes: 1009 to 1297`.
 
 For the **original 53** alone, run
 
@@ -121,7 +140,7 @@ The [odd squarefree criterion](Dense_Check/mixed-tests.md) and the [optional dim
 
 ## Reading the certificates
 
-The [original witnesses](witnesses.json) and [extension witnesses](witnesses_ext.json) use the same format. Use a parser with arbitrary-precision integers. Converting the data through floating-point JSON software can destroy the certificates.
+The [original witnesses](witnesses.json) and [extension witnesses](witnesses_ext.json) and [second-extension witnesses](witnesses_ext2_part1.json) (in two parts, to stay under GitHub's upload limit) use the same format. Use a parser with arbitrary-precision integers. Converting the data through floating-point JSON software can destroy the certificates.
 
 | Field | Meaning |
 | --- | --- |
@@ -156,7 +175,7 @@ Use the same two passes for [Prime-Orbits.tex](Prime-Orbits.tex) from the root a
 
 ## Research contributions
 
-FatManLean directed the project. The supplied extension credits Claude with the cubic construction (its Theorem A) and the 55 new certificates (its Theorem B). This repository includes those records unchanged. The extension's parameter is $u_{\mathrm{ext}}=p/(p+q)$ in the notation of [the phase manuscript](PhaseDesigns.pdf). Writing the earlier state as $\psi(x)=\sqrt{1-u_{\mathrm{ext}}}\,\mathbf{1}_{x=0}+i\sqrt{u_{\mathrm{ext}}/p}\,\exp(2\pi i x^3/p)$ gives $z_{1,q}=i\overline{\psi}$. Complex conjugation preserves the design property because it normalizes the Clifford group and fixes the Haar moment.
+FatManLean directed the project. The supplied extension credits Claude with the cubic construction (its Theorem A) and the 55 new certificates (its Theorem B). This repository includes those records unchanged. Claude also produced the 22 certificates of Theorem C and adapted verify_extension.py as verify_extension2.py. The extension's parameter is $u_{\mathrm{ext}}=p/(p+q)$ in the notation of [the phase manuscript](PhaseDesigns.pdf). Writing the earlier state as $\psi(x)=\sqrt{1-u_{\mathrm{ext}}}\,\mathbf{1}_{x=0}+i\sqrt{u_{\mathrm{ext}}/p}\,\exp(2\pi i x^3/p)$ gives $z_{1,q}=i\overline{\psi}$. Complex conjugation preserves the design property because it normalizes the Clifford group and fixes the Haar moment.
 
 Claude also generated the full-support numerical inputs, selected variable indices and contributed the exploratory mixed tests. ChatGPT developed the derivation in the phase manuscript, the quartic analysis, the original sparse certificates, verification programs and manuscript drafts. ChatGPT adapted the extension driver to check coverage and integrated it into the replay command. See [submission notes](SUBMISSION.md) for the contribution record and review checklist.
 

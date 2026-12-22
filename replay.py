@@ -27,7 +27,17 @@ def check_inventory():
         'verification.txt',
         'verify.py',
         'verify_extension.py',
+        'verify_extension2.py',
+        'extension2.txt',
+        'seeds_ext2.json',
+        'find_certificates.py',
+        'diagnostics_ext.py',
+        'diagnostics_ext.json',
+        'diagnostics_ext.csv',
+        'diagnostics_ext-summary.txt',
         'witnesses_ext.json',
+        'witnesses_ext2_part1.json',
+        'witnesses_ext2_part2.json',
         'witnesses.json',
         'Dense_Check/SHA256SUMS',
     })
@@ -73,7 +83,7 @@ def check_manifest(folder, names):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--extension', action='store_true',
-                        help='also prove the 55 additional sparse certificates')
+                        help='also prove the 55 and 22 additional sparse certificates')
     args = parser.parse_args()
     check_inventory()
     print('Checksums PASS', flush=True)
@@ -89,7 +99,9 @@ def main():
     if args.extension:
         print('Running the 55 extension certificates', flush=True)
         subprocess.run([sys.executable, '-B', 'verify_extension.py'], cwd=ROOT, check=True)
-        print('PASS 108 distinct prime dimensions with integer certificates.')
+        print('Running the 22 second-extension certificates', flush=True)
+        subprocess.run([sys.executable, '-B', 'verify_extension2.py'], cwd=ROOT, check=True)
+        print('PASS 130 distinct prime dimensions with integer certificates.')
 
 
 if __name__ == '__main__':
