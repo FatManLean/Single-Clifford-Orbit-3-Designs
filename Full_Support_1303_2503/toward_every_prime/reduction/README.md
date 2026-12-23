@@ -158,6 +158,12 @@ Assuming (A) as λ_min ≥ 0.2 and (B) as κ ≤ 2.84√p, Proposition 2 of the 
    - Ruled out as base points for the gap class: quartic phases twisted by multiplicative characters of order 2–16 (√p·η 4.7–14.8) and the cubic phase (zero Jacobian on the horizontal space).
    - Still open: the inequality itself. It concerns the bottom of the spectrum of 𝒢 at scale 1/p, so the moment barrier of item 20 applies to it too.
 
+24. **The core kernel is an elliptic-curve Frobenius trace, and the bottom of the spectrum looks generic** (`kappa_ec.py`, `kappa_ec2.py`, `bottom_vec.py`; Section 7 of the note).
+   - For r ≠ 1, p·κ(r) = −a_p(E_r) − 1 − χ₂(r), where E_r is the plane cubic w³ − w = r·z³ − z and a_p(E_r) = p + 1 − #E_r(F_p). It holds for every r ≠ 1 at p = 31, 37, 43, 61, 103, 223, 409 and 1009. A proof sketch is in the note.
+   - So the core inequality says: for every f supported on S, Σ χ₂(T) f(T) f(T′) a_p(E_{T/T′}) ≤ 0.78·p·‖f‖², up to rank-two terms and an O(1/p) diagonal.
+   - The bottom eigenvector of I + E·K_S looks like a random vector: participation ratio 2.8–3.0 (3 for a Gaussian vector), equal weight on square and non-square labels, no correlation above noise with χ₂, χ₃, χ₆ or log T. The lowest spacings are of order n^(−2/3), as at a random-matrix edge. Checked at p = 2539, 2551, 4111 and 6007.
+   - This was a direct attempt to prove the spectral bound behind Conjecture 14 (23 December 2026). It did not succeed. What it shows is that the needed bound is an edge statement for a matrix of elliptic-curve Frobenius traces restricted to a set, with no visible structure at the edge.
+
 ## Files
 
 | File | Contents |
@@ -174,6 +180,7 @@ Assuming (A) as λ_min ≥ 0.2 and (B) as κ ≤ 2.84√p, Proposition 2 of the 
 | `diffstruct.py` | Class difference for p ≡ 13 (mod 24) |
 | `flat.py`, `flat2.py`, `flat3.py`, `hball.py`, `hdump.py` | The second-moment curvature bound with a polynomial preconditioner (item 20); `hdump.py` writes large `hd_<p>.npz` files that the others read |
 | `frobdev.py`, `frobdev2.py`, `frobdev2.jsonl`, `hgram.py`, `hgram.jsonl`, `hball2.py`, `hball2.jsonl` | The fixed-moment bound for the curvature quantity and the Hessian Gram structure (item 21) |
+| `kappa_ec.py`, `kappa_ec2.py`, `bottom_vec.py` | The kernel as an elliptic-curve Frobenius trace; structure of the bottom eigenvector (item 24) |
 | `kaff.py`, `kaff.jsonl`, `hball3.py`, `hball3.jsonl`, `harmcheck.py`, `cliffinv.py`, `twistbase.py`, `cubicbase.py` | The single inequality: affine-invariant curvature, its variation over the ball, harmonicity and Clifford invariance of the line tests, base points ruled out for p ≡ 1 (mod 120) (item 23) |
 | `symcheck.py`, `hdump_deg.py`, `gramscan5.py`, `gramscan5.jsonl`, `gramscan4_c1.jsonl`, `gramscan4_c61.jsonl`, `gramscanpoly.py` | Other residue classes: symmetry, the quintic phase, the quartic phase for p ≡ 1 and 61 (mod 120), other polynomial phases (item 22) |
 | `mellin.py`, `ccheck.py`, `repcol.py`, `m1pieces.py`, `m2pieces.py`, `moments_fft.py`, `moments_fft.jsonl`, `moments_k1.py`, `moments_k1.jsonl`, `limit_check.py`, `limit_check.log`, `reduction_k1_scan.py`, `reduction_k1_scan.jsonl` | The moment conditions (item 19) |
