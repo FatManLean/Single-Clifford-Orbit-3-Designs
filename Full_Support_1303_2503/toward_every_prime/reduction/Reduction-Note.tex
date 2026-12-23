@@ -7,24 +7,26 @@
 \newtheorem{conjecture}[theorem]{Conjecture}\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
 \newcommand{\FF}{\mathbb F}
-\hypersetup{pdftitle={Toward every prime p = 7, 19 (mod 24): reduction to one matrix inequality and one curvature bound},pdfauthor={FatManLean project}}
-\title{\bfseries Toward every prime $p\equiv7,19\pmod{24}$:\\ reduction to one matrix inequality and one curvature bound}
+\hypersetup{pdftitle={Toward every prime: the single-orbit property from one inequality at the quartic phase},pdfauthor={FatManLean project}}
+\title{\bfseries Toward every prime:\\ the single-orbit property from one inequality at the quartic phase}
 \author{FatManLean project}\date{Research notes, 23 December 2026}
 \emergencystretch=2em
 \begin{document}\maketitle
-\begin{center}\small Project directed by FatManLean. Computations and text by Claude (Anthropic). Not a proof of the universal statement: Sections~4, 6 and~8 state what remains open. Independent review is pending. Part of the repository Single-Clifford-Orbit-3-Designs.\end{center}
+\begin{center}\small Project directed by FatManLean. Computations and text by Claude (Anthropic). Not a proof of the universal statement: Theorem~\ref{every} is conditional on Conjecture~\ref{ck}. Independent review is pending. Part of the repository Single-Clifford-Orbit-3-Designs.\end{center}
 
 \section{Summary}
-Let $p\equiv7,19\pmod{24}$ be prime, $p=6r+1$, and let $w$ be the quartic phase of Part~II of PhaseDesigns.pdf, $w(j)=p^{-1/2}e(-j^4/p)$. At $w$ all $n=r+1$ line tests take the same value, $F(w)=\delta\mathbf 1$, and Part~II gives the horizontal Jacobian $J$ in closed form. Put $G=JJ^{\mathsf T}/36$, $\sigma=\sigma_{\min}(J)=6\lambda_{\min}(G)^{1/2}$ and $\eta=\|J^+F(w)\|$; Theorem~A of Part~II gives $\eta\le0.472/\sqrt p$.
+Let $p\equiv1\pmod3$ be prime, $p=6r+1$, and let $w$ be the quartic phase of Part~II of PhaseDesigns.pdf, $w(j)=p^{-1/2}e(-j^4/p)$. At $w$ all $n=r+1$ line tests take the same value, $F(w)=\delta\mathbf 1$. Let $J$ be the Jacobian of $F$ at $w$ on the horizontal space, put $G=JJ^{\mathsf T}/36$, $\sigma=\sigma_{\min}(J)=6\lambda_{\min}(G)^{1/2}$ and $\eta=\|J^+F(w)\|$. For $p\equiv7,19\pmod{24}$, Theorem~A of Part~II gives $\eta\le0.472/\sqrt p$ and Part~II gives $J$ in closed form.
 
-The Newton--Kantorovich route from $w$ (Proposition~2 of Full-Support-Certificates.pdf) needs a lower bound for $\lambda_{\min}(G)$ and an upper bound for the curvature. This note:
+\paragraph{Main result (Section~\ref{one}).} Theorem~\ref{every}: if one inequality holds for every prime $p\equiv1\pmod3$ above the certified range ($p\ge2719$ at the time of writing), at the quartic phase or, when $p\not\equiv1\pmod5$, at the quintic phase, then every prime $p\ge5$ has a single-orbit 3-design. The inequality is the affine-invariant Kantorovich condition $\eta\,\kappa_{\rm aff}\le\tfrac12$ (Conjecture~\ref{ck}). It is weaker than every pair of hypotheses used in the earlier sections. It needs the smallest eigenvalue of $G$ only above a constant times $1/p$, not above a fixed constant. In every class and at every measured prime its value is about $c/\sqrt p$, with $c$ between $2.4$ and $14.2$, so its margin grows with $p$. Along the way, Lemma~\ref{harm} proves that every line test is a harmonic polynomial. The conjecture is not proved: like the earlier spectral bounds, it concerns the bottom of the spectrum of an arithmetic matrix (end of Section~\ref{one}).
+
+\paragraph{The earlier sections.} They give the route through two hypotheses and the structure behind them:
 \begin{enumerate}\itemsep1pt
-\item reduces the bound for $\lambda_{\min}(G)$, by a proved lemma and a finite list of explicit moments, to a one-sided bound for a single finite-field matrix $I+EK_S$ (Section~3);
-\item records the numerical evidence for that bound and for the curvature bound (Section~4);
-\item works out the moments: order 2 suffices, the limits for the character vectors and the isotropic row come from exact identities, and Deligne-type error terms remain (Section~5);
-\item replaces the worst-case curvature conjecture by a second-moment quantity with a polynomial preconditioner, which also weakens the spectral input to $\lambda_{\min}(G)\ge0.05$, and bounds that quantity by its first and fourth central moments, so the curvature side needs no edge statement (Section~6);
-\item explains why the standard rigorous tools do not reach the spectral bound, even the weak one (Sections~6 and~7); and
-\item carries the same route to the other classes: the quintic phase for every $p\not\equiv1\pmod5$ and the quartic phase for $p\equiv61\pmod{120}$. It fails only for $p\equiv1\pmod{120}$, where a symmetry of the quartic phase leaves the Jacobian too few directions (Section~8).
+\item for $p\equiv7,19\pmod{24}$, a reduction of the bound for $\lambda_{\min}(G)$, by a proved lemma and a finite list of explicit moments, to a one-sided bound for a single finite-field matrix $I+EK_S$ (Section~3);
+\item the numerical evidence for that bound and for a worst-case curvature bound (Section~4);
+\item the moments: order 2 suffices, the limits for the character vectors and the isotropic row come from exact identities, and Deligne-type error terms remain (Section~5);
+\item a second-moment replacement for the worst-case curvature, with a polynomial preconditioner, bounded by its first and fourth central moments (Section~6);
+\item why the standard rigorous tools do not reach the spectral bounds (Sections~6 and~7); and
+\item the other residue classes: why the quartic phase is weaker there (its symmetries), and the quintic phase as an alternative for $p\not\equiv1\pmod5$ (Section~8).
 \end{enumerate}
 
 \section{The Kantorovich condition}
@@ -222,7 +224,82 @@ $p$&$p\bmod24$&$\lambda_{\min}(G)$&$\sqrt p\,\eta$&$a=0.22$&$a=0.05$&$a=0.22$&$a
 
 \paragraph{$p\equiv61\pmod{120}$.} These are the primes $p\equiv13\pmod{24}$ with $p\equiv1\pmod5$. The quartic phase still has aspect ratio $1/3$: $\lambda_{\min}(WGW/36)$ is $0.167$, $0.173$, $0.149$, $0.152$, $0.150$ and $0.153$ at $p=181$, $541$, $1021$, $1621$, $1861$ and $2341$ (\texttt{gramscan4\_c61.jsonl}), with $\sqrt p\,\eta$ between $0.30$ and $0.34$. The preconditioned ratio passes: with $q=1/x$ it is $0.455$ at $p=229$ and $0.445$ at $p=421$ (both $\equiv13\pmod{24}$). The moment bound does not pass yet ($0.547$ and $0.538$). Its mean term is $0.37$--$0.38$ and $s_4/m$ falls like $p^{-1/4}$ ($1.18$, then $1.02$), so it should pass from about $p\approx1500$. The spectral input can be weakened less here: with $a=0.05$ the mean term is already $0.44$ at $p=421$. So this class needs a spectral bound near $0.1$, against a measured $0.15$.
 
-\paragraph{The gap: $p\equiv1\pmod{120}$.} Here neither phase works with a second moment. The quintic phase has a large residual ($\sqrt p\,\eta=11.8$ at $p=241$). The quartic phase has aspect ratio $2/3$, and its preconditioned ratio stays near its mean term, which does not decay: with $q=1/x$ the ratio is $1.11$ and $1.22$ at $p=193$ and $241$ (means $0.82$ and $0.88$). The best monotone choice of preconditioner is $q=1/x$ itself, because the ratio increases with $q(\mathcal G)$ in the semidefinite order, so no preconditioner helps. For this class the worst-case curvature conjecture is needed after all, with $\lambda_{\min}(G)\ge0.02$ against a measured minimum of $0.027$; with the worst-case curvature measured in this class (about 70 at $p=409$) the plain ratio $\kappa\eta/\sigma$ is about $30/\sqrt p$, below $\tfrac12$ only for $p\gtrsim3600$. Other polynomial phases are worse: $e(-(j^5+aj^3)/p)$ for $a=1,\dots,12$ and the monomials of degree 7, 11, 13, 17 and 19 have $\sqrt p\,\eta$ between $2.7$ and $4.1$ at $p=193$ and $241$, against $0.29$ for the pure quintic (\texttt{gramscanpoly.py}). Their Gram matrices are fine ($\lambda_{\min}\approx0.27$--$0.37$), so the obstacle there is the residual. A starting point for this class needs a new idea.
+\paragraph{The gap: $p\equiv1\pmod{120}$.} Here neither phase works with a second moment. The quintic phase has a large residual ($\sqrt p\,\eta=11.8$ at $p=241$). The quartic phase has aspect ratio $2/3$, and its preconditioned ratio stays near its mean term, which does not decay: with $q=1/x$ the ratio is $1.11$ and $1.22$ at $p=193$ and $241$ (means $0.82$ and $0.88$). The best monotone choice of preconditioner is $q=1/x$ itself, because the ratio increases with $q(\mathcal G)$ in the semidefinite order, so no preconditioner helps. For this class the two-hypothesis route needs the worst-case curvature conjecture after all, with $\lambda_{\min}(G)\ge0.02$ against a measured minimum of $0.027$; with the worst-case curvature measured in this class (about 70 at $p=409$) the plain ratio $\kappa\eta/\sigma$ is about $30/\sqrt p$, below $\tfrac12$ only for $p\gtrsim3600$. Other polynomial phases are worse: $e(-(j^5+aj^3)/p)$ for $a=1,\dots,12$ and the monomials of degree 7, 11, 13, 17 and 19 have $\sqrt p\,\eta$ between $2.7$ and $4.1$ at $p=193$ and $241$, against $0.29$ for the pure quintic (\texttt{gramscanpoly.py}). Their Gram matrices are fine ($\lambda_{\min}\approx0.27$--$0.37$), so the obstacle there is the residual. Section~\ref{one} replaces both hypotheses by one weaker condition, which the quartic phase already meets in this class at $p=601$.
+
+\section{One inequality for every prime}\label{one}
+Sections~\ref{curv} and~\ref{other} use two hypotheses per prime, a spectral bound and a curvature bound. A single inequality suffices, and it is weaker than the two together.
+
+Fix a prime $p\equiv1\pmod3$ and a unit vector $w$ (below, the quartic phase or the quintic phase $w_5$ of Section~\ref{other}). Let $J$ be the horizontal Jacobian at $w$, $W$ the diagonal matrix that halves the isotropic row, $\mathcal G=WJJ^{\mathsf T}W$ and $\eta=\|J^+F(w)\|$. Put
+\[\kappa_{\rm aff}=\sup\bigl\{\|\mathcal G^{-1/2}W\,D^2F(x)[z,z]\|:\ \|x-w\|\le2\eta,\ z\ \text{horizontal},\ \|z\|=1\bigr\}.\]
+
+\begin{proposition}\label{aff}
+If $\mathcal G$ is invertible and $\eta\,\kappa_{\rm aff}\le\tfrac12$, then $F$ has a zero within $2\eta$ of $w$, and $p$ has a single-orbit 3-design.
+\end{proposition}
+\begin{proof}
+Apply Proposition~2 of Full-Support-Certificates.pdf to $\tilde F=\mathcal G^{-1/2}WF$, which has the same zeros as $F$. Its Jacobian $\mathcal G^{-1/2}WJ$ at $w$ has all singular values equal to~1. Its Newton step is that of $F$: for invertible $A$ and surjective $J$ the minimal-norm solutions of $AJz=AF(w)$ and $Jz=F(w)$ coincide, so $(AJ)^+AF(w)=J^+F(w)$. Its curvature over the ball is $\kappa_{\rm aff}$. The zero, normalized, gives the design by the orbit criterion.
+\end{proof}
+\begin{remark}
+The proof only uses points $x=w+y$ with $y$ in the row space of $J$. Since $F$ is a polynomial of degree 6, for such $x$
+\[D^2\tilde F(x)[z,z]=\sum_{k=2}^{6}\frac{1}{(k-2)!}D^k\tilde F(w)[y^{k-2},z,z],\qquad\text{so}\qquad\kappa_{\rm aff}\le\sum_{k=2}^6\frac{(2\eta)^{k-2}}{(k-2)!}\,\kappa_k,\]
+where $\kappa_k$ is the norm of $D^k\tilde F(w)$ as a $k$-linear map on horizontal vectors. So the condition can be stated at $w$ alone. Numerically the ball matters little: over it $\eta\kappa_{\rm aff}$ changes by at most $1.5\%$ (below).
+\end{remark}
+This is Proposition~\ref{pre} with $q(x)=1/x$, without the Cauchy--Schwarz step: $\kappa_{\rm aff}\le S_{1/x}^{1/2}\le S_q^{1/2}$ for every admissible $q$. Also $\kappa_{\rm aff}\le\kappa_W/\sigma_{\min}(WJ)$, where $\kappa_W$ is the worst-case curvature of $WF$. The proof of Proposition~\ref{aff} works for any invertible weight $W$. With $W$ halving the isotropic row, its condition follows from Conjecture~\ref{cw} with the moment bound of Section~\ref{curv}; with $W=I$, it follows from the hypotheses of Corollary~\ref{kc}. So it is implied by each set of hypotheses used before.
+
+\begin{conjecture}[one inequality]\label{ck}
+For every prime $p\equiv1\pmod3$ with $p\ge2719$, the matrix $\mathcal G$ is invertible and $\eta\,\kappa_{\rm aff}\le\tfrac12$ at the quartic phase, or, when $p\not\equiv1\pmod5$, at the quintic phase.
+\end{conjecture}
+The data below suggest that the quartic phase alone suffices for every such $p$. The quintic alternative only weakens the hypothesis, and its measured margin is larger.
+
+\begin{theorem}\label{every}
+If Conjecture~\ref{ck} holds, then for every prime $p\ge5$ some single Clifford orbit, with equal weights on distinct rays, is an exact complex projective 3-design.
+\end{theorem}
+\begin{proof}
+For $p\equiv2\pmod3$ this is Theorem~1 of PhaseDesigns.pdf. For $p\le2718$ it is the certificate theorem of the repository: integer certificates checked in exact arithmetic for $p\equiv1\pmod3$, and the cubic construction otherwise. For $p\equiv1\pmod3$ with $p\ge2719$ it is Proposition~\ref{aff}. As the certificates extend, the threshold in Conjecture~\ref{ck} moves up with them; the exact search now takes minutes per prime near $p=3000$.
+\end{proof}
+
+\paragraph{What the conjecture asks.} It needs no spectral gap of fixed size. Let $u$ be a unit eigenvector of $\mathcal G$ for its smallest eigenvalue $36\lambda$, and suppose, as measured below, that the curvature along $u$ is about $30$ (between $26$ and $31$). Then the conjecture asks $\eta\cdot30/(6\sqrt\lambda)\le\tfrac12$, that is $\lambda\ge(10\sqrt p\,\eta)^2/p$: about $8/p$ for $p\equiv7,19\pmod{24}$ ($\sqrt p\,\eta\approx0.28$), $10/p$ for $p\equiv13$ ($0.32$) and $23/p$ for $p\equiv1\pmod{24}$ ($0.48$). So the smallest eigenvalue may tend to zero like $1/p$, whereas Conjecture~\ref{cw} asks for $0.05$. The measured values are about $0.25$, $0.15$--$0.19$ and $0.03$.
+
+\paragraph{Evidence.} Table~\ref{tabaff} gives $\eta\,\kappa_{\rm aff}$ at the centre, by power iteration with eight starts (\texttt{kaff.py}). Over the ball it changes little: at three random points at distance $2\eta$ it is $0.270$--$0.275$ at $p=103$ (centre $0.274$), $0.311$--$0.318$ for the quintic phase at $p=97$ (centre $0.314$) and $0.793$--$0.806$ at $p=193$ (centre $0.802$; \texttt{hball3.py}).
+
+\begin{table}[h]\centering\small
+\begin{tabular}{rcccccccc}\toprule
+$p$&$p\bmod24$&phase&$\lambda_{\min}(\mathcal G/36)$&$\sqrt p\,\eta$&$\kappa_W$&$\kappa_{\rm aff}$&$\eta\,\kappa_{\rm aff}$&$\sqrt p\,\eta\,\kappa_{\rm aff}$\\\midrule
+103&7&quartic&0.263&0.276&47.8&10.08&0.274&2.78\\
+223&7&quartic&0.275&0.283&46.0&9.07&0.172&2.57\\
+307&19&quartic&0.244&0.276&44.6&9.41&0.148&2.60\\
+439&7&quartic&0.252&0.281&43.8&9.30&0.125&2.61\\
+229&13&quartic&0.188&0.318&46.9&11.38&0.239&3.62\\
+421&13&quartic&0.150&0.323&44.4&12.47&0.196&4.03\\
+193&1&quartic&0.037&0.453&46.7&24.61&0.802&11.14\\
+241&1&quartic&0.030&0.481&46.1&29.57&0.916&14.22\\
+337&1&quartic&0.032&0.466&48.2&24.72&0.627&11.51\\
+433&1&quartic&0.031&0.462&47.0&25.38&0.563&11.72\\
+601&1&quartic&0.035&0.494&46.4&24.15&0.486&11.92\\
+\midrule
+97&1&quintic&0.360&0.317&70.7&9.77&0.314&3.10\\
+193&1&quintic&0.336&0.290&85.2&8.11&0.169&2.35\\
+229&13&quintic&0.332&0.318&56.7&8.25&0.173&2.62\\
+313&1&quintic&0.343&0.333&60.6&8.76&0.165&2.91\\
+433&1&quintic&0.352&0.315&58.5&8.04&0.122&2.53\\
+577&1&quintic&0.329&0.313&62.2&8.20&0.107&2.57\\\bottomrule
+\end{tabular}
+\caption{The single inequality of Conjecture~\ref{ck} (needs $\eta\,\kappa_{\rm aff}\le\tfrac12$). Isotropic equation weighted $\tfrac12$; $\kappa_W$ is the worst-case curvature of $WF$ at the centre.}\label{tabaff}
+\end{table}
+
+In every row with $p\ge103$, $6\sqrt{\lambda_{\min}}\,\kappa_{\rm aff}$ lies between $26.6$ and $31.0$ ($35.2$ at $p=97$): the worst affine curvature comes from the bottom eigenvalue of $\mathcal G$, with a curvature of about $30$ along its eigenvector, in every class and for both phases. So $\eta\,\kappa_{\rm aff}=c/\sqrt p$ with $c$ close to $5\sqrt p\,\eta/\sqrt{\lambda_{\min}}$. The measured $c$ (last column) is $2.6$--$2.8$ for $p\equiv7,19\pmod{24}$, $3.6$--$4.0$ for $p\equiv13$ and $11.1$--$14.2$ for $p\equiv1\pmod{24}$ at the quartic phase, and $2.4$--$3.1$ at the quintic phase. The measured $\lambda_{\min}$ stays bounded below in every class (Sections~4 and~\ref{other}), so the ratio falls like $1/\sqrt p$. At $p=2719$ these constants give at most $0.053$, $0.077$, $0.273$ and $0.059$. In the class $p\equiv1\pmod{120}$, where Section~\ref{other} found no second-moment route, the quartic phase already passes at $p=601$ ($0.486$). The degree-7 phase at $p=241$ has a similar $\kappa_{\rm aff}$ ($7.8$) but $\sqrt p\,\eta=3.7$, hence ratio $1.87$: there the residual, not the curvature, is the obstacle.
+
+\paragraph{The line tests are harmonic.}
+\begin{lemma}\label{harm}
+Each $F_v$ is a harmonic polynomial on $\mathbb R^{2p}$. Hence its Hessian is traceless at every point, its Hessian on the horizontal space at a unit vector $x$ has trace $-36F_v(x)$, and
+\[\langle D^2F_v,D^2F_{v'}\rangle=\tfrac12\Delta\bigl(\nabla F_v\cdot\nabla F_{v'}\bigr)\]
+at every point (inner product of full Hessians).
+\end{lemma}
+\begin{proof}
+$V_s(x)=\sum_uF(u)F(su)F(tu)$ has bidegree $(3,3)$ in $(x,\bar x)$ and is invariant under the Clifford group $\mathcal C$: a Clifford unitary with symplectic part $S$ replaces $F(u)$ by $\psi(u)F(S^{-1}u)$ for a linear character $\psi$, the three factors $\psi(u)\psi(su)\psi(tu)=\psi((1+s+t)u)$ cancel, and $u\mapsto Su$ permutes the sum (checked to $10^{-14}$, \texttt{cliffinv.py}). By the Fischer decomposition for $U(p)$, $V_s=h_3+\|x\|^2h_2+\|x\|^4h_1+c\|x\|^6$ uniquely, with $h_i$ harmonic of bidegree $(i,i)$; uniqueness makes each $h_i$ invariant under $\mathcal C$. In prime dimension the Clifford group is a unitary 2-design (Gross, Audenaert and Eisert, J.\ Math.\ Phys.\ 48 (2007) 052104; see also Graydon, Skanes-Norman and Wallman, arXiv:2108.04200). So a Clifford-invariant polynomial of bidegree $(i,i)$ with $i\le2$ equals its average over $U(p)$, a multiple of $\|x\|^{2i}$, and such a multiple is harmonic only if it vanishes. So $h_2=h_1=0$. A harmonic polynomial of positive degree averages to zero on the sphere, so $c$ is the Haar average of $V_s$. By the Haar moment formula $\mathbb E\prod_jx_{A_j}\overline{x_{B_j}}=\#\{\pi\in S_3:B=A\circ\pi\}/(p(p+1)(p+2))$, and since in $T_v$ the identity and the two 3-cycles each give $p^2$ pairs $(A,A\circ\pi)$ and each transposition gives $p$ (using only $s\ne0,-1$), $c=p\cdot3p(p+1)/(p(p+1)(p+2))=3p/(p+2)$. Hence $F_v=h_3$. The complex Laplacian $\sum_j\partial_{x_j}\partial_{\bar x_j}$ is a quarter of the real one. The horizontal trace follows from $x^{\mathsf T}D^2F_vx=30F_v$ (Euler) and $(ix)^{\mathsf T}D^2F_v(ix)=6F_v$ (phase invariance). The last identity is Bochner's formula for harmonic functions.
+\end{proof}
+The trace and the identity hold numerically to $10^{-10}$ and five digits at $p=31$ and $43$ (\texttt{harmcheck.py}). By the identity, the Hessian Gram matrix $T$ of Section~\ref{curv} is half the Laplacian of the gradient Gram matrix $\nabla F_v\cdot\nabla F_{v'}$, whose value at $w$ is $\mathcal G$ up to the two normal directions. The fitted relation $T\approx\alpha pI+\beta\mathcal G+\gamma\mathbf 1\mathbf 1^{\mathsf T}$ is therefore a statement about this Laplacian at $w$. We have not derived it.
+
+\paragraph{What remains.} Conjecture~\ref{ck} is weaker than every earlier set of hypotheses, and its measured margin grows like $\sqrt p$. It is still a statement about the bottom of the spectrum of $\mathcal G$, only at the scale $1/p$ instead of a constant, so the barrier of Section~\ref{curv} applies to it too: separating one eigenvalue from a bulk whose edge is a fixed constant needs moments of order about $\log p$, beyond Deligne-type control. It is not proved here.
 
 \paragraph{Files.} \texttt{reduction.py}, \texttt{reduction2.py}, \texttt{zformula.py}, \texttt{resid.py}, \texttt{blockcheck.py}, \texttt{highdeg.py}, \texttt{diffstruct.py}, \texttt{core\_lanczos.py}, \texttt{gram\_large.py}, \texttt{iso\_curv.py} and the other scripts, in the folder \texttt{Full\_Support\_1303\_2503/toward\_every\_prime/reduction}; \texttt{README.md} there lists them.
 \end{document}
