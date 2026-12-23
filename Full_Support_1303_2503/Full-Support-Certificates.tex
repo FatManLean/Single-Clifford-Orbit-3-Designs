@@ -5,16 +5,16 @@
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{conjecture}[theorem]{Conjecture}
 \newcommand{\FF}{\mathbb F}\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
-\hypersetup{pdftitle={Exact full-support certificates: one Clifford orbit for every prime p = 1 (mod 3) from 1303 through 2718},pdfauthor={FatManLean project}}
-\title{\bfseries Exact full-support certificates from the quartic phase:\\ one Clifford orbit for every prime $p\equiv1\pmod3$ from 1303 through 2718}
+\hypersetup{pdftitle={Exact full-support certificates: one Clifford orbit for every prime p = 1 (mod 3) from 1303 through 2970},pdfauthor={FatManLean project}}
+\title{\bfseries Exact full-support certificates from the quartic phase:\\ one Clifford orbit for every prime $p\equiv1\pmod3$ from 1303 through 2970}
 \author{FatManLean project}\date{Research draft, revised 23 December 2026}
 \begin{document}\maketitle
 \begin{center}\small Project directed by FatManLean. Method, code, certificates and the numerical study in Section~6 by Claude (Anthropic).\\ Computer-assisted. Independent review is pending. No priority is claimed. Part of the repository Single-Clifford-Orbit-3-Designs.\end{center}
 
 \begin{theorem}\label{t}
-For every prime $p\equiv1\pmod3$ with $1303\le p\le 2718$ there is a unit vector $x\in\mathbb C^p$ whose orbit under the Clifford group of one qudit, with equal weights on distinct rays, is an exact complex projective 3-design.
+For every prime $p\equiv1\pmod3$ with $1303\le p\le 2970$ there is a unit vector $x\in\mathbb C^p$ whose orbit under the Clifford group of one qudit, with equal weights on distinct rays, is an exact complex projective 3-design.
 \end{theorem}
-There are 91 such primes. Together with the 130 certificates through 1297 and the cubic construction for $p\equiv2\pmod3$ (Theorem~1 of PhaseDesigns.pdf) in the same repository, every prime $5\le p\le 2718$ has such an orbit. The first open case is $p=2719$.
+There are 104 such primes. Together with the 130 certificates through 1297 and the cubic construction for $p\equiv2\pmod3$ (Theorem~1 of PhaseDesigns.pdf) in the same repository, every prime $5\le p\le 2970$ has such an orbit. The first open case is $p=2971$.
 
 \section{The equations}
 For $v=(1,s,-1-s)$ with $s\in\FF_p\setminus\{0,-1\}$ and $T_v=\{(A,B)\in\FF_p^3\times\FF_p^3: B-A\in\FF_pv,\ v\cdot(A+B)=0\}$ put
@@ -44,7 +44,7 @@ Values are computed modulo primes $q<2^{50}$ with $q\equiv1\pmod{\operatorname{l
 The kernel (\texttt{exactV.c}) keeps residues in $[0,q)$. Products use Montgomery reduction with $R=2^{52}$ through 52-bit fused multiply--adds: for $a,b<q$ the reduced value is $(ab+mq)/2^{52}<2q$ before one conditional subtraction. Multiplication by fixed constants uses Shoup's method, whose remainder lies in $[0,2q)$ and $2q<2^{52}$. A sum of two residues is below $2q<2^{51}$. A sum of three products is reduced once, to $(\sum ab+mq)/2^{52}<2q$, since $3q<2^{52}$. Inside the transforms values are kept in $[0,2q)$ and intermediate sums stay below $4q<2^{52}$, which Shoup's method accepts as input; the product that follows each transform reduces its result to $[0,q)$. Cross-checks: \texttt{direct\_check.py} enumerates $T_v$ directly and gives identical values and derivatives at $p=7,13,19,31,37$; two separately written scalar programs over 62-bit moduli give identical integers at $p=7,\dots,211$ and, at $p=1303$, the same motion, defect and margin to all printed digits. The kernel was rewritten for speed on 23 December 2026 (window, cache blocking, lazy reduction); no inequality or modulus changed. It gave the same residues as the earlier kernel in 60 small cases ($p\le1033$), in 12 cases with $p=3511,\dots,4999$ and on the certificate for 2689, and full replays of the certificates for 1303, 1399 and 2521 reproduced every logged number except the running time.
 
 \section{Results}
-All 91 certificates pass. Over the 91 primes the margin $\tfrac12-\theta$ is between 0.3930 (at $p=2521$) and 0.4996; $A\le 3.92\cdot10^{-13}$, $D\le 1.91\cdot10^{-12}$ and $\norm CH\rho\le 0.107$. Per-prime values are in \texttt{exact\_replay.jsonl}. The replay command is \texttt{python3 -B verify\_exact.py} from this folder; it first checks that the certificate files are exactly the 91 primes. Tested with Python 3.13, NumPy 2.5, GCC 13.3 on an x86-64 processor with AVX-512 IFMA (required by the kernel); the replay of the first 78 took about 6.5 hours on two cores, and the eight added later (2539 to 2677) took 14 to 48 minutes each on a shared machine; the five from 2671 to 2713 took 7 to 16 minutes each with successive versions of the faster kernel, also on a shared machine.
+All 104 certificates pass. Over the 104 primes the margin $\tfrac12-\theta$ is between 0.3930 (at $p=2521$) and 0.4996; $A\le 3.92\cdot10^{-13}$, $D\le 2.06\cdot10^{-12}$ and $\norm CH\rho\le 0.107$. Per-prime values are in \texttt{exact\_replay.jsonl}. The replay command is \texttt{python3 -B verify\_exact.py} from this folder; it first checks that the certificate files are exactly the 104 primes. Tested with Python 3.13, NumPy 2.5, GCC 13.3 on an x86-64 processor with AVX-512 IFMA (required by the kernel); the replay of the first 78 took about 6.5 hours on two cores, and the eight added later (2539 to 2677) took 14 to 48 minutes each on a shared machine; the 18 from 2671 to 2953 took 4 to 16 minutes each with the faster kernel (successive versions for the first three), also on a shared machine.
 
 The certificates were first checked with a floating-point enclosure of the Jacobian (an a posteriori rounding-error model). That check is not part of this proof. At $p=1303$ the largest difference between an exact entry and its floating-point value was $5.5\cdot10^{-7}$ of the enclosure radius.
 
@@ -61,7 +61,7 @@ Let $J=J_c$, $\sigma=\sigma_{\min}(J)$ and $\eta=\|J^+F(w_c)\|$. Suppose $\|D^2F
 Apply Kantorovich's theorem to $y\mapsto F(w_c+y)$ on the row space $W$ of $J$, where $J|_W$ is invertible with $\|(J|_W)^{-1}\|=1/\sigma$ and $(J|_W)^{-1}F(w_c)=J^+F(w_c)$. For a symmetric bilinear map $Q$ into a Euclidean space, $\sup_{|z|=|z'|=1}\|Q(z,z')\|=\sup_{|z|=1}\|Q(z,z)\|$, by polarization of $\langle u,Q\rangle$ for each unit $u$. So $\kappa$ bounds the Lipschitz constant of the derivative on the ball. The step is horizontal, so $\|w_c+y\|\ge1$.
 \end{proof}
 
-For $p\equiv7,19\pmod{24}$, Theorem~A of Part~II gives $\eta\le0.472/\sqrt p$. The certificates cover these primes up to 2707 (the next is 2719), so uniform bounds with $\kappa/\sigma\le1.059\sqrt{2719}\approx55$ for all larger $p$ in this class would prove the single-orbit property for the entire class. Along the two directions of the table below the ratio is about 4; the worst case found by power iteration (below the table) puts it at about 20--25.
+For $p\equiv7,19\pmod{24}$, Theorem~A of Part~II gives $\eta\le0.472/\sqrt p$. The certificates cover these primes up to 2887 (the next is 2971), so uniform bounds with $\kappa/\sigma\le1.059\sqrt{2971}\approx58$ for all larger $p$ in this class would prove the single-orbit property for the entire class. Along the two directions of the table below the ratio is about 4; the worst case found by power iteration (below the table) puts it at about 20--25.
 
 \begin{center}\small
 \begin{tabular}{rrrrrrrc}\toprule
