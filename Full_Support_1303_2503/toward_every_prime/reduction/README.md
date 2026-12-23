@@ -4,7 +4,7 @@
 
 ## Where things stand
 
-For p ≡ 7, 19 (mod 24) the Newton–Kantorovich route from the quartic phase now depends on two explicit inequalities. Both are checked numerically far beyond the certified range, and neither is proved. Proved: the step size η ≤ 0.472/√p (Part II, Theorem A), the Weil bound for the circulant part, and the reduction lemma of item 10. Also still needed: the moment conditions of item 10 for every p. Moments of order 2 suffice, and their limits now come from exact identities (item 19); the error terms are Deligne-type and are measured, not bounded.
+For p ≡ 7, 19 (mod 24) the Newton–Kantorovich route from the quartic phase now depends on two explicit inequalities. Both are checked numerically far beyond the certified range, and neither is proved. Proved: the step size η ≤ 0.472/√p (Part II, Theorem A), the Weil bound for the circulant part, and the reduction lemma of item 10. Item 20 replaces the curvature inequality by a second-moment quantity and weakens the spectral input to λ_min(WJJᵀW/36) ≥ 0.05; that weak spectral bound is the one genuinely open inequality, besides fixed-moment bookkeeping. Also still needed for the route through the core: the moment conditions of item 10 for every p. Moments of order 2 suffice, and their limits now come from exact identities (item 19); the error terms are Deligne-type and are measured, not bounded.
 
 - **(A) Spectral.** The needed statement is λ_min(J_cJ_cᵀ/36) ≥ 0.2 for the full n×n Gram matrix at the quartic phase. In floating point it is at least 0.2458 for all 476 primes of the class in [2539, 20000] (minimum at p = 4111, `gram_scan_all.jsonl`), 0.2558 at 30091 and 0.2547 at 100003; the limit is 0.2546. It now reduces to a one-sided inequality for one clean finite-field matrix (item 10):
   - Let g(y) = #{x : x(x−1)² = y} − 1, and let S = {T : x(x−1)² = 1/T has three roots}, the labels of the ordinary equations.
@@ -106,6 +106,17 @@ Assuming (A) as λ_min ≥ 0.2 and (B) as κ ≤ 2.84√p, Proposition 2 of the 
      Every main term comes from |ĝ|² = p, the Hasse–Davenport product formula, the involution, or the point counts Σg³ = p − 8 and Σg²χ₂(Δ) = p − 5. All agree with the data to 4–6 digits up to p = 3·10⁶. The repeated column's moments are measured: about (1/6, 1/6, 0.191).
    - What remains: the other pieces are sums over one or two characters of products of Jacobi sums. They decay like p^(−1/2), with measured constants of 4–16 in operator norm. With the limiting moments the reduction gives 0.1212. Perturbing the moments by 0.005 still gives about 0.09, but the measured errors are that small only near p = 3·10⁶. So a proof along these lines needs explicit Deligne constants close to the measured ones and a check of every prime below about 3·10⁶. Alternatively, state the core conjecture directly for λ_min(G), which is just as explicit; then no moment conditions are needed.
 
+20. **The curvature conjecture can be replaced, and the spectral input weakened** (`flat.py`, `flat2.py`, `flat3.py`, `hball.py`, `hdump.py`; Section 6 of the note).
+   - Apply Kantorovich to MF with M = q(G)^{1/2}, where G = JJᵀ and q is a polynomial with q(x) ≥ 1/x on [a, ∞). Then σ_min(MJ) ≥ 1 whenever λ_min(G) ≥ a, and the Newton step is unchanged. By operator Cauchy–Schwarz the worst-case curvature is at most S_q^{1/2} with S_q = ‖Σ q(G)_{vv′} H_v H_{v′}‖. That is a fixed-order moment quantity, not a supremum over directions.
+   - With degree-6 Hermite majorants and the isotropic row weighted ½, the Kantorovich ratio η·S_q^{1/2} (needs ≤ ½) is:
+     - at p = 103: 0.402, 0.408 and 0.420 for a = 0.22, 0.10 and 0.05 (in units of G/36);
+     - at p = 223: 0.362, 0.367 and 0.377;
+     - the exact q = 1/x gives 0.400 and 0.360.
+
+     Without a preconditioner the second-moment bound fails (0.64 and 0.58). At p = 103 it varies by under 1% over the Kantorovich ball.
+   - So the worst-case curvature conjecture can be dropped. What remains is one spectral inequality on the full Gram matrix: λ_min(WJJᵀW/36) ≥ 0.05, a fifth of its predicted limit 0.2546. The fixed-moment bookkeeping (S_q over the ball and η) is also still undone.
+   - Even the weak bound resists. It concerns one eigenvalue among about p/6. Moment methods need polynomial degree about 0.75 log n to isolate it, and Deligne's error terms grow too fast at that degree. The level spacings of I + E·K_S are those of the Gaussian orthogonal ensemble (mean squared normalized spacing 1.27, the ensemble's value), so no hidden symmetry splits the matrix.
+
 ## Files
 
 | File | Contents |
@@ -120,6 +131,7 @@ Assuming (A) as λ_min ≥ 0.2 and (B) as κ ≤ 2.84√p, Proposition 2 of the 
 | `basejac.py`, `gram5.py`, `quintic_gram_struct.py`, `curv_power5.py`, `gram_dclass.py` | Quartic versus quintic starting points |
 | `reduction.py`, `reduction2.py`, `reduction2.jsonl`, `resid.py`, `zformula.py`, `Reduction-Note.tex` | Rigorous reduction of (A) to the core inequality |
 | `diffstruct.py` | Class difference for p ≡ 13 (mod 24) |
+| `flat.py`, `flat2.py`, `flat3.py`, `hball.py`, `hdump.py` | The second-moment curvature bound with a polynomial preconditioner (item 20); `hdump.py` writes large `hd_<p>.npz` files that the others read |
 | `mellin.py`, `ccheck.py`, `repcol.py`, `m1pieces.py`, `m2pieces.py`, `moments_fft.py`, `moments_fft.jsonl`, `moments_k1.py`, `moments_k1.jsonl`, `limit_check.py`, `limit_check.log`, `reduction_k1_scan.py`, `reduction_k1_scan.jsonl` | The moment conditions (item 19) |
 | `famsearch.py`, `twopoint.py`, `charstates.py`, `highdeg.py` | The search for exact families |
 | `solshape.py` | Shape of the exact solution |

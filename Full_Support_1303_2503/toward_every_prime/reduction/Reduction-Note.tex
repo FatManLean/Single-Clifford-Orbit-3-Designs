@@ -21,8 +21,9 @@ The Newton--Kantorovich route from $w$ (Proposition~2 of Full-Support-Certificat
 \begin{enumerate}\itemsep1pt
 \item reduces the bound for $\lambda_{\min}(G)$, by a proved lemma and a finite list of explicit moments, to a one-sided bound for a single finite-field matrix $I+EK_S$ (Section~3);
 \item records the numerical evidence for that bound and for the curvature bound (Section~4);
-\item works out the moments: order 2 suffices, the limits for the character vectors and the isotropic row come from exact identities, and Deligne-type error terms remain (Section~5); and
-\item explains why the standard rigorous tools do not reach the matrix bound (Section~6).
+\item works out the moments: order 2 suffices, the limits for the character vectors and the isotropic row come from exact identities, and Deligne-type error terms remain (Section~5);
+\item replaces the worst-case curvature conjecture by a second-moment quantity with a polynomial preconditioner, which also weakens the spectral input to $\lambda_{\min}(G)\ge0.05$ (Section~6); and
+\item explains why the standard rigorous tools do not reach the spectral bound, even the weak one (Sections~6 and~7).
 \end{enumerate}
 
 \section{The Kantorovich condition}
@@ -143,6 +144,41 @@ These values are checked to 4--6 digits at primes up to $3\cdot10^6$ (\texttt{mo
 
 \paragraph{What remains.} Every other piece is a sum, over one character (order 1) or two characters (order 2), of products of Jacobi sums. None collapses under $|J|^2=p$ or the Hasse--Davenport relations, so Deligne's theorem should make each piece $O(p^{-1/2})$, and the measured decay agrees. Checking the non-degeneracy of each piece and computing explicit constants is not done here. The measured deviation from the limits, in operator norm on the six-dimensional block and multiplied by $\sqrt p$, is 4--7 for $e^*e$, 5--10 for $e^*Ae$ and 8--16 for $e^*A^2e$ at primes from 2539 to $3\cdot10^6$. With the limiting moments, and the repeated column's measured ones, Proposition~\ref{red} with $k=1$ and $a=0.22$ gives $\lambda_{\min}(G)\ge0.1212$ for every value of $\chi_3(2)$ and $\theta$ (\texttt{limit\_check.py}). In 20 random trials, perturbing all moment matrices by operator norm $0.005$ kept this above $0.09$, and by $0.01$ above $0.07$. The measured deviations fall below $0.005$ only near $p=3\cdot10^6$. So a proof of the moment conditions along these lines needs Deligne constants close to the measured ones, together with a check at each prime below about $3\cdot10^6$. Alternatively, Conjecture~\ref{ca} can be stated directly for $\lambda_{\min}(G)$. That matrix is just as explicit through Part~II's identity $G=LL^{\mathsf T}$, and no moment conditions are then needed.
 
+
+\section{The curvature conjecture can be replaced by a second moment}\label{curv}
+Conjecture~\ref{cb} bounds a worst case over all directions $z$, which is a supremum norm. A preconditioner turns it into a second-moment quantity and also weakens the spectral input.
+
+\begin{proposition}\label{pre}
+Let $\mathcal G=JJ^{\mathsf T}$, let $q$ be a polynomial with $q(x)\ge1/x$ on $[a,\infty)$, and suppose every eigenvalue of $\mathcal G$ is at least $a$. Put $M=q(\mathcal G)^{1/2}$ and, for any $x$,
+\[S_q(x)=\Bigl\|\sum_{v,v'}q(\mathcal G)_{vv'}\,H_v(x)H_{v'}(x)\Bigr\|,\]
+where $H_v(x)$ is the Hessian of $F_v$ at $x$ on the horizontal space. If $\eta\,\sup_{\|x-w\|\le2\eta}S_q(x)^{1/2}\le\frac12$, then $F$ has a zero within $2\eta$ of $w$.
+\end{proposition}
+\begin{proof}
+Apply Proposition~2 of Full-Support-Certificates.pdf to $MF$, which has the same zeros. Here $(MJ)(MJ)^{\mathsf T}=q(\mathcal G)\mathcal G\succeq I$, so $\sigma_{\min}(MJ)\ge1$, and $(MJ)^+MF=J^+F$, so $\eta$ is unchanged. For unit $z$ and unit $u$,
+\[u^{\mathsf T}MD^2F[z,z]=z^{\mathsf T}\Bigl(\textstyle\sum_{v'}u_{v'}K_{v'}\Bigr)z,\qquad K_{v'}=\sum_vM_{v'v}H_v .\]
+By the operator Cauchy--Schwarz inequality, $\bigl\|\sum u_{v'}K_{v'}\bigr\|\le\bigl\|\sum_{v'}K_{v'}^2\bigr\|^{1/2}=S_q^{1/2}$.
+\end{proof}
+
+With $q=1/x$ this is the affine-invariant Kantorovich condition. A polynomial $q$ keeps every quantity explicit: $S_q$ involves only $\mathcal G$, its powers and the Hessians. It is the norm of a matrix of fixed-order moments, of the kind treated in Section~\ref{mom}, not a supremum over directions. The spectral input enters only through $a$. Take for $q$ the Hermite majorants of Lemma~\ref{maj} with $\lambda=0$, of degree 6, with optimized nodes. Weight the isotropic equation by $\tfrac12$, which changes no zero (\texttt{flat2.py}, \texttt{flat3.py}, \texttt{hball.py}):
+
+\begin{table}[h]\centering\small
+\begin{tabular}{rcccccccc}\toprule
+$p$&$\lambda_{\min}(G)$&$\sqrt p\,\eta$&no $M$&$a=0.22$&$a=0.10$&$a=0.05$&$q=1/x$&top/mean of $S_q$ matrix\\\midrule
+103&0.263&0.276&0.644&0.402&0.408&0.420&0.400&1.81\\
+223&0.275&0.283&0.583&0.362&0.367&0.377&0.360&1.46\\\bottomrule
+\end{tabular}
+\caption{The ratio $\eta\,S_q(w)^{1/2}$ (needs $\le\tfrac12$), isotropic equation weighted $\tfrac12$, with $\lambda_{\min}$ and $a$ in units of $G=JJ^{\mathsf T}/36$. ``No $M$'' is the plain ratio $\kappa\eta/\sigma$ with $\kappa$ replaced by its second-moment bound.}\label{tabcurv}
+\end{table}
+
+At $p=103$ the same quantity at three random points at distance $2\eta$ from $w$ is $0.400$, $0.401$ and $0.402$, against $0.400$ at $w$. Without a preconditioner the second-moment bound fails. It tends to about $5.7\sqrt p$ (its mean), giving a ratio near $0.53$ even in the limit. With a preconditioner the ratio passes with room, and the margin improves from $p=103$ to $p=223$ (a run at $p=307$ did not finish). The matrix behind $S_q$ has a few outlying eigenvalues (top over mean $1.81$, then $1.46$). Fixed moments still determine its norm asymptotically. Their error is $k^{1/2m}$ times the outliers plus $(2p)^{1/2m}\sqrt p$ for the bulk, which is small against the mean, of order $p$. Making this explicit, and bounding $\eta=\delta(\mathbf 1^{\mathsf T}\mathcal G^{-1}\mathbf 1)^{1/2}$ from the moments of the trivial character, is the same kind of bookkeeping as Section~\ref{mom}.
+
+So for $p\equiv7,19\pmod{24}$ the worst-case curvature conjecture can be dropped. What remains is one spectral inequality, needed only at a fifth of its predicted value:
+\begin{conjecture}[weak spectral bound]\label{cw}
+For every prime $p\equiv7,19\pmod{24}$ with $p\ge2539$, $\lambda_{\min}(WJJ^{\mathsf T}W/36)\ge0.05$ at the quartic phase, where $W$ halves the isotropic row.
+\end{conjecture}
+Without the weight the data give $\lambda_{\min}\ge0.2458$ at every prime of the class up to 20000, with limit $0.2546$. Halving the isotropic row lowers it by about $0.001$ (0.2622 against 0.2632 at $p=1303$). Conjecture~\ref{cw} concerns the full matrix directly, so the reduction to $I+EK_S$ and its moment conditions (Sections~3 and~\ref{mom}) are not needed for it. Together with the fixed-moment bounds on $S_q$ over the ball and on $\eta$, it would give the single-orbit property for every $p\equiv7,19\pmod{24}$.
+
+\paragraph{Why even the weak bound resists.} The bound says that no eigenvalue falls below $0.05$, against a bulk edge at $0.2546$. This is a statement about one eigenvalue among $n\approx p/6$. A moment or trace method must amplify a single eigenvalue by a factor of order $n$. The best polynomial for this, the Chebyshev polynomial on the bulk, grows like $e^{0.67D}$ at $0.05$, so the degree must be $D\gtrsim0.75\log n$. That is again a moment of order growing with $p$, where the Betti numbers in Deligne's bound swamp the main term. The level spacings of $I+EK_S$ follow the Gaussian orthogonal ensemble: the mean squared normalized spacing is 1.27 at $p=2539$, against 1.27 for that ensemble and 2 for independent levels. So no hidden symmetry splits the matrix into analyzable blocks. Families of base points do not help either. Below the edge the smallest eigenvalue deviates with probability like $e^{-cn}$, and polynomially many base points with Deligne-level correlations cannot certify that.
 
 \section{Why the core inequality is hard}
 \begin{itemize}\itemsep1pt
