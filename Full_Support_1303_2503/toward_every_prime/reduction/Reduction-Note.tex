@@ -1,0 +1,119 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\FF}{\mathbb F}
+\hypersetup{pdftitle={Toward every prime p = 7, 19 (mod 24): reduction to one matrix inequality and one curvature bound},pdfauthor={FatManLean project}}
+\title{\bfseries Toward every prime $p\equiv7,19\pmod{24}$:\\ reduction to one matrix inequality and one curvature bound}
+\author{FatManLean project}\date{Research notes, 23 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Project directed by FatManLean. Computations and text by Claude (Anthropic). Not a proof of the universal statement: Section~4 states what remains open. Independent review is pending. Part of the repository Single-Clifford-Orbit-3-Designs.\end{center}
+
+\section{Summary}
+Let $p\equiv7,19\pmod{24}$ be prime, $p=6r+1$, and let $w$ be the quartic phase of Part~II of PhaseDesigns.pdf, $w(j)=p^{-1/2}e(-j^4/p)$. At $w$ all $n=r+1$ line tests take the same value, $F(w)=\delta\mathbf 1$, and Part~II gives the horizontal Jacobian $J$ in closed form. Put $G=JJ^{\mathsf T}/36$, $\sigma=\sigma_{\min}(J)=6\lambda_{\min}(G)^{1/2}$ and $\eta=\|J^+F(w)\|$; Theorem~A of Part~II gives $\eta\le0.472/\sqrt p$.
+
+The Newton--Kantorovich route from $w$ (Proposition~2 of Full-Support-Certificates.pdf) needs a lower bound for $\lambda_{\min}(G)$ and an upper bound for the curvature. This note:
+\begin{enumerate}\itemsep1pt
+\item reduces the bound for $\lambda_{\min}(G)$, by a proved lemma and a finite list of explicit moments, to a one-sided bound for a single finite-field matrix $I+EK_S$ (Section~3);
+\item records the numerical evidence for that bound and for the curvature bound (Section~4); and
+\item explains why the standard rigorous tools do not reach the matrix bound (Section~5).
+\end{enumerate}
+
+\section{The Kantorovich condition}
+\begin{corollary}\label{kc}
+Suppose $\lambda_{\min}(G)\ge\lambda$ and $\|D^2F(x)[z,z]\|\le K\sqrt p$ for all unit horizontal $z$ and all $x$ with $\|x-w\|\le2\eta$, where $0.472K\le3\sqrt\lambda$. Then $p$ has a single-orbit 3-design.
+\end{corollary}
+\begin{proof}
+$\kappa\eta\le K\sqrt p\cdot0.472/\sqrt p\le3\sqrt\lambda=\sigma/2$; apply Proposition~2 of Full-Support-Certificates.pdf.
+\end{proof}
+With $\lambda=0.2$ the condition is $K\le2.84$.
+
+\section{The Gram matrix on the ordinary rows}
+Part~II splits the $n$ rows into one repeated row, one isotropic row ($U=0$) and $r-1$ ordinary rows, and labels a non-isotropic row by $T=U^3/V^2$. Put
+\[N(y)=\#\{x\in\FF_p:x(x-1)^2=y\},\qquad g=N-1,\qquad S=\{T\in\FF_p^\times:N(1/T)=3\}.\]
+The labels of the ordinary rows are exactly the elements of $S$, each once (checked at $p=1303$ and $2539$). Let $\chi_2$ be the quadratic character, $E=\operatorname{diag}(\chi_2(T))_{T\in S}$,
+\[\kappa(t)=\frac1p\sum_{u\in\FF_p^\times}\chi_2(u)\,g(u)\,g(ut),\qquad K_S=\bigl[\kappa(T/T')\bigr]_{T,T'\in S},\qquad A=I+EK_S .\]
+Write $G_O$ for the principal submatrix of $G$ on the ordinary rows and $Z=G_O-A$.
+
+\paragraph{Observation (numerical).} $Z$ has rank four:
+\[Z=-\frac1p\sum_{\chi}\chi|_S\,\overline{\chi|_S}^{\mathsf T}-\frac4p\bigl(\mathbf 1\mathbf 1^{\mathsf T}-\mathbf 1_+\mathbf 1_+^{\mathsf T}\bigr)-\frac4{p^2}\mathbf 1\mathbf 1^{\mathsf T},\]
+where $\chi$ runs over the four characters of order 1, 2 or 3 and $\mathbf 1_+$ is the indicator of $\chi_2(T)=1$. The difference from the closed-form Gram matrix is below $10^{-15}$ at $p=1303$ and $2539$ (\texttt{zformula.py}, \texttt{gram\_large.py}), and at $p=7759$ the resulting $\lambda_{\min}(G)$ equals the closed-form value to $10^{-15}$. It has not yet been derived from Part~II. The argument below does not use it. It only uses $G_O=A+Z$ with $Z$ of small rank, which holds by definition. The nonzero eigenvalues of $Z$ are about $-0.70$, $-0.17$, $-0.16$ and $+0.04$ at both primes.
+
+\begin{lemma}\label{maj}
+Let $\lambda<a$, $f(x)=1/(x-\lambda)$, and let $q$ be the polynomial of degree $2k$ with $q(a)=f(a)$ and $q(x_i)=f(x_i)$, $q'(x_i)=f'(x_i)$ at distinct nodes $x_1,\dots,x_k>a$. Then $q\ge f$ on $[a,\infty)$. Hence, for symmetric $B$ with $\lambda_{\min}(B)\ge a$ and any matrix $U$,
+\[U^{\mathsf T}(B-\lambda)^{-1}U\preceq U^{\mathsf T}q(B)\,U=\sum_{m=0}^{2k}q_m\,U^{\mathsf T}B^mU,\]
+where $q(x)=\sum_mq_mx^m$.
+\end{lemma}
+\begin{proof}
+By the Hermite remainder formula, $q(x)-f(x)=-\frac{f^{(2k+1)}(\xi)}{(2k+1)!}(x-a)\prod_i(x-x_i)^2$ for some $\xi\in(a,\infty)$, and $f^{(2k+1)}(\xi)=-(2k+1)!/(\xi-\lambda)^{2k+2}<0$. So $q\ge f$ on $[a,\infty)$. The matrix inequality follows by the spectral theorem.
+\end{proof}
+
+\begin{proposition}\label{red}
+Let $UU^{\mathsf T}$ be the negative part of $Z$, let $C$ be the block of $G$ between the ordinary rows and the isotropic and repeated rows, and let $D$ be the $2\times2$ block on those two rows. Suppose $\lambda_{\min}(A)\ge a$ and $\lambda<\lambda_1<a$.
+\begin{enumerate}\itemsep1pt
+\item If $\lambda_{\max}\bigl(U^{\mathsf T}q(A)U\bigr)<1$ for a majorant $q$ of $1/(x-\lambda_1)$ on $[a,\infty)$ as in Lemma~\ref{maj}, then $\lambda_{\min}(G_O)>\lambda_1$.
+\item If moreover $D-\lambda I-C^{\mathsf T}\tilde q(G_O)C\succ0$ for a majorant $\tilde q$ of $1/(x-\lambda)$ on $[\lambda_1,\infty)$, then $\lambda_{\min}(G)>\lambda$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $G_O\succeq A-UU^{\mathsf T}$, and $A-\lambda_1-UU^{\mathsf T}=(A-\lambda_1)^{1/2}\bigl(I-(A-\lambda_1)^{-1/2}UU^{\mathsf T}(A-\lambda_1)^{-1/2}\bigr)(A-\lambda_1)^{1/2}$ is positive definite exactly when $\lambda_{\max}(U^{\mathsf T}(A-\lambda_1)^{-1}U)<1$, which Lemma~\ref{maj} gives. (2) With the rows ordered as ordinary first, $G-\lambda\succ0$ if and only if $G_O-\lambda\succ0$ and the Schur complement $D-\lambda-C^{\mathsf T}(G_O-\lambda)^{-1}C$ is positive definite. Apply Lemma~\ref{maj} to $B=G_O$ with $a=\lambda_1$.
+\end{proof}
+
+Both conditions involve only the $4\times4$ and $2\times2$ moment matrices $U^{\mathsf T}A^mU$ and $C^{\mathsf T}G_O^mC$ for $m\le2k$, and the nodes are free. Table~\ref{tab} gives the lower bounds for $\lambda_{\min}(G)$ obtained with numerically optimized nodes (\texttt{reduction2.py}), first with the true $a=\lambda_{\min}(A)$, then with $a=0.22$ only. For $p=30091$ and $100003$ the matrices are not formed: \texttt{gram\_large.py} applies $A$ by FFT and $Z$ by the formula above, and takes the isotropic and repeated rows from Part~II's Gram identity $G=LL^{\mathsf T}$; at $p=1303$ and $2539$ this agrees with the closed-form Gram matrix to $1.3\cdot10^{-15}$.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{rcccccc}\toprule
+$p$&$\lambda_{\min}(A)$&$\lambda_{\min}(G)$&$k=1$&$k=2$&$k=3$&$k=3$, $a=0.22$\\\midrule
+1303&0.2694&0.2632&0.166&0.227&0.246&0.2059\\
+2539&0.2640&0.2618&0.153&0.218&0.242&0.2061\\
+7759&0.2589&0.2581&0.151&0.215&0.236&0.2046\\
+30091&0.2559&0.2558&&&&0.2050\\
+100003&0.2547&0.2547&&&&0.2047\\\bottomrule
+\end{tabular}
+\caption{Lower bounds for $\lambda_{\min}(G)$ from Proposition~\ref{red} with moments up to order $2k$.}\label{tab}
+\end{table}
+
+So at these primes $\lambda_{\min}(A)\ge0.22$ already implies $\lambda_{\min}(G)\ge0.2$. These moments were computed in floating point; an exact certificate would redo the six moment matrices in interval arithmetic. For a statement about every $p$, each moment is a character sum in a fixed number of variables, of the kind Deligne's theorem treats. Their main terms and error constants have not been worked out here.
+
+\section{The two open inequalities}
+\begin{conjecture}[core inequality]\label{ca}
+For every prime $p\equiv7,19\pmod{24}$ with $p\ge2539$, $\lambda_{\min}(I+EK_S)\ge0.22$.
+\end{conjecture}
+\begin{conjecture}[curvature]\label{cb}
+For the same primes, $\|D^2F(x)[z,z]\|\le2.84\sqrt p$ for all unit horizontal $z$ and all $x$ with $\|x-w\|\le2\eta$.
+\end{conjecture}
+
+\begin{theorem}[conditional]
+Suppose Conjectures~\ref{ca} and~\ref{cb} hold, and the two conditions of Proposition~\ref{red} hold with $a=0.22$, $\lambda=0.2$, $k=3$ and some $\lambda_1$ and nodes, for every such $p$. Then every prime $p\equiv7,19\pmod{24}$ has a single-orbit 3-design.
+\end{theorem}
+\begin{proof}
+For $p\ge2539$, Proposition~\ref{red} gives $\lambda_{\min}(G)>0.2$ and Corollary~\ref{kc} applies with $K=2.84$, since $0.472\cdot2.84=1.3405<3\sqrt{0.2}=1.3416$. The primes below 2539 are certified in the repository.
+\end{proof}
+
+\paragraph{Evidence for Conjecture~\ref{ca}.} Let $C_1$ be the multiplicative convolution on $\FF_p^\times$ whose multiplier is 1 except $1/p$ on the four characters of order 1, 2 or 3. Its compression to $S$ is $I$ minus a positive semidefinite matrix, so the model Gram matrix $G_S=C_1+EK_S$ (whose smallest eigenvalue is $2c(p)$, see \texttt{README.md}) satisfies $G_S\preceq A$, so $\lambda_{\min}(A)\ge\lambda_{\min}(G_S)=2c(p)$. Over all 107 primes $p\equiv7,19\pmod{24}$ in $[2539,6000]$, $2c(p)\ge0.2465$ (dense eigenvalues). A Lanczos computation with FFT matrix--vector products (\texttt{core\_lanczos.py}, equal to the dense value at $p=7759$) gives $\lambda_{\min}(A)$ for all 725 primes of the class in $[2539,30000]$: the minimum is $0.2474$ (at $p=4111$), and the range narrows from $[0.247,0.276]$ below 6000 to $[0.253,0.260]$ in $[20000,30000]$. At the first primes of the class after $10^5$, $2\cdot10^5$, $5\cdot10^5$ and $10^6$ it is $0.2547$, $0.2550$, $0.2546$ and $0.2547$. The values approach $1-\sqrt5/3\approx0.2546$, which is the lower edge of the Wachter law for two projections of densities $1/6$ and $1/2$. On generic characters $V=EK$ is a unitary involution (checked numerically), and $A$ is the compression of $I+V$ to $\ell^2(S)$. Replacing the Gauss-sum phases by independent uniform phases with the same two symmetries reproduces the spectrum. In these data the margin to the conjecture is at least $0.027$.
+
+\paragraph{The full matrix.} With the same evaluator, $\lambda_{\min}(G)\ge0.2458$ for all 476 primes of the class in $[2539,20000]$ (minimum at $p=4111$), never more than $0.005$ below $\lambda_{\min}(A)$ (\texttt{gram\_scan.py}).
+
+\paragraph{Evidence for Conjecture~\ref{cb}.} Power iteration over all unit horizontal $z$ finds a worst-case curvature at $w$ of about 60 for $61\le p\le157$, 65 at $p=229$ and 70 at $p=409$, dominated by the isotropic row. The bound $2.84\sqrt p$ is about 143 at $p=2539$. The top eigenvalue of the isotropic row's Hessian alone is $67.8$, $65.7$, $66.1$ and $65.7$ at $p=409$, $439$, $1303$ and $2539$ (\texttt{iso\_curv.py}). The variation of $D^2F$ over the ball of radius $2\eta=O(p^{-1/2})$ was not measured. The isotropic equation can also be down-weighted: $F$ and $WF$ with $W=\operatorname{diag}(1,\dots,1,\beta)$ have the same zeros and the same Newton step, since $(WJ)^+WF=J^+F$. At $p=1303$, $\beta=1/2$ moves $\lambda_{\min}$ only from $0.2632$ to $0.2622$ while halving that row's curvature; at $p=409$ the worst case found for $WF$ is $47.7$ against $70$ for $F$. So Conjecture~\ref{cb} may be posed for $WF$ instead.
+
+\begin{remark}[on Section~6 of Full-Support-Certificates.pdf]
+An earlier version of that section labelled its curvature column ``$\kappa$ (largest found)'' and called the ratio about 4. Those values use the curvature in two directions only: the Newton step and one coordinate. The worst case found by power iteration is four to five times larger (60 against 14.6 at $p=157$). If the curvature behaves the same for $p\equiv7,19\pmod{24}$, the worst-case ratio $\kappa/\sigma$ there is about 20--25, and the Kantorovich ratios in that table are correspondingly larger: with $\kappa\approx80$ the ratio at $p=9973$ would be about 0.1 rather than 0.018. Both remain below the thresholds (about 55 and $1/2$). The section was corrected on 23 December 2026.
+\end{remark}
+
+\section{Why the core inequality is hard}
+\begin{itemize}\itemsep1pt
+\item \emph{Trace method.} $\|K_S\|\le(\operatorname{tr}(K_S^{\mathsf T}K_S)^m)^{1/2m}\approx(nM_{2m})^{1/2m}$ with $M_{2m}^{1/2m}\to\sqrt5/3$. A bound near $0.75$--$0.78$ needs $n^{1/2m}\le1.05$, so $m$ must grow like $10\log p$. Each trace is a character sum in about $2m$ variables, and the Betti numbers in Deligne's error term grow exponentially with $m$. Character-sum methods meet the same kind of barrier elsewhere, for example for cliques in Paley graphs.
+\item \emph{Algebraic structure.} By Hasse--Davenport the multiplier of $K$ is a unimodular constant times $G(\chi\psi_3)G(\chi\bar\psi_3)/(G(\chi\psi_6)G(\chi\bar\psi_6))$, a rank-two hypergeometric sum with parameters $(1/3,2/3;1/6,5/6)$. These do not interlace, so its monodromy is infinite, and there is no finite-cover shortcut.
+\item \emph{No arithmetic signal.} Over the 107 primes in $[2539,6000]$ the scaled fluctuation $(c(p)-0.1273)n^{2/3}$ is uncorrelated with $\chi_3(2)$, $\chi_3(3)$, $p\bmod24$, $\chi_2(2)$ and $a/\sqrt p$ for $p=a^2+3b^2$.
+\end{itemize}
+A proof seems to need a new idea specific to this kernel. One candidate would be an uncertainty principle for the involution $V$: a function supported on $S$ cannot be close to the $-1$ eigenspace of $V$.
+
+\section{Other residue classes}
+For $p\equiv13$ and $1\pmod{24}$ the quartic class Gram matrices are not twisted convolutions, and $\sigma$ is smaller (about 2.3--2.4 and 1.0--1.1). For $p\equiv13\pmod{24}$ even the difference of the two class Gram matrices on the ordinary rows is not of the form $\psi(T)\psi'(T')h(T/T')$ for characters of order dividing 12 (relative spread $0.72$ at $p=157$ and $0.97$ at $p=1213$; \texttt{diffstruct.py}), so Section~3 does not extend to that class as it stands. The quintic phase $e(-j^5/p)$, a single orbit when $p\not\equiv1\pmod5$, has $\sigma\approx3.5$ in every class, but its Gram matrix has no clean finite-field form. Monomial phases of degree $7$, $11$, $13$ and $17$ are much worse starting points (tested for $p\le79$).
+
+\paragraph{Files.} \texttt{reduction.py}, \texttt{reduction2.py}, \texttt{zformula.py}, \texttt{resid.py}, \texttt{blockcheck.py}, \texttt{highdeg.py}, \texttt{diffstruct.py}, \texttt{core\_lanczos.py}, \texttt{gram\_large.py}, \texttt{iso\_curv.py} and the other scripts, in the folder \texttt{Full\_Support\_1303\_2503/toward\_every\_prime/reduction}; \texttt{README.md} there lists them.
+\end{document}

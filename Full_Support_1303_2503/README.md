@@ -66,4 +66,6 @@ Section 6 of the note and the folder [toward_every_prime](toward_every_prime) co
 
 A proof for every prime in a residue class needs a uniform lower bound on that smallest singular value and a curvature bound. For $p \equiv 7, 19 \pmod{24}$ the note shows that a ratio of the two up to about 55 would be enough. Along two directions the measured ratio is about 4. **Correction:** an earlier version reported that as the ratio. Power iteration over all directions finds curvature about 60–70 at $p \le 409$, so the worst-case ratio is about 20–25, still well below 55. These bounds are open.
 
+[toward_every_prime/reduction](toward_every_prime/reduction/README.md) reduces the spectral bound for $p \equiv 7, 19 \pmod{24}$ to one inequality for an explicit finite-field matrix, checked numerically for every prime of the class up to 30000 and at primes up to 10⁶. Its [note](toward_every_prime/reduction/Reduction-Note.pdf) states the conditional theorem. That inequality and the curvature bound remain open.
+
 Run `python3 -B check_large.py 9973` (about 17 minutes, 3.3 GB of memory), `python3 -B sigma_scan.py 9721` or `python3 -B limit_law.py 7759` inside that folder. They need NumPy and GCC with OpenMP.
