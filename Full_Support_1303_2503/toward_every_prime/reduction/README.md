@@ -1,10 +1,10 @@
 # Toward every prime: reduction to one matrix inequality (numerical study)
 
-**Not a proof.** Research notes of 23 December 2026, by Claude (Anthropic) for the FatManLean project. The four-page [note](Reduction-Note.pdf) states the conditional theorem; this page collects the evidence and the scripts.
+**Not a proof.** Research notes of 23 December 2026, by Claude (Anthropic) for the FatManLean project. The [note](Reduction-Note.pdf) states the conditional theorem; this page collects the evidence and the scripts.
 
 ## Where things stand
 
-For p ≡ 7, 19 (mod 24) the Newton–Kantorovich route from the quartic phase now depends on two explicit inequalities. Both are checked numerically far beyond the certified range, and neither is proved. Proved: the step size η ≤ 0.472/√p (Part II, Theorem A), the Weil bound for the circulant part, and the reduction lemma of item 10. Item 20 replaces the curvature inequality by a second-moment quantity and weakens the spectral input to λ_min(WJJᵀW/36) ≥ 0.05; that weak spectral bound is the one genuinely open inequality, besides fixed-moment bookkeeping. Also still needed for the route through the core: the moment conditions of item 10 for every p. Moments of order 2 suffice, and their limits now come from exact identities (item 19); the error terms are Deligne-type and are measured, not bounded.
+For p ≡ 7, 19 (mod 24) the Newton–Kantorovich route from the quartic phase now depends on two explicit inequalities. Both are checked numerically far beyond the certified range, and neither is proved. Proved: the step size η ≤ 0.472/√p (Part II, Theorem A), the Weil bound for the circulant part, and the reduction lemma of item 10. Item 20 replaces the curvature inequality by a second-moment quantity and weakens the spectral input to λ_min(WJJᵀW/36) ≥ 0.05; that weak spectral bound is the one genuinely open inequality, besides fixed-moment bookkeeping. Item 21 bounds the curvature quantity by its first and fourth central moments, so the curvature side needs no edge statement. Item 22 carries the route to the other classes: the quintic phase works for every p ≢ 1 (mod 5) and the quartic phase for p ≡ 61 (mod 120); p ≡ 1 (mod 120) is the one class where it fails. Also still needed for the route through the core: the moment conditions of item 10 for every p. Moments of order 2 suffice, and their limits now come from exact identities (item 19); the error terms are Deligne-type and are measured, not bounded.
 
 - **(A) Spectral.** The needed statement is λ_min(J_cJ_cᵀ/36) ≥ 0.2 for the full n×n Gram matrix at the quartic phase. In floating point it is at least 0.2458 for all 476 primes of the class in [2539, 20000] (minimum at p = 4111, `gram_scan_all.jsonl`), 0.2558 at 30091 and 0.2547 at 100003; the limit is 0.2546. It now reduces to a one-sided inequality for one clean finite-field matrix (item 10):
   - Let g(y) = #{x : x(x−1)² = y} − 1, and let S = {T : x(x−1)² = 1/T has three roots}, the labels of the ordinary equations.
@@ -114,8 +114,30 @@ Assuming (A) as λ_min ≥ 0.2 and (B) as κ ≤ 2.84√p, Proposition 2 of the 
      - the exact q = 1/x gives 0.400 and 0.360.
 
      Without a preconditioner the second-moment bound fails (0.64 and 0.58). At p = 103 it varies by under 1% over the Kantorovich ball.
-   - So the worst-case curvature conjecture can be dropped. What remains is one spectral inequality on the full Gram matrix: λ_min(WJJᵀW/36) ≥ 0.05, a fifth of its predicted limit 0.2546. The fixed-moment bookkeeping (S_q over the ball and η) is also still undone.
+   - So the worst-case curvature conjecture can be dropped. What remains is one spectral inequality on the full Gram matrix: λ_min(WJJᵀW/36) ≥ 0.05, a fifth of its predicted limit 0.2546. The fixed-moment bookkeeping (S_q over the ball and η) is also still undone; item 21 reduces S_q to two fixed moments.
    - Even the weak bound resists. It concerns one eigenvalue among about p/6. Moment methods need polynomial degree about 0.75 log n to isolate it, and Deligne's error terms grow too fast at that degree. The level spacings of I + E·K_S are those of the Gaussian orthogonal ensemble (mean squared normalized spacing 1.27, the ensemble's value), so no hidden symmetry splits the matrix.
+
+21. **The curvature side reduces to fixed moments** (`frobdev.py`, `frobdev2.py`, `frobdev2.jsonl`, `hgram.py`, `hgram.jsonl`, `hball2.py`; Section 6 of the note).
+   - Let 𝒦 = Σ q(G)_{vv′} H_v H_{v′}, of size d = 2p − 2, with mean eigenvalue m = tr 𝒦/d and s₄ = (tr (𝒦 − m)⁴)^(1/4). Then ‖𝒦‖ ≤ m + s₄, and both are fixed-order moments.
+   - The resulting bound on the Kantorovich ratio, η(m + s₄)^(1/2), is below ½ at every measured prime, with a = 0.22 and with the weak a = 0.05. Quartic phase, p ≡ 7, 19 (mod 24):
+
+     | p | ratio, a = 0.22 | moment bound, a = 0.22 | moment bound, a = 0.05 | s₄/m |
+     | --- | --- | --- | --- | --- |
+     | 103 | 0.402 | 0.460 | 0.481 | 1.37 |
+     | 223 | 0.363 | 0.434 | 0.452 | 1.09 |
+     | 307 | 0.338 | 0.406 | 0.423 | 0.98 |
+     | 439 | 0.335 | 0.404 | 0.423 | 0.90 |
+
+   - The eigenvalues of 𝒦/m spread about 2.9/√p around 1, so s₄/m falls like p^(−1/4) and the bound tends to the mean term, about 0.29. The Frobenius norm is not enough: ‖𝒦 − m‖_F/m stays near 4.1.
+   - Over the Kantorovich ball both move by at most 2%: at three random points at distance 2η, 0.460–0.462 against 0.458 at the centre (p = 103), and 0.443–0.445 against 0.442 for the quintic phase at p = 193 (`hball2.py`, `hball2.jsonl`).
+   - The mean is a moment of G. On the ordinary rows tr(H_vH_{v′}) ≈ αp·δ + β·G_{vv′} + γ with β ≈ −51 and γ ≈ 1240, to relative error about 0.22/p (2.1·10⁻³ at p = 103, 5·10⁻⁴ at p = 439). The diagonal tends to 360p, 1080p and 720p on ordinary, isotropic and repeated rows. Fitted, not derived.
+
+22. **Other residue classes** (`symcheck.py`, `hdump_deg.py`, `gramscan5.py`, `gramscan5.jsonl`, `gramscan4_c1.jsonl`, `gramscan4_c61.jsonl`, `gramscanpoly.py`; Section 8 of the note).
+   - Why the quartic phase is weaker for p ≡ 1, 13 (mod 24): it is fixed by j ↦ −j, also by j ↦ ij when p ≡ 1 (mod 4), and also by x ↦ conj x(ζj) with ζ⁴ = −1 when p ≡ 1 (mod 8). The Jacobian vanishes on every direction these maps do not fix (checked to 3·10⁻¹⁵). So it acts on about p, p/2 and p/4 real dimensions against p/6 equations, and λ_min(G) drops from about 0.25 to about 0.15–0.19 and 0.03.
+   - The quintic phase e(−j⁵/p), for p ≢ 1 (mod 5), has, among these maps, only the symmetry x ↦ conj x(−j). For all 100 primes p ≡ 1 (mod 3), p ≢ 1 (mod 5) in [157, 1993], λ_min(WGW/36) is between 0.290 and 0.359 and √p·η between 0.290 and 0.336, the same in all four classes mod 24. Ten more such primes from 2017 to 2797 (every fourth) give 0.323–0.348 and 0.307–0.322.
+   - Its preconditioned ratio and moment bound (a = 0.22): 0.391 and 0.447 at p = 193, 0.392 and 0.469 at p = 229, 0.398 and 0.476 at p = 313, 0.366 and 0.439 at p = 433. With the weak a = 0.05 the moment bound is 0.472, 0.499, 0.4998 and 0.465, so at the threshold near p = 229–313 and below it at 433. So every p ≢ 1 (mod 5) is covered by the same route, given the weak spectral bound for the quintic Gram matrix.
+   - p ≡ 61 (mod 120): the quartic phase, with λ_min between 0.149 and 0.173 for six primes up to 2341. The ratio with q = 1/x is 0.455 at p = 229 (also ≡ 13 mod 24) and 0.445 at p = 421; the moment bound (0.54) should pass from about p ≈ 1500. The spectral input must be near 0.1 here.
+   - p ≡ 1 (mod 120) is the gap. The quintic phase has a large residual (√p·η = 11.8 at p = 241). The quartic phase has λ_min about 0.03 (0.027–0.039 at all eight such primes from 241 to 2521), and its preconditioned ratio stays near its mean, 0.8–0.9 (1.11 and 1.22 at p = 193 and 241); no preconditioner of this kind helps, since q = 1/x is optimal. Generic quintics e(−(j⁵ + aj³)/p) and monomials of degree 7–19 have good Gram matrices but √p·η between 2.7 and 4.1. This class still needs the worst-case curvature bound (about 30/√p) or a new starting point.
 
 ## Files
 
@@ -132,6 +154,8 @@ Assuming (A) as λ_min ≥ 0.2 and (B) as κ ≤ 2.84√p, Proposition 2 of the 
 | `reduction.py`, `reduction2.py`, `reduction2.jsonl`, `resid.py`, `zformula.py`, `Reduction-Note.tex` | Rigorous reduction of (A) to the core inequality |
 | `diffstruct.py` | Class difference for p ≡ 13 (mod 24) |
 | `flat.py`, `flat2.py`, `flat3.py`, `hball.py`, `hdump.py` | The second-moment curvature bound with a polynomial preconditioner (item 20); `hdump.py` writes large `hd_<p>.npz` files that the others read |
+| `frobdev.py`, `frobdev2.py`, `frobdev2.jsonl`, `hgram.py`, `hgram.jsonl`, `hball2.py`, `hball2.jsonl` | The fixed-moment bound for the curvature quantity and the Hessian Gram structure (item 21) |
+| `symcheck.py`, `hdump_deg.py`, `gramscan5.py`, `gramscan5.jsonl`, `gramscan4_c1.jsonl`, `gramscan4_c61.jsonl`, `gramscanpoly.py` | Other residue classes: symmetry, the quintic phase, the quartic phase for p ≡ 1 and 61 (mod 120), other polynomial phases (item 22) |
 | `mellin.py`, `ccheck.py`, `repcol.py`, `m1pieces.py`, `m2pieces.py`, `moments_fft.py`, `moments_fft.jsonl`, `moments_k1.py`, `moments_k1.jsonl`, `limit_check.py`, `limit_check.log`, `reduction_k1_scan.py`, `reduction_k1_scan.jsonl` | The moment conditions (item 19) |
 | `famsearch.py`, `twopoint.py`, `charstates.py`, `highdeg.py` | The search for exact families |
 | `solshape.py` | Shape of the exact solution |

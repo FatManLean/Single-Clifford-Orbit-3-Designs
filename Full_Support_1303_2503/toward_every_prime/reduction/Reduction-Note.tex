@@ -12,7 +12,7 @@
 \author{FatManLean project}\date{Research notes, 23 December 2026}
 \emergencystretch=2em
 \begin{document}\maketitle
-\begin{center}\small Project directed by FatManLean. Computations and text by Claude (Anthropic). Not a proof of the universal statement: Section~4 states what remains open. Independent review is pending. Part of the repository Single-Clifford-Orbit-3-Designs.\end{center}
+\begin{center}\small Project directed by FatManLean. Computations and text by Claude (Anthropic). Not a proof of the universal statement: Sections~4, 6 and~8 state what remains open. Independent review is pending. Part of the repository Single-Clifford-Orbit-3-Designs.\end{center}
 
 \section{Summary}
 Let $p\equiv7,19\pmod{24}$ be prime, $p=6r+1$, and let $w$ be the quartic phase of Part~II of PhaseDesigns.pdf, $w(j)=p^{-1/2}e(-j^4/p)$. At $w$ all $n=r+1$ line tests take the same value, $F(w)=\delta\mathbf 1$, and Part~II gives the horizontal Jacobian $J$ in closed form. Put $G=JJ^{\mathsf T}/36$, $\sigma=\sigma_{\min}(J)=6\lambda_{\min}(G)^{1/2}$ and $\eta=\|J^+F(w)\|$; Theorem~A of Part~II gives $\eta\le0.472/\sqrt p$.
@@ -22,8 +22,9 @@ The Newton--Kantorovich route from $w$ (Proposition~2 of Full-Support-Certificat
 \item reduces the bound for $\lambda_{\min}(G)$, by a proved lemma and a finite list of explicit moments, to a one-sided bound for a single finite-field matrix $I+EK_S$ (Section~3);
 \item records the numerical evidence for that bound and for the curvature bound (Section~4);
 \item works out the moments: order 2 suffices, the limits for the character vectors and the isotropic row come from exact identities, and Deligne-type error terms remain (Section~5);
-\item replaces the worst-case curvature conjecture by a second-moment quantity with a polynomial preconditioner, which also weakens the spectral input to $\lambda_{\min}(G)\ge0.05$ (Section~6); and
-\item explains why the standard rigorous tools do not reach the spectral bound, even the weak one (Sections~6 and~7).
+\item replaces the worst-case curvature conjecture by a second-moment quantity with a polynomial preconditioner, which also weakens the spectral input to $\lambda_{\min}(G)\ge0.05$, and bounds that quantity by its first and fourth central moments, so the curvature side needs no edge statement (Section~6);
+\item explains why the standard rigorous tools do not reach the spectral bound, even the weak one (Sections~6 and~7); and
+\item carries the same route to the other classes: the quintic phase for every $p\not\equiv1\pmod5$ and the quartic phase for $p\equiv61\pmod{120}$. It fails only for $p\equiv1\pmod{120}$, where a symmetry of the quartic phase leaves the Jacobian too few directions (Section~8).
 \end{enumerate}
 
 \section{The Kantorovich condition}
@@ -159,24 +160,35 @@ Apply Proposition~2 of Full-Support-Certificates.pdf to $MF$, which has the same
 By the operator Cauchy--Schwarz inequality, $\bigl\|\sum u_{v'}K_{v'}\bigr\|\le\bigl\|\sum_{v'}K_{v'}^2\bigr\|^{1/2}=S_q^{1/2}$.
 \end{proof}
 
-With $q=1/x$ this is the affine-invariant Kantorovich condition. A polynomial $q$ keeps every quantity explicit: $S_q$ involves only $\mathcal G$, its powers and the Hessians. It is the norm of a matrix of fixed-order moments, of the kind treated in Section~\ref{mom}, not a supremum over directions. The spectral input enters only through $a$. Take for $q$ the Hermite majorants of Lemma~\ref{maj} with $\lambda=0$, of degree 6, with optimized nodes. Weight the isotropic equation by $\tfrac12$, which changes no zero (\texttt{flat2.py}, \texttt{flat3.py}, \texttt{hball.py}):
+With $q=1/x$ this is the affine-invariant Kantorovich condition. A polynomial $q$ keeps every quantity explicit: $S_q$ involves only $\mathcal G$, its powers and the Hessians. It is the norm of a matrix of fixed-order moments, of the kind treated in Section~\ref{mom}, not a supremum over directions. The spectral input enters only through $a$. Take for $q$ the Hermite majorants of Lemma~\ref{maj} with $\lambda=0$, of degree 6, with optimized nodes. Weight the isotropic equation by $\tfrac12$, which changes no zero.
+
+\paragraph{From the norm to fixed moments.} Let $\mathcal K=\sum_{v,v'}q(\mathcal G)_{vv'}H_vH_{v'}$ be the matrix in $S_q$, of size $d=2p-2$. Put $m=\operatorname{tr}\mathcal K/d$ and $s_4=\operatorname{tr}\bigl((\mathcal K-m)^4\bigr)^{1/4}$. Then trivially
+\[S_q=\lambda_{\max}(\mathcal K)\le m+s_4 .\]
+Both $m$ and $s_4$ are fixed-order moments: traces of products of at most eight Hessians, weighted by entries of $q(\mathcal G)$. So the curvature side needs no supremum and no edge statement at all. The data (\texttt{frobdev2.py}, $q$ chosen to minimize the moment bound):
 
 \begin{table}[h]\centering\small
 \begin{tabular}{rcccccccc}\toprule
-$p$&$\lambda_{\min}(G)$&$\sqrt p\,\eta$&no $M$&$a=0.22$&$a=0.10$&$a=0.05$&$q=1/x$&top/mean of $S_q$ matrix\\\midrule
-103&0.263&0.276&0.644&0.402&0.408&0.420&0.400&1.81\\
-223&0.275&0.283&0.583&0.362&0.367&0.377&0.360&1.46\\\bottomrule
+&&&\multicolumn{3}{c}{$\eta\,S_q(w)^{1/2}$}&\multicolumn{2}{c}{$\eta\,(m+s_4)^{1/2}$}&\\\cmidrule(lr){4-6}\cmidrule(lr){7-8}
+$p$&$\lambda_{\min}(G)$&$\sqrt p\,\eta$&$a=0.22$&$a=0.05$&$q=1/x$&$a=0.22$&$a=0.05$&$s_4/m$\\\midrule
+103&0.263&0.276&0.402&0.420&0.400&0.460&0.481&1.37\\
+223&0.275&0.283&0.363&0.377&0.360&0.434&0.452&1.09\\
+307&0.244&0.276&0.338&0.351&0.336&0.406&0.423&0.98\\
+439&0.252&0.281&0.335&0.350&0.333&0.404&0.423&0.90\\\bottomrule
 \end{tabular}
-\caption{The ratio $\eta\,S_q(w)^{1/2}$ (needs $\le\tfrac12$), isotropic equation weighted $\tfrac12$, with $\lambda_{\min}$ and $a$ in units of $G=JJ^{\mathsf T}/36$. ``No $M$'' is the plain ratio $\kappa\eta/\sigma$ with $\kappa$ replaced by its second-moment bound.}\label{tabcurv}
+\caption{The Kantorovich ratio with the preconditioner (needs $\le\tfrac12$), and its bound by the first and fourth central moments. Isotropic equation weighted $\tfrac12$; $\lambda_{\min}$ and $a$ in units of $G=JJ^{\mathsf T}/36$.}\label{tabcurv}
 \end{table}
 
-At $p=103$ the same quantity at three random points at distance $2\eta$ from $w$ is $0.400$, $0.401$ and $0.402$, against $0.400$ at $w$. Without a preconditioner the second-moment bound fails. It tends to about $5.7\sqrt p$ (its mean), giving a ratio near $0.53$ even in the limit. With a preconditioner the ratio passes with room, and the margin improves from $p=103$ to $p=223$ (a run at $p=307$ did not finish). The matrix behind $S_q$ has a few outlying eigenvalues (top over mean $1.81$, then $1.46$). Fixed moments still determine its norm asymptotically. Their error is $k^{1/2m}$ times the outliers plus $(2p)^{1/2m}\sqrt p$ for the bulk, which is small against the mean, of order $p$. Making this explicit, and bounding $\eta=\delta(\mathbf 1^{\mathsf T}\mathcal G^{-1}\mathbf 1)^{1/2}$ from the moments of the trivial character, is the same kind of bookkeeping as Section~\ref{mom}.
+The moment bound is below $\tfrac12$ at every measured prime, even with the weak spectral input $a=0.05$, and it falls with $p$. The eigenvalues of $\mathcal K/m$ spread about $2.9/\sqrt p$ around 1 (rms deviation $0.291$, $0.196$, $0.164$ at $p=103$, $223$, $307$), so $s_4/m$ behaves like $(C/p)^{1/4}$ and the bound tends to the mean term $\eta m^{1/2}\approx0.29$. The Frobenius version does not suffice: $\|\mathcal K-m\|_F/m$ stays near $4.1$, which would give about $0.65$. Over the Kantorovich ball both change little: at three random points at distance $2\eta$ from $w$, with $q=1/x$, the ratio is $0.400$--$0.402$ and the moment bound $0.460$--$0.462$ at $p=103$ (centre $0.400$ and $0.458$), and for the quintic phase of Section~\ref{other} at $p=193$ they are $0.384$--$0.393$ and $0.443$--$0.445$ (centre $0.386$ and $0.442$; \texttt{hball.py}, \texttt{hball2.py}). Without a preconditioner the second-moment bound fails: it is $0.64$ and $0.58$ at $p=103$ and $223$ and tends to about $0.53$.
+
+\paragraph{The mean is a moment of $\mathcal G$.} On the ordinary rows the Hessian Gram matrix $T_{vv'}=\operatorname{tr}(H_vH_{v'})$ is, to high accuracy, an affine function of $\mathcal G$:
+\[T\approx\alpha p\,I+\beta\,\mathcal G+\gamma\,\mathbf 1\mathbf 1^{\mathsf T},\qquad\beta\approx-51,\ \gamma\approx1240\ \text{(fitted at }p=307,439),\]
+with relative error $2.1\cdot10^{-3}$, $1.0\cdot10^{-3}$, $7\cdot10^{-4}$ and $5\cdot10^{-4}$ at $p=103$, $223$, $307$ and $439$, that is about $0.22/p$ (\texttt{hgram.py}). The diagonal satisfies $T_{vv}/p\approx360-2550/p$ on ordinary rows, $1080-7580/p$ on the isotropic row and $720-4360/p$ on the repeated row, so the limits are $360\cdot(1,3,2)$. Hence $m$ is a combination of $\operatorname{tr}q(\mathcal G)$, $\operatorname{tr}\mathcal Gq(\mathcal G)$, $\mathbf 1^{\mathsf T}q(\mathcal G)\mathbf 1$ and the border rows: moments of $\mathcal G$ of the kind treated in Section~\ref{mom}. These relations are fitted, not derived. In the other classes the off-diagonal part of $T$ is small but not affine in $\mathcal G$ (correlation of the off-diagonal entries between $-0.31$ and $0.10$, against $-0.994$ here).
 
 So for $p\equiv7,19\pmod{24}$ the worst-case curvature conjecture can be dropped. What remains is one spectral inequality, needed only at a fifth of its predicted value:
 \begin{conjecture}[weak spectral bound]\label{cw}
 For every prime $p\equiv7,19\pmod{24}$ with $p\ge2539$, $\lambda_{\min}(WJJ^{\mathsf T}W/36)\ge0.05$ at the quartic phase, where $W$ halves the isotropic row.
 \end{conjecture}
-Without the weight the data give $\lambda_{\min}\ge0.2458$ at every prime of the class up to 20000, with limit $0.2546$. Halving the isotropic row lowers it by about $0.001$ (0.2622 against 0.2632 at $p=1303$). Conjecture~\ref{cw} concerns the full matrix directly, so the reduction to $I+EK_S$ and its moment conditions (Sections~3 and~\ref{mom}) are not needed for it. Together with the fixed-moment bounds on $S_q$ over the ball and on $\eta$, it would give the single-orbit property for every $p\equiv7,19\pmod{24}$.
+Without the weight the data give $\lambda_{\min}\ge0.2458$ at every prime of the class up to 20000, with limit $0.2546$. Halving the isotropic row lowers it by about $0.001$ (0.2622 against 0.2632 at $p=1303$). Conjecture~\ref{cw} concerns the full matrix directly, so the reduction to $I+EK_S$ and its moment conditions (Sections~3 and~\ref{mom}) are not needed for it. Together with fixed-moment bounds on $m$ and $s_4$ over the ball and on $\eta=\delta(\mathbf 1^{\mathsf T}\mathcal G^{-1}\mathbf 1)^{1/2}$, it would give the single-orbit property for every $p\equiv7,19\pmod{24}$.
 
 \paragraph{Why even the weak bound resists.} The bound says that no eigenvalue falls below $0.05$, against a bulk edge at $0.2546$. This is a statement about one eigenvalue among $n\approx p/6$. A moment or trace method must amplify a single eigenvalue by a factor of order $n$. The best polynomial for this, the Chebyshev polynomial on the bulk, grows like $e^{0.67D}$ at $0.05$, so the degree must be $D\gtrsim0.75\log n$. That is again a moment of order growing with $p$, where the Betti numbers in Deligne's bound swamp the main term. The level spacings of $I+EK_S$ follow the Gaussian orthogonal ensemble: the mean squared normalized spacing is 1.27 at $p=2539$, against 1.27 for that ensemble and 2 for independent levels. So no hidden symmetry splits the matrix into analyzable blocks. Families of base points do not help either. Below the edge the smallest eigenvalue deviates with probability like $e^{-cn}$, and polynomially many base points with Deligne-level correlations cannot certify that.
 
@@ -188,8 +200,29 @@ Without the weight the data give $\lambda_{\min}\ge0.2458$ at every prime of the
 \end{itemize}
 A proof seems to need a new idea specific to this kernel. One candidate would be an uncertainty principle for the involution $V$: a function supported on $S$ cannot be close to the $-1$ eigenspace of $V$.
 
-\section{Other residue classes}
-For $p\equiv13$ and $1\pmod{24}$ the quartic class Gram matrices are not twisted convolutions, and $\sigma$ is smaller (about 2.3--2.4 and 1.0--1.1). For $p\equiv13\pmod{24}$ even the difference of the two class Gram matrices on the ordinary rows is not of the form $\psi(T)\psi'(T')h(T/T')$ for characters of order dividing 12 (relative spread $0.72$ at $p=157$ and $0.97$ at $p=1213$; \texttt{diffstruct.py}), so Section~3 does not extend to that class as it stands. The quintic phase $e(-j^5/p)$, a single orbit when $p\not\equiv1\pmod5$, has $\sigma\approx3.5$ in every class, but its Gram matrix has no clean finite-field form. Monomial phases of degree $7$, $11$, $13$ and $17$ are much worse starting points (tested for $p\le79$).
+\section{Other residue classes}\label{other}
+\paragraph{Why the quartic phase is weaker there.} The line tests are invariant under dilations $x(j)\mapsto x(\lambda j)$, and also under the antiunitary maps $x(j)\mapsto\overline{x(\lambda j)}$. The quartic phase is fixed by $j\mapsto-j$; for $p\equiv1\pmod4$ also by $j\mapsto ij$ with $i^2=-1$; and for $p\equiv1\pmod8$ also by $x(j)\mapsto\overline{x(\zeta j)}$ with $\zeta^4=-1$. At a fixed point of such a map, $J$ vanishes on the directions it does not fix (checked to $3\cdot10^{-15}$, \texttt{symcheck.py}). So $J$ effectively acts on a space of real dimension about $p$, $p/2$ and $p/4$ for $p\equiv7,19$, $13$ and $1\pmod{24}$, against $n\approx p/6$ equations: aspect ratios $1/6$, $1/3$ and $2/3$. This matches the drop of $\lambda_{\min}(G)$: about $0.25$, $0.15$--$0.19$ and $0.03$. For the Marchenko--Pastur law the lower edges at aspect ratios $1/3$ and $2/3$ are $0.18$ and $0.034$. For $p\equiv1\pmod{120}$, $\lambda_{\min}(WGW/36)$ at the quartic phase is $0.030$, $0.035$, $0.039$, $0.035$, $0.027$, $0.031$, $0.035$ and $0.032$ at $p=241$, $601$, $1201$, $1321$, $1801$, $2161$, $2281$ and $2521$ (\texttt{gramscan4\_c1.jsonl}). The old observation that the class Gram matrices are not twisted convolutions in these classes (relative spread $0.72$ at $p=157$ and $0.97$ at $p=1213$ for the class difference, \texttt{diffstruct.py}) still stands, so Section~3 does not extend.
+
+\paragraph{The quintic phase.} For $p\not\equiv1\pmod5$, $w_5(j)=p^{-1/2}e(-j^5/p)$ is fixed, among these maps, only by the antiunitary map $x(j)\mapsto\overline{x(-j)}$, so its aspect ratio is $1/6$ in every class. Its residual is not constant ($F$ has relative spread $1.5$), but it is small. For all 100 primes $p\equiv1\pmod3$ with $p\not\equiv1\pmod5$ in $[157,1993]$, $\lambda_{\min}(WGW/36)$ lies in $[0.290,0.359]$ and $\sqrt p\,\eta$ in $[0.290,0.336]$, with no drift in $p$ and the same spread in all four classes mod 24 (\texttt{gramscan5.py}, \texttt{gramscan5.jsonl}). Ten more such primes from 2017 to 2797 (every fourth) give $[0.323,0.348]$ and $[0.307,0.322]$. The preconditioned second moment of Section~\ref{curv} at $w_5$, same conventions as Table~\ref{tabcurv}:
+
+\begin{table}[h]\centering\small
+\begin{tabular}{rccccccc}\toprule
+&&&&\multicolumn{2}{c}{$\eta\,S_q^{1/2}$}&\multicolumn{2}{c}{$\eta\,(m+s_4)^{1/2}$}\\\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+$p$&$p\bmod24$&$\lambda_{\min}(G)$&$\sqrt p\,\eta$&$a=0.22$&$a=0.05$&$a=0.22$&$a=0.05$\\\midrule
+97&1&0.360&0.317&0.467&0.498&0.535&0.571\\
+193&1&0.336&0.290&0.391&0.411&0.447&0.472\\
+229&13&0.332&0.318&0.392&0.418&0.469&0.499\\
+313&1&0.343&0.333&0.398&0.418&0.476&0.500\\
+433&1&0.353&0.315&0.366&0.387&0.439&0.465\\\bottomrule
+\end{tabular}
+\caption{The quintic phase $w_5$: ratio with the preconditioner and its fourth-moment bound (both need $\le\tfrac12$).}\label{tab5}
+\end{table}
+
+\noindent With $a=0.05$ the moment bound sits at the threshold at $p=229$ and $313$ ($0.4986$ and $0.4998$) and is $0.465$ at $p=433$; the mean term is $0.30$--$0.36$ for $p\ge193$. So for every $p\not\equiv1\pmod5$ the route of Section~\ref{curv} applies from $w_5$. It needs the weak spectral bound for the quintic Gram matrix, which has no clean finite-field form (spread over rms about $2.3$ on $S$), plus the same fixed-moment bookkeeping.
+
+\paragraph{$p\equiv61\pmod{120}$.} These are the primes $p\equiv13\pmod{24}$ with $p\equiv1\pmod5$. The quartic phase still has aspect ratio $1/3$: $\lambda_{\min}(WGW/36)$ is $0.167$, $0.173$, $0.149$, $0.152$, $0.150$ and $0.153$ at $p=181$, $541$, $1021$, $1621$, $1861$ and $2341$ (\texttt{gramscan4\_c61.jsonl}), with $\sqrt p\,\eta$ between $0.30$ and $0.34$. The preconditioned ratio passes: with $q=1/x$ it is $0.455$ at $p=229$ and $0.445$ at $p=421$ (both $\equiv13\pmod{24}$). The moment bound does not pass yet ($0.547$ and $0.538$). Its mean term is $0.37$--$0.38$ and $s_4/m$ falls like $p^{-1/4}$ ($1.18$, then $1.02$), so it should pass from about $p\approx1500$. The spectral input can be weakened less here: with $a=0.05$ the mean term is already $0.44$ at $p=421$. So this class needs a spectral bound near $0.1$, against a measured $0.15$.
+
+\paragraph{The gap: $p\equiv1\pmod{120}$.} Here neither phase works with a second moment. The quintic phase has a large residual ($\sqrt p\,\eta=11.8$ at $p=241$). The quartic phase has aspect ratio $2/3$, and its preconditioned ratio stays near its mean term, which does not decay: with $q=1/x$ the ratio is $1.11$ and $1.22$ at $p=193$ and $241$ (means $0.82$ and $0.88$). The best monotone choice of preconditioner is $q=1/x$ itself, because the ratio increases with $q(\mathcal G)$ in the semidefinite order, so no preconditioner helps. For this class the worst-case curvature conjecture is needed after all, with $\lambda_{\min}(G)\ge0.02$ against a measured minimum of $0.027$; with the worst-case curvature measured in this class (about 70 at $p=409$) the plain ratio $\kappa\eta/\sigma$ is about $30/\sqrt p$, below $\tfrac12$ only for $p\gtrsim3600$. Other polynomial phases are worse: $e(-(j^5+aj^3)/p)$ for $a=1,\dots,12$ and the monomials of degree 7, 11, 13, 17 and 19 have $\sqrt p\,\eta$ between $2.7$ and $4.1$ at $p=193$ and $241$, against $0.29$ for the pure quintic (\texttt{gramscanpoly.py}). Their Gram matrices are fine ($\lambda_{\min}\approx0.27$--$0.37$), so the obstacle there is the residual. A starting point for this class needs a new idea.
 
 \paragraph{Files.} \texttt{reduction.py}, \texttt{reduction2.py}, \texttt{zformula.py}, \texttt{resid.py}, \texttt{blockcheck.py}, \texttt{highdeg.py}, \texttt{diffstruct.py}, \texttt{core\_lanczos.py}, \texttt{gram\_large.py}, \texttt{iso\_curv.py} and the other scripts, in the folder \texttt{Full\_Support\_1303\_2503/toward\_every\_prime/reduction}; \texttt{README.md} there lists them.
 \end{document}
