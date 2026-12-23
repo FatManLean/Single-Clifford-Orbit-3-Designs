@@ -10,6 +10,7 @@
 \hypersetup{pdftitle={Toward every prime p = 7, 19 (mod 24): reduction to one matrix inequality and one curvature bound},pdfauthor={FatManLean project}}
 \title{\bfseries Toward every prime $p\equiv7,19\pmod{24}$:\\ reduction to one matrix inequality and one curvature bound}
 \author{FatManLean project}\date{Research notes, 23 December 2026}
+\emergencystretch=2em
 \begin{document}\maketitle
 \begin{center}\small Project directed by FatManLean. Computations and text by Claude (Anthropic). Not a proof of the universal statement: Section~4 states what remains open. Independent review is pending. Part of the repository Single-Clifford-Orbit-3-Designs.\end{center}
 
@@ -19,8 +20,9 @@ Let $p\equiv7,19\pmod{24}$ be prime, $p=6r+1$, and let $w$ be the quartic phase 
 The Newton--Kantorovich route from $w$ (Proposition~2 of Full-Support-Certificates.pdf) needs a lower bound for $\lambda_{\min}(G)$ and an upper bound for the curvature. This note:
 \begin{enumerate}\itemsep1pt
 \item reduces the bound for $\lambda_{\min}(G)$, by a proved lemma and a finite list of explicit moments, to a one-sided bound for a single finite-field matrix $I+EK_S$ (Section~3);
-\item records the numerical evidence for that bound and for the curvature bound (Section~4); and
-\item explains why the standard rigorous tools do not reach the matrix bound (Section~5).
+\item records the numerical evidence for that bound and for the curvature bound (Section~4);
+\item works out the moments: order 2 suffices, the limits for the character vectors and the isotropic row come from exact identities, and Deligne-type error terms remain (Section~5); and
+\item explains why the standard rigorous tools do not reach the matrix bound (Section~6).
 \end{enumerate}
 
 \section{The Kantorovich condition}
@@ -93,6 +95,7 @@ Suppose Conjectures~\ref{ca} and~\ref{cb} hold, and the two conditions of Propos
 \begin{proof}
 For $p\ge2539$, Proposition~\ref{red} gives $\lambda_{\min}(G)>0.2$ and Corollary~\ref{kc} applies with $K=2.84$, since $0.472\cdot2.84=1.3405<3\sqrt{0.2}=1.3416$. The primes below 2539 are certified in the repository.
 \end{proof}
+With moments of order at most 2 ($k=1$) the same argument works with $\lambda=0.11$ and curvature constant $K=2.1$, since $0.472\cdot2.1=0.991<3\sqrt{0.11}=0.995$; Section~\ref{mom} gives the moments.
 
 \paragraph{Evidence for Conjecture~\ref{ca}.} Let $C_1$ be the multiplicative convolution on $\FF_p^\times$ whose multiplier is 1 except $1/p$ on the four characters of order 1, 2 or 3. Its compression to $S$ is $I$ minus a positive semidefinite matrix, so the model Gram matrix $G_S=C_1+EK_S$ (whose smallest eigenvalue is $2c(p)$, see \texttt{README.md}) satisfies $G_S\preceq A$, so $\lambda_{\min}(A)\ge\lambda_{\min}(G_S)=2c(p)$. Over all 107 primes $p\equiv7,19\pmod{24}$ in $[2539,6000]$, $2c(p)\ge0.2465$ (dense eigenvalues). A Lanczos computation with FFT matrix--vector products (\texttt{core\_lanczos.py}, equal to the dense value at $p=7759$) gives $\lambda_{\min}(A)$ for all 725 primes of the class in $[2539,30000]$: the minimum is $0.2474$ (at $p=4111$), and the range narrows from $[0.247,0.276]$ below 6000 to $[0.253,0.260]$ in $[20000,30000]$. At the first primes of the class after $10^5$, $2\cdot10^5$, $5\cdot10^5$ and $10^6$ it is $0.2547$, $0.2550$, $0.2546$ and $0.2547$. The values approach $1-\sqrt5/3\approx0.2546$, which is the lower edge of the Wachter law for two projections of densities $1/6$ and $1/2$. On generic characters $V=EK$ is a unitary involution (checked numerically), and $A$ is the compression of $I+V$ to $\ell^2(S)$. Replacing the Gauss-sum phases by independent uniform phases with the same two symmetries reproduces the spectrum. In these data the margin to the conjecture is at least $0.027$.
 
@@ -103,6 +106,43 @@ For $p\ge2539$, Proposition~\ref{red} gives $\lambda_{\min}(G)>0.2$ and Corollar
 \begin{remark}[on Section~6 of Full-Support-Certificates.pdf]
 An earlier version of that section labelled its curvature column ``$\kappa$ (largest found)'' and called the ratio about 4. Those values use the curvature in two directions only: the Newton step and one coordinate. The worst case found by power iteration is four to five times larger (60 against 14.6 at $p=157$). If the curvature behaves the same for $p\equiv7,19\pmod{24}$, the worst-case ratio $\kappa/\sigma$ there is about 20--25, and the Kantorovich ratios in that table are correspondingly larger: with $\kappa\approx80$ the ratio at $p=9973$ would be about 0.1 rather than 0.018. Both remain below the thresholds (about 55 and $1/2$). The section was corrected on 23 December 2026.
 \end{remark}
+
+\section{The moment conditions}\label{mom}
+\paragraph{Order two suffices.} With $k=1$ the conditions of Proposition~\ref{red} use only moments of order at most 2. With $a=0.22$ and the actual moments they give $\lambda_{\min}(G)\ge0.1205$ at $p=30091$ and at least $0.1136$ at all 218 primes of the class from 2539 to 10000 (\texttt{reduction\_k1\_scan.jsonl}, floating point). Corollary~\ref{kc} then works with $\lambda=0.11$ and $K=2.1$ in place of $0.2$ and $2.84$; the measured curvature leaves room for this. This section works out these moments.
+
+\begin{lemma}[exact formulas]\label{exact}
+Let $p\equiv1\pmod6$, let $\rho$ run over the characters of $\FF_p^\times$, and write $J_0(\alpha,\beta)=\sum_{x\ne0,1}\alpha(x)\beta(1-x)$, $\widehat f(\rho)=\sum_{x\ne0}f(x)\rho(x)$, $\Delta(w)=w(4-27w)$.
+\begin{enumerate}\itemsep1pt
+\item $\widehat g(1)=-1$ and $\widehat g(\rho)=J_0(\rho,\rho^2)$ for $\rho\ne1$. So $|\widehat g(\rho)|=\sqrt p$ unless $\rho^6=1$.
+\item For $T\ne0$: $\mathbf 1_S(T)=\tfrac16\bigl(1+\chi_2(4T-27)+2g(1/T)\bigr)-\tfrac12[T=27/4]$. This is the decomposition of the regular representation of the Galois group $S_3$ of $x(x-1)^2=w$, whose sign character is $\chi_2(\Delta(w))$. Hence
+\[\sigma(\rho):=\textstyle\sum_{T\in S}\rho(T)=\tfrac{p-1}6[\rho=1]+\tfrac13\widehat g(\bar\rho)+\tfrac16\rho(\tfrac{27}4)J_0(\rho,\chi_2)-\tfrac12\rho(\tfrac{27}4).\]
+\item $\widehat\kappa(\rho)=\widehat g(\chi_2\bar\rho)\,\widehat g(\rho)/p$. So $|\widehat\kappa|=1$ and $\widehat\kappa(\rho)\widehat\kappa(\chi_2\rho)=1$ unless $\rho^6=1$; this is the involution $V^2=I$.
+\item $\#\{w:N(w)=3\}=|S|=(p-7)/6$, $\#\{N=1\}=(p-1)/2$, $\#\{N=0\}=(p-1)/3$, and $N=2$ only at $w=4/27$. Hence $\sum_{w\ne0}g(w)^3=p-8$ and $\sum_{w\ne0}g(w)^2\chi_2(\Delta(w))=p-5$.
+\item The isotropic column is \[p\,C[T,\mathrm{iso}]=2\operatorname{Re}\bigl[\chi_2\bar\chi_3(T)\,J(\chi_2,\chi_3)\bigr]-2\operatorname{Re}\chi_3(T)-\tfrac{4p}{p-1}+\tfrac4{p(p-1)}.\] The proof uses $\sum_t\chi_3(t)\chi_3(t^2-T)=-1+\chi_2(T)J(\chi_2,\chi_3)$, whose Mellin transform lives on $\{1,\chi_2\}$.
+\item The repeated column is $p\,C[T,\mathrm{rep}]=F(T)+\frac{2(2-p)}{p(p-1)}$, where, with $\chi_6^2=\chi_3$, \[\widehat F(\rho)=\rho(-1)\bar\rho(4)J(\rho^3,\bar\rho)\bigl[\chi_6\bar\rho(-1)J(\chi_6\bar\rho,\rho^2)+\bar\chi_3\bar\rho(-1)J(\bar\chi_3\bar\rho,\rho^2)\bigr]+O(\sqrt p).\] Here $F$ is the sum of two Gauss-sum monomials of size $p$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}[Proof sketch]
+(1) follows by summing $\rho(x(x-1)^2)$ over $x$. (2) uses the class function $(1+\mathrm{sgn}+2\chi_{\mathrm{std}})/6$ of $S_3$, which is the indicator of the identity class, and $N-1=\chi_{\mathrm{std}}$. The sum over $T$ of $\rho(T)\chi_2(4T-27)$ becomes $\rho(27/4)\chi_2(-27)J_0(\rho,\chi_2)$, and $\chi_2(-27)=1$ for $p\equiv1\pmod3$. (3) is a direct computation. (4) follows from $\sum_wN(w)=p-2$, $|S|=r-1$ and the count of $w$ with a repeated root. For (5), split $D_{\mathrm{iso}}(z)=2\operatorname{Re}\chi_3(z-1)+2/(p-1)$. For (6), $\#\{t:t^3-3t=c\}=1+\sum_{Y+Y^{-1}=c}\chi_3(Y)$ by $t=y+y^{-1}$, $Y=y^3$; then substitute twice.
+All six were checked numerically, items (1)--(5) to $10^{-11}$ (\texttt{mellin.py}, \texttt{ccheck.py}), and the main part of (6) to $O(\sqrt p)$ (\texttt{repcol.py}).
+\end{proof}
+
+\begin{proposition}[limits of the moments]\label{lim}
+Let $e_k$ be the restriction to $S$ of $\chi_6^k$ ($k=0,\dots,5$), divided by $\sqrt{|S|}$. Write $\chi=\chi_3(2)$, $A=I+EK_S$ and $E_{ij}$ for the matrix units. As $p\to\infty$ through $p\equiv7,19\pmod{24}$,
+\[e^*e\to I,\qquad e^*Ae\to I+\tfrac23E_{00}+\tfrac16(\chi E_{24}+\bar\chi E_{42}),\qquad e^*A^2e\to\tfrac{41}{36}I+\tfrac53E_{00}+\tfrac13(\chi E_{24}+\bar\chi E_{42}).\]
+The isotropic column satisfies $C_{\mathrm{iso}}=(\theta e_1+\bar\theta e_5)/\sqrt6+O(p^{-1/2})$ with $\theta=J(\chi_2,\chi_3)/\sqrt p$ of modulus 1, so its moments tend to $\tfrac13(1,1,\tfrac{41}{36})$; the block $D$ tends to $\operatorname{diag}(2,1)$.
+\end{proposition}
+Each main term comes from an exact identity:
+\begin{itemize}\itemsep1pt
+\item $\tfrac23E_{00}$ from $|\widehat g(\chi_2\rho)|^2|\widehat g(\rho)|^2=p^2$.
+\item $\tfrac16\chi E_{24}$ from the Hasse--Davenport product formula. After it, the summand is the constant $\chi_2(3)p$ for every generic $\rho$.
+\item In $e^*A^2e=e^*e+2(e^*Ae-e^*e)+e^*(EK_S)^2e$, the last term contributes $\tfrac5{36}I$. This comes from the $\delta$-part of the middle factor $\sigma$ (the $\mathbf 1_S$ between the two kernels), through $\widehat\kappa(\rho)\widehat\kappa(\chi_2\rho)=1$: the parts $\tfrac13\widehat g$ and $\tfrac16J_0$ of the outer factors give $\tfrac19+\tfrac1{36}$, by $|\widehat g|^2=|J_0|^2=p$.
+\item The same term contributes $\tfrac13E_{00}=6(\tfrac1{27}+\tfrac1{54})$, from $\sum g^3=p-8$ and $\sum g^2\chi_2(\Delta)=p-5$. With $2\cdot\tfrac23$ from order 1 this gives $\tfrac53E_{00}$.
+\end{itemize}
+These values are checked to 4--6 digits at primes up to $3\cdot10^6$ (\texttt{moments\_fft.py}, \texttt{m1pieces.py} and \texttt{m2pieces.py}). The repeated column's moments are measured, not derived: about $(0.167,\,0.167,\,0.191)$ at $p=100003$ and $300007$.
+
+\paragraph{What remains.} Every other piece is a sum, over one character (order 1) or two characters (order 2), of products of Jacobi sums. None collapses under $|J|^2=p$ or the Hasse--Davenport relations, so Deligne's theorem should make each piece $O(p^{-1/2})$, and the measured decay agrees. Checking the non-degeneracy of each piece and computing explicit constants is not done here. The measured deviation from the limits, in operator norm on the six-dimensional block and multiplied by $\sqrt p$, is 4--7 for $e^*e$, 5--10 for $e^*Ae$ and 8--16 for $e^*A^2e$ at primes from 2539 to $3\cdot10^6$. With the limiting moments, and the repeated column's measured ones, Proposition~\ref{red} with $k=1$ and $a=0.22$ gives $\lambda_{\min}(G)\ge0.1212$ for every value of $\chi_3(2)$ and $\theta$ (\texttt{limit\_check.py}). In 20 random trials, perturbing all moment matrices by operator norm $0.005$ kept this above $0.09$, and by $0.01$ above $0.07$. The measured deviations fall below $0.005$ only near $p=3\cdot10^6$. So a proof of the moment conditions along these lines needs Deligne constants close to the measured ones, together with a check at each prime below about $3\cdot10^6$. Alternatively, Conjecture~\ref{ca} can be stated directly for $\lambda_{\min}(G)$. That matrix is just as explicit through Part~II's identity $G=LL^{\mathsf T}$, and no moment conditions are then needed.
+
 
 \section{Why the core inequality is hard}
 \begin{itemize}\itemsep1pt

@@ -4,7 +4,7 @@
 
 ## Where things stand
 
-For p ≡ 7, 19 (mod 24) the Newton–Kantorovich route from the quartic phase now depends on two explicit inequalities. Both are checked numerically far beyond the certified range, and neither is proved. Proved: the step size η ≤ 0.472/√p (Part II, Theorem A), the Weil bound for the circulant part, and the reduction lemma of item 10. Also still needed: six moment conditions of item 10 for every p. They are fixed character sums, expected to follow from Deligne's theorem, but that has not been worked out.
+For p ≡ 7, 19 (mod 24) the Newton–Kantorovich route from the quartic phase now depends on two explicit inequalities. Both are checked numerically far beyond the certified range, and neither is proved. Proved: the step size η ≤ 0.472/√p (Part II, Theorem A), the Weil bound for the circulant part, and the reduction lemma of item 10. Also still needed: the moment conditions of item 10 for every p. Moments of order 2 suffice, and their limits now come from exact identities (item 19); the error terms are Deligne-type and are measured, not bounded.
 
 - **(A) Spectral.** The needed statement is λ_min(J_cJ_cᵀ/36) ≥ 0.2 for the full n×n Gram matrix at the quartic phase. In floating point it is at least 0.2458 for all 476 primes of the class in [2539, 20000] (minimum at p = 4111, `gram_scan_all.jsonl`), 0.2558 at 30091 and 0.2547 at 100003; the limit is 0.2546. It now reduces to a one-sided inequality for one clean finite-field matrix (item 10):
   - Let g(y) = #{x : x(x−1)² = y} − 1, and let S = {T : x(x−1)² = 1/T has three roots}, the labels of the ordinary equations.
@@ -90,6 +90,22 @@ Assuming (A) as λ_min ≥ 0.2 and (B) as κ ≤ 2.84√p, Proposition 2 of the 
 
 18. **A free improvement for (B): down-weight the isotropic equation.** F and WF have the same zeros for W = diag(1, …, 1, β) with weight β on the isotropic row. The Newton step is unchanged, since (WJ)⁺WF = J⁺F. The curvature contributed by that row scales by β. At p = 1303, λ_min(WGW) is 0.2632, 0.2631, 0.2622 and 0.1787 for β = 1, 0.71, 0.5 and 0.35. So β = 1/2 costs almost nothing in (A) and halves the dominant curvature term. At p = 409 the worst-case curvature of WF found by power iteration (`curv_power_w.py`) is 47.7, against 70 for F; the isotropic row then contributes 33.9. Conjecture (B) can be posed for WF instead.
 
+19. **The moment conditions worked out** (`mellin.py`, `ccheck.py`, `repcol.py`, `m1pieces.py`, `m2pieces.py`, `moments_fft.py`, `moments_k1.py`, `limit_check.py`, `reduction_k1_scan.py`; Section 5 of the note).
+   - Order 2 suffices. With k = 1 the reduction gives λ_min(G) ≥ 0.119 at a = 0.22, so the curvature constant becomes 2.1 instead of 2.84 (with λ = 0.11). With the actual moments it gives λ_min(G) ≥ 0.1136 at all 218 primes of the class from 2539 to 10000 (`reduction_k1_scan.jsonl`).
+   - Exact formulas, checked to 10⁻¹¹:
+     - the Mellin transform of g is a Jacobi sum J(ρ, ρ²);
+     - 1_S(T) = (1 + χ₂(4T − 27) + 2g(1/T))/6, which is the S₃ decomposition, so Σ_{T∈S} ρ(T) is explicit;
+     - the kernel's multiplier is ĝ(χ₂ρ̄)ĝ(ρ)/p;
+     - the isotropic coupling column is a combination of order-6 characters with coefficient J(χ₂, χ₃)/p;
+     - the repeated column's Mellin transform is a sum of two Gauss-sum monomials.
+   - Limits for the normalized order-6 characters e_k on S:
+     - e*e → I;
+     - e*Ae → I + (2/3)E₀₀ + (χ₃(2)/6)(E₂₄ + conj.);
+     - e*A²e → (41/36)I + (5/3)E₀₀ + (χ₃(2)/3)(E₂₄ + conj.).
+
+     Every main term comes from |ĝ|² = p, the Hasse–Davenport product formula, the involution, or the point counts Σg³ = p − 8 and Σg²χ₂(Δ) = p − 5. All agree with the data to 4–6 digits up to p = 3·10⁶. The repeated column's moments are measured: about (1/6, 1/6, 0.191).
+   - What remains: the other pieces are sums over one or two characters of products of Jacobi sums. They decay like p^(−1/2), with measured constants of 4–16 in operator norm. With the limiting moments the reduction gives 0.1212. Perturbing the moments by 0.005 still gives about 0.09, but the measured errors are that small only near p = 3·10⁶. So a proof along these lines needs explicit Deligne constants close to the measured ones and a check of every prime below about 3·10⁶. Alternatively, state the core conjecture directly for λ_min(G), which is just as explicit; then no moment conditions are needed.
+
 ## Files
 
 | File | Contents |
@@ -104,6 +120,7 @@ Assuming (A) as λ_min ≥ 0.2 and (B) as κ ≤ 2.84√p, Proposition 2 of the 
 | `basejac.py`, `gram5.py`, `quintic_gram_struct.py`, `curv_power5.py`, `gram_dclass.py` | Quartic versus quintic starting points |
 | `reduction.py`, `reduction2.py`, `reduction2.jsonl`, `resid.py`, `zformula.py`, `Reduction-Note.tex` | Rigorous reduction of (A) to the core inequality |
 | `diffstruct.py` | Class difference for p ≡ 13 (mod 24) |
+| `mellin.py`, `ccheck.py`, `repcol.py`, `m1pieces.py`, `m2pieces.py`, `moments_fft.py`, `moments_fft.jsonl`, `moments_k1.py`, `moments_k1.jsonl`, `limit_check.py`, `limit_check.log`, `reduction_k1_scan.py`, `reduction_k1_scan.jsonl` | The moment conditions (item 19) |
 | `famsearch.py`, `twopoint.py`, `charstates.py`, `highdeg.py` | The search for exact families |
 | `solshape.py` | Shape of the exact solution |
 | `common.py` | Shared helpers |

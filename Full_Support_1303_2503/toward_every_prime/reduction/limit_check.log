@@ -1,0 +1,8 @@
+chi3(2) = 1.0, a = 0.22: limit bounds lambda_min(G_O) >= 0.1581, lambda_min(G) >= 0.1212
+chi3(2) = 1.0, a = 0.2546: limit bounds lambda_min(G_O) >= 0.1891, lambda_min(G) >= 0.1483
+chi3(2) = (-0.5+0.866j), a = 0.22: limit bounds lambda_min(G_O) >= 0.1581, lambda_min(G) >= 0.1212
+chi3(2) = (-0.5+0.866j), a = 0.2546: limit bounds lambda_min(G_O) >= 0.1891, lambda_min(G) >= 0.1483
+moments perturbed by operator norm 0.002: worst lambda_min(G) bound over 20 trials = 0.1137
+moments perturbed by operator norm 0.005: worst lambda_min(G) bound over 20 trials = 0.0939
+moments perturbed by operator norm 0.01: worst lambda_min(G) bound over 20 trials = 0.0745
+moments perturbed by operator norm 0.02: worst lambda_min(G) bound over 20 trials = 0.0362
