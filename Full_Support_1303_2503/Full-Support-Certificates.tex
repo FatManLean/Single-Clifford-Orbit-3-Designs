@@ -5,16 +5,16 @@
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{conjecture}[theorem]{Conjecture}
 \newcommand{\FF}{\mathbb F}\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
-\hypersetup{pdftitle={Exact full-support certificates: one Clifford orbit for every prime p = 1 (mod 3) from 1303 through 2521},pdfauthor={FatManLean project}}
-\title{\bfseries Exact full-support certificates from the quartic phase:\\ one Clifford orbit for every prime $p\equiv1\pmod3$ from 1303 through 2521}
+\hypersetup{pdftitle={Exact full-support certificates: one Clifford orbit for every prime p = 1 (mod 3) from 1303 through 2670},pdfauthor={FatManLean project}}
+\title{\bfseries Exact full-support certificates from the quartic phase:\\ one Clifford orbit for every prime $p\equiv1\pmod3$ from 1303 through 2670}
 \author{FatManLean project}\date{Research draft, revised 23 December 2026}
 \begin{document}\maketitle
 \begin{center}\small Project directed by FatManLean. Method, code, certificates and the numerical study in Section~6 by Claude (Anthropic).\\ Computer-assisted. Independent review is pending. No priority is claimed. Part of the repository Single-Clifford-Orbit-3-Designs.\end{center}
 
 \begin{theorem}\label{t}
-For every prime $p\equiv1\pmod3$ with $1303\le p\le 2521$ there is a unit vector $x\in\mathbb C^p$ whose orbit under the Clifford group of one qudit, with equal weights on distinct rays, is an exact complex projective 3-design.
+For every prime $p\equiv1\pmod3$ with $1303\le p\le 2670$, and for $p=2677$, there is a unit vector $x\in\mathbb C^p$ whose orbit under the Clifford group of one qudit, with equal weights on distinct rays, is an exact complex projective 3-design.
 \end{theorem}
-There are 78 such primes. Together with the 130 certificates through 1297 and the cubic construction for $p\equiv2\pmod3$ (Theorem~1 of PhaseDesigns.pdf) in the same repository, every prime $5\le p\le 2538$ has such an orbit. The first open case is $p=2539$.
+There are 86 such primes. Together with the 130 certificates through 1297 and the cubic construction for $p\equiv2\pmod3$ (Theorem~1 of PhaseDesigns.pdf) in the same repository, every prime $5\le p\le 2670$ has such an orbit. The first open case is $p=2671$.
 
 \section{The equations}
 For $v=(1,s,-1-s)$ with $s\in\FF_p\setminus\{0,-1\}$ and $T_v=\{(A,B)\in\FF_p^3\times\FF_p^3: B-A\in\FF_pv,\ v\cdot(A+B)=0\}$ put
@@ -44,7 +44,7 @@ Values are computed modulo primes $q<2^{50}$ with $q\equiv1\pmod{\operatorname{l
 The kernel (\texttt{exactV.c}) keeps residues in $[0,q)$. Products use Montgomery reduction with $R=2^{52}$ through 52-bit fused multiply--adds: for $a,b<q$ the reduced value is $(ab+mq)/2^{52}<2q$ before one conditional subtraction. Multiplication by fixed constants uses Shoup's method, whose remainder lies in $[0,2q)$ and $2q<2^{52}$. Sums stay below $2q<2^{51}$. Cross-checks: \texttt{direct\_check.py} enumerates $T_v$ directly and gives identical values and derivatives at $p=7,13,19,31,37$; two separately written scalar programs over 62-bit moduli give identical integers at $p=7,\dots,211$ and, at $p=1303$, the same motion, defect and margin to all printed digits.
 
 \section{Results}
-All 78 certificates pass. Over the 78 primes the margin $\tfrac12-\theta$ is between 0.3930 (at $p=2521$) and 0.4989; $A\le 3.92\cdot10^{-13}$, $D\le 1.91\cdot10^{-12}$ and $\norm CH\rho\le 0.107$. Per-prime values are in \texttt{exact\_replay.jsonl}. The replay command is \texttt{python3 -B verify\_exact.py} from this folder; it first checks that the certificate files are exactly the 78 primes. Tested with Python 3.13, NumPy 2.5, GCC 13.3 on an x86-64 processor with AVX-512 IFMA (required by the kernel); the replay of all 78 took about 6.5 hours on two cores.
+All 86 certificates pass. Over the 86 primes the margin $\tfrac12-\theta$ is between 0.3930 (at $p=2521$) and 0.4989; $A\le 3.92\cdot10^{-13}$, $D\le 1.91\cdot10^{-12}$ and $\norm CH\rho\le 0.107$. Per-prime values are in \texttt{exact\_replay.jsonl}. The replay command is \texttt{python3 -B verify\_exact.py} from this folder; it first checks that the certificate files are exactly the 86 primes. Tested with Python 3.13, NumPy 2.5, GCC 13.3 on an x86-64 processor with AVX-512 IFMA (required by the kernel); the replay of the first 78 took about 6.5 hours on two cores, and the eight added later (2539 to 2677) took 14 to 48 minutes each on a shared machine.
 
 The certificates were first checked with a floating-point enclosure of the Jacobian (an a posteriori rounding-error model). That check is not part of this proof. At $p=1303$ the largest difference between an exact entry and its floating-point value was $5.5\cdot10^{-7}$ of the enclosure radius.
 
@@ -61,11 +61,11 @@ Let $J=J_c$, $\sigma=\sigma_{\min}(J)$ and $\eta=\|J^+F(w_c)\|$. Suppose $\|D^2F
 Apply Kantorovich's theorem to $y\mapsto F(w_c+y)$ on the row space $W$ of $J$, where $J|_W$ is invertible with $\|(J|_W)^{-1}\|=1/\sigma$ and $(J|_W)^{-1}F(w_c)=J^+F(w_c)$. For a symmetric bilinear map $Q$ into a Euclidean space, $\sup_{|z|=|z'|=1}\|Q(z,z')\|=\sup_{|z|=1}\|Q(z,z)\|$, by polarization of $\langle u,Q\rangle$ for each unit $u$. So $\kappa$ bounds the Lipschitz constant of the derivative on the ball. The step is horizontal, so $\|w_c+y\|\ge1$.
 \end{proof}
 
-For $p\equiv7,19\pmod{24}$, Theorem~A of Part~II gives $\eta\le0.472/\sqrt p$. The certificates cover these primes up to 2503 (the next is 2539), so uniform bounds with $\kappa/\sigma\le1.059\sqrt{2539}\approx53$ for all larger $p$ in this class would prove the single-orbit property for the entire class. The measured ratio is about 4.
+For $p\equiv7,19\pmod{24}$, Theorem~A of Part~II gives $\eta\le0.472/\sqrt p$. The certificates cover these primes up to 2659 (the next is 2671), so uniform bounds with $\kappa/\sigma\le1.059\sqrt{2671}\approx55$ for all larger $p$ in this class would prove the single-orbit property for the entire class. Along the two directions of the table below the ratio is about 4; the worst case found by power iteration (below the table) puts it at about 20--25.
 
 \begin{center}\small
 \begin{tabular}{rrrrrrrc}\toprule
-$p$&$p\bmod24$&$c$&$\sigma_{\min}$&$\sqrt p\,\eta$&$\kappa$ (largest found)&$\kappa\eta/\sigma$&error ratio per step\\\midrule
+$p$&$p\bmod24$&$c$&$\sigma_{\min}$&$\sqrt p\,\eta$&$\kappa$ (two directions)&$\kappa\eta/\sigma$&error ratio per step\\\midrule
 157&13&1&2.176&0.304&14.6&0.162&0.0425\\
 1303&7&1&3.078&0.280&12.0&0.030&0.0076\\
 1801&1&1&0.997&0.445&16.4&0.173&0.0326\\
@@ -73,7 +73,7 @@ $p$&$p\bmod24$&$c$&$\sigma_{\min}$&$\sqrt p\,\eta$&$\kappa$ (largest found)&$\ka
 9973&13&1&2.378&0.312&13.0&0.017&0.0051\\
 9973&13&2&2.336&0.316&13.0&0.018&0.0051\\
 \bottomrule\end{tabular}\end{center}
-Here $\kappa$ is measured at $w_c$, along the first Newton step and along coordinate 0, the largest direction found in earlier searches; it is not a supremum. In every case the iteration $x\mapsto x-J_c^+F(x)$ with $J_c$ held fixed converged to the floating-point floor ($\|F\|\approx10^{-13}$); the last column is the median ratio of successive values of $\|F\|$ before that floor. Across all quartic classes $c$, $\sigma_{\min}$ stays near 3.05 for $p\equiv7,19\pmod{24}$, near 2.3--2.4 for $p\equiv13$, and near 1.06--1.10 for $p\equiv1$, the last from $p=3001$ through $9721$ (\texttt{sigma\_scan\_1mod24.log}).
+Here $\kappa$ is measured at $w_c$, along the first Newton step and along coordinate 0, the largest direction found in earlier searches; it is not a supremum. \emph{Correction (23 December 2026):} an earlier version labelled this column ``largest found'' and called the ratio about 4. Power iteration over all unit horizontal $z$ finds about 60 at $p\le157$, 65 at $p=229$ and 70 at $p=409$, four to five times larger (60 against 14.6 at $p=157$). The isotropic equation dominates: the top eigenvalue of its Hessian alone is $67.8$, $65.7$, $66.1$ and $65.7$ at $p=409$, $439$, $1303$ and $2539$. With $\kappa$ near 70--80 the ratios $\kappa\eta/\sigma$ in the table would be about five times larger, about 0.1 at $p=9973$, still below $1/2$. In every case the iteration $x\mapsto x-J_c^+F(x)$ with $J_c$ held fixed converged to the floating-point floor ($\|F\|\approx10^{-13}$); the last column is the median ratio of successive values of $\|F\|$ before that floor. Across all quartic classes $c$, $\sigma_{\min}$ stays near 3.05 for $p\equiv7,19\pmod{24}$, near 2.3--2.4 for $p\equiv13$, and near 1.06--1.10 for $p\equiv1$, the last from $p=3001$ through $9721$ (\texttt{sigma\_scan\_1mod24.log}).
 
 \begin{conjecture}
 For $p\equiv7,19\pmod{24}$, apart from one large eigenvalue, the spectrum of $J_cJ_c^\top/36$ converges to twice the Wachter law of a projection of rank fraction $1/6$ compressed by one of rank fraction $1/2$. In particular $\sigma_{\min}(J_c)\to6\sqrt{1-\sqrt5/3}\approx3.03$.
@@ -83,5 +83,5 @@ At $p=7759$ the 1, 5, 25, 50, 75, 95 and 99 percent quantiles agree with this la
 What is missing for every prime is a proof of a uniform lower bound for $\sigma_{\min}(J_c)$, which is the lower edge of the spectrum of an explicit matrix of point counts, and a curvature bound with $\kappa\le1.06\,\sigma\sqrt p$. Part~II's quadratic remainder bound (its equation (4), $54\sqrt p\|z\|^2$) has the right order in $p$ but corresponds to $\kappa\approx108\sqrt p$, about 34 times too large when $\sigma\approx3$. For $p\equiv1,13\pmod{24}$ a bound on $\eta$ is also needed.
 
 \section{What this does not show}
-Theorem~\ref{t} is a finite result. Section~6 gives no proof for any prime above 2521. The proof of Theorem~\ref{t} uses no floating-point error model. It relies on the orbit criterion, the curvature bound $H$ and the correctness of the modular programs, which are the parts to review.
+Theorem~\ref{t} is a finite result. Section~6 gives no proof for any prime outside the list in Theorem~\ref{t}. The proof of Theorem~\ref{t} uses no floating-point error model. It relies on the orbit criterion, the curvature bound $H$ and the correctness of the modular programs, which are the parts to review.
 \end{document}

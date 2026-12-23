@@ -1,10 +1,10 @@
-# Full-support certificates: 78 primes p ≡ 1 (mod 3) from 1303 through 2521
+# Full-support certificates: 86 primes p ≡ 1 (mod 3) from 1303 through 2677
 
-**Theorem.** For every prime $p \equiv 1 \pmod 3$ from 1303 through 2521 there is a unit vector whose orbit under the one-qudit Clifford group, with equal weights on distinct rays, is an exact complex projective 3-design.
+**Theorem.** For every prime $p \equiv 1 \pmod 3$ from 1303 through 2670, and for $p = 2677$, there is a unit vector whose orbit under the one-qudit Clifford group, with equal weights on distinct rays, is an exact complex projective 3-design.
 
 [Statement and proof](Full-Support-Certificates.pdf) · [LaTeX source](Full-Support-Certificates.tex) · [Replay log](exact_replay.jsonl) · [Toward every prime](#toward-every-prime-numerical)
 
-**Research draft.** Independent review is pending. With the rest of this repository, every prime from 5 through 2538 has a single-orbit 3-design. The first open case is 2539. The folder keeps its original name; the certificate for 2521 was added after the first 77.
+**Research draft.** Independent review is pending. With the rest of this repository, every prime from 5 through 2670 has a single-orbit 3-design. The first open case is 2671. The folder keeps its original name; the certificates from 2521 on were added after the first 77.
 
 ## Check it
 
@@ -13,13 +13,13 @@ You need Python 3.10 or later, NumPy and GCC. From this folder:
 ```sh
 python3 -B direct_check.py                         # kernel against the definition of T_v, a few seconds
 python3 -B verify_exact.py certs/cert_1303.json    # one prime, about 1.5 minutes
-python3 -B verify_exact.py                         # all 78, about 6.5 hours on two cores
+python3 -B verify_exact.py                         # all 86, about 8 hours on two cores
 ```
 
-The last command first checks that `certs/` holds exactly the 78 primes. Its last line should read
+The last command first checks that `certs/` holds exactly the 86 primes. Its last line should read
 
 ```text
-PASS 78 primes: 1303 to 2521; minimum margin 0.393074; all coordinates nonzero
+PASS 86 primes: 1303 to 2677; minimum margin 0.393074; all coordinates nonzero
 ```
 
 The fast kernel `exactV.c` needs an x86-64 processor with AVX-512 IFMA (Intel Ice Lake or later, AMD Zen 4 or later). On any other machine the verifier switches automatically to the scalar programs `exactS3.c` and `exactJ.c`. They give the same integers but take about 20 times as long.
@@ -28,7 +28,7 @@ The fast kernel `exactV.c` needs an x86-64 processor with AVX-512 IFMA (Intel Ic
 
 Each certificate gives $p$, $K=48$, an integer center $X$ (the center is $X/2^{48}$) and $n=(p+5)/6$ active real coordinates. The verifier computes the $n$ test values and the $n \times n$ Jacobian at the center **exactly**, as integer polynomial values modulo primes recovered by the Chinese remainder theorem. It then checks the contraction inequalities in rational arithmetic. Floating point only proposes the preconditioner $C$, which is rounded to a dyadic matrix and used exactly. No rounding-error model is involved. It also checks that every coordinate stays nonzero on the certified box, so each zero has full support.
 
-| Quantity | Over all 78 primes |
+| Quantity | Over all 86 primes |
 | --- | --- |
 | Motion $\lVert CF(x_0)\rVert_\infty$ | at most 3.92×10<sup>-13</sup> |
 | Defect $\lVert I-CJ\rVert_\infty$ | at most 1.91×10<sup>-12</sup> |
@@ -47,7 +47,7 @@ The [note](Full-Support-Certificates.pdf) derives $H=120p^4M^4+180pN^4$, proves 
 | `exactS3.c`, `exactJ.c` | Portable scalar versions of the same computation |
 | `representatives.py` | One representative per class of line tests |
 | `direct_check.py` | Compares the kernel with a direct enumeration of $T_v$ at small primes |
-| `exact_replay.jsonl` | Output of `verify_exact.py` for all 78 primes |
+| `exact_replay.jsonl` | Output of `verify_exact.py` for all 86 primes |
 | `search/` | How the centers were found (Newton's method from the quartic phase). Not needed for the proof |
 
 ## What to review first
@@ -60,10 +60,10 @@ The [note](Full-Support-Certificates.pdf) derives $H=120p^4M^4+180pN^4$, proves 
 
 Section 6 of the note and the folder [toward_every_prime](toward_every_prime) collect floating-point evidence. **This is not a proof.** It uses the closed-form Jacobian at the quartic phase from Part II of [PhaseDesigns.pdf](../PhaseDesigns.pdf).
 
-- At $p = 9973$, Newton's method from the quartic phase converges for both phase classes. The Kantorovich ratio is 0.018, against a limit of 0.5 (`large_prime_checks.jsonl`).
+- At $p = 9973$, Newton's method from the quartic phase converges for both phase classes. With the curvature measured along two directions the Kantorovich ratio is 0.018, against a limit of 0.5 (`large_prime_checks.jsonl`). The worst case found by power iteration is about five times larger, which would put the ratio near 0.1.
 - The smallest singular value of the Jacobian levels off with $p$: about 3.05 for $p \equiv 7, 19 \pmod{24}$, 2.3 to 2.4 for $p \equiv 13$ and 1.06 to 1.10 for $p \equiv 1$ (`sigma_scan_1mod24.log`).
 - For $p \equiv 7, 19 \pmod{24}$ the whole spectrum matches an explicit limit law. Its lower edge gives $\sigma_{\min} \to 6\sqrt{1-\sqrt5/3} \approx 3.03$ (`limit_law.log`).
 
-A proof for every prime in a residue class needs a uniform lower bound on that smallest singular value and a curvature bound. For $p \equiv 7, 19 \pmod{24}$ the note shows that a ratio of the two up to about 53 would be enough, and the measured ratio is about 4. These bounds are open.
+A proof for every prime in a residue class needs a uniform lower bound on that smallest singular value and a curvature bound. For $p \equiv 7, 19 \pmod{24}$ the note shows that a ratio of the two up to about 55 would be enough. Along two directions the measured ratio is about 4. **Correction:** an earlier version reported that as the ratio. Power iteration over all directions finds curvature about 60–70 at $p \le 409$, so the worst-case ratio is about 20–25, still well below 55. These bounds are open.
 
 Run `python3 -B check_large.py 9973` (about 17 minutes, 3.3 GB of memory), `python3 -B sigma_scan.py 9721` or `python3 -B limit_law.py 7759` inside that folder. They need NumPy and GCC with OpenMP.
