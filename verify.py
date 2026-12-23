@@ -98,6 +98,9 @@ def main():
     data = json.loads((ROOT/'witnesses.json').read_text())
     require([r['p'] for r in data] == primes and len(primes) == 53 and
             all(type(r['p']) is int for r in data), 'prime coverage')
+    # Support sizes stated in the README: floor(p/6) + 2, except four at p = 7 and 11.  With the box check in check(),
+    # every listed coordinate of the exact zero is nonzero, so this is its exact support size.
+    require(all(len(r['support']) == (4 if r['p'] in (7, 11) else r['p']//6 + 2) for r in data), 'support size')
     print('p support rows monomials H motion_e-30 defect_e-28 variation_e-12')
     for record in data:
         print(*check(record))

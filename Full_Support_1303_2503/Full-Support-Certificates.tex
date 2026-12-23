@@ -1,0 +1,87 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\FF}{\mathbb F}\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\hypersetup{pdftitle={Exact full-support certificates: one Clifford orbit for every prime p = 1 (mod 3) from 1303 through 2503},pdfauthor={FatManLean project}}
+\title{\bfseries Exact full-support certificates from the quartic phase:\\ one Clifford orbit for every prime $p\equiv1\pmod3$ from 1303 through 2503}
+\author{FatManLean project}\date{Research draft, 22 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Project directed by FatManLean. Method, code, certificates and the numerical study in Section~6 by Claude (Anthropic).\\ Computer-assisted. Independent review is pending. No priority is claimed. Part of the repository Single-Clifford-Orbit-3-Designs.\end{center}
+
+\begin{theorem}\label{t}
+For every prime $p\equiv1\pmod3$ with $1303\le p\le 2503$ there is a unit vector $x\in\mathbb C^p$ whose orbit under the Clifford group of one qudit, with equal weights on distinct rays, is an exact complex projective 3-design.
+\end{theorem}
+There are 77 such primes. Together with the 130 certificates through 1297 and the cubic construction for $p\equiv2\pmod3$ (Theorem~1 of PhaseDesigns.pdf) in the same repository, every prime $5\le p\le 2520$ has such an orbit. The first open case is $p=2521$.
+
+\section{The equations}
+For $v=(1,s,-1-s)$ with $s\in\FF_p\setminus\{0,-1\}$ and $T_v=\{(A,B)\in\FF_p^3\times\FF_p^3: B-A\in\FF_pv,\ v\cdot(A+B)=0\}$ put
+\[F_v(x)=p\sum_{(A,B)\in T_v}\prod_{j=1}^3x_{A_j}\overline{x_{B_j}}-\frac{3p}{p+2}\|x\|^6 .\]
+By the orbit criterion (PhaseDesigns.pdf, P1; equivalent to Proposition~6 of Zhu, Mao and Yi, Comm.\ Math.\ Phys.\ 407 (2026) 242) a unit vector $z$ gives a single-orbit 3-design exactly when $\sum_{T_v}\prod z_{A_j}\overline{z_{B_j}}=3/(p+2)$ for every $s$. Permuting or scaling $v$ preserves $T_v$, so one equation per class suffices; the representatives are those of \texttt{verify.py} (checked identical for all 77 primes), $n=(p+5)/6$ of them. The $F_v$ are homogeneous of degree 6, so a nonzero common zero $x$ gives $z=x/\|x\|$. For each $a$ the condition on $A$ is one linear equation, so $|T_v|=p^3$. In Weyl coordinates $p\sum_{T_v}=V_s(x):=\sum_{u\in\FF_p^2}F(u)F(su)F(tu)$, $t=-1-s$, with $F(a,b)=\omega^{ab/2}\sum_y\overline{x_{y+a}}\,x_y\,\omega^{by}$ and $\omega=e^{2\pi i/p}$ (PhaseDesigns.pdf, P1).
+
+\section{The certificate and the proof}
+A certificate gives $p$, $K=48$, an integer vector $X\in\mathbb Z[i]^p$ (the center is $x_0=2^{-K}X$) and $n$ active real coordinates; the other $2p-n$ real coordinates are fixed. The verifier computes, with no floating-point number entering any of them:
+\begin{enumerate}\itemsep1pt
+\item $F(x_0)$ exactly, as values of integer polynomials (Section~3).
+\item the Jacobian $J$ of $F$ at $x_0$ on the active coordinates, exactly. The holomorphic derivative is
+\begin{gather*}\partial V_s/\partial x_y=\sum_{(a,b)}M(a,b)\,\omega^{ab/2+by}\,\overline{x_{y+a}},\\ M(u)=F(su)F(tu)+F(s^{-1}u)F(ts^{-1}u)+F(t^{-1}u)F(st^{-1}u),\end{gather*}
+and the entry for $r=\operatorname{Re}x_y$ (resp.\ $r=\operatorname{Im}x_y$) is $2\operatorname{Re}\partial V_s/\partial x_y$ (resp.\ $-2\operatorname{Im}\partial V_s/\partial x_y$) minus $\frac{18p}{p+2}\|x\|^4r$.
+\item a matrix $C\approx J^{-1}$, found in floating point, rounded to a dyadic matrix and then used exactly. Any $C$ is allowed.
+\end{enumerate}
+With $A=\norm{CF(x_0)}$ and $D=\norm{I-CJ}$ (both exact), $\rho=\max(1.001\cdot4A,\,2^{-K-4})$ and
+\[H=120\,p^4M^4+180\,p\,N^4,\qquad M\ge\max_j|x_j|,\quad N\ge\|x\|\ \text{on the box},\]
+the verifier checks $4A\le\rho$ and $\theta:=D+\norm C H\rho<\tfrac12$.
+
+\emph{Why this suffices.} Let $B$ be the $\ell^\infty$ box of radius $\rho$ about $x_0$ in the active coordinates and $G(y)=y-CF(y)$. For each $v$, $\sum_{i,k}|\partial_i\partial_kF_v|\le H$ on $B$: each of the $p^3$ sextic monomials has 30 ordered pairs of distinct factors, each factor depends on two real coordinates with derivative of modulus 1, and the other four factors are at most $M$ in modulus, giving $p\cdot p^3\cdot30\cdot4M^4$; the Hessian of $\|r\|^6$ is $6\|r\|^4I+24\|r\|^2rr^\top$, whose absolute entries sum to at most $60p\|r\|^4$, and $3p/(p+2)<3$. Hence every row of $DF(y)-J$ has $\ell^1$ norm at most $H\rho$ on $B$, so $\norm{DG(y)}\le\theta<\frac12$ there, and $\norm{G(y)-x_0}\le A+\theta\rho<\rho$. Thus $G$ maps $B$ into itself and contracts, and has a fixed point $y^*$ with $CF(y^*)=0$. Since $\norm{I-CJ}<1$, $C$ is invertible, so $F(y^*)=0$. The fixed coordinates are nonzero, so $y^*\ne0$. \qed
+
+The verifier also checks $|x_{0,j}|>2\rho$ for every $j$, so every coordinate of the zero is nonzero.
+
+\section{Exact arithmetic}
+Values are computed modulo primes $q<2^{50}$ with $q\equiv1\pmod{\operatorname{lcm}(4p,L)}$, $L=2^k\ge2p-1$; primality is checked by Miller--Rabin with the first twelve primes as bases (deterministic below $3.3\cdot10^{24}$) and elements of orders $p$, 4 and $L$ are checked. Since $q\equiv1\pmod{4p}$ there is a ring map $\mathbb Z[i,\omega]\to\FF_q$, and the Weyl identity holds in $\mathbb Z[i,\omega][x,\bar x]$; the conjugates $\bar x$ are formed formally. Using both square roots of $-1$ gives the real and imaginary parts modulo $q$. Length-$p$ transforms use Bluestein's method with number-theoretic transforms of length $L$. The number of moduli is chosen so that their product exceeds $2p^4m_X^6$ and $6p^3m_X^5$, $m_X=\max_j(|\operatorname{Re}X_j|+|\operatorname{Im}X_j|)$, which bound the integers sought ($p\cdot p^3$ monomials for a value, $p\cdot3p^2$ for a derivative); the signed lift by the Chinese remainder theorem is then exact. Every value must be real and divisible by $p$, and the verifier asserts both.
+
+The kernel (\texttt{exactV.c}) keeps residues in $[0,q)$. Products use Montgomery reduction with $R=2^{52}$ through 52-bit fused multiply--adds: for $a,b<q$ the reduced value is $(ab+mq)/2^{52}<2q$ before one conditional subtraction. Multiplication by fixed constants uses Shoup's method, whose remainder lies in $[0,2q)$ and $2q<2^{52}$. Sums stay below $2q<2^{51}$. Cross-checks: \texttt{direct\_check.py} enumerates $T_v$ directly and gives identical values and derivatives at $p=7,13,19,31,37$; two separately written scalar programs over 62-bit moduli give identical integers at $p=7,\dots,211$ and, at $p=1303$, the same motion, defect and margin to all printed digits.
+
+\section{Results}
+All 77 certificates pass. Over the 77 primes the margin $\tfrac12-\theta$ is between 0.4354 (at $p=2473$) and 0.4989; $A\le 3.9\cdot10^{-13}$, $D\le 1.5\cdot10^{-12}$ and $\norm CH\rho\le 0.0646$. Per-prime values are in \texttt{exact\_replay.jsonl}. The replay command is \texttt{python3 -B verify\_exact.py} from this folder; it first checks that the certificate files are exactly the 77 primes. Tested with Python 3.13, NumPy 2.5, GCC 13.3 on an x86-64 processor with AVX-512 IFMA (required by the kernel); the replay of all 77 took about 6.5 hours on two cores.
+
+The certificates were first checked with a floating-point enclosure of the Jacobian (an a posteriori rounding-error model). That check is not part of this proof. At $p=1303$ the largest difference between an exact entry and its floating-point value was $5.5\cdot10^{-7}$ of the enclosure radius.
+
+\section{How the centers were found}
+Newton's method from the quartic phase $w_c(j)=p^{-1/2}e(-cj^4/p)$ of Part~II of PhaseDesigns.pdf, with $c=1$, in floating point; it converged in 3--6 steps at every prime. A pivoted QR factorization chose the active coordinates. The code is in \texttt{search/}. It is not part of the proof.
+
+\section{Toward every prime (numerical, not a proof)}
+At $w_c$ every $F_v$ equals $\delta=4(p-1)/(p(p+2))$, and Part~II gives the Jacobian $J_c$ on the horizontal space in closed form through cubic exponential sums. We use it with a fast evaluator of $F$ (\texttt{toward\_every\_prime/}).
+
+\begin{proposition}\label{k}
+Let $J=J_c$, $\sigma=\sigma_{\min}(J)$ and $\eta=\|J^+F(w_c)\|$. Suppose $\|D^2F(x)[z,z]\|\le\kappa$ for all unit horizontal $z$ and all $x$ with $\|x-w_c\|\le2\eta$. If $\kappa\eta\le\sigma/2$, then $F$ has a zero within $2\eta$ of $w_c$, so $p$ has a single-orbit 3-design.
+\end{proposition}
+\begin{proof}
+Apply Kantorovich's theorem to $y\mapsto F(w_c+y)$ on the row space $W$ of $J$, where $J|_W$ is invertible with $\|(J|_W)^{-1}\|=1/\sigma$ and $(J|_W)^{-1}F(w_c)=J^+F(w_c)$. For a symmetric bilinear map $Q$ into a Euclidean space, $\sup_{|z|=|z'|=1}\|Q(z,z')\|=\sup_{|z|=1}\|Q(z,z)\|$, by polarization of $\langle u,Q\rangle$ for each unit $u$. So $\kappa$ bounds the Lipschitz constant of the derivative on the ball. The step is horizontal, so $\|w_c+y\|\ge1$.
+\end{proof}
+
+For $p\equiv7,19\pmod{24}$, Theorem~A of Part~II gives $\eta\le0.472/\sqrt p$. The certificates cover these primes up to 2503, so uniform bounds with $\kappa/\sigma\le1.059\sqrt{2521}\approx53$ for all larger $p$ in this class would prove the single-orbit property for the entire class. The measured ratio is about 4.
+
+\begin{center}\small
+\begin{tabular}{rrrrrrrc}\toprule
+$p$&$p\bmod24$&$c$&$\sigma_{\min}$&$\sqrt p\,\eta$&$\kappa$ (largest found)&$\kappa\eta/\sigma$&error ratio per step\\\midrule
+157&13&1&2.176&0.304&14.6&0.162&0.0425\\
+1303&7&1&3.078&0.280&12.0&0.030&0.0076\\
+1801&1&1&0.997&0.445&16.4&0.173&0.0326\\
+2503&7&1&3.053&0.281&12.0&0.022&0.0056\\
+9973&13&1&2.378&0.312&13.0&0.017&0.0051\\
+9973&13&2&2.336&0.316&13.0&0.018&0.0051\\
+\bottomrule\end{tabular}\end{center}
+Here $\kappa$ is measured at $w_c$, along the first Newton step and along coordinate 0, the largest direction found in earlier searches; it is not a supremum. In every case the iteration $x\mapsto x-J_c^+F(x)$ with $J_c$ held fixed converged to the floating-point floor ($\|F\|\approx10^{-13}$); the last column is the median ratio of successive values of $\|F\|$ before that floor. Across all quartic classes $c$, $\sigma_{\min}$ stays near 3.05 for $p\equiv7,19\pmod{24}$, near 2.3--2.4 for $p\equiv13$, and near 1.06--1.10 for $p\equiv1$, the last from $p=3001$ through $9721$ (\texttt{sigma\_scan\_1mod24.log}).
+
+\begin{conjecture}
+For $p\equiv7,19\pmod{24}$, apart from one large eigenvalue, the spectrum of $J_cJ_c^\top/36$ converges to twice the Wachter law of a projection of rank fraction $1/6$ compressed by one of rank fraction $1/2$. In particular $\sigma_{\min}(J_c)\to6\sqrt{1-\sqrt5/3}\approx3.03$.
+\end{conjecture}
+At $p=7759$ the 1, 5, 25, 50, 75, 95 and 99 percent quantiles agree with this law to within 0.003 (\texttt{limit\_law.log}).
+
+What is missing for every prime is a proof of a uniform lower bound for $\sigma_{\min}(J_c)$, which is the lower edge of the spectrum of an explicit matrix of point counts, and a curvature bound with $\kappa\le1.06\,\sigma\sqrt p$. Part~II's quadratic remainder bound (its equation (4), $54\sqrt p\|z\|^2$) has the right order in $p$ but corresponds to $\kappa\approx108\sqrt p$, about 34 times too large when $\sigma\approx3$. For $p\equiv1,13\pmod{24}$ a bound on $\eta$ is also needed.
+
+\section{What this does not show}
+Theorem~\ref{t} is a finite result. Section~6 gives no proof for any prime above 2503. The proof of Theorem~\ref{t} uses no floating-point error model. It relies on the orbit criterion, the curvature bound $H$ and the correctness of the modular programs, which are the parts to review.
+\end{document}

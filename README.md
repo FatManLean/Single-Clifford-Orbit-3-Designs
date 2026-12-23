@@ -1,24 +1,25 @@
 # Exact projective 3-designs from a single Clifford orbit
 
-**One Clifford orbit suffices for every prime from 5 through 1297 and for every larger prime $p \equiv 2 \pmod 3$.** In each such dimension, start with a suitable pure state of one qudit and give each distinct ray in its Clifford orbit equal weight. The ensemble has exactly the same third moment as a Haar-random pure state.
+**One Clifford orbit suffices for every prime from 5 through 2520 and for every larger prime $p \equiv 2 \pmod 3$.** In each such dimension, start with a suitable pure state of one qudit and give each distinct ray in its Clifford orbit equal weight. The ensemble has exactly the same third moment as a Haar-random pure state.
 
-[Infinite family and proof](PhaseDesigns.pdf) · [Original certificate method](Prime-Orbits.pdf) · [55 additional certificates](witnesses_ext.json) · [22 more from 1009](witnesses_ext2_part1.json) · [Run the checks](#replay-the-sparse-certificates)
+[Infinite family and proof](PhaseDesigns.pdf) · [Original certificate method](Prime-Orbits.pdf) · [55 additional certificates](witnesses_ext.json) · [22 more from 1009](witnesses_ext2_part1.json) · [77 exact certificates from 1303](Full_Support_1303_2503/README.md) · [Run the checks](#replay-the-sparse-certificates)
 
-**Research draft.** Independent mathematical review is pending. Among primes $p \ge 5$, the first case this project leaves open is **1303**. Existence for every prime remains an open goal.
+**A complete computer-assisted proof for every prime from 5 through 2520:** 207 integer certificates checked by exact verifiers, and the analytic cubic construction for the 159 primes $p \equiv 2 \pmod 3$ not already certified (see the [table](#which-primes-are-covered)). **Research draft.** Independent mathematical review is pending. Among primes $p \ge 5$, the first case this project leaves open is **2521**. Existence for every prime remains an open goal.
 
 ## Which primes are covered?
 
-The table counts each prime from 5 through 1297 once.
+The table counts each prime from 5 through 2520 once.
 
 | Prime dimensions | Count | How the single orbit is obtained |
 | --- | ---: | --- |
 | 5 through 257, both residue classes | 53 | [Sparse certificates](witnesses.json) and a second set of [full-support certificates](Dense_Check/Second-Certificates.pdf) |
 | 271 through 997 with $p \equiv 1 \pmod 3$ | 55 | [Additional sparse certificates](witnesses_ext.json) checked by [the extension verifier](verify_extension.py) |
 | 1009 through 1297 with $p \equiv 1 \pmod 3$ | 22 | Second-extension certificates ([part 1](witnesses_ext2_part1.json), [part 2](witnesses_ext2_part2.json)) checked by [verify_extension2.py](verify_extension2.py) |
-| Above 257 and below 1,300 with $p \equiv 2 \pmod 3$ | 79 | [Cubic construction](PhaseDesigns.pdf), Theorem 1 |
-| **All primes from 5 through 1297** | **209** | **130 with integer certificates and 79 more by the analytic construction** |
+| 1303 through 2503 with $p \equiv 1 \pmod 3$ | 77 | [Full-support certificates](Full_Support_1303_2503/README.md) checked in exact arithmetic by [verify_exact.py](Full_Support_1303_2503/verify_exact.py) |
+| Above 257 and below 2,520 with $p \equiv 2 \pmod 3$ | 159 | [Cubic construction](PhaseDesigns.pdf), Theorem 1 |
+| **All primes from 5 through 2520** | **366** | **207 with integer certificates and 159 more by the analytic construction** |
 
-The analytic theorem covers all 107 primes in its residue class in this range, including 28 of the original 53. The full-support data cover the original 53 again. Neither overlap increases the total.
+The analytic theorem covers all 187 primes in its residue class in this range, including 28 of the original 53. The full-support data cover the original 53 again. Neither overlap increases the total.
 
 ## The infinite family
 
@@ -26,7 +27,7 @@ For every prime $p \ge 5$ with $p \equiv 2 \pmod 3$, [Theorem 1](PhaseDesigns.pd
 
 The cubic construction changes the amplitude at zero and fixes its size using the unique positive root of a cubic polynomial. When $p \equiv 2 \pmod 3$, every nonzero field element is a cube. A Clifford permutation therefore takes any choice of the nonzero cubic coefficient to any other. The average over coefficients reduces to one orbit. For comparison, [Zhu, Mao and Yi, §X.C, equations (223)–(224) of the PDF](https://arxiv.org/pdf/2410.13575v1#page=41) combine a stabilizer orbit and a magic orbit in this case.
 
-**Part II** studies quartic phases for $p \equiv 1 \pmod 3$. It gives a first-order correction in two residue classes and a one-step reduction in the error norm for every prime in this family with $p \ge 1213$. It leaves convergence to an exact single-orbit solution unresolved.
+**Part II** studies quartic phases for $p \equiv 1 \pmod 3$. It gives a first-order correction in two residue classes and a one-step reduction in the error norm for every prime in this family with $p \ge 1213$. It leaves convergence to an exact single-orbit solution unresolved. [Numerical evidence](Full_Support_1303_2503/README.md#toward-every-prime-numerical) up to $p=9973$ and the precise bounds that would settle this are in the full-support folder.
 
 ## Check the phase calculations
 
@@ -69,11 +70,19 @@ $$
 \|C\|H\rho\le 0.0001385433.
 $$
 
-The first bound is below $\rho/4$ and the last two sum to less than $1/2$, so the contraction argument of Theorem B applies unchanged. These preconditioners are less polished than those of Theorem B, which only changes the size of the first two bounds. At $p=1297$ this means 218 equations on 218 variables and a support of size 228. The full output is in [extension2.txt](extension2.txt). The first prime left open is now $1303$. The certificates do not give a proof for every prime.
+The first bound is below $\rho/4$ and the last two sum to less than $1/2$, so the contraction argument of Theorem B applies unchanged. These preconditioners are less polished than those of Theorem B, which only changes the size of the first two bounds. At $p=1297$ this means 218 equations on 218 variables and a support of size 228. The full output is in [extension2.txt](extension2.txt). This left $1303$ as the first open prime; the [full-support certificates](#third-extension-77-primes-from-1303-through-2503) continue from there. The certificates do not give a proof for every prime.
 
 [find_certificates.py](find_certificates.py) shows how the records were found (NumPy and SciPy, not needed for the proof). Each support is a random subset chosen by a seed, so the supports carry no structure, and each center is one point of a solution family of dimension $p-m$.
 
 **Numerical diagnostics.** [diagnostics_ext.json](diagnostics_ext.json) and [diagnostics_ext.csv](diagnostics_ext.csv) record, for all 77 extension certificates from 271 through 1297, the support pattern, coefficient sizes, the singular values of the square and full Jacobians at the center, the float residual and the contraction margins. [diagnostics_ext-summary.txt](diagnostics_ext-summary.txt) fits each quantity to a power of $p$. Rerun with `python3 diagnostics_ext.py diagnostics_ext witnesses_ext.json witnesses_ext2_part1.json witnesses_ext2_part2.json --rows extension2.txt --seeds seeds_ext2.json` (NumPy and SciPy). These numbers are not part of the proof.
+
+## Third extension: 77 primes from 1303 through 2503
+
+**Theorem D.** For each prime $p \equiv 1 \pmod 3$ from 1303 through 2503 there is a unit vector, with all $p$ coordinates nonzero, whose Clifford orbit is an exact complex projective 3-design.
+
+Each certificate in [Full_Support_1303_2503/certs](Full_Support_1303_2503/certs) gives an integer center near a Newton solution started at the quartic phase of Part II, and $n=(p+5)/6$ active real coordinates. [verify_exact.py](Full_Support_1303_2503/verify_exact.py) computes the test values and the $n\times n$ Jacobian at the center **exactly**, by the Chinese remainder theorem over primes below $2^{50}$, and checks the same kind of contraction inequalities in rational arithmetic. Floating point only proposes the preconditioner. No rounding-error model is used. Across the 77 primes the margin below $1/2$ is between 0.4354 and 0.4989. At $p=2503$ this means 418 equations on 418 variables. The [note](Full_Support_1303_2503/Full-Support-Certificates.pdf) gives the proof and the bounds behind the modular arithmetic.
+
+From the folder `Full_Support_1303_2503` run `python3 -B direct_check.py` (seconds) and `python3 -B verify_exact.py`. The second needs NumPy and GCC and takes about 6.5 hours on two cores with AVX-512 IFMA; other processors use a slower portable path automatically. Its last line should read `PASS 77 primes: 1303 to 2503; minimum margin 0.435448`. One prime alone: `python3 -B verify_exact.py certs/cert_1303.json`. These checks are separate from `replay.py`.
 
 ## Original certificates for 53 primes
 
@@ -87,7 +96,7 @@ The orbit criterion is equivalent to Proposition 6 of [Zhu, Mao and Yi](https://
 
 - Each certificate has a nonsingular Jacobian minor at the exact solution. The implicit function theorem gives a real family of dimension p − floor(p/6) − 2. Nearby solutions include full-support vectors with trivial projective Clifford stabilizer.
 - The witnesses use floor(p/6) + 2 coordinates for p = 5 and for primes 13 through 257. At 7 and 11 they use four. The 257-dimensional certificate uses 44.
-- Minimum computational support, including complex vectors, is 2 for 5 and 7, 4 for 11, 13 and 17, and 5 for 19 and 23. The two-coordinate example at 7 is analytic and separate from the regular four-coordinate witness. The paper gives a general support bound and rules out four coordinates for every prime at least 19.
+- Minimum computational support, including complex vectors, is 2 for 5 and 7, 4 for 11, 13 and 17, and 5 for 19 and 23. The two-coordinate example at 7, $(\sqrt2,1,0,\dots,0)/\sqrt3$, is analytic and separate from the regular four-coordinate witness. [two_coordinate_check.py](two_coordinate_check.py) checks every line test for it in exact arithmetic (standard library only). The paper gives a general support bound and rules out four coordinates for every prime at least 19.
 - The odd-modulus Fourier identity alone does not establish the result for composite dimensions. The finite certificates do not settle a universal orbit bound. The proof is independent of the many-particle project. For two or more qudits, and for one system of squarefree composite dimension from 6 through 57, see [Multi-Qudit-Clifford-Orbit-Designs](https://github.com/FatManLean/Multi-Qudit-Clifford-Orbit-Designs).
 
 ## Replay the sparse certificates
@@ -118,7 +127,7 @@ The runner checks [SHA256SUMS](SHA256SUMS), including all four witness files, ev
 
 | Command | What it checks | Output |
 | --- | --- | --- |
-| `python3 -B verify.py` | Exact integer contraction tests from collected sextics and stored preconditioners | [verification.txt](verification.txt) |
+| `python3 -B verify.py` | Exact integer contraction tests from collected sextics and stored preconditioners, and the support sizes stated above | [verification.txt](verification.txt) |
 | `python3 -B midpoint.py` | Separate enumeration by doubled midpoints, product-rule derivatives and new preconditioners computed from scratch | [midpoint.txt](midpoint.txt) |
 | `python3 -B audit.py` | Coefficient comparison, sparse examples, four-point exclusions at 19 and 23, Fourier checks, direct small-prime Weyl sums and two negative controls | [audit.txt](audit.txt) |
 
@@ -175,7 +184,7 @@ Use the same two passes for [Prime-Orbits.tex](Prime-Orbits.tex) from the root a
 
 ## Research contributions
 
-FatManLean directed the project. The supplied extension credits Claude with the cubic construction (its Theorem A) and the 55 new certificates (its Theorem B). This repository includes those records unchanged. Claude also produced the 22 certificates of Theorem C and adapted verify_extension.py as verify_extension2.py. The extension's parameter is $u_{\mathrm{ext}}=p/(p+q)$ in the notation of [the phase manuscript](PhaseDesigns.pdf). Writing the earlier state as $\psi(x)=\sqrt{1-u_{\mathrm{ext}}}\,\mathbf{1}_{x=0}+i\sqrt{u_{\mathrm{ext}}/p}\,\exp(2\pi i x^3/p)$ gives $z_{1,q}=i\overline{\psi}$. Complex conjugation preserves the design property because it normalizes the Clifford group and fixes the Haar moment.
+FatManLean directed the project. The supplied extension credits Claude with the cubic construction (its Theorem A) and the 55 new certificates (its Theorem B). This repository includes those records unchanged. Claude also produced the 22 certificates of Theorem C and adapted verify_extension.py as verify_extension2.py. Claude produced the 77 full-support certificates of Theorem D, their exact verifier and the numerical study toward every prime in [Full_Support_1303_2503](Full_Support_1303_2503/README.md), and addressed the floating-point concerns in ChatGPT's review of an earlier draft. The extension's parameter is $u_{\mathrm{ext}}=p/(p+q)$ in the notation of [the phase manuscript](PhaseDesigns.pdf). Writing the earlier state as $\psi(x)=\sqrt{1-u_{\mathrm{ext}}}\,\mathbf{1}_{x=0}+i\sqrt{u_{\mathrm{ext}}/p}\,\exp(2\pi i x^3/p)$ gives $z_{1,q}=i\overline{\psi}$. Complex conjugation preserves the design property because it normalizes the Clifford group and fixes the Haar moment.
 
 Claude also generated the full-support numerical inputs, selected variable indices and contributed the exploratory mixed tests. ChatGPT developed the derivation in the phase manuscript, the quartic analysis, the original sparse certificates, verification programs and manuscript drafts. ChatGPT adapted the extension driver to check coverage and integrated it into the replay command. See [submission notes](SUBMISSION.md) for the contribution record and review checklist.
 

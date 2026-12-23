@@ -8,6 +8,8 @@ FatManLean directed the research. The extension supplied to this project, dated 
 
 Claude later produced the 22 certificates of Theorem C (1009 through 1297) in two witness files ([part 1](witnesses_ext2_part1.json), [part 2](witnesses_ext2_part2.json)), checked by [verify_extension2.py](verify_extension2.py). This repository includes [all 55 extension records](witnesses_ext.json) byte for byte and an [adapted verifier](verify_extension.py). The [README](README.md#extension-to-55-additional-primes) states the finite theorem and gives the proof using the original paper's criterion. The supplied archive is not needed to reproduce the checks. For provenance, its filename was `Single-Clifford-Orbit-3-Designs-extension.zip` and its SHA-256 was `99124f82832a43e9d124aeb8466d9ddfa3aa2246a33561f66d86f5b2a3d72bbe`.
 
+Claude then produced the 77 full-support certificates of Theorem D (1303 through 2503), the exact verifier in [Full_Support_1303_2503](Full_Support_1303_2503/README.md) and the numerical study toward every prime in that folder. ChatGPT reviewed a draft of that work; its floating-point concerns were addressed by computing the Jacobian exactly.
+
 Claude also generated the full-support numerical inputs, selected variable indices and contributed the exploratory mixed tests. ChatGPT developed the derivation presented in Part I, the quartic analysis in Part II, the original sparse certificates, the original verification programs and manuscript drafts. ChatGPT added coverage checks to the extension driver supplied with Claude's certificates and integrated the extension into the repository. See the [full-support provenance](Dense_Check/PROVENANCE.md) for more detail.
 
 ## Checklist
