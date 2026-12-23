@@ -88,7 +88,7 @@ The orbit criterion is equivalent to Proposition 6 of [Zhu, Mao and Yi](https://
 - Each certificate has a nonsingular Jacobian minor at the exact solution. The implicit function theorem gives a real family of dimension p − floor(p/6) − 2. Nearby solutions include full-support vectors with trivial projective Clifford stabilizer.
 - The witnesses use floor(p/6) + 2 coordinates for p = 5 and for primes 13 through 257. At 7 and 11 they use four. The 257-dimensional certificate uses 44.
 - Minimum computational support, including complex vectors, is 2 for 5 and 7, 4 for 11, 13 and 17, and 5 for 19 and 23. The two-coordinate example at 7 is analytic and separate from the regular four-coordinate witness. The paper gives a general support bound and rules out four coordinates for every prime at least 19.
-- The odd-modulus Fourier identity alone does not establish the result for composite dimensions. The finite certificates do not settle a universal orbit bound. The proof is independent of the many-particle project.
+- The odd-modulus Fourier identity alone does not establish the result for composite dimensions. The finite certificates do not settle a universal orbit bound. The proof is independent of the many-particle project. For two or more qudits, and for one system of squarefree composite dimension from 6 through 57, see [Multi-Qudit-Clifford-Orbit-Designs](https://github.com/FatManLean/Multi-Qudit-Clifford-Orbit-Designs).
 
 ## Replay the sparse certificates
 
@@ -114,7 +114,7 @@ On Windows use `py -3 -B replay.py` with a suitable Python version. The final li
 All checks passed for 53 primes from 5 through 257.
 ```
 
-The runner checks [SHA256SUMS](SHA256SUMS), including both witness files, both verification drivers, the phase PDF, source and script, and the [full-support manifest](Dense_Check/SHA256SUMS). It runs the three sparse programs below in fresh interpreters and compares their output with the reference logs. Run the phase and full-support calculations separately. Text file digests use LF endings. Checksums detect accidental changes. They do not authenticate the source. To audit an edited version, run the programs separately. They read the witnesses directly and do not rely on logs or checksums.
+The runner checks [SHA256SUMS](SHA256SUMS), including all four witness files, every verification driver, the phase PDF, source and script, and the [full-support manifest](Dense_Check/SHA256SUMS). It runs the three sparse programs below in fresh interpreters and compares their output with the reference logs. Run the phase and full-support calculations separately. Text file digests use LF endings. Checksums detect accidental changes. They do not authenticate the source. To audit an edited version, run the programs separately. They read the witnesses directly and do not rely on logs or checksums.
 
 | Command | What it checks | Output |
 | --- | --- | --- |
@@ -140,7 +140,7 @@ The [odd squarefree criterion](Dense_Check/mixed-tests.md) and the [optional dim
 
 ## Reading the certificates
 
-The [original witnesses](witnesses.json) and [extension witnesses](witnesses_ext.json) and [second-extension witnesses](witnesses_ext2_part1.json) (in two parts, to stay under GitHub's upload limit) use the same format. Use a parser with arbitrary-precision integers. Converting the data through floating-point JSON software can destroy the certificates.
+The [original witnesses](witnesses.json), the [extension witnesses](witnesses_ext.json) and the second-extension witnesses ([part 1](witnesses_ext2_part1.json) and [part 2](witnesses_ext2_part2.json), split to stay under GitHub's upload limit) use the same format. Use a parser with arbitrary-precision integers. Converting the data through floating-point JSON software can destroy the certificates.
 
 | Field | Meaning |
 | --- | --- |
