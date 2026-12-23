@@ -9,3 +9,9 @@ python3 -B -c "import certify_full as c; r, cert = c.certify(97); print(r['PASS'
 ```
 
 `run_certs.py` ran the primes in order and wrote `certs/cert_p.json`.
+
+From $p=2671$ on the centers come from `candidate.py`. It keeps the closed-form Jacobian at the quartic phase fixed (code in `../toward_every_prime`), takes the active coordinates from a cyclic window of positions, and corrects them against exact test values (`sumsV.c`, which needs AVX-512 IFMA). Rounding is to $2^{-48}$ for 2671 and 2683 and to $2^{-46}$ after that. For one center, run
+
+```sh
+python3 -B candidate.py /tmp 2689 && python3 -B ../verify_exact.py /tmp/cand_2689.json
+```

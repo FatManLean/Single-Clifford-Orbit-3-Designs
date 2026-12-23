@@ -1,19 +1,25 @@
 /* Exact test sums AND Jacobian numerators mod one prime q < 2^50, q = 1 (mod lcm(4p, L)), vectorized with AVX-512 IFMA.
    Same quantities as exactS3.c (test sums) and exactJ.c (Bx), for integer center X; conj is formal (I -> -I).
    Field elements are kept reduced in [0, q).  Data in Montgomery form (R = 2^52); fixed constants (twiddles, chirps)
-   plain, multiplied by Shoup's method.  Eight rows a are transformed at once, one per vector lane.
+   plain, multiplied by Shoup's method.  The transforms are cache-blocked (see dif, dit);
+   inside them values stay in [0, 2q) (Harvey's lazy butterflies, 4q < 2^52), and every value read out of a transform is
+   reduced to [0, q) by the Shoup product that follows it.  Eight rows a are transformed at once, one per vector lane.
    Layout: H[d][i] = F(g^i, g^(i+d)), stored transposed as Ht[i][d], so F(m u) for u = (g^i, g^(i+d)) is Ht[i + log m][d].
    input: p q w I rootL L n s_1..s_n npos y_1..y_npos, then p lines "re im".
-   output: n test-sum residues, then n*npos Bx residues (row-major). */
+   output: n test-sum residues, then n*npos Bx residues (row-major).
+   The derivative pass needs the length-p DFT of each row only at the npos output positions.  They lie in a cyclic window
+   y0, y0+1, ..., y0+wd-1 (y0 follows the largest gap between consecutive positions), so its Bluestein convolution has
+   length Lw = the least power of two >= p + wd - 1 (Lw <= L, a divisor of L, same moduli and roots).  Same residues. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
 #include <immintrin.h>
+#include <sys/mman.h>
 typedef uint64_t u64; typedef __uint128_t u128;
 #define M52 ((1ULL << 52) - 1)
 static u64 q, qneg;
-static __m512i VQ, VQNEG, VONE, VMASK;
+static __m512i VQ, VQNEG, VONE, VMASK, V2Q;
 static inline u64 mulp(u64 a, u64 b) { return (u64)((u128)a * b % q); }
 static u64 powp(u64 a, u64 e) { u64 r = 1 % q; a %= q; while (e) { if (e & 1) r = mulp(r, a); a = mulp(a, a); e >>= 1; } return r; }
 static inline u64 mont(u64 a, u64 b) {            /* a, b < q: returns a b 2^-52 mod q in [0, q) */
@@ -42,38 +48,109 @@ static inline __m512i vshoup(__m512i a, __m512i w, __m512i wp) {   /* a < 2^52, 
     __m512i r = _mm512_sub_epi64(_mm512_madd52lo_epu64(z, a, w), _mm512_madd52lo_epu64(z, qh, VQ));
     return vred(_mm512_and_si512(r, VMASK));
 }
+static inline __m512i vred2(__m512i x) { return _mm512_min_epu64(x, _mm512_sub_epi64(x, V2Q)); }   /* x < 4q -> [0, 2q) */
+static inline __m512i vshoup2(__m512i a, __m512i w, __m512i wp) {  /* a < 2^52: a w mod q in [0, 2q) (Shoup, no final correction) */
+    __m512i z = _mm512_setzero_si512();
+    __m512i qh = _mm512_madd52hi_epu64(z, a, wp);
+    __m512i r = _mm512_sub_epi64(_mm512_madd52lo_epu64(z, a, w), _mm512_madd52lo_epu64(z, qh, VQ));
+    return _mm512_and_si512(r, VMASK);
+}
 static inline u64 sp(u64 w) { return (u64)(((u128)w << 52) / q); }
 static long P, P1, P8, P18, Lg;
 static u64 *TF, *TFp, *TI, *TIp, *Bf, *Bfp, *zp, *zpp, *cy, *cyp;
 static __m512i *A;
-static void dif(void) {
-    for (long len = Lg; len >= 2; len >>= 1) {
-        long h = len >> 1; const u64 *w = TF + h, *wp = TFp + h;
+#ifndef BLK
+#define BLK 256
+#endif
+/* Radix-2 transforms, cache-blocked: stages whose butterflies span more than BLK vectors run over the whole array;
+   the remaining stages run block by block (each block of BLK vectors stays in L1).  Same butterflies, same order of
+   operations on each element, so the same residues. */
+static inline void dif_stage(long len, long lo, long hi) {
+    long h = len >> 1; const u64 *w = TF + h, *wp = TFp + h;
+    for (long i = lo; i < hi; i += len)
         for (long k = 0; k < h; k++) {
-            __m512i W = bc(w[k]), Wp = bc(wp[k]);
-            for (long i = 0; i < Lg; i += len) {
-                __m512i u = A[i + k], v = A[i + k + h];
-                A[i + k] = vadd(u, v); A[i + k + h] = vshoup(vsub(u, v), W, Wp);
-            }
+            __m512i u = A[i + k], v = A[i + k + h];
+            A[i + k] = vred2(_mm512_add_epi64(u, v)); A[i + k + h] = vshoup2(_mm512_sub_epi64(_mm512_add_epi64(u, V2Q), v), bc(w[k]), bc(wp[k]));
         }
+}
+static inline void dit_stage(long len, long lo, long hi) {
+    long h = len >> 1; const u64 *w = TI + h, *wp = TIp + h;
+    for (long i = lo; i < hi; i += len)
+        for (long k = 0; k < h; k++) {
+            __m512i u = A[i + k], v = vshoup2(A[i + k + h], bc(w[k]), bc(wp[k]));
+            A[i + k] = vred2(_mm512_add_epi64(u, v)); A[i + k + h] = vred2(_mm512_sub_epi64(_mm512_add_epi64(u, V2Q), v));
+        }
+}
+/* two stages (len, len/2) in one pass over memory */
+static inline void dif_stage2(long len, long lo, long hi) {
+    long h = len >> 1, f = len >> 2; const u64 *w = TF + h, *wp = TFp + h, *v2 = TF + f, *v2p = TFp + f;
+    for (long i = lo; i < hi; i += len)
+        for (long k = 0; k < f; k++) {
+            __m512i x0 = A[i + k], x1 = A[i + k + f], x2 = A[i + k + h], x3 = A[i + k + h + f];
+            __m512i y0 = vred2(_mm512_add_epi64(x0, x2)), y2 = vshoup2(_mm512_sub_epi64(_mm512_add_epi64(x0, V2Q), x2), bc(w[k]), bc(wp[k]));
+            __m512i y1 = vred2(_mm512_add_epi64(x1, x3)), y3 = vshoup2(_mm512_sub_epi64(_mm512_add_epi64(x1, V2Q), x3), bc(w[k + f]), bc(wp[k + f]));
+            __m512i W = bc(v2[k]), Wp = bc(v2p[k]);
+            A[i + k] = vred2(_mm512_add_epi64(y0, y1)); A[i + k + f] = vshoup2(_mm512_sub_epi64(_mm512_add_epi64(y0, V2Q), y1), W, Wp);
+            A[i + k + h] = vred2(_mm512_add_epi64(y2, y3)); A[i + k + h + f] = vshoup2(_mm512_sub_epi64(_mm512_add_epi64(y2, V2Q), y3), W, Wp);
+        }
+}
+static inline void dit_stage2(long len, long lo, long hi) {          /* stages len/2 then len, in one pass */
+    long h = len >> 1, f = len >> 2; const u64 *w = TI + h, *wp = TIp + h, *v2 = TI + f, *v2p = TIp + f;
+    for (long i = lo; i < hi; i += len)
+        for (long k = 0; k < f; k++) {
+            __m512i W = bc(v2[k]), Wp = bc(v2p[k]);
+            __m512i x0 = A[i + k], x1 = vshoup2(A[i + k + f], W, Wp), x2 = A[i + k + h], x3 = vshoup2(A[i + k + h + f], W, Wp);
+            __m512i y0 = vred2(_mm512_add_epi64(x0, x1)), y1 = vred2(_mm512_sub_epi64(_mm512_add_epi64(x0, V2Q), x1));
+            __m512i y2 = vred2(_mm512_add_epi64(x2, x3)), y3 = vred2(_mm512_sub_epi64(_mm512_add_epi64(x2, V2Q), x3));
+            y2 = vshoup2(y2, bc(w[k]), bc(wp[k])); y3 = vshoup2(y3, bc(w[k + f]), bc(wp[k + f]));
+            A[i + k] = vred2(_mm512_add_epi64(y0, y2)); A[i + k + h] = vred2(_mm512_sub_epi64(_mm512_add_epi64(y0, V2Q), y2));
+            A[i + k + f] = vred2(_mm512_add_epi64(y1, y3)); A[i + k + h + f] = vred2(_mm512_sub_epi64(_mm512_add_epi64(y1, V2Q), y3));
+        }
+}
+/* stages 4 and 2 (forward) and 2 and 4 (inverse): the only twiddle besides 1 is the root of order 4 */
+static inline void dif_last2(long lo, long hi) {
+    __m512i W = bc(TF[3]), Wp = bc(TFp[3]);
+    for (long i = lo; i < hi; i += 4) {
+        __m512i x0 = A[i], x1 = A[i + 1], x2 = A[i + 2], x3 = A[i + 3];
+        __m512i y0 = vred2(_mm512_add_epi64(x0, x2)), y2 = vred2(_mm512_sub_epi64(_mm512_add_epi64(x0, V2Q), x2));
+        __m512i y1 = vred2(_mm512_add_epi64(x1, x3)), y3 = vshoup2(_mm512_sub_epi64(_mm512_add_epi64(x1, V2Q), x3), W, Wp);
+        A[i] = vred2(_mm512_add_epi64(y0, y1)); A[i + 1] = vred2(_mm512_sub_epi64(_mm512_add_epi64(y0, V2Q), y1));
+        A[i + 2] = vred2(_mm512_add_epi64(y2, y3)); A[i + 3] = vred2(_mm512_sub_epi64(_mm512_add_epi64(y2, V2Q), y3));
     }
 }
-static void dit(void) {
-    for (long len = 2; len <= Lg; len <<= 1) {
-        long h = len >> 1; const u64 *w = TI + h, *wp = TIp + h;
-        for (long k = 0; k < h; k++) {
-            __m512i W = bc(w[k]), Wp = bc(wp[k]);
-            for (long i = 0; i < Lg; i += len) {
-                __m512i u = A[i + k], v = vshoup(A[i + k + h], W, Wp);
-                A[i + k] = vadd(u, v); A[i + k + h] = vsub(u, v);
-            }
-        }
+static inline void dit_first2(long lo, long hi) {
+    __m512i W = bc(TI[3]), Wp = bc(TIp[3]);
+    for (long i = lo; i < hi; i += 4) {
+        __m512i x0 = A[i], x1 = A[i + 1], x2 = A[i + 2], x3 = A[i + 3];
+        __m512i y0 = vred2(_mm512_add_epi64(x0, x1)), y1 = vred2(_mm512_sub_epi64(_mm512_add_epi64(x0, V2Q), x1));
+        __m512i y2 = vred2(_mm512_add_epi64(x2, x3)), y3 = vshoup2(_mm512_sub_epi64(_mm512_add_epi64(x2, V2Q), x3), W, Wp);
+        A[i] = vred2(_mm512_add_epi64(y0, y2)); A[i + 2] = vred2(_mm512_sub_epi64(_mm512_add_epi64(y0, V2Q), y2));
+        A[i + 1] = vred2(_mm512_add_epi64(y1, y3)); A[i + 3] = vred2(_mm512_sub_epi64(_mm512_add_epi64(y1, V2Q), y3));
     }
 }
-static void conv(void) {            /* A[0..P) premultiplied by the chirp; afterwards A[y] * cy[y] = sum_b v[b] w^{by} */
-    dif();
-    for (long i = 0; i < Lg; i++) A[i] = vshoup(A[i], bc(Bf[i]), bc(Bfp[i]));
-    dit();
+/* cyclic convolution with the kernel Bf: the large stages run over the whole array (two at a time); the small stages of
+   the forward transform, the pointwise product and the small stages of the inverse run block by block in L1 cache */
+static void conv(void) {
+    long len = Lg, big = 0;
+    while (len > BLK) { len >>= 1; big++; }
+    long l = Lg;
+    for (long t = big; t >= 2; t -= 2, l >>= 2) dif_stage2(l, 0, Lg);
+    if (big & 1) { dif_stage(l, 0, Lg); l >>= 1; }
+    for (long b0 = 0; b0 < Lg; b0 += len) {
+        long m = len;
+        for (; m >= 16; m >>= 2) dif_stage2(m, b0, b0 + len);
+        if (m == 8) { dif_stage(8, b0, b0 + len); m = 4; }
+        if (m == 4) dif_last2(b0, b0 + len); else if (m == 2) dif_stage(2, b0, b0 + len);
+        for (long i = b0; i < b0 + len; i++) A[i] = vshoup(A[i], bc(Bf[i]), bc(Bfp[i]));
+        m = 2;
+        if (len >= 4) { dit_first2(b0, b0 + len); m = 8; }
+        int r = 0; for (long t = len / (m / 2); t > 1; t >>= 1) r++;                    /* stages left in the block */
+        if (r & 1) { dit_stage(m, b0, b0 + len); m <<= 1; }
+        for (; m < len; m <<= 2) dit_stage2(2 * m, b0, b0 + len);
+    }
+    l = 2 * len;
+    if (big & 1) { dit_stage(l, 0, Lg); l <<= 1; }
+    for (long t = big - (big & 1); t >= 2; t -= 2, l <<= 2) dit_stage2(2 * l, 0, Lg);
 }
 static void dif_plain(u64 *a) {
     for (long len = Lg; len >= 2; len >>= 1) { long h = len >> 1;
@@ -89,7 +166,7 @@ int main(void) {
     P = p; P1 = p - 1; Lg = L; P8 = (p + 7) / 8 * 8; P18 = (P1 + 7) / 8 * 8;
     u64 inv = q; for (int i = 0; i < 6; i++) inv *= 2 - q * inv; qneg = (0 - inv) & M52;
     R2 = powp(2, 104);
-    VQ = bc(q); VQNEG = bc(qneg); VONE = bc(1); VMASK = bc(M52);
+    VQ = bc(q); V2Q = bc(2 * q); VQNEG = bc(qneg); VONE = bc(1); VMASK = bc(M52);
     long long *S = malloc(n * sizeof *S); for (int k = 0; k < n; k++) if (scanf("%lld", &S[k]) != 1) return 1;
     if (scanf("%d", &np) != 1) return 1;
     long long *Y = malloc((np + 1) * sizeof *Y); for (int k = 0; k < np; k++) if (scanf("%lld", &Y[k]) != 1) return 1;
@@ -133,7 +210,7 @@ int main(void) {
             A[x] = _mm512_maskz_mov_epi64(valid, vshoup(v, bc(zp[x]), bc(zpp[x])));
             idx = _mm512_add_epi64(idx, VONE); idx = _mm512_min_epu64(idx, _mm512_sub_epi64(idx, VP));
         }
-        for (long x = p; x < L; x++) A[x] = _mm512_setzero_si512();
+        for (long x = p; x < Lg; x++) A[x] = _mm512_setzero_si512();
         conv();
         __m512i ab = _mm512_setzero_si512();                         /* a b mod p */
         for (long b = 0; b < p; b++) {
@@ -149,6 +226,18 @@ int main(void) {
     u64 *Ht = aligned_alloc(64, (size_t)P1 * P18 * 8); memset(Ht, 0, (size_t)P1 * P18 * 8);
     for (long i = 0; i < P1; i++) { const u64 *Fr = F + E[i] * P8; for (long d = 0; d < P1; d++) Ht[i * P18 + d] = Fr[E[(i + d) % P1]]; }
     /* per class */
+    /* derivative pass: Bluestein over the window of output positions only */
+    long y0 = Y[0], wd = p, gapmax = 0;
+    for (int c = 0; c < np; c++) { long nx = c + 1 < np ? Y[c + 1] : Y[0] + p, gp = nx - Y[c]; if (gp > gapmax) { gapmax = gp; y0 = nx % p; } }
+    if (np > 0) wd = p - gapmax + 1;
+    long Lw = 1; while (Lw < p + wd - 1) Lw <<= 1;
+    if (Lw > L) { fprintf(stderr, "window\n"); return 3; }
+    Lg = Lw; memset(Bf, 0, L * 8);
+    for (long jj = -(p - 1); jj < wd; jj++) Bf[(jj + Lw) % Lw] = zinv[((y0 + jj) % p + p) % p];
+    dif_plain(Bf); for (long i = 0; i < Lw; i++) Bfp[i] = sp(Bf[i]);
+    u64 Lwinv = powp(Lw % q, q - 2);
+    long *O = malloc((np + 1) * sizeof *O); u64 *cw = malloc((np + 1) * 8), *cwp = malloc((np + 1) * 8);
+    for (int c = 0; c < np; c++) { O[c] = ((Y[c] - y0) % p + p) % p; cw[c] = mulp(Lwinv, zp[Y[c]]); cwp[c] = sp(cw[c]); }
     u64 *buf = aligned_alloc(64, 8 * P18 * 8); __m512i *acc = aligned_alloc(64, (np + 1) * sizeof(__m512i));
     u64 *bx = malloc((size_t)n * np * 8);
     for (int k = 0; k < n; k++) {
@@ -180,10 +269,10 @@ int main(void) {
             for (int e = 0; e < 3; e++) mv = addm(mv, mont(F[m1[e] * b % p], F[m2[e] * b % p]));
             A[b] = _mm512_set_epi64(0, 0, 0, 0, 0, 0, 0, (long long)mulp(mv, zp[b]));
         }
-        for (long x = p; x < L; x++) A[x] = _mm512_setzero_si512();
+        for (long x = p; x < Lg; x++) A[x] = _mm512_setzero_si512();
         conv();
         for (int c = 0; c < np; c++) {
-            u64 o = lane(vshoup(A[Y[c]], bc(cy[Y[c]]), bc(cyp[Y[c]])), 0);
+            u64 o = lane(vshoup(A[O[c]], bc(cw[c]), bc(cwp[c])), 0);
             acc[c] = _mm512_mask_mov_epi64(acc[c], 1, bc(addm(lane(acc[c], 0), mont(o, Xc[Y[c]]))));
         }
         /* rows a = g^i, eight at a time */
@@ -196,12 +285,23 @@ int main(void) {
             u64 mc0[8];
             for (int l = 0; l < 8; l++) {
                 long i = il[l]; u64 *row = buf + l * P18; u64 cc = 0;
-                for (long d = 0; d < P18; d += 8) _mm512_store_si512(row + d, _mm512_setzero_si512());
+                /* row of M = sum of three products; the products are added before one Montgomery reduction:
+                   (3 q^2 + 2^52 q) / 2^52 < 2q because q < 2^50 */
+                const u64 *ha[3], *hb[3];
                 for (int e = 0; e < 3; e++) {
-                    const u64 *ha = Ht + ((i + s1[e]) % P1) * P18, *hb = Ht + ((i + s2[e]) % P1) * P18;
-                    for (long d = 0; d < P18; d += 8)
-                        _mm512_store_si512(row + d, vadd(_mm512_load_si512(row + d), vmont(_mm512_load_si512(ha + d), _mm512_load_si512(hb + d))));
+                    ha[e] = Ht + ((i + s1[e]) % P1) * P18; hb[e] = Ht + ((i + s2[e]) % P1) * P18;
                     cc = addm(cc, mont(c0[(i + s1[e]) % P1], c0[(i + s2[e]) % P1]));
+                }
+                for (long d = 0; d < P18; d += 8) {
+                    __m512i lo = _mm512_setzero_si512(), hi = lo;
+                    for (int e = 0; e < 3; e++) {
+                        __m512i x = _mm512_load_si512(ha[e] + d), y = _mm512_load_si512(hb[e] + d);
+                        lo = _mm512_madd52lo_epu64(lo, x, y); hi = _mm512_madd52hi_epu64(hi, x, y);
+                    }
+                    __m512i m = _mm512_madd52lo_epu64(_mm512_setzero_si512(), lo, VQNEG);
+                    lo = _mm512_madd52lo_epu64(lo, m, VQ);                         /* multiple of 2^52 */
+                    hi = _mm512_add_epi64(_mm512_madd52hi_epu64(hi, m, VQ), _mm512_srli_epi64(lo, 52));
+                    _mm512_store_si512(row + d, vred(hi));
                 }
                 mc0[l] = cc;
             }
@@ -216,11 +316,11 @@ int main(void) {
                 A[b] = _mm512_maskz_mov_epi64(valid, vshoup(mv, bc(zp[b]), bc(zpp[b])));
                 ab = _mm512_add_epi64(ab, av); ab = _mm512_min_epu64(ab, _mm512_sub_epi64(ab, VP));
             }
-            for (long x = p; x < L; x++) A[x] = _mm512_setzero_si512();
+            for (long x = p; x < Lg; x++) A[x] = _mm512_setzero_si512();
             conv();
             for (int c = 0; c < np; c++) {
                 long y = Y[c];
-                __m512i o = vshoup(A[y], bc(cy[y]), bc(cyp[y]));
+                __m512i o = vshoup(A[O[c]], bc(cw[c]), bc(cwp[c]));
                 __m512i xi = _mm512_add_epi64(av, bc(y)); xi = _mm512_min_epu64(xi, _mm512_sub_epi64(xi, VP));
                 acc[c] = vadd(acc[c], vmont(o, _mm512_i64gather_epi64(xi, (const void *)Xc, 8)));
             }

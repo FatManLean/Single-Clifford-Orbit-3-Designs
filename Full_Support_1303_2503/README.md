@@ -1,10 +1,10 @@
-# Full-support certificates: 86 primes p ≡ 1 (mod 3) from 1303 through 2677
+# Full-support certificates: 91 primes p ≡ 1 (mod 3) from 1303 through 2713
 
-**Theorem.** For every prime $p \equiv 1 \pmod 3$ from 1303 through 2670, and for $p = 2677$, there is a unit vector whose orbit under the one-qudit Clifford group, with equal weights on distinct rays, is an exact complex projective 3-design.
+**Theorem.** For every prime $p \equiv 1 \pmod 3$ from 1303 through 2718, there is a unit vector whose orbit under the one-qudit Clifford group, with equal weights on distinct rays, is an exact complex projective 3-design.
 
 [Statement and proof](Full-Support-Certificates.pdf) · [LaTeX source](Full-Support-Certificates.tex) · [Replay log](exact_replay.jsonl) · [Toward every prime](#toward-every-prime-numerical)
 
-**Research draft.** Independent review is pending. With the rest of this repository, every prime from 5 through 2670 has a single-orbit 3-design. The first open case is 2671. The folder keeps its original name; the certificates from 2521 on were added after the first 77.
+**Research draft.** Independent review is pending. With the rest of this repository, every prime from 5 through 2718 has a single-orbit 3-design. The first open case is 2719. The folder keeps its original name; the certificates from 2521 on were added after the first 77.
 
 ## Check it
 
@@ -13,29 +13,31 @@ You need Python 3.10 or later, NumPy and GCC. From this folder:
 ```sh
 python3 -B direct_check.py                         # kernel against the definition of T_v, a few seconds
 python3 -B verify_exact.py certs/cert_1303.json    # one prime, about 1.5 minutes
-python3 -B verify_exact.py                         # all 86, about 8 hours on two cores
+python3 -B verify_exact.py                         # all 91, about 8.5 hours on two cores
 ```
 
-The last command first checks that `certs/` holds exactly the 86 primes. Its last line should read
+The last command first checks that `certs/` holds exactly the 91 primes. Its last line should read
 
 ```text
-PASS 86 primes: 1303 to 2677; minimum margin 0.393074; all coordinates nonzero
+PASS 91 primes: 1303 to 2713; minimum margin 0.393074; all coordinates nonzero
 ```
 
-The fast kernel `exactV.c` needs an x86-64 processor with AVX-512 IFMA (Intel Ice Lake or later, AMD Zen 4 or later). On any other machine the verifier switches automatically to the scalar programs `exactS3.c` and `exactJ.c`. They give the same integers but take about 20 times as long.
+The fast kernel `exactV.c` needs an x86-64 processor with AVX-512 IFMA (Intel Ice Lake or later, AMD Zen 4 or later). On any other machine the verifier switches automatically to the scalar programs `exactS3.c` and `exactJ.c`. They give the same integers but take at least 20 times as long.
 
 ## What is checked
 
-Each certificate gives $p$, $K=48$, an integer center $X$ (the center is $X/2^{48}$) and $n=(p+5)/6$ active real coordinates. The verifier computes the $n$ test values and the $n \times n$ Jacobian at the center **exactly**, as integer polynomial values modulo primes recovered by the Chinese remainder theorem. It then checks the contraction inequalities in rational arithmetic. Floating point only proposes the preconditioner $C$, which is rounded to a dyadic matrix and used exactly. No rounding-error model is involved. It also checks that every coordinate stays nonzero on the certified box, so each zero has full support.
+Each certificate gives $p$, $K$ (48 through $p=2683$, 46 from $p=2689$ on), an integer center $X$ (the center is $X/2^K$) and $n=(p+5)/6$ active real coordinates. The verifier computes the $n$ test values and the $n \times n$ Jacobian at the center **exactly**, as integer polynomial values modulo primes recovered by the Chinese remainder theorem. It then checks the contraction inequalities in rational arithmetic. Floating point only proposes the preconditioner $C$, which is rounded to a dyadic matrix and used exactly. No rounding-error model is involved. It also checks that every coordinate stays nonzero on the certified box, so each zero has full support.
 
-| Quantity | Over all 86 primes |
+| Quantity | Over all 91 primes |
 | --- | --- |
 | Motion $\lVert CF(x_0)\rVert_\infty$ | at most 3.92×10<sup>-13</sup> |
 | Defect $\lVert I-CJ\rVert_\infty$ | at most 1.91×10<sup>-12</sup> |
 | Curvature term $\lVert C\rVert_\infty H\rho$ | at most 0.107 |
-| Margin $\tfrac12-$ defect $-$ curvature term (must be positive) | 0.3930 to 0.4989 |
+| Margin $\tfrac12-$ defect $-$ curvature term (must be positive) | 0.3930 to 0.4996 |
 
 The [note](Full-Support-Certificates.pdf) derives $H=120p^4M^4+180pN^4$, proves that the inequalities give an exact zero, and explains the modular arithmetic and its bounds. The equations are those of the [orbit criterion](../PhaseDesigns.pdf) (P1), with the class representatives of [verify.py](../verify.py).
+
+**Faster kernel (23 December 2026).** `exactV.c` was rewritten for speed. It returns the same integers, and `verify_exact.py` uses the same inequalities and moduli rule. The active coordinates of the certificates from 2671 on lie in a window of consecutive positions, which lets the derivative step use shorter transforms. On those certificates it is about three times as fast as the earlier kernel. The [note](Full-Support-Certificates.pdf) (Section 3) lists the comparisons between the two.
 
 ## Files
 
@@ -47,8 +49,8 @@ The [note](Full-Support-Certificates.pdf) derives $H=120p^4M^4+180pN^4$, proves 
 | `exactS3.c`, `exactJ.c` | Portable scalar versions of the same computation |
 | `representatives.py` | One representative per class of line tests |
 | `direct_check.py` | Compares the kernel with a direct enumeration of $T_v$ at small primes |
-| `exact_replay.jsonl` | Output of `verify_exact.py` for all 86 primes |
-| `search/` | How the centers were found (Newton's method from the quartic phase). Not needed for the proof |
+| `exact_replay.jsonl` | Output of `verify_exact.py` for all 91 primes |
+| `search/` | How the centers were found (Newton's method from the quartic phase; `candidate.py` from 2671 on). Not needed for the proof |
 
 ## What to review first
 
