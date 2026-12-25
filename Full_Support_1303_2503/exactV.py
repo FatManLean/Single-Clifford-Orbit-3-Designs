@@ -5,8 +5,9 @@
   M(u) = F(su)F(tu) + F(u/s)F(tu/s) + F(u/t)F(su/t),  F(a,b) = w^{ab/2} sum_x conj X_{x+a} X_x w^{bx}.
 Each modulus q = 1 + N m, N = lcm(4p, L), L = 2^k >= 2p - 1, is prime (Miller-Rabin, deterministic below 3.3e24);
 the roots of unity of orders p, 4 and L are checked.  Both square roots of -1 are used, giving real and imaginary
-parts.  The number of moduli makes their product exceed twice the true bounds |sums| <= p^4 mx^6 and
-|bx| <= 3 p^3 mx^5 (mx = max |Re| + |Im|), so the signed CRT lift is the integer itself."""
+parts.  The sums are lifted from enough moduli that their product exceeds twice the bound |sums| <= p^4 mx^6, and the
+bx from the first moduli of that list whose product exceeds twice |bx| <= 3 p^3 mx^5 (mx = max |Re| + |Im|), so each
+signed CRT lift is the integer itself.  On the moduli that only the sums need, the derivative pass is not run."""
 import subprocess, os, math
 from math import prod
 from concurrent.futures import ThreadPoolExecutor
@@ -61,6 +62,8 @@ def run_mod(p, q, w, I, rl, L, S, pos, X, portable=False):
     pts = '\n'.join(f'{re} {im}' for re, im in X) + '\n'; posl = f'{len(pos)}\n' + ' '.join(map(str, pos)) + '\n'
     if not portable:
         out = subprocess.run([BIN], input=head + posl + pts, capture_output=True, text=True, check=True).stdout.split()
+    elif not pos:
+        out = subprocess.run([os.path.join(HERE, 'exactS3')], input=head + pts, capture_output=True, text=True, check=True).stdout.split()
     else:   # scalar programs over the same kind of modulus: test sums (exactS3.c), then derivatives (exactJ.c)
         out = (subprocess.run([os.path.join(HERE, 'exactS3')], input=head + pts, capture_output=True, text=True, check=True).stdout.split()
                + subprocess.run([os.path.join(HERE, 'exactJ')], input=head + posl + pts, capture_output=True, text=True, check=True).stdout.split())
@@ -72,23 +75,28 @@ def exact_all(p, S, X, pos, workers=None, portable=None):
     if portable: build('exactS3', native=False); build('exactJ', native=False); top = 2**62
     else: build(); top = 2**50
     mx = max(abs(a) + abs(b) for a, b in X)
-    need = 2 * max(p**4 * mx**6, 3 * p**3 * mx**5) + 1
+    need_s = 2 * p**4 * mx**6 + 1; need_b = 2 * 3 * p**3 * mx**5 + 1
     count = 1
-    while prod(q for q, *_ in moduli(p, count, top)) <= need: count += 1
-    mods = moduli(p, count, top); M = prod(q for q, *_ in mods); assert M > need
-    jobs = [(q, w, I2, rl, L) for q, w, I, rl, L in mods for I2 in (I, q - I)]
+    while prod(q for q, *_ in moduli(p, count, top)) <= max(need_s, need_b): count += 1
+    mods = moduli(p, count, top); M = prod(q for q, *_ in mods); assert M > need_s and M > need_b
+    cb = 1
+    while prod(q for q, *_ in mods[:cb]) <= need_b: cb += 1
+    Mb = prod(q for q, *_ in mods[:cb]); assert Mb > need_b
+    jobs = [(q, w, I2, rl, L, pos if m < cb else []) for m, (q, w, I, rl, L) in enumerate(mods) for I2 in (I, q - I)]
     with ThreadPoolExecutor(workers or os.cpu_count() or 2) as ex:
-        outs = list(ex.map(lambda j: run_mod(p, *j, S, pos, X, portable), jobs))
-    coef = [(M // q) * pow(M // q, -1, q) for q, *_ in mods]
-    vals = []
-    for k in range(len(outs[0])):
-        parts = []
+        outs = list(ex.map(lambda j: run_mod(p, *j[:5], S, j[5], X, portable), jobs))
+    inv2 = [pow(2, -1, q) for q, *_ in mods]; inv2I = [pow(2 * I, -1, q) for q, w, I, rl, L in mods]
+    def coefs(ms):
+        Mk = prod(q for q, *_ in mods[:ms]); return Mk, [(Mk // q) * pow(Mk // q, -1, q) for q, *_ in mods[:ms]]
+    cache = {count: coefs(count), cb: coefs(cb)}
+    def lift(k, ms):
+        Mk, coef = cache[ms]; parts = []
         for which in range(2):
             x = 0
-            for m, (q, w, I, rl, L) in enumerate(mods):
-                a, b = outs[2*m][k], outs[2*m + 1][k]
-                x += ((a + b) * pow(2, -1, q) if which == 0 else (a - b) * pow(2 * I, -1, q)) % q * coef[m]
-            x %= M; parts.append(x - M if x > M // 2 else x)
-        vals.append(tuple(parts))
-    n = len(S); sums = vals[:n]; flat = vals[n:]
+            for m in range(ms):
+                q = mods[m][0]; a, b = outs[2*m][k], outs[2*m + 1][k]
+                x += ((a + b) * inv2[m] if which == 0 else (a - b) * inv2I[m]) % q * coef[m]
+            x %= Mk; parts.append(x - Mk if x > Mk // 2 else x)
+        return tuple(parts)
+    n = len(S); sums = [lift(k, count) for k in range(n)]; flat = [lift(k, cb) for k in range(n, n * (1 + len(pos)))]
     return sums, [flat[r*len(pos):(r+1)*len(pos)] for r in range(n)], mods

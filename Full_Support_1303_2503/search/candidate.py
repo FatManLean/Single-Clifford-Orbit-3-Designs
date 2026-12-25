@@ -36,18 +36,23 @@ for c in quartic_classes(p)[:ncl]:
     kap = np.zeros((n, p), complex); kap[:, 1:] = J[:, :p-1] + 1j*J[:, p-1:]; g = w*(p*np.fft.ifft(kap, axis=1)); G = np.hstack([g.real, g.imag]); del kap, g
     Lw = 1
     while Lw < p + (n + 1)//2 - 1: Lw *= 2
-    wd = Lw - p + 1                                        # active positions in a cyclic window of this width: the exact
-    best = None                                            # kernel's derivative pass then uses length-Lw transforms
-    for y0 in ([0] if wd >= p else range(0, p, max(1, p // 8))):
-        cols = list(range(2*p)) if wd >= p else [(y0 + k) % p for k in range(wd)] + [(y0 + k) % p + p for k in range(wd)]
-        _, _, pv = sl.qr(G[:, cols], mode='economic', pivoting=True); a_ = sorted(cols[k] for k in pv[:n]); C_ = np.linalg.inv(G[:, a_])
-        cn_ = float(np.abs(C_).sum(1).max())
-        if best is None or cn_ < best[0]: best = (cn_, a_, C_)
+    while True:                                            # active positions in a cyclic window of width Lw - p + 1: the
+        wd = Lw - p + 1                                    # exact kernel's derivative pass then uses length-Lw transforms.
+        best = None                                        # Near a power of two the window is too narrow for a well-
+        for y0 in ([0] if wd >= p else range(0, p, max(1, p // 8))):   # conditioned choice: then double Lw.
+            cols = list(range(2*p)) if wd >= p else [(y0 + k) % p for k in range(wd)] + [(y0 + k) % p + p for k in range(wd)]
+            _, _, pv = sl.qr(G[:, cols], mode='economic', pivoting=True); a_ = sorted(cols[k] for k in pv[:n]); C_ = np.linalg.inv(G[:, a_])
+            cn_ = float(np.abs(C_).sum(1).max())
+            if best is None or cn_ < best[0]: best = (cn_, a_, C_)
+        if best[0] < 1e4 or wd >= p: break
+        Lw *= 2
     Cn, act, C = best
     X = [[int(round(v.real*2**K)), int(round(v.imag*2**K))] for v in x]; t1 = time.time(); mot = []; best = None
     for it in range(8):
         F = exactF(p, S, X); d = C @ F; mot.append(float(np.abs(d).max()))
         if best is None or mot[-1] < best[0]: best = (mot[-1], [v[:] for v in X])
+        Mx = max(np.hypot(a_, b_) for a_, b_ in X)/2**K
+        if Cn*(120*p**4*Mx**4 + 180*p)*4.004*mot[-1] < 0.08: break      # enough for a wide margin
         st = [int(round(v*2**K)) for v in d]
         if not any(st) or (it > 1 and mot[-1] > .7*mot[-2]): break
         for a, s in zip(act, st): X[a % p][a // p] -= s

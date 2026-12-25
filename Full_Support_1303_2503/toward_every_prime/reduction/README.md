@@ -4,7 +4,7 @@
 
 ## Where things stand
 
-**Main result (item 23).** A conditional theorem for every prime: if one inequality holds for every prime p ≡ 1 (mod 3) above the certified range (p ≥ 3643 now), at the quartic phase or (when p ≢ 1 mod 5) at the quintic phase, then every prime p ≥ 5 has a single-orbit 3-design. The inequality is the affine-invariant Kantorovich condition η·κ_aff ≤ ½. It is weaker than each earlier pair of hypotheses, needs no spectral gap of fixed size, and measures about c/√p in every class (c between 2.4 and 14.2). It is not proved. Item 23 also proves that every line test is a harmonic polynomial.
+**Main result (item 23).** A conditional theorem for every prime: if one inequality holds for every prime p ≡ 1 (mod 3) above the certified range (p ≥ 4297 now), at the quartic phase or (when p ≢ 1 mod 5) at the quintic phase, then every prime p ≥ 5 has a single-orbit 3-design. The inequality is the affine-invariant Kantorovich condition η·κ_aff ≤ ½. It is weaker than each earlier pair of hypotheses, needs no spectral gap of fixed size, and measures about c/√p in every class (c between 2.4 and 14.2). It is not proved. Item 23 also proves that every line test is a harmonic polynomial.
 
 The earlier items give the two-hypothesis route and the structure behind it:
 
@@ -145,7 +145,7 @@ Assuming (A) as λ_min ≥ 0.2 and (B) as κ ≤ 2.84√p, Proposition 2 of the 
 
 23. **One inequality for every prime** (`kaff.py`, `kaff.jsonl`, `kaff_mf.py`, `kaff_mf.jsonl`, `hball3.py`, `hball3.jsonl`, `harmcheck.py`, `cliffinv.py`, `twistbase.py`, `cubicbase.py`; Section 9 of the note).
    - Let 𝒢 = WJJᵀW at a base point (the quartic or quintic phase; W halves the isotropic row) and κ_aff = sup ‖𝒢^(−1/2) W D²F(x)[z, z]‖ over unit horizontal z and x within 2η of the phase. If 𝒢 is invertible and η·κ_aff ≤ ½, then F has a zero within 2η of the phase. Proof: Proposition 2 of the full-support note applied to 𝒢^(−1/2)WF, whose Jacobian has all singular values 1 and whose Newton step is that of F.
-   - **Theorem (conditional).** If η·κ_aff ≤ ½ for every prime p ≡ 1 (mod 3) with p ≥ 3643, at the quartic phase or (when p ≢ 1 mod 5) at the quintic phase, then every prime p ≥ 5 has a single-orbit 3-design. Primes p ≡ 2 (mod 3) are Theorem 1 of PhaseDesigns.pdf, and primes up to 3642 are the certificates. The threshold moves up as certificates are added.
+   - **Theorem (conditional).** If η·κ_aff ≤ ½ for every prime p ≡ 1 (mod 3) with p ≥ 4297, at the quartic phase or (when p ≢ 1 mod 5) at the quintic phase, then every prime p ≥ 5 has a single-orbit 3-design. Primes p ≡ 2 (mod 3) are Theorem 1 of PhaseDesigns.pdf, and primes up to 4296 are the certificates. The threshold moves up as certificates are added.
    - This is weaker than every earlier pair of hypotheses: κ_aff ≤ S_q^(1/2) for every admissible q, and κ_aff ≤ κ_W/σ_min(WJ).
    - Measured at the centre by power iteration (√p·η·κ_aff in brackets):
      - quartic phase, p ≡ 7, 19 (mod 24): 0.274, 0.172, 0.148, 0.125 at p = 103, 223, 307, 439 (2.6–2.8);

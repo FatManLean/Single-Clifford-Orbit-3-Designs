@@ -9,7 +9,8 @@
    output: n test-sum residues, then n*npos Bx residues (row-major).
    The derivative pass needs the length-p DFT of each row only at the npos output positions.  They lie in a cyclic window
    y0, y0+1, ..., y0+wd-1 (y0 follows the largest gap between consecutive positions), so its Bluestein convolution has
-   length Lw = the least power of two >= p + wd - 1 (Lw <= L, a divisor of L, same moduli and roots).  Same residues. */
+   length Lw = the least power of two >= p + wd - 1 (Lw <= L, a divisor of L, same moduli and roots).  Same residues.
+   With npos = 0 only the test sums are computed (the derivative pass is skipped). */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -227,7 +228,7 @@ int main(void) {
     for (long i = 0; i < P1; i++) { const u64 *Fr = F + E[i] * P8; for (long d = 0; d < P1; d++) Ht[i * P18 + d] = Fr[E[(i + d) % P1]]; }
     /* per class */
     /* derivative pass: Bluestein over the window of output positions only */
-    long y0 = Y[0], wd = p, gapmax = 0;
+    long y0 = np > 0 ? Y[0] : 0, wd = p, gapmax = 0;
     for (int c = 0; c < np; c++) { long nx = c + 1 < np ? Y[c + 1] : Y[0] + p, gp = nx - Y[c]; if (gp > gapmax) { gapmax = gp; y0 = nx % p; } }
     if (np > 0) wd = p - gapmax + 1;
     long Lw = 1; while (Lw < p + wd - 1) Lw <<= 1;
@@ -257,6 +258,7 @@ int main(void) {
         }
         tot = addm(tot, hsum(vt));
         printf("%llu\n", (unsigned long long)fromm(tot));
+        if (np == 0) continue;                                   /* test sums only */
         /* gradient: pairs (m1, m2) */
         long long si = powp(s, p - 2) % p, ti = 0; { long long r = 1, b = t, e = p - 2; while (e) { if (e & 1) r = r * b % p; b = b * b % p; e >>= 1; } ti = r; }
         { long long r = 1, b = s, e = p - 2; while (e) { if (e & 1) r = r * b % p; b = b * b % p; e >>= 1; } si = r; }
