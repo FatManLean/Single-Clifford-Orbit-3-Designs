@@ -70,7 +70,7 @@ $$
 \|C\|H\rho\le 0.0001385433.
 $$
 
-The first bound is below $\rho/4$ and the last two sum to less than $1/2$, so the contraction argument of Theorem B applies unchanged. These preconditioners are less polished than those of Theorem B, which only changes the size of the first two bounds. At $p=1297$ this means 218 equations on 218 variables and a support of size 228. The full output is in [extension2.txt](extension2.txt). This left $1303$ as the first open prime; the [full-support certificates](#third-extension-77-primes-from-1303-through-2503) continue from there. The certificates do not give a proof for every prime.
+The first bound is below $\rho/4$ and the last two sum to less than $1/2$, so the contraction argument of Theorem B applies unchanged. These preconditioners are less polished than those of Theorem B, which only changes the size of the first two bounds. At $p=1297$ this means 218 equations on 218 variables and a support of size 228. The full output is in [extension2.txt](extension2.txt). This left $1303$ as the first open prime; the [full-support certificates](Full_Support_1303_2503/README.md) continue from there. The certificates do not give a proof for every prime.
 
 [find_certificates.py](find_certificates.py) shows how the records were found (NumPy and SciPy, not needed for the proof). Each support is a random subset chosen by a seed, so the supports carry no structure, and each center is one point of a solution family of dimension $p-m$.
 
@@ -82,7 +82,7 @@ The first bound is below $\rho/4$ and the last two sum to less than $1/2$, so th
 
 Each certificate in [Full_Support_1303_2503/certs](Full_Support_1303_2503/certs) gives an integer center near a Newton solution started at the quartic phase of Part II, and $n=(p+5)/6$ active real coordinates. [verify_exact.py](Full_Support_1303_2503/verify_exact.py) computes the test values and the $n\times n$ Jacobian at the center **exactly**, by the Chinese remainder theorem over primes below $2^{50}$, and checks the same kind of contraction inequalities in rational arithmetic. Floating point only proposes the preconditioner. No rounding-error model is used. Across the 187 primes the margin below $1/2$ is between 0.3930 and 0.4996. At $p=4273$ this means 713 equations on 713 variables. The folder keeps its original name; the certificates from 2521 on were added after the first 77. The [note](Full_Support_1303_2503/Full-Support-Certificates.pdf) gives the proof and the bounds behind the modular arithmetic.
 
-From the folder `Full_Support_1303_2503` run `python3 -B direct_check.py` (seconds) and `python3 -B verify_exact.py`. The second needs NumPy and GCC and takes about 24 hours on two cores with AVX-512 IFMA; other processors use a slower portable path automatically. Its last line should read `PASS 187 primes: 1303 to 4273; minimum margin 0.393074; all coordinates nonzero`. One prime alone: `python3 -B verify_exact.py certs/cert_1303.json`. These checks are separate from `replay.py`.
+From the folder `Full_Support_1303_2503` run `python3 -B direct_check.py` (seconds) and `python3 -B verify_exact.py`. The second needs NumPy and GCC and takes about 18 hours on two cores with AVX-512 IFMA; other processors use a slower portable path automatically. Its last line should read `PASS 187 primes: 1303 to 4273; minimum margin 0.393074; all coordinates nonzero`. One prime alone: `python3 -B verify_exact.py certs/cert_1303.json`. These checks are separate from `replay.py`.
 
 ## Original certificates for 53 primes
 

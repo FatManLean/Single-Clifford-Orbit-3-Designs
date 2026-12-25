@@ -12,8 +12,8 @@ You need Python 3.10 or later, NumPy and GCC. From this folder:
 
 ```sh
 python3 -B direct_check.py                         # kernel against the definition of T_v, a few seconds
-python3 -B verify_exact.py certs/cert_1303.json    # one prime, about 1.5 minutes
-python3 -B verify_exact.py                         # all 187, about 24 hours on two cores
+python3 -B verify_exact.py certs/cert_1303.json    # one prime, under 1.5 minutes
+python3 -B verify_exact.py                         # all 187, about 18 hours on two cores (estimated from four)
 ```
 
 The last command first checks that `certs/` holds exactly the 187 primes. Its last line should read
@@ -37,13 +37,13 @@ Each certificate gives $p$, $K$ (48 through $p=2683$, 46 from $p=2689$ on), an i
 
 The [note](Full-Support-Certificates.pdf) derives $H=120p^4M^4+180pN^4$, proves that the inequalities give an exact zero, and explains the modular arithmetic and its bounds. The equations are those of the [orbit criterion](../PhaseDesigns.pdf) (P1), with the class representatives of [verify.py](../verify.py).
 
-**Faster kernel (23 December 2026).** `exactV.c` was rewritten for speed. It returns the same integers, and `verify_exact.py` uses the same inequalities and moduli rule. The active coordinates of the certificates from 2671 on lie in a window of consecutive positions, which lets the derivative step use shorter transforms. On those certificates it is about three times as fast as the earlier kernel. Since 25 December 2026 the derivative step also runs only on the moduli the derivatives need (usually one fewer than the values need); the lifted integers are unchanged, checked on the certificates for 1303 and 3709, and replay is 20 to 30% faster. The [note](Full-Support-Certificates.pdf) (Section 3) lists the comparisons between the two.
+**Faster kernel (23 December 2026).** `exactV.c` was rewritten for speed. It returns the same integers, and `verify_exact.py` uses the same inequalities and moduli rule. For most certificates from 2671 on, the active coordinates lie in a window of consecutive positions narrow enough for the derivative step to use shorter transforms. On those it is about three times as fast as the earlier kernel. The exceptions are 2677, 3673, 3697, 3769 and the primes from 3793 through 4093, whose windows are too wide for this. Since 25 December 2026 the derivative step also runs only on the moduli the derivatives need (usually one fewer than the values need); the lifted integers are unchanged, checked on the certificates for 1303 and 3709, and the replay took 30% less time at 1303 and 18% less at 3709. The [note](Full-Support-Certificates.pdf) (Section 3) lists the comparisons between the two.
 
 ## Files
 
 | File | Contents |
 | --- | --- |
-| `certs/cert_p.json` | `p`, `K`, the integer center `X` as `[re, im]` pairs, the `active` real coordinates (index `j < p` is Re of entry `j`, `j ≥ p` is Im of entry `j − p`) |
+| `certs/cert_p.json` | `p`, `K`, the integer center `X` as `[re, im]` pairs, the `active` real coordinates (index `j < p` is Re of entry `j`, `j ≥ p` is Im of entry `j − p`). Some earlier files also hold `c`, the quartic class used in the search; the verifier ignores it |
 | `verify_exact.py` | The proof check |
 | `exactV.py`, `exactV.c` | Exact test values and Jacobian by the Chinese remainder theorem |
 | `exactS3.c`, `exactJ.c` | Portable scalar versions of the same computation |
