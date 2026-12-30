@@ -12,7 +12,9 @@ For $p\equiv7,19\pmod{24}$, Part I gives a formula for a corrected state $y=w+h_
 2. $\lVert DF(y)|_W-DF(w)|_W\rVert_{S_4}\le0.4$, a bound on the change in the derivative;
 3. $N_{4/5}\le0.38$, a bound on the nonlinear remainder.
 
-Condition 1 passes in exact arithmetic at all 24 primes of these classes from 5011 through 5779. Condition 3 holds numerically at the same 24 primes. Condition 2 holds numerically at 3019, 4051 and 5023 and falls like $3p^{-1/4}$ ([log](checks/s4_scan.log)). None is proved for every $p$. The core inequality is the hard one.
+Condition 1 passes in exact arithmetic at all 24 primes of these classes from 5011 through 5779. Condition 3 holds numerically at the same 24 primes. Condition 2 holds numerically at 4051 and 5023, not yet at 3019 or below (0.402 at 3019), and falls like $3p^{-1/4}$ ([log](checks/s4_scan.log)). None is proved for every $p$. The core inequality is the hard one.
+
+Part L proposes a proof that the six-column test holds for every $p\ge4\cdot10^{14}$, and shows that above that bound the core inequality with $a=0.08$ plus four derivative estimates would suffice, with no separate condition 3. Part M gives a different way to finish: solve all but two equations, then use two odd directions and a degree argument.
 
 ## Contents
 
@@ -29,6 +31,8 @@ Condition 1 passes in exact arithmetic at all 24 primes of these classes from 50
 | I | An explicit correction, $p\equiv7,19\pmod{24}$ | Distance and linear error proved; existence conditional |
 | J | Routes that fail, and results of earlier drafts | Exclusions and counterexample proved |
 | K | Rank-four correction and spectral transfer | Exact formulas for the correction term and the elliptic kernel proved; existence conditional; starting bounds certified at 24 primes |
+| L | Bulk law and six-column transfer | Proposed proofs, not yet checked by a specialist: the core spectrum follows the predicted free law, and the six-column test holds for $p\ge4\cdot10^{14}$. Single-phase formula for $p\equiv1,13\pmod{24}$ proved |
+| M | Odd directions after the strong solve | Degree criteria for the last two equations proved; second proofs certified at 11 primes from 19 to 139 |
 
 A separate route, the conjecture $\eta\,\kappa_{\rm aff}\le1/2$, is in the [reduction note](../Full_Support_1303_2503/toward_every_prime/reduction/Reduction-Note.pdf).
 
@@ -48,6 +52,8 @@ All commands run from inside the named folder of [`code`](code). Use Python 3.10
 | `joint_residuals` | Part H | `python3 -B aggregate.py`, `python3 -B cubic.py`, `python3 -B probe.py 97` |
 | `explicit_correction` | Part I | `python3 -B construct.py 103 5023`, `python3 -B direct.py`, `python3 -B check.py`, `python3 -B selected.py 103` |
 | `core_transfer` | Part K: exact formulas and the 24 integer tests (needs SymPy); `probe80.py` also needs SciPy, g++ and FFTW3 | `python3 -B verify.py 5023`, `python3 -B sweep.py` (all 24, slow), `python3 -B probe80.py 103 5023` |
+| `spectral` | Part L: block table, rational comparisons, local tests and the exact dual witness; numerical diagnostics (needs SymPy and SciPy) | `python3 -B blocks.py`, `python3 -B constants.py`, `python3 -B local.py`, `python3 -B dual.py`; diagnostics in its README |
+| `odd_reduction` | Part M: the 11 exact certificates (needs g++ with OpenMP and 128-bit integers) | `python3 -B check.py`, or `python3 -B check.py 31`; `python3 -B compare.py` |
 | `character_space` | Part J, exact cases at eight primes and the moment example | `python3 -B character_span.py`, `python3 -B compare.py` |
 
 `directions.py`, `probe.py` and `selected.py` also need SciPy and GCC with OpenMP. The programs `joint_residuals/probe.py` and `explicit_correction/selected.py` need g++ and FFTW3 as well. All of these use the kernel in [`../Full_Support_1303_2503/engine`](../Full_Support_1303_2503/engine). `signed/probe.py` rewrites the stored `run_*.npz` arrays, so run it only in a copy.
@@ -63,13 +69,18 @@ Claude (Anthropic) read all of the ChatGPT notes behind this paper and behind Pa
 | [gram_and_step.py](checks/gram_and_step.py): averaged Gram matrix, the first step, column sums | Positive definite and within the proved caps at every prime tried; column sums approach $1/6$ and $1/3$ |
 | [explicit_state.py](checks/explicit_state.py): the state of Part I | The table on page I8 is reproduced in every digit at $p=103,499,1039,5023$ |
 | [core_identities.py](checks/core_identities.py): Part K, Theorems 1 and 2, by brute-force counts | Exact at $p=31,37,103,199,409,601,1009,1303$, the diagonal of the kernel included; the correction term has rank four at each ([log](checks/core_identities.log)) |
+| [partLM_checks.py](checks/partLM_checks.py): Parts L and M | Exact at 37, 61, 73, 97 for the single-phase formula of page L14; the factorization and multipliers of page L2 to $5\cdot10^{-15}$; the moment matrices of page L7 and the bulk moments of page L6 converge at the predicted rate; the sextic of page M6 equals the project's line function ([log](checks/partLM_checks.log)) |
 | [s4_scan.py](checks/s4_scan.py): condition 2 of Part K at more primes | .968, .644, .530, .447, .402, .373, .353 at $p=103,\ldots,5023$, about $3p^{-1/4}$ ([log](checks/s4_scan.log)) |
 
 **One correction.** The test on page I7 comes in two versions. The original note tried $\lambda=1$, which asks for $N_1\le1/3$. That fails at 16 of the 24 primes above, 5011 included. The version with $\lambda=4/5$ passes at all 24, so the paper now recommends it ([log](checks/explicit_state.log)).
 
-The exact tests of Part K were rerun at 5023 and 5743 with identical output.
+The exact tests of Part K were rerun at 5023 and 5743 with identical output. Every exact program of Parts L and M reproduces its log, and the Lean file in [`lean`](lean) compiles with Lean 4.24.0. The middle-convolution arguments behind Theorems L1 and L2 (pages L3–L5 and L8–L10) were not checked; they need a specialist.
 
 **What most needs an expert.** The monodromy and weight argument on pages I5–I6, the projective-fiber bounds on pages F6–F7 and H5–H6, and the curvature constants in PhaseDesigns, Part III, Sections 7–8. Finite computation cannot test these fully.
+
+## Lean
+
+[`lean/Radius.lean`](lean/Radius.lean) proves in Lean 4 the scalar step of the two-vector test on page M12: its conditions on the radius can be met exactly when $Ce<h(m-h)$ with $h=\min(d,m/2,CT)$. It is the first formal piece of the project. The geometric inputs and the all-primes bounds are not formalized. See its [README](lean/README.md).
 
 ## Earlier drafts
 
@@ -89,4 +100,4 @@ The exact tests of Part K were rerun at 5023 and 5743 with identical output.
 
 The notes as they were delivered, before this reorganization, are in the Git history: folder `Research_V6` of commit `848d1ff`.
 
-ChatGPT (GPT-6 Astra, OpenAI) wrote the eleven parts and their programs under FatManLean's direction. Claude (Anthropic) reviewed, corrected and arranged them. The text and the code are under CC BY 4.0 ([LICENSE](../LICENSE)).
+ChatGPT (GPT-6 Astra, OpenAI) wrote the thirteen parts and the Lean file and their programs under FatManLean's direction. Claude (Anthropic) reviewed, corrected and arranged them. The text and the code are under CC BY 4.0 ([LICENSE](../LICENSE)).

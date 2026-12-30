@@ -1,0 +1,3 @@
+'Clifford.constructRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clifford.exactThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clifford.cappedThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]

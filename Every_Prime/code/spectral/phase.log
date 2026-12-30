@@ -1,0 +1,6 @@
+p,d,max_error,p*rho_best,scaled_norm,linear_fraction 37 2 2.7e-15 8.87963 0.064516 0.718377
+p,d,max_error,p*rho_best,scaled_norm,linear_fraction 73 4 2.9e-15 12.16543 0.029395 0.886457
+p,d,max_error,p*rho_best,scaled_norm,linear_fraction 97 4 6e-15 7.18123 0.030578 0.873863
+p,d,max_error,p*rho_best,scaled_norm,linear_fraction 109 2 1.9e-15 37.32042 0.056100 0.792764
+p,d,max_error,p*rho_best,scaled_norm,linear_fraction 193 4 1.4e-15 9.66261 0.030027 0.878642
+p,d,max_error,p*rho_best,scaled_norm,linear_fraction 229 2 2.4e-15 63.91351 0.054632 0.800520

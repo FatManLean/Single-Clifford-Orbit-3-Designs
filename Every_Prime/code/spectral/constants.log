@@ -1,0 +1,12 @@
+a,b 11/50 4/25 q 20000000 H_error upper 28969 /100000 min diagonal lower 3359 /100000 minor lower 1981 /100000 True
+a,b 9/50 3/25 q 20000000 H_error upper 26825 /100000 min diagonal lower 5030 /100000 minor lower 3293 /100000 True
+a,b 3/20 9/100 q 20000000 H_error upper 25331 /100000 min diagonal lower 6328 /100000 minor lower 4381 /100000 True
+a,b 1/10 1/20 q 20000000 H_error upper 28050 /100000 min diagonal lower 5111 /100000 minor lower 3120 /100000 True
+a,b 2/25 3/100 q 20000000 H_error upper 27013 /100000 min diagonal lower 5935 /100000 minor lower 3806 /100000 True
+local input and cutoff checks
+36998060979968587/392000000000000
+16 sigma >= 12/5 ray budget 1/100 True
+12 sigma >= 1039/500 ray budget 1/100 True
+9 sigma >= 9/5 ray budget 1/100 True
+5 sigma >= 1341/1000 ray budget 1/100 True
+3 sigma >= 1039/1000 ray budget 1/100 True

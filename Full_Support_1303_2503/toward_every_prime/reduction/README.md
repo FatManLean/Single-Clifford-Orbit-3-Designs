@@ -171,6 +171,7 @@ Assuming (A) as λ_min ≥ 0.2 and (B) as κ ≤ 2.84√p, Proposition 2 of the 
    - several sufficient tests at a corrected state replace the condition at the phase;
    - for p ≡ 7, 19 (mod 24) an explicit correction without a matrix inverse has a linear error bounded at every p ≥ 5011;
    - Part K proves the formula for Z of item 10 and the kernel identity of item 24, and turns the remaining test at the corrected state into the core inequality, a six-column moment test and a fourth-power bound on the change in the derivative.
+   - Part L proposes a proof that the spectrum of A follows the free compression law with edges 1 ± √5/3, the limit seen in item 24, and derives the moment conditions of item 10 for p ≥ 4·10¹⁴. Its geometric steps await specialist review, and it says nothing about the lowest eigenvalue.
 
    None of this proves the inequality of item 23 or the universal statement.
 

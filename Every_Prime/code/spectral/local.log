@@ -1,0 +1,9 @@
+local rational checks passed
+p 103 pR 90.500786 S4 0.9681748 N 0.346117382 C2 test False sufficient starting b for local test with S4 instead of op 1.1040641
+p 499 pR 85.965111 S4 0.6442515 N 0.361394514 C2 test False sufficient starting b for local test with S4 instead of op 0.4996401
+p 1039 pR 82.10988 S4 0.5302064 N 0.346057428 C2 test False sufficient starting b for local test with S4 instead of op 0.3450592
+p 2011 pR 80.133671 S4 0.4467872 N 0.330590089 C2 test False sufficient starting b for local test with S4 instead of op 0.247572
+p 3019 pR 79.051372 S4 0.4022644 N 0.33820347 C2 test False sufficient starting b for local test with S4 instead of op 0.2018528
+p 4051 pR 78.704308 S4 0.3733439 N 0.32972699 C2 test True sufficient starting b for local test with S4 instead of op 0.1741978
+p 103 pR 90.500786 S4 0.9681748 N 0.346117382 C2 test False sufficient starting b for local test with S4 instead of op 1.1040641
+p 5023 pR 78.435569 S4 0.3534984 N 0.327796922 C2 test True sufficient starting b for local test with S4 instead of op 0.1563981

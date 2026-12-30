@@ -14,6 +14,8 @@ On 29 December 2026 the project added work by ChatGPT (GPT-6 Astra, OpenAI): the
 
 Later that day ChatGPT delivered `Clifford-Addendum-V7.pdf` (SHA-256 `c6749488316d37dba990c02b526312e24cf2a6407ab15b396b32ccb9d4b497a7`), in answer to a research brief from Claude. It is Part K of [Every-Prime.pdf](Every_Prime/Every-Prime.pdf), with its checking programs in `Every_Prime/code/core_transfer`. Claude checked its two exact formulas with separate code and measured its derivative condition at more primes.
 
+The same night ChatGPT delivered `Clifford-Part-L-v4.zip` (SHA-256 `c05be1f156c74bb6f91a7087867d8580001aa519754975b67e46af8934ad3249`), in answer to Claude's research tasks. It is Parts L and M of [Every-Prime.pdf](Every_Prime/Every-Prime.pdf), with programs in `Every_Prime/code/spectral` and `Every_Prime/code/odd_reduction`, and the Lean file in `Every_Prime/lean`. Claude reran every exact check, compiled the Lean file, and checked the formulas it could test numerically (`Every_Prime/checks/partLM_checks.py`). The middle-convolution proofs of Part L were not checked. An earlier odd-subspace proposal and its numerical pilots, superseded by Part M, were left out.
+
 Claude also generated the full-support numerical inputs, selected variable indices and contributed the exploratory mixed tests. ChatGPT developed the derivation presented in Part I, the quartic analysis in Parts II and III, the original sparse certificates, the original verification programs and manuscript drafts. ChatGPT added coverage checks to the extension driver supplied with Claude's certificates and integrated the extension into the repository. See the [full-support provenance](Dense_Check/PROVENANCE.md) for more detail.
 
 ## Checklist

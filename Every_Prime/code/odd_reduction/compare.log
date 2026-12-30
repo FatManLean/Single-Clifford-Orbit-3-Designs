@@ -1,0 +1,12 @@
+ 19 max absolute errors  F 1.021e-14  J 4.441e-14
+ 19 six marked slots, every class and real coordinate exact PASS
+ 31 max absolute errors  F 1.044e-14  J 1.665e-14
+ 37 max absolute errors  F 5.551e-15  J 1.199e-14
+ 43 max absolute errors  F 4.663e-15  J 1.510e-14
+ 61 max absolute errors  F 7.994e-15  J 1.954e-14
+ 67 max absolute errors  F 4.441e-15  J 1.399e-14
+ 73 max absolute errors  F 3.775e-15  J 1.510e-14
+ 79 max absolute errors  F 4.885e-15  J 1.776e-14
+ 97 max absolute errors  F 3.164e-15  J 1.377e-14
+103 max absolute errors  F 3.109e-15  J 1.821e-14
+139 max absolute errors  F 6.217e-15  J 1.522e-14
