@@ -1,10 +1,10 @@
 # Toward every prime: reduction to one matrix inequality (numerical study)
 
-**Not a proof.** Research notes of 23 December 2026, by Claude (Anthropic) for the FatManLean project. The [note](Reduction-Note.pdf) states the conditional theorem; this page collects the evidence and the scripts.
+**Not a proof.** Research notes of 23 December 2026, by Claude (Anthropic) for the FatManLean project, with the certified range updated on 29 December 2026. The [note](Reduction-Note.pdf) states the conditional theorem; this page collects the evidence and the scripts.
 
 ## Where things stand
 
-**Main result (item 23).** A conditional theorem for every prime: if one inequality holds for every prime p ≡ 1 (mod 3) above the certified range (p ≥ 4297 now), at the quartic phase or (when p ≢ 1 mod 5) at the quintic phase, then every prime p ≥ 5 has a single-orbit 3-design. The inequality is the affine-invariant Kantorovich condition η·κ_aff ≤ ½. It is weaker than each earlier pair of hypotheses, needs no spectral gap of fixed size, and measures about c/√p in every class (c between 2.4 and 14.2). It is not proved. Item 23 also proves that every line test is a harmonic polynomial.
+**Main result (item 23).** A conditional theorem for every prime: if one inequality holds for every prime p ≡ 1 (mod 3) above the certified range (p ≥ 5023 now), at the quartic phase or (when p ≢ 1 mod 5) at the quintic phase, then every prime p ≥ 5 has a single-orbit 3-design. The inequality is the affine-invariant Kantorovich condition η·κ_aff ≤ ½. It is weaker than each earlier pair of hypotheses, needs no spectral gap of fixed size, and measures about c/√p in every class (c between 2.4 and 14.2). It is not proved. Item 23 also proves that every line test is a harmonic polynomial.
 
 The earlier items give the two-hypothesis route and the structure behind it:
 
@@ -145,14 +145,14 @@ Assuming (A) as λ_min ≥ 0.2 and (B) as κ ≤ 2.84√p, Proposition 2 of the 
 
 23. **One inequality for every prime** (`kaff.py`, `kaff.jsonl`, `kaff_mf.py`, `kaff_mf.jsonl`, `hball3.py`, `hball3.jsonl`, `harmcheck.py`, `cliffinv.py`, `twistbase.py`, `cubicbase.py`; Section 9 of the note).
    - Let 𝒢 = WJJᵀW at a base point (the quartic or quintic phase; W halves the isotropic row) and κ_aff = sup ‖𝒢^(−1/2) W D²F(x)[z, z]‖ over unit horizontal z and x within 2η of the phase. If 𝒢 is invertible and η·κ_aff ≤ ½, then F has a zero within 2η of the phase. Proof: Proposition 2 of the full-support note applied to 𝒢^(−1/2)WF, whose Jacobian has all singular values 1 and whose Newton step is that of F.
-   - **Theorem (conditional).** If η·κ_aff ≤ ½ for every prime p ≡ 1 (mod 3) with p ≥ 4297, at the quartic phase or (when p ≢ 1 mod 5) at the quintic phase, then every prime p ≥ 5 has a single-orbit 3-design. Primes p ≡ 2 (mod 3) are Theorem 1 of PhaseDesigns.pdf, and primes up to 4296 are the certificates. The threshold moves up as certificates are added.
+   - **Theorem (conditional).** If η·κ_aff ≤ ½ for every prime p ≡ 1 (mod 3) with p ≥ 5023, at the quartic phase or (when p ≢ 1 mod 5) at the quintic phase, then every prime p ≥ 5 has a single-orbit 3-design. Primes p ≡ 2 (mod 3) are Theorem 1 of PhaseDesigns.pdf, and primes up to 5022 are the certificates. The threshold moves up as certificates are added.
    - This is weaker than every earlier pair of hypotheses: κ_aff ≤ S_q^(1/2) for every admissible q, and κ_aff ≤ κ_W/σ_min(WJ).
    - Measured at the centre by power iteration (√p·η·κ_aff in brackets):
      - quartic phase, p ≡ 7, 19 (mod 24): 0.274, 0.172, 0.148, 0.125 at p = 103, 223, 307, 439 (2.6–2.8);
      - quartic phase, p ≡ 13 (mod 24): 0.239, 0.196 at p = 229, 421 (3.6–4.0);
      - quartic phase, p ≡ 1 (mod 24): 0.802, 0.916, 0.627, 0.563, 0.486 at p = 193, 241, 337, 433, 601 (11.1–14.2). So it already passes at p = 601, which is ≡ 1 (mod 120), the class where no second-moment route works (item 22);
      - quintic phase: 0.314, 0.169, 0.173, 0.165, 0.122, 0.107 at p = 97, 193, 229, 313, 433, 577 (2.4–3.1).
-   - Above the certified range, with the same iteration done matrix-free (`kaff_mf.py`; it reproduces the values above at p = 103 and 193), quartic phase: 0.045 at p = 3463 (≡ 7 mod 24; 2.6), 0.198 at p = 3529 (≡ 1 mod 24; 11.8) and 0.173 at p = 4201 (≡ 1 mod 120; 11.2). Also 0.073 at p = 1303 (2.6), 0.114 at p = 1021 (≡ 13; 3.6) and 0.343 at p = 1009 (≡ 1 mod 24; 10.9). Here 6√λ_min·κ_aff is between 27.5 and 28.7 (`kaff_mf.jsonl`).
+   - At larger primes, with the same iteration done matrix-free (`kaff_mf.py`; it reproduces the values above at p = 103 and 193), quartic phase: 0.045 at p = 3463 (≡ 7 mod 24; 2.6), 0.198 at p = 3529 (≡ 1 mod 24; 11.8) and 0.173 at p = 4201 (≡ 1 mod 120; 11.2). Also 0.073 at p = 1303 (2.6), 0.114 at p = 1021 (≡ 13; 3.6) and 0.343 at p = 1009 (≡ 1 mod 24; 10.9). Here 6√λ_min·κ_aff is between 27.5 and 28.7 (`kaff_mf.jsonl`). All of these primes are now certified, so the ratio has not been measured at any prime the conjecture still concerns. Power iteration bounds κ_aff from below, not from above; at p = 103 a separate implementation with 24 starts found the same largest value, 10.082.
    - In every case with p ≥ 103, 6√λ_min·κ_aff is between 26.6 and 31.0: the worst affine curvature comes from the bottom eigenvalue, with a curvature of about 30 along its eigenvector. So the condition asks only λ_min(𝒢/36) ≳ (10√p·η)²/p, about 8/p, 10/p and 23/p in the three kinds of classes, against measured values near 0.25, 0.15–0.19 and 0.03.
    - Over the Kantorovich ball the ratio changes by at most 1.5% (three random points each at p = 103, the quintic p = 97 and p = 193).
    - **Proved: the line tests are harmonic.** Each F_v is Clifford invariant and has bidegree (3, 3). The Clifford group is a unitary 2-design, so the Fischer decomposition of V_s has no |x|² or |x|⁴ part. The constant part is the Haar average 3p/(p + 2): the identity and the two 3-cycles give p² pairs each in T_v and each transposition gives p. So F_v is harmonic, its horizontal Hessian at a unit vector has trace −36F_v, and ⟨D²F_v, D²F_w⟩ = ½Δ(∇F_v·∇F_w). Checked numerically to 10⁻¹⁰ (trace) and five digits (Bochner); each F_v is invariant under shifts, modulations, chirps, dilations and the Fourier transform to 10⁻¹⁴.
@@ -164,6 +164,14 @@ Assuming (A) as λ_min ≥ 0.2 and (B) as κ ≤ 2.84√p, Proposition 2 of the 
    - So the core inequality says: for every f supported on S, Σ χ₂(T) f(T) f(T′) a_p(E_{T/T′}) ≤ 0.78·p·‖f‖², up to rank-two terms and an O(1/p) diagonal.
    - The bottom eigenvector of I + E·K_S looks like a random vector: participation ratio 2.8–3.0 (3 for a Gaussian vector), equal weight on square and non-square labels, no correlation above noise with χ₂, χ₃, χ₆ or log T. The lowest spacings are of order n^(−2/3), as at a random-matrix edge. Checked at p = 2539, 2551, 4111 and 6007.
    - This was a direct attempt to prove the spectral bound behind Conjecture 14 (23 December 2026). It did not succeed. What it shows is that the needed bound is an edge statement for a matrix of elliptic-curve Frobenius traces restricted to a set, with no visible structure at the edge.
+
+25. **Continued in [Research_V6](../../../Research_V6/README.md) (29 December 2026, by ChatGPT, OpenAI).** Section 10 of the note lists what bears on the items above:
+   - the average Ḡ of the class Gram matrices is positive definite for every p ≡ 1 (mod 3), so G itself is invertible for every p ≡ 7, 19 (mod 24);
+   - λ_min(A) ≥ 0.22, with the repeated row included, implies λ_min(Ḡ) > 0.013 for p ≥ 4297 with no moment conditions (compare items 10 and 19);
+   - several sufficient tests at a corrected state replace the condition at the phase;
+   - for p ≡ 7, 19 (mod 24) an explicit correction without a matrix inverse has a linear error bounded at every p ≥ 5011.
+
+   None of this proves the inequality of item 23 or the universal statement.
 
 ## Files
 

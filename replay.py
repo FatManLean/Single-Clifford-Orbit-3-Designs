@@ -30,6 +30,7 @@ def check_inventory():
         'verify_extension2.py',
         'extension2.txt',
         'seeds_ext2.json',
+        'two_coordinate_check.py',
         'find_certificates.py',
         'diagnostics_ext.py',
         'diagnostics_ext.json',

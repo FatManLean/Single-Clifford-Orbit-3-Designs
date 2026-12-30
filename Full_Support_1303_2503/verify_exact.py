@@ -6,7 +6,8 @@ For each certificate (p, K, integer center X with x0 = X / 2^K, n active real co
   H = 120 p^4 M^4 + 180 p N^4 with M >= max_j |x_j| and N >= |x| on the box,
   PASS iff 4A <= rho and D + |C|_inf H rho < 1/2.
 Then y -> y - C F(y) maps the box of radius rho into itself and contracts, so F has a zero there (see the note).
-usage:  python3 -B verify_exact.py                  all 187 certificates in certs/, coverage checked
+engine/verify.py does the same check several times faster for centers with X_j = X_-j (all of them from 4297 on).
+usage:  python3 -B verify_exact.py                  all 229 certificates in certs/, coverage checked
         python3 -B verify_exact.py certs/cert_1303.json [...]"""
 import sys, os, json, math, time, numpy as np
 from fractions import Fraction as Fr
@@ -49,9 +50,9 @@ if __name__ == '__main__':
     if not files:
         cdir = os.path.join(HERE, 'certs')
         files = sorted((os.path.join(cdir, f) for f in os.listdir(cdir) if f.startswith('cert_')), key=lambda f: int(f.split('_')[-1][:-5]))
-        want = [p for p in range(1303, 4297) if p % 3 == 1 and isprime(p)]
+        want = [p for p in range(1303, 5023) if p % 3 == 1 and isprime(p)]
         have = [json.load(open(f))['p'] for f in files]
-        assert have == want, 'certificate files must be exactly the primes p = 1 (mod 3) from 1303 through 4296'
+        assert have == want, 'certificate files must be exactly the primes p = 1 (mod 3) from 1303 through 5022'
     res = []
     for f in files:
         r = check(json.load(open(f))); res.append(r); print(json.dumps(r), flush=True)

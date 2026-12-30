@@ -17,9 +17,9 @@ def has_ifma():
     try: return 'avx512ifma' in open('/proc/cpuinfo').read()
     except OSError: return False
 def build(name='exactV', native=True):
-    path = os.path.join(HERE, name)
-    if not os.path.exists(path):
-        subprocess.run(['gcc', '-O3'] + (['-march=native'] if native else []) + ['-o', path, os.path.join(HERE, name + '.c')], check=True)
+    path = os.path.join(HERE, name); src = path + '.c'
+    if not os.path.exists(path) or os.path.getmtime(path) < os.path.getmtime(src):      # rebuild after the source changes
+        subprocess.run(['gcc', '-O3'] + (['-march=native'] if native else []) + ['-o', path, src], check=True)
     return path
 def isprime(n):
     if n < 2: return False

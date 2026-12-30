@@ -1,14 +1,18 @@
 # Exact projective 3-designs from a single Clifford orbit
 
-**One Clifford orbit suffices for every prime from 5 through 4296 and for every larger prime $p \equiv 2 \pmod 3$.** In each such dimension, start with a suitable pure state of one qudit and give each distinct ray in its Clifford orbit equal weight. The ensemble has exactly the same third moment as a Haar-random pure state.
+**One Clifford orbit suffices for every prime from 5 through 5022 and for every larger prime $p \equiv 2 \pmod 3$.** In each such dimension, start with a suitable pure state of one qudit and give each distinct ray in its Clifford orbit equal weight. The ensemble has exactly the same third moment as a Haar-random pure state.
 
-[Infinite family and proof](PhaseDesigns.pdf) · [Original certificate method](Prime-Orbits.pdf) · [55 additional certificates](witnesses_ext.json) · [22 more from 1009](witnesses_ext2_part1.json) · [187 exact certificates from 1303](Full_Support_1303_2503/README.md) · [Run the checks](#replay-the-sparse-certificates)
+[Infinite family and proof](PhaseDesigns.pdf) · [Original certificate method](Prime-Orbits.pdf) · [55 additional certificates](witnesses_ext.json) · [22 more from 1009](witnesses_ext2_part1.json) · [229 exact certificates from 1303](Full_Support_1303_2503/README.md) · [Research V6](Research_V6/README.md) · [Run the checks](#replay-the-sparse-certificates)
 
-**A complete computer-assisted proof for every prime from 5 through 4296:** 317 integer certificates checked by exact verifiers, and the analytic cubic construction for the 270 primes $p \equiv 2 \pmod 3$ not already certified (see the [table](#which-primes-are-covered)). **Research draft.** Independent mathematical review is pending. Among primes $p \ge 5$, the first case this project leaves open is **4297**. Existence for every prime remains an open goal.
+**A complete computer-assisted proof for every prime from 5 through 5022:** 359 integer certificates checked by exact verifiers, and the analytic cubic construction for the 312 primes $p \equiv 2 \pmod 3$ not already certified (see the [table](#which-primes-are-covered)). **Research draft.** Independent mathematical review is pending. Among primes $p \ge 5$, the first case this project leaves open is **5023**. Existence for every prime remains an open goal.
+
+**New on 29 December 2026: [Research V6](Research_V6/README.md).** It adds 42 primes (4297 through 5011), a [much faster generator and exact verifier](Full_Support_1303_2503/engine/README.md), a proof that the averaged derivative has full rank at every prime $p \equiv 1 \pmod 3$, a stronger first step, and an explicit correction for $p \equiv 7, 19 \pmod{24}$. The whole edition is one [104-page PDF](Research_V6/Clifford-Research-V6-Complete.pdf).
+
+Version 1.0.0 (27 December 2026, every prime through 4296) is archived on Zenodo: [10.5281/zenodo.25695472](https://doi.org/10.5281/zenodo.25695472).
 
 ## Which primes are covered?
 
-The table counts each prime from 5 through 4296 once.
+The table counts each prime from 5 through 5022 once.
 
 | Prime dimensions | Count | How the single orbit is obtained |
 | --- | ---: | --- |
@@ -16,10 +20,11 @@ The table counts each prime from 5 through 4296 once.
 | 271 through 997 with $p \equiv 1 \pmod 3$ | 55 | [Additional sparse certificates](witnesses_ext.json) checked by [the extension verifier](verify_extension.py) |
 | 1009 through 1297 with $p \equiv 1 \pmod 3$ | 22 | Second-extension certificates ([part 1](witnesses_ext2_part1.json), [part 2](witnesses_ext2_part2.json)) checked by [verify_extension2.py](verify_extension2.py) |
 | 1303 through 4296 with $p \equiv 1 \pmod 3$ | 187 | [Full-support certificates](Full_Support_1303_2503/README.md) checked in exact arithmetic by [verify_exact.py](Full_Support_1303_2503/verify_exact.py) |
-| Above 257 and below 4,297 with $p \equiv 2 \pmod 3$ | 270 | [Cubic construction](PhaseDesigns.pdf), Theorem 1 |
-| **All primes from 5 through 4296** | **587** | **317 with integer certificates and 270 more by the analytic construction** |
+| 4297 through 5022 with $p \equiv 1 \pmod 3$ | 42 | Full-support certificates in the same folder, checked in exact arithmetic by the [fast verifier](Full_Support_1303_2503/engine/README.md) |
+| Above 257 and below 5,023 with $p \equiv 2 \pmod 3$ | 312 | [Cubic construction](PhaseDesigns.pdf), Theorem 1 |
+| **All primes from 5 through 5022** | **671** | **359 with integer certificates and 312 more by the analytic construction** |
 
-The analytic theorem covers all 298 primes in its residue class in this range, including 28 of the original 53. The full-support data cover the original 53 again. Neither overlap increases the total.
+The analytic theorem covers all 340 primes in its residue class in this range, including 28 of the original 53. The full-support data cover the original 53 again. Neither overlap increases the total.
 
 ## The infinite family
 
@@ -27,7 +32,7 @@ For every prime $p \ge 5$ with $p \equiv 2 \pmod 3$, [Theorem 1](PhaseDesigns.pd
 
 The cubic construction changes the amplitude at zero and fixes its size using the unique positive root of a cubic polynomial. When $p \equiv 2 \pmod 3$, every nonzero field element is a cube. A Clifford permutation therefore takes any choice of the nonzero cubic coefficient to any other. The average over coefficients reduces to one orbit. For comparison, [Zhu, Mao and Yi, §X.C, equations (223)–(224) of the PDF](https://arxiv.org/pdf/2410.13575v1#page=41) combine a stabilizer orbit and a magic orbit in this case.
 
-**Part II** studies quartic phases for $p \equiv 1 \pmod 3$. It gives a first-order correction in two residue classes and a one-step reduction in the error norm for every prime in this family with $p \ge 1213$. It leaves convergence to an exact single-orbit solution unresolved. [Numerical evidence](Full_Support_1303_2503/README.md#toward-every-prime-numerical) up to $p=9973$ is in the full-support folder. A [conditional theorem](Full_Support_1303_2503/toward_every_prime/reduction/Reduction-Note.pdf) reduces every remaining prime to one affine-invariant Kantorovich inequality at the quartic (or quintic) phase. Its measured value falls like $1/\sqrt p$ in every residue class. It is not proved.
+**Part II** studies quartic phases for $p \equiv 1 \pmod 3$. It gives a first-order correction in two residue classes and a one-step reduction in the error norm for every prime in this family with $p \ge 1213$. It leaves convergence to an exact single-orbit solution unresolved. [Research V6](Research_V6/README.md) improves the one-step reduction, proves that the averaged derivative has full rank at every prime of the family, and gives several new sufficient tests. [Numerical evidence](Full_Support_1303_2503/README.md#toward-every-prime-numerical) up to $p=9973$ is in the full-support folder. A [conditional theorem](Full_Support_1303_2503/toward_every_prime/reduction/Reduction-Note.pdf) reduces every remaining prime to one affine-invariant Kantorovich inequality at the quartic (or quintic) phase. Its measured value falls like $1/\sqrt p$ in every residue class. It is not proved.
 
 ## Check the phase calculations
 
@@ -76,13 +81,13 @@ The first bound is below $\rho/4$ and the last two sum to less than $1/2$, so th
 
 **Numerical diagnostics.** [diagnostics_ext.json](diagnostics_ext.json) and [diagnostics_ext.csv](diagnostics_ext.csv) record, for all 77 extension certificates from 271 through 1297, the support pattern, coefficient sizes, the singular values of the square and full Jacobians at the center, the float residual and the contraction margins. [diagnostics_ext-summary.txt](diagnostics_ext-summary.txt) fits each quantity to a power of $p$. Rerun with `python3 diagnostics_ext.py diagnostics_ext witnesses_ext.json witnesses_ext2_part1.json witnesses_ext2_part2.json --rows extension2.txt --seeds seeds_ext2.json` (NumPy and SciPy). These numbers are not part of the proof.
 
-## Third extension: 187 primes from 1303 through 4273
+## Third extension: 229 primes from 1303 through 5011
 
-**Theorem D.** For each prime $p \equiv 1 \pmod 3$ from 1303 through 4296, there is a unit vector, with all $p$ coordinates nonzero, whose Clifford orbit is an exact complex projective 3-design.
+**Theorem D.** For each prime $p \equiv 1 \pmod 3$ from 1303 through 5022, there is a unit vector, with all $p$ coordinates nonzero, whose Clifford orbit is an exact complex projective 3-design.
 
-Each certificate in [Full_Support_1303_2503/certs](Full_Support_1303_2503/certs) gives an integer center near a Newton solution started at the quartic phase of Part II, and $n=(p+5)/6$ active real coordinates. [verify_exact.py](Full_Support_1303_2503/verify_exact.py) computes the test values and the $n\times n$ Jacobian at the center **exactly**, by the Chinese remainder theorem over primes below $2^{50}$, and checks the same kind of contraction inequalities in rational arithmetic. Floating point only proposes the preconditioner. No rounding-error model is used. Across the 187 primes the margin below $1/2$ is between 0.3930 and 0.4996. At $p=4273$ this means 713 equations on 713 variables. The folder keeps its original name; the certificates from 2521 on were added after the first 77. The [note](Full_Support_1303_2503/Full-Support-Certificates.pdf) gives the proof and the bounds behind the modular arithmetic.
+Each certificate in [Full_Support_1303_2503/certs](Full_Support_1303_2503/certs) gives an integer center near a Newton solution started at the quartic phase of Part II, and $n=(p+5)/6$ active real coordinates. [verify_exact.py](Full_Support_1303_2503/verify_exact.py), or the faster [engine/verify.py](Full_Support_1303_2503/engine/README.md) for even centers, computes the test values and the $n\times n$ Jacobian at the center **exactly**, by the Chinese remainder theorem over primes below $2^{50}$, and checks the same kind of contraction inequalities in rational arithmetic. Floating point only proposes the preconditioner. No rounding-error model is used. Across the 229 primes the margin below $1/2$ is between 0.3006 and 0.4996. At $p=5011$ this means 836 equations on 836 variables. The folder keeps its original name; the certificates from 2521 on were added after the first 77. The prime 4297 also has a [separate proof](Research_V6/replay-4297/README.txt) by three explicit corrections. The [note](Full_Support_1303_2503/Full-Support-Certificates.pdf) gives the proof and the bounds behind the modular arithmetic.
 
-From the folder `Full_Support_1303_2503` run `python3 -B direct_check.py` (seconds) and `python3 -B verify_exact.py`. The second needs NumPy and GCC and takes about 18 hours on two cores with AVX-512 IFMA; other processors use a slower portable path automatically. Its last line should read `PASS 187 primes: 1303 to 4273; minimum margin 0.393074; all coordinates nonzero`. One prime alone: `python3 -B verify_exact.py certs/cert_1303.json`. These checks are separate from `replay.py`.
+From the folder `Full_Support_1303_2503` run `python3 -B direct_check.py` (seconds), `python3 -B engine/kernel_test.py` (under a minute) and `python3 -B engine/verify_all.py`. The last needs NumPy, GCC and a processor with AVX-512 IFMA, and takes about a day on two cores. Its last line should read `PASS 229 primes: 1303 to 5011; minimum margin 0.300683; all coordinates nonzero`. One prime alone: `python3 -B engine/verify.py certs/cert_4297.json`, or `python3 -B verify_exact.py certs/cert_1303.json`, which also runs on other processors by a slower portable path. These checks are separate from `replay.py`.
 
 ## Original certificates for 53 primes
 
@@ -184,7 +189,7 @@ Use the same two passes for [Prime-Orbits.tex](Prime-Orbits.tex) from the root a
 
 ## Research contributions
 
-FatManLean directed the project. The supplied extension credits Claude with the cubic construction (its Theorem A) and the 55 new certificates (its Theorem B). This repository includes those records unchanged. Claude also produced the 22 certificates of Theorem C and adapted verify_extension.py as verify_extension2.py. Claude produced the 187 full-support certificates of Theorem D, their exact verifier and the numerical study toward every prime in [Full_Support_1303_2503](Full_Support_1303_2503/README.md), and addressed the floating-point concerns in ChatGPT's review of an earlier draft. The extension's parameter is $u_{\mathrm{ext}}=p/(p+q)$ in the notation of [the phase manuscript](PhaseDesigns.pdf). Writing the earlier state as $\psi(x)=\sqrt{1-u_{\mathrm{ext}}}\,\mathbf{1}_{x=0}+i\sqrt{u_{\mathrm{ext}}/p}\,\exp(2\pi i x^3/p)$ gives $z_{1,q}=i\overline{\psi}$. Complex conjugation preserves the design property because it normalizes the Clifford group and fixes the Haar moment.
+FatManLean directed the project. The supplied extension credits Claude with the cubic construction (its Theorem A) and the 55 new certificates (its Theorem B). This repository includes those records unchanged. Claude also produced the 22 certificates of Theorem C and adapted verify_extension.py as verify_extension2.py. Claude produced the full-support certificates of Theorem D through 4273 and at 4297, their exact verifier and the numerical study toward every prime in [Full_Support_1303_2503](Full_Support_1303_2503/README.md), and addressed the floating-point concerns in ChatGPT's review of an earlier draft. ChatGPT (GPT-6 Astra) produced the 41 certificates from 4327 through 5011, the fast generator and verifier, the separate proof at 4297 and all of [Research V6](Research_V6/README.md); Claude [reviewed](Research_V6/REVIEW.md) and integrated them. The extension's parameter is $u_{\mathrm{ext}}=p/(p+q)$ in the notation of [the phase manuscript](PhaseDesigns.pdf). Writing the earlier state as $\psi(x)=\sqrt{1-u_{\mathrm{ext}}}\,\mathbf{1}_{x=0}+i\sqrt{u_{\mathrm{ext}}/p}\,\exp(2\pi i x^3/p)$ gives $z_{1,q}=i\overline{\psi}$. Complex conjugation preserves the design property because it normalizes the Clifford group and fixes the Haar moment.
 
 Claude also generated the full-support numerical inputs, selected variable indices and contributed the exploratory mixed tests. ChatGPT developed the derivation in the phase manuscript, the quartic analysis, the original sparse certificates, verification programs and manuscript drafts. ChatGPT adapted the extension driver to check coverage and integrated it into the replay command. See [submission notes](SUBMISSION.md) for the contribution record and review checklist.
 
