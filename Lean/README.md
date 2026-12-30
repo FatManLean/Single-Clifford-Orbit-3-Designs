@@ -167,7 +167,12 @@ The proof sums over the free coordinate $h$ of each admissible pair, as for the 
 - `secondLine_wc_split`: row $v$ of the Hessian at $w_c$ is the off-cone forms, minus $\tfrac{24}{p}\operatorname{Re}\sum_t\alpha_t\alpha_{-t}$, minus $\tfrac{72}{p(p+2)}\lVert a\rVert^2$. The identity part $18 - 36/p$ cancels the centering term $18p/(p+2)$ up to $O(p^{-2})$.
 - `frob_MkerN`, `frob_SkerN`, `frob_Sker'N`: off the cone, every one of the fifteen kernels has Frobenius norm$^2$ at most $3p$. The line conditions hold because the entries of $d$ are distinct and no entry of $v$ vanishes.
 
-The remaining step for the degree-two bound is the off-diagonal Gram entries between different rows. By `cone_sum` each one is a point count on a cubic threefold, which is $O(1)$ once two different classes are shown never to give the same cubic.
+**Curvature, stage 4: Gram entries between rows** ([`GramOff.lean`](CliffordOrbit/GramOff.lean)).
+- `gram_level`: the Gram entry of two level-set kernels is $p^{-1}\sum_{y\in V}e(-u\kappa_1(x)\Delta B)$ over the cone $V = \{\kappa_1x = \kappa_2x' \ne 0,\ \Delta A = u\Delta B\}$.
+- `abs_re_gram_le`: by the cone identity its real part is $(pZ - N)/(p(p-1))$. Here $N = \#V \le 3p^2$ by the line-level count, and $Z$ counts the points with $\Delta B = 0$. So $|\operatorname{Re}\Gamma| \le 3p/(p-1)$ once $Z \le 3p$.
+- `card_cubic_zero`, `card_Z_le`: $Z$ is the number of zeros, with $a \ne 0$, of the binary cubic $\kappa_s(x) - \kappa_t(Mx)$, where $M$ solves $\Delta A = \Delta B = 0$. It is at most $3p$ when the $q^3$ or the $aq^2$ coefficient is nonzero.
+- `Z_M_00` … `Z_Sp_12`: for each of the fifteen kernel types that coefficient is an explicit product. Its factors are $s - t$, $s + t + 1$, $st - 1$, $st + s + t$, $st + s + 1$ and $st + t + 1$, which vanish only when $t$ is in the class of $s$, together with factors of $t$ that vanish only on the repeated and isotropic rows. So $Z \le 3p$ for every pair of distinct non-exceptional rows.
+
 
 **Curvature, counting tools** ([`Cone.lean`](CliffordOrbit/Cone.lean)). These are the pieces that turn Gram entries into point counts.
 - `re_sum_fourth`: identity (3) of the transfer note. For $p \equiv 3 \pmod 4$, $\operatorname{Re}\sum_{\lambda \ne 0} e(D\lambda^4) = p[D = 0] - 1$.

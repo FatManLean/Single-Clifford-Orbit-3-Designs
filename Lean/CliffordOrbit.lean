@@ -24,3 +24,4 @@ import CliffordOrbit.Cone
 import CliffordOrbit.HessKernel
 import CliffordOrbit.LineCubic
 import CliffordOrbit.HessSplit
+import CliffordOrbit.GramOff

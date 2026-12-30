@@ -75,3 +75,11 @@ import CliffordOrbit
 #print axioms CliffordOrbit.frob_MkerN
 #print axioms CliffordOrbit.frob_SkerN
 #print axioms CliffordOrbit.frob_Sker'N
+#print axioms CliffordOrbit.gram_level
+#print axioms CliffordOrbit.abs_re_gram_le
+#print axioms CliffordOrbit.card_cubic_zero
+#print axioms CliffordOrbit.card_Z_le
+#print axioms CliffordOrbit.Z_M_00
+#print axioms CliffordOrbit.Z_M_22
+#print axioms CliffordOrbit.Z_S_12
+#print axioms CliffordOrbit.Z_Sp_01
