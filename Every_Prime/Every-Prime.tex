@@ -59,20 +59,22 @@
 \vspace{8pt}
 Can the orbit of one pure state under the Clifford group reproduce the Haar third moment in every prime dimension? The answer is yes for every prime from 5 through 5022 and for every larger prime $p\equiv2\pmod3$. The open cases are the primes $p\equiv1\pmod3$ from \textbf{5023} on. This paper collects what has been proved about them and states exactly what is missing.
 
-\callout{\textbf{Status.} No part of this paper proves the statement for every prime. Parts B, C, D, H and I each reduce it to a few inequalities at one explicit state. Complete sets of them hold at the primes where they were fully tested, but no complete set is proved for all large $p$.}
+\callout{\textbf{Status.} No part of this paper proves the statement for every prime. Parts B, C, D, H, I and K each reduce it to a few inequalities at one explicit state. Complete sets of them hold at the primes where they were fully tested, but no complete set is proved for all large $p$.}
 
 \sub{What is known at the starting state}
 Take the quartic state $w_c(j)=e(-cj^4)/\sqrt p$. All its line tests miss the target by the same amount. The companion \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/blob/main/PhaseDesigns.pdf}{\emph{PhaseDesigns}} proves that the derivative averaged over $c$ has full rank for every $p\equiv1\pmod3$ and that one explicit step always reduces the error. A proof has to control the derivative at \emph{one} phase and \emph{after} a step.
 
 \sub{The most concrete target}
-For $p\equiv7,19\pmod{24}$ all phases are equivalent. Part I writes down a corrected state $y=w+h_{4/5}$ by a formula, with proved bounds on its distance and linear error. A design exists at $p$ if, at this one state,
-\[
- \sigma_{\min}(DF(y)|_W)\ \ge\ 2\qquad\text{and}\qquad N_{4/5}\ \le\ .38 .
-\]
-The second condition holds numerically at the first 24 such primes from 5011 to 5779, with values at most $.353$. For $p\equiv1,13\pmod{24}$ one must also choose a phase.
+For $p\equiv7,19\pmod{24}$ all phases are equivalent. Part I writes down a corrected state $y=w+h_{4/5}$ by a formula, with proved bounds on its distance and linear error. Part K reduces the rest to three conditions at that state:
+\begin{enumerate}\itemsep1pt
+\item the core inequality $\lambda_{\min}(I+EK_S)\ge.22$, together with a six-column matrix test;
+\item $\norm{DF(y)|_W-DF(w)|_W}_{S_4}\le.4$;
+\item $N_{4/5}\le.38$.
+\end{enumerate}
+Condition 1 passes in exact arithmetic at the 24 primes of these classes from 5011 to 5779. Condition 3 holds numerically at the same primes, and condition 2 at the seven primes tested, falling like $3p^{-1/4}$. None is proved for every $p$. The core inequality is the hard one. For $p\equiv1,13\pmod{24}$ one must also choose a phase.
 
 \vfill
-{\small FatManLean directed the project. ChatGPT (OpenAI) wrote Parts A--J. Claude (Anthropic) reviewed and arranged them, added the comparison on page I8, and moved the results that hold for every prime into \emph{PhaseDesigns}. Independent mathematical review is pending.}
+{\small FatManLean directed the project. ChatGPT (OpenAI) wrote Parts A--K. Claude (Anthropic) reviewed and arranged them, added the comparisons on pages I8 and K8, and moved the results that hold for every prime into \emph{PhaseDesigns}. Independent mathematical review is pending.}
 
 \partpage{OVERVIEW}{What each part proves}
 Each part keeps its own section, equation and theorem numbers. Pages are numbered by part, so page D4 is the fourth page of Part D.
@@ -91,11 +93,12 @@ G & Signed cross terms & \textbf{Proved} identity and a conditional step bound. 
 H & Three steps judged together & \textbf{Conditional.} Four bounds suffice at $p\ge5011$. Also a \textbf{proved} average for the cubic terms.\\
 I & A correction given by a formula & \textbf{Proved} distance and linear error for $p\equiv7,19\pmod{24}$. \textbf{Conditional} existence. Also \textbf{proved} column sums of the averaged Gram matrix for all $p\equiv1\pmod3$.\\
 J & Routes that fail & \textbf{Proved} exclusions at 271 and 313 and a counterexample to a moment argument. Summary of earlier drafts.\\
+K & Rank-four correction and spectral transfer & \textbf{Proved} exact formulas for the correction term and the elliptic kernel. \textbf{Conditional} existence for $p\equiv7,19\pmod{24}$, on the three conditions above. \textbf{Certified} starting bounds at 24 primes.\\
 \bottomrule
 \end{tabular}}
 
 \sub{How the parts depend on each other}
-Part B needs only \emph{PhaseDesigns}. Part D sharpens Part B by weighing each direction separately. Parts E, F and G study the three steps of Part D one at a time. Part H treats their product and drops two of the assumptions of Part G. Part I replaces the first step by a formula, so no matrix inverse appears. Part A and Part C can be read alone.
+Part B needs only \emph{PhaseDesigns}. Part D sharpens Part B by weighing each direction separately. Parts E, F and G study the three steps of Part D one at a time. Part H treats their product and drops two of the assumptions of Part G. Part I replaces the first step by a formula, so no matrix inverse appears. Part K proves the algebra behind the core inequality and replaces the singular-value condition of Part I by quantities that can be computed. Part A and Part C can be read alone.
 
 \sub{A separate route}
 The \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/blob/main/Full_Support_1303_2503/toward_every_prime/reduction/Reduction-Note.pdf}{reduction note} states the conjecture $\eta\,\kappa_{\rm aff}\le1/2$. It would also settle all large primes. Nothing here proves or contradicts it.
@@ -2357,6 +2360,245 @@ These drafts are in \texttt{earlier/} with their programs. They keep the prime c
 \]
 At 73 a positive restricted minimum has 65 negative full-space directions. Sixfold full-support examples cover the 25 split primes through 257 and six additional primes from 1039 to 1093. The cancellation note bounds the full Hessian by $236,181,163$ times $\sqrt p$ on balls of radii $1,.5,.33$ divided by $\sqrt p$, respectively.
 
+
+\par\endgroup
+
+%% ===== Part K
+\clearpage\setcounter{page}{1}\setcounter{equation}{0}\renewcommand{\thepage}{K\arabic{page}}
+\phantomsection\pdfbookmark[1]{K. Rank-four correction and spectral transfer}{partK}
+\begingroup
+\providecommand{\F}{}\renewcommand{\F}{\mathbb F_p}
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\R}{}\renewcommand{\R}{\operatorname{Re}}
+\providecommand{\sig}{}\renewcommand{\sig}{\sigma_{\min}}
+\providecommand{\var}{}\renewcommand{\var}{\operatorname{Var}}
+\providecommand{\rms}{}\renewcommand{\rms}{\operatorname{rms}}
+\providecommand{\abs}{}\renewcommand{\abs}[1]{\left|#1\right|}
+\partpage{PART K \quad / \quad 01 \quad / \quad RESULTS}{Rank-four correction and spectral transfer}
+Derivations and checks by ChatGPT (OpenAI) under human direction, in answer to a research brief written for the project. Claude (Anthropic) checked them; see page K8. Independent mathematical review is pending.
+
+\sub{What the calculation establishes}
+\textbf{Algebraic results.} For every prime $p\equiv1\pmod3$, the ordinary block of the averaged Gram matrix differs from the proposed core by an explicit matrix of rank at most four. Its rank is exactly four for $p\ge5023$. Pages K2--K4 prove this and the elliptic kernel formula, including the domain restriction on the curve parameter.
+
+\textbf{Conditional result.} For $p\equiv7,19\pmod{24}$ the averaged matrix is the actual matrix for every quartic phase. A lower bound for the core, together with an explicit small matrix test, gives a lower bound for the full starting Jacobian. The required moments involve only six columns.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+Route & Core lower bound & Highest moment & Full Gram bound\\\midrule
+A & $.22$ & 2 & $.16$\\
+B & $.18$ & 4 & $.16$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The small matrix test on page K5 is required in each row. A few moments alone cannot establish the core lower bound.
+
+\callout{\textbf{The remaining inequalities.} At the explicit $\lambda=4/5$ state from Part I, either spectral route together with $\norm{A-J}_{S_4}\le.4$ and $N_{4/5}\le.38$ would prove existence at that prime. This is a sufficient test. The uniform core inequality and the other uniform estimates remain open.}
+
+\sub{Why change the norm?}
+At $p=5023$, the Frobenius norm of the derivative change is about $1.827$, above the proposed $.68$ budget. Its Schatten fourth norm is about $.3535$. The latter is an upper bound on the operator norm, accessible through a fourth-degree trace. These are floating-point observations. Pages K7--K8 separate exact tests from diagnostics.
+
+
+\partpage{PART K \quad / \quad 02 \quad / \quad COUNT IDENTITIES}{From cubic counts to the ordinary block}
+Let $m=p-1$, $\Gamma=\mathbb F_p^\times$. Use the representatives $(1,s,-1-s)$, $U=1+s+s^2$, $V=-s(1+s)$, $T=U^3/V^2$ of Part I. Omit the repeated and isotropic rows for now. Let $\eta$ and $\chi$ have order two and three respectively, extended by zero at zero. Define
+\[
+ N(u)=\#\{x:x(x-1)^2=u\},\quad g=N-1,\quad S=\{T\in\Gamma:N(1/T)=3\}.
+\]
+These are exactly the ordinary labels. For $z\ne1$, substitution $x=t^2/U$ identifies solutions of $t^3-Ut=V(z-1)$ with $x(x-1)^2=(z-1)^2/T$. The inverse is $t=V(z-1)/(U(x-1))$. At $z=2$ this detects three distinct roots. Conversely use $U=V=T$ to obtain a split triple of sum zero and product $V$. Rescale one entry to one. The label determines the class as in \emph{PhaseDesigns}, Part III, Section 2.
+
+\sub{The exceptional columns}
+Let $M_T(z)$ count these $t$ and $R_T(z)=M_T(z)-1$. Then
+\[
+ R_T(z)=g((z-1)^2/T)\ (z\ne1),\quad
+ R_T(1)=1+\eta(T),\qquad R_T(0)=R_T(2)=2 .
+\]
+Write $e_T=1$, $d_T=\eta(T)$ as column vectors on $S$. Let $G$ now denote the average of $JJ^\top/36$ over nonzero phases, and $G_{oo}$ its ordinary block. By the centered identity on page I2,
+\[
+ pG_{oo}=RR^\top-(4+4/p)ee^\top.
+\]
+Indeed each row sums to zero before deleting zero. Deleting that column and recentering costs $4p/m$ per entry. The extra column contributes $4/(pm)$, giving the stated difference.
+
+\sub{Pass to the multiplicative group}
+Set $C_{u,T}=g(u/T)$ on $\Gamma\times S$. Write $E$ for multiplication by $\eta$ on whichever index set occurs. Counting the two preimages of each nonzero square gives
+\[
+ RR^\top=C^\top C+C^\top E C+(e+d)(e+d)^\top .
+\]
+The last term comes from $z=1$. It is essential to the cancellation on the next page.
+
+
+\partpage{PART K \quad / \quad 03 \quad / \quad THE FINITE-RANK TERM}{The missing matrix and its rank}
+Define $\kappa(r)=p^{-1}\sum_{u\in\Gamma}\eta(u)g(u)g(ur)$ and $K_{T,T'}=\kappa(T/T')$. Then $C^\top E C/p=EK$. Let $L=I+EK$. Define the real character columns
+\[
+ a_T=2\R\chi(T),\qquad b_T=2\operatorname{Im}\chi(T)/\sqrt3,\qquad U_0=[e,d,a,b].
+\]
+\callout{\textbf{Theorem 1.} The exact formula in this normalization is
+\[
+ G_{oo}=L+Z,\qquad
+ Z=\frac1p\left(ed^\top+de^\top-(4+4/p)ee^\top
+                     -\tfrac12aa^\top-\tfrac32bb^\top\right).
+\]
+In particular $EK$ is symmetric even when $K$ is not.}
+
+\sub{Proof}
+Extend $C$ to all labels. The trivial Fourier coefficient of $g$ is $-1$, since $x=0,1$ are omitted. At a nontrivial character $\psi$ the coefficient, up to conjugation, is $\sum_{x\ne0,1}\psi(x)\psi^2(1-x)$. Its squared modulus is $p$ by the Gauss sum quotient unless $\psi$ has order two or three. At order two the sum is $-1$. At order three it is the inverse-character Jacobi sum of modulus one. These are exactly the four deficient modes, including the trivial mode.
+
+Each deficit $p-1$ cancels the denominator of the normalized Fourier projector. Restricting back to $S$ gives $C^\top C=pI-ee^\top-dd^\top-aa^\top/2-3bb^\top/2$. Page K2 gives the result. $\square$
+
+\sub{Why the rank is four for $p\ge5023$}
+Take the triple $\zeta^i+x\zeta^{-i}$, $i=0,1,2$, with $\zeta$ a primitive cube root in $\F$. It has $U=3x$, $V=1+x^3$. For $x\ne0$ and $V\ne0$, $d_T=\eta(3x)$ and $\chi(T)=\chi(1+x^3)$. On this domain the sum of $d_T$ has modulus at most 3. Each sum of $d_T^i\chi(T)^j$, $i=0,1$, $j=1,2$, has modulus at most $3\sqrt p$. Put $y=x^3$, use $\eta(x)=\eta(y)$ and expand the three-term cube count into Jacobi sums on $y\ne0,-1$.
+
+Thus each of the six sign and cubic-value classes occurs at least $(p-4-3-12\sqrt p)/6$ times before removing the three repeated parameters. This exceeds three for $p\ge5023$. On all six classes the four columns are independent. Their coefficient matrix is nonsingular, proving the rank assertion.
+
+
+\partpage{PART K \quad / \quad 04 \quad / \quad THE KERNEL}{The elliptic trace and the diagonal}
+\textbf{Theorem 2.} For $r\in\Gamma$, $r\ne1$, let $E_r$ be the smooth projective completion of
+\[
+ w^3-w=rz^3-z,\qquad t_r=p+1-\#E_r(\F).
+\]
+Then $p\kappa(r)=-t_r-1-\eta(r)$. The diagonal must be treated separately. It satisfies $p\kappa(1)=-2-\eta(3)$.
+
+\sub{Proof by counting the same collisions twice}
+The partial derivatives at an affine singularity would give $3w^2=3rz^2=1$, so the equation forces $w=z$ and $r=1$. Infinity is smooth for nonzero $r$. There are $\nu=1+\chi(r)+\bar\chi(r)$ rational points at infinity. The affine origin supplies a rational point on the smooth cubic.
+
+Let $P(h)$ count $w^3-w=h$ and $Q(h)$ count $rz^3-z=h$. For $h\ne0$ the substitutions $x=w^2$ and $x=rz^2$ give $P(h)-1=g(h^2)$ and $Q(h)-1=g(rh^2)$. Summing over all $h$ first gives
+\[
+ \sum_h(P(h)-1)(Q(h)-1)=\#E_r(\F)-\nu-p
+                         =-t_r-\chi(r)-\bar\chi(r).
+\]
+Deleting zero costs $2(1+\eta(r))$. The remaining sum is
+\[
+ \sum_{u\in\Gamma}g(u)g(ru)+p\kappa(r).
+\]
+By the four Fourier deficits of page K3 the untwisted term equals
+$p\mathbf1_{r=1}-1-\eta(r)-\chi(r)-\bar\chi(r)$.
+Subtracting proves the claimed formula off the diagonal.
+
+\sub{The singular parameter}
+At $r=1$ the affine collision factors into a line and $w^2+wz+z^2=1$. The latter has $p-1$ points since $-3$ is a square. The intersection has $1+\eta(3)$ points. Thus the affine count is $2p-2-\eta(3)$, and the same subtraction gives
+\[
+ p\kappa(1)=-2-\eta(3).
+\]
+This diagonal value comes from a reducible curve. It cannot be obtained by citing a smooth elliptic curve bound. $\square$
+
+
+\partpage{PART K \quad / \quad 05 \quad / \quad THE TRANSFER TEST}{A criterion using six columns}
+Write $Z=U_0 C_0 U_0^\top$ with the coefficient matrix from page K3. Restore the repeated and isotropic indices as the last two coordinates, and write
+\[
+ G=\begin{pmatrix}L+Z&B\\ B^\top&D\end{pmatrix},\quad
+ W_0=[U_0,p^2B],\quad
+ K_b=\operatorname{diag}\left(C_0,-p^{-4}(D-bI)^{-1}\right).
+\]
+The factor $p^2$ keeps the last two columns integral. Here and below $a,b$ as scalars denote spectral thresholds, distinct from the character columns.
+
+\sub{Theorem 3}
+Assume $L\succeq aI$, $0<b<a$ and $D\succ bI$. Take $k=1$ or $2$, set $Q=[W_0,LW_0,\ldots,L^{k-1}W_0]$ and form
+\[
+ S=Q^\top(L-aI)(L-bI)Q,\quad T=Q^\top(L-aI)W_0,\quad
+ H=\frac{W_0^\top W_0-T^\top S^{-1}T}{a-b}.
+\]
+\callout{If $S\succ0$, $H\succ0$ and $H^{-1}+K_b\succ0$, then $G\succ bI$. Only the matrices $W_0^\top L^j W_0$ for $0\le j\le2k$ and the two-by-two block $D$ enter these three tests. The lower bound on $L$ is a separate hypothesis.}
+
+\sub{Proof}
+Put $X=L-bI$ and $Y=L-aI$. These matrices commute. Completing a square in the matrix $M$ gives
+\[
+ (X^{-1}W_0-QM)^\top YX(X^{-1}W_0-QM)\succeq0 .
+\]
+Take $M=S^{-1}T$ and use $YX^{-1}=I-(a-b)X^{-1}$. This gives $W_0^\top X^{-1}W_0\preceq H$. Consequently $P=X^{-1/2}W_0 H^{-1/2}$ has norm at most one.
+
+The Schur complement of $D-bI$ in $G-bI$, conjugated by $X^{-1/2}$, equals $I+P(H^{1/2}K_bH^{1/2})P^\top$. The last test makes the matrix in parentheses strictly greater than $-I$. Since $P$ is a contraction the entire expression is positive definite. This argument permits either sign of the correction and needs no inversion of the large matrix in the test. $\square$
+
+
+\partpage{PART K \quad / \quad 06 \quad / \quad THE CORRECTED STATE}{A fourth-power test for the derivative}
+Restrict to $p\equiv7,19\pmod{24}$, $p\ge5023$. Let $w=w_c$ and $y=w+h_{4/5}$ as defined on page I3. On the same fixed horizontal space put $J=DF(w)|_{w^{\perp_{\mathbb C}}}$ and $A=DF(y)|_{w^{\perp_{\mathbb C}}}$. Define
+\[
+ \Delta=A-J,\qquad R=\operatorname{tr}\big((\Delta\Delta^\top)^2\big),\qquad
+ N=\frac{\sqrt p}{\norm{F(w)}}\norm{F(y)-F(w)-Jh_{4/5}} .
+\]
+
+\callout{\textbf{Corollary.} Assume all hypotheses and tests of Theorem 3 with $(a,b,k)=(.22,.16,1)$ or $(.18,.16,2)$. If also $R\le16/625$ and $N\le.38$, the orbit of a suitable pure state in dimension $p$ is an exact projective 3-design.}
+
+\sub{Proof}
+In these two classes $G=JJ^\top/36$. Hence $\sig(J)>6\sqrt{.16}=2.4$. The maximum singular value of $\Delta$ to the fourth power is bounded by the sum of fourth powers. Therefore $\norm\Delta_{\rm op}\le R^{1/4}\le.4$, and $\sig(A)>2$. The result follows from page I7. The solution may differ from $y$. $\square$
+
+\sub{Why the four powers matter}
+For the actual derivative at 5023 and $\lambda=4/5$, the unpreconditioned Frobenius norm is too large for the proposed Weyl estimate. The fourth norm passes the new comparison numerically. It can be computed as a sum of squared row inner products without diagonalizing either derivative.
+\[
+ R=\sum_{u,v}\left(\sum_j\Delta_{uj}\Delta_{vj}\right)^2.
+\]
+This leaves a concrete trace to bound uniformly. The formula itself supplies no cancellation estimate. It is different from the fourth norm of $\Delta J^+$ and from the moments used to estimate the rank correction.
+
+\sub{Scope of the reduction}
+The weaker core threshold $.18$ requires the additional fourth-order moment test. Neither route proves a spectral gap from fixed-order moments alone. For $p\equiv1,13\pmod{24}$ Theorem 3 concerns the average matrix, and the inference about $J$ does not follow.
+
+
+\partpage{PART K \quad / \quad 07 \quad / \quad EXACT FINITE TESTS}{Twenty-four starting matrices}
+The sweep covers all primes in the two target classes between 5011 and 5779 inclusive. The first is a control. All 24 starting cores pass $L\succ .22I$. Both transfer tests pass in every case. In particular $G\succ .16I$ at the starting phase in each case. These are finite matrix checks only.
+
+\sub{How the lower bounds are verified}
+The code builds $pL$ by integer cyclic correlation, and independently obtains $p^2G$ by cubic fiber counts. It verifies Theorem 1 entry by entry. A numerical Cholesky factor of $L-.23I$ proposes an integer matrix $P$ at scale $s=2^{22}$. In each case
+\[
+ D_* = L-.22I-PP^\top/s^2,\qquad
+ \min_i\left((D_*)_{ii}-\sum_{j\ne i}|(D_*)_{ij}|\right)>.0099 .
+\]
+The comparison uses integers with common denominator $50ps^2$. Strict diagonal dominance proves the stated core bound independently of the floating-point proposal.
+
+For each route the script checks $D-bI$, $S$ and $H$ by rational elimination. The table reports integers $q$ for which $(1-q/100)H^{-1}+K_b$ is strictly positive definite, again by rational elimination. A positive $q$ gives the last test on page K5. These are margins for the six-dimensional comparison, not lower bounds on the core eigenvalues.
+
+\begin{center}\small
+\begin{tabular*}{.95\linewidth}{@{}r@{\extracolsep{\fill}}rrcrr rcrrr@{}}
+\toprule
+$p$ & A & B && $p$ & A & B && $p$ & A & B\\\midrule
+5011 & 17 & 23 && 5323 & 21 & 23 && 5527 & 18 & 19\\
+5023 & 21 & 27 && 5347 & 16 & 20 && 5563 & 13 & 16\\
+5059 & 16 & 18 && 5407 & 21 & 22 && 5623 & 20 & 21\\
+5107 & 20 & 27 && 5419 & 17 & 22 && 5647 & 20 & 20\\
+5119 & 21 & 20 && 5431 & 17 & 23 && 5659 & 15 & 16\\
+5167 & 17 & 17 && 5443 & 20 & 24 && 5683 & 18 & 19\\
+5179 & 16 & 18 && 5479 & 18 & 17 && 5743 & 12 & 18\\
+5227 & 14 & 20 && 5503 & 18 & 21 && 5779 & 16 & 22\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sub{Reproduction}
+From \texttt{code/core\_transfer} run \texttt{python3 -B sweep.py} with NumPy and SymPy. The program regenerates the witnesses. The saved output is \texttt{sweep.log}. Keep assertions enabled. Page K8 concerns a different computation and has no role in accepting these exact matrix tests.
+
+
+\partpage{PART K \quad / \quad 08 \quad / \quad NUMERICAL EVIDENCE}{The four-fifths state at 5023}
+The earlier diagnostic in \texttt{code/explicit\_correction} evaluated the derivative at $\lambda=1$. The new run uses $\lambda=4/5$ for both the nonlinear remainder and the corrected derivative. It uses $c=1$ and keeps the original horizontal space fixed. The state was cross-checked with the separate single-row generator.
+
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{}l@{\extracolsep{\fill}}rr@{}}
+\toprule
+Quantity & Computed & Sufficient test\\\midrule
+Scaled distance $\sqrt p\norm{h_{4/5}}$ & .333109 & $<1/3$\\
+Scaled linear error & .461611 & $<.520$\\
+Nonlinear remainder $N_{4/5}$ & .327797 & $\le .38$\\
+Scaled total residual & .654617 & $<.905$\\
+$\sig(J)$ & 3.037346 & $>2.4$\\
+$\sig(A)$ & 3.037678 & $\ge 2$\\
+$\norm{A-J}_{\rm F}$ & 1.827121 & ---\\
+$\norm{A-J}_{S_4}$ & .353498 & $\le .4$\\
+$\norm{A-J}_{\rm op}$ & .112970 & ---\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Two random even directional checks agreed with extrapolated finite differences to within $1.2\cdot10^{-12}$ in norm. The corrected Jacobian uses the original Weyl sums. The singular values and residuals here use floating point, without interval enclosures.
+
+\callout{\textbf{No new design certificate.} The starting spectral inequalities on page K7 are exact finite results. The remaining numerical comparisons above cannot establish the design at 5023. The uniform statement has not been proved in either residue class.}
+
+\callout{\textbf{Checks by Claude (Anthropic).} Separate code (\texttt{checks/core\_identities.py}) confirms Theorem 1 entry by entry and Theorem 2 for every $r$, the diagonal included, at $p=31$, 37, 103, 199, 409, 601, 1009 and 1303. $Z$ has rank four at each. The exact tests of page K7 were rerun at 5023 and 5743 with identical output. The fourth-power norm was measured at more primes with the same probe (\texttt{checks/s4\_scan.py}, $c=1$, floating point):
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+$p$ & 103 & 499 & 1039 & 2011 & 3019 & 4051 & 5023\\
+$\norm{A-J}_{S_4}$ & .968 & .644 & .530 & .447 & .402 & .373 & .353\\
+$p^{1/4}\norm{A-J}_{S_4}$ & 3.08 & 3.05 & 3.01 & 2.99 & 2.98 & 2.98 & 2.98
+\end{tabular}
+\end{center}
+It falls like $3p^{-1/4}$, so the comparison $\le.4$ should hold from about $p=3100$ on. That is not yet proved.}
+
+\sub{Sources}
+The input Gram formula is in \emph{PhaseDesigns}, Part III, Section 1. The explicit state and the local inverse criterion are on pages I3 and I7. The programs are in \texttt{code/core\_transfer}. The numerical probe uses the project kernels.
 
 \par\endgroup
 

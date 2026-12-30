@@ -38,16 +38,16 @@ $\kappa\eta\le K\sqrt p\cdot0.472/\sqrt p\le3\sqrt\lambda=\sigma/2$; apply Propo
 \end{proof}
 With $\lambda=0.2$ the condition is $K\le2.84$.
 
-\section{The Gram matrix on the ordinary rows}
+\section{The Gram matrix on the ordinary rows}\label{gram}
 Part~II splits the $n$ rows into one repeated row, one isotropic row ($U=0$) and $r-1$ ordinary rows, and labels a non-isotropic row by $T=U^3/V^2$. Put
 \[N(y)=\#\{x\in\FF_p:x(x-1)^2=y\},\qquad g=N-1,\qquad S=\{T\in\FF_p^\times:N(1/T)=3\}.\]
 The labels of the ordinary rows are exactly the elements of $S$, each once (checked at $p=1303$ and $2539$). Let $\chi_2$ be the quadratic character, $E=\operatorname{diag}(\chi_2(T))_{T\in S}$,
 \[\kappa(t)=\frac1p\sum_{u\in\FF_p^\times}\chi_2(u)\,g(u)\,g(ut),\qquad K_S=\bigl[\kappa(T/T')\bigr]_{T,T'\in S},\qquad A=I+EK_S .\]
 Write $G_O$ for the principal submatrix of $G$ on the ordinary rows and $Z=G_O-A$.
 
-\paragraph{Observation (numerical).} $Z$ has rank four:
+\paragraph{Exact formula.} $Z$ has rank four:
 \[Z=-\frac1p\sum_{\chi}\chi|_S\,\overline{\chi|_S}^{\mathsf T}-\frac4p\bigl(\mathbf 1\mathbf 1^{\mathsf T}-\mathbf 1_+\mathbf 1_+^{\mathsf T}\bigr)-\frac4{p^2}\mathbf 1\mathbf 1^{\mathsf T},\]
-where $\chi$ runs over the four characters of order 1, 2 or 3 and $\mathbf 1_+$ is the indicator of $\chi_2(T)=1$. The difference from the closed-form Gram matrix is below $10^{-15}$ at $p=1303$ and $2539$ (\texttt{zformula.py}, \texttt{gram\_large.py}), and at $p=7759$ the resulting $\lambda_{\min}(G)$ equals the closed-form value to $10^{-15}$. It has not yet been derived from Part~II. The argument below does not use it. It only uses $G_O=A+Z$ with $Z$ of small rank, which holds by definition. The nonzero eigenvalues of $Z$ are about $-0.70$, $-0.17$, $-0.16$ and $+0.04$ at both primes.
+where $\chi$ runs over the four characters of order 1, 2 or 3 and $\mathbf 1_+$ is the indicator of $\chi_2(T)=1$. The difference from the closed-form Gram matrix is below $10^{-15}$ at $p=1303$ and $2539$ (\texttt{zformula.py}, \texttt{gram\_large.py}), and at $p=7759$ the resulting $\lambda_{\min}(G)$ equals the closed-form value to $10^{-15}$. It is now proved, with the rank exactly four for $p\ge5023$: [E], Part~K, Theorem~1 (see Section~\ref{later}). The argument below does not use it. It only uses $G_O=A+Z$ with $Z$ of small rank, which holds by definition. The nonzero eigenvalues of $Z$ are about $-0.70$, $-0.17$, $-0.16$ and $+0.04$ at both primes.
 
 \begin{lemma}\label{maj}
 Let $\lambda<a$, $f(x)=1/(x-\lambda)$, and let $q$ be the polynomial of degree $2k$ with $q(a)=f(a)$ and $q(x_i)=f(x_i)$, $q'(x_i)=f'(x_i)$ at distinct nodes $x_1,\dots,x_k>a$. Then $q\ge f$ on $[a,\infty)$. Hence, for symmetric $B$ with $\lambda_{\min}(B)\ge a$ and any matrix $U$,
@@ -194,7 +194,7 @@ Without the weight the data give $\lambda_{\min}\ge0.2458$ at every prime of the
 
 \paragraph{Why even the weak bound resists.} The bound says that no eigenvalue falls below $0.05$, against a bulk edge at $0.2546$. This is a statement about one eigenvalue among $n\approx p/6$. A moment or trace method must amplify a single eigenvalue by a factor of order $n$. The best polynomial for this, the Chebyshev polynomial on the bulk, grows like $e^{0.67D}$ at $0.05$, so the degree must be $D\gtrsim0.75\log n$. That is again a moment of order growing with $p$, where the Betti numbers in Deligne's bound swamp the main term. The level spacings of $I+EK_S$ follow the Gaussian orthogonal ensemble: the mean squared normalized spacing is 1.27 at $p=2539$, against 1.27 for that ensemble and 2 for independent levels. So no hidden symmetry splits the matrix into analyzable blocks. Families of base points do not help either. Below the edge the smallest eigenvalue deviates with probability like $e^{-cn}$, and polynomially many base points with Deligne-level correlations cannot certify that.
 
-\section{Why the core inequality is hard}
+\section{Why the core inequality is hard}\label{hard}
 \begin{itemize}\itemsep1pt
 \item \emph{Trace method.} $\|K_S\|\le(\operatorname{tr}(K_S^{\mathsf T}K_S)^m)^{1/2m}\approx(nM_{2m})^{1/2m}$ with $M_{2m}^{1/2m}\to\sqrt5/3$. A bound near $0.75$--$0.78$ needs $n^{1/2m}\le1.05$, so $m$ must grow like $10\log p$. Each trace is a character sum in about $2m$ variables, and the Betti numbers in Deligne's error term grow exponentially with $m$. Character-sum methods meet the same kind of barrier elsewhere, for example for cliques in Paley graphs.
 \item \emph{Algebraic structure.} By Hasse--Davenport the multiplier of $K$ is a unimodular constant times $G(\chi\psi_3)G(\chi\bar\psi_3)/(G(\chi\psi_6)G(\chi\bar\psi_6))$, a rank-two hypergeometric sum with parameters $(1/3,2/3;1/6,5/6)$. These do not interlace, so its monodromy is infinite, and there is no finite-cover shortcut.
@@ -202,7 +202,7 @@ Without the weight the data give $\lambda_{\min}\ge0.2458$ at every prime of the
 
 \item \emph{The kernel is an elliptic Frobenius trace.} For $r\ne1$,
 \[p\,\kappa(r)=-a_p(E_r)-1-\chi_2(r),\qquad E_r:\ w^3-w=r\,z^3-z,\]
-where $a_p(E_r)=p+1-\#E_r(\FF_p)$ (projective count). Sketch: expanding $g=N-1$ leaves $\sum_{(x,y)}\chi_2(x)$ over the curve $y(y-1)^2=r\,x(x-1)^2$; writing $x=w^2$ and $y=rz^2$ with $z(y-1)=w^3-w$ turns the twisted count into a count on $E_r$, and the remaining curve is a nodal cubic with an explicit count. The identity holds for every $r\ne1$ at $p=31$, $37$, $43$, $61$, $103$, $223$, $409$ and $1009$ (\texttt{kappa\_ec.py}, \texttt{kappa\_ec2.py}). So $A=I+EK_S$ is the compression to $S$ of a twisted convolution whose kernel is the Frobenius trace of a one-parameter family of plane cubics at the label ratio $T/T'$, plus terms of rank two.
+where $a_p(E_r)=p+1-\#E_r(\FF_p)$ (projective count). Sketch: expanding $g=N-1$ leaves $\sum_{(x,y)}\chi_2(x)$ over the curve $y(y-1)^2=r\,x(x-1)^2$; writing $x=w^2$ and $y=rz^2$ with $z(y-1)=w^3-w$ turns the twisted count into a count on $E_r$, and the remaining curve is a nodal cubic with an explicit count. The identity holds for every $r\ne1$ at $p=31$, $37$, $43$, $61$, $103$, $223$, $409$ and $1009$ (\texttt{kappa\_ec.py}, \texttt{kappa\_ec2.py}). A full proof is in [E], Part~K, Theorem~2, which also gives the diagonal value $p\,\kappa(1)=-2-\chi_2(3)$. So $A=I+EK_S$ is the compression to $S$ of a twisted convolution whose kernel is the Frobenius trace of a one-parameter family of plane cubics at the label ratio $T/T'$, plus terms of rank two.
 \item \emph{The bottom eigenvector is generic.} At $p=2539$, $2551$, $4111$ and $6007$ its participation ratio $n\sum u_T^4$ is $2.8$--$3.0$ (3 for a Gaussian vector), its weight on square labels is $0.47$--$0.53$, its correlation with $\chi_2(T)$, $\chi_3(T)$, $\chi_6(T)$ and $\log T$ is at the noise level $n^{-1/2}$, and the lowest spacings, scaled by $n^{2/3}$, are of order one, as at a random-matrix edge (\texttt{bottom\_vec.py}).
 \end{itemize}
 In this language the core inequality reads: for every $f$ supported on $S$,
@@ -319,5 +319,6 @@ Two papers by ChatGPT (OpenAI) continue this note: \texttt{PhaseDesigns.pdf}, Pa
 \item \emph{A single spectral hypothesis without moment conditions.} With the repeated row included in $A$, $\lambda_{\min}(A)\ge0.22$ implies $\lambda_{\min}(\bar G)>0.013$ for $p\ge4297$ ([P], Theorem~F). This avoids the moment bookkeeping of Section~\ref{mom}. The hypothesis is checked in integer arithmetic at nine primes from 1303 to 9973 and is not proved in general.
 \item \emph{Tests at a corrected state.} Instead of a Kantorovich condition at the phase, one can take a few explicit corrections and test the residual and derivative at the resulting point ([E], Parts B, C, D, H and page I7). The derivative there needs $\sqrt p\,\sigma_{\min}>8$ in one version, so again no gap of fixed size.
 \item \emph{An explicit correction for $p\equiv7,19\pmod{24}$.} A formula with one Kloosterman-type transform and one row of $J$, and no matrix inverse, gives $h$ with $\sqrt p\,\|h\|<1/3$ and $\|F(w)+Jh\|<0.571\,\|F(w)\|/\sqrt p$ for every $p\ge5011$ in these classes ([E], pp.~I1--I6). What is left is a bound for the nonlinear remainder at this state and $\sigma_{\min}\ge2$ for the derivative there ([E], pp.~I7--I8).
+\item \emph{The exact Gram formula and the elliptic kernel.} [E], Part~K, proves the formula for $Z$ in Section~\ref{gram} and the kernel identity of Section~\ref{hard}, and reduces the last test of [E], page~I7, to Conjecture~\ref{ca} with a six-column moment test, a fourth-power bound $\|DF(y)-DF(w)\|_{S_4}\le0.4$ and the bound on the nonlinear remainder. The six-column test and Conjecture~\ref{ca} with $a=0.22$ pass in exact arithmetic at the 24 primes of the class from 5011 to 5779.
 \end{enumerate}
 \end{document}

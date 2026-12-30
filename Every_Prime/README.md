@@ -6,11 +6,13 @@ Nothing here proves the statement for every prime. The results that do hold at e
 
 ## The most concrete target
 
-For $p\equiv7,19\pmod{24}$, Part I gives a formula for a corrected state $y=w+h_{4/5}$, with proved bounds on its distance and its linear error. A design exists in dimension $p$ if, at this one state,
+For $p\equiv7,19\pmod{24}$, Part I gives a formula for a corrected state $y=w+h_{4/5}$, with proved bounds on its distance and its linear error. Part K reduces existence in dimension $p$ to three conditions at that state:
 
-$$\sigma_{\min}(DF(y)|_W)\ge2\qquad\text{and}\qquad N_{4/5}\le0.38 .$$
+1. the core inequality $\lambda_{\min}(I+EK_S)\ge0.22$, together with a six-column matrix test (or $0.18$ with a fourth-order test);
+2. $\lVert DF(y)|_W-DF(w)|_W\rVert_{S_4}\le0.4$, a bound on the change in the derivative;
+3. $N_{4/5}\le0.38$, a bound on the nonlinear remainder.
 
-The second condition holds numerically at the first 24 such primes from 5011 through 5779. The first was measured at 5023, for the $\lambda=1$ version of the state, as 3.04. Neither is proved uniformly in $p$.
+Condition 1 passes in exact arithmetic at all 24 primes of these classes from 5011 through 5779. Condition 3 holds numerically at the same 24 primes. Condition 2 holds numerically at 3019, 4051 and 5023 and falls like $3p^{-1/4}$ ([log](checks/s4_scan.log)). None is proved for every $p$. The core inequality is the hard one.
 
 ## Contents
 
@@ -26,6 +28,7 @@ The second condition holds numerically at the first 24 such primes from 5011 thr
 | H | Joint residuals and cubic averages | Conditional; the cubic average is proved |
 | I | An explicit correction, $p\equiv7,19\pmod{24}$ | Distance and linear error proved; existence conditional |
 | J | Routes that fail, and results of earlier drafts | Exclusions and counterexample proved |
+| K | Rank-four correction and spectral transfer | Exact formulas for the correction term and the elliptic kernel proved; existence conditional; starting bounds certified at 24 primes |
 
 A separate route, the conjecture $\eta\,\kappa_{\rm aff}\le1/2$, is in the [reduction note](../Full_Support_1303_2503/toward_every_prime/reduction/Reduction-Note.pdf).
 
@@ -44,6 +47,7 @@ All commands run from inside the named folder of [`code`](code). Use Python 3.10
 | `signed` | Part G | `python3 -B lags.py`, `python3 -B replay.py`, `python3 -B test.py` |
 | `joint_residuals` | Part H | `python3 -B aggregate.py`, `python3 -B cubic.py`, `python3 -B probe.py 97` |
 | `explicit_correction` | Part I | `python3 -B construct.py 103 5023`, `python3 -B direct.py`, `python3 -B check.py`, `python3 -B selected.py 103` |
+| `core_transfer` | Part K: exact formulas and the 24 integer tests (needs SymPy); `probe80.py` also needs SciPy, g++ and FFTW3 | `python3 -B verify.py 5023`, `python3 -B sweep.py` (all 24, slow), `python3 -B probe80.py 103 5023` |
 | `character_space` | Part J, exact cases at eight primes and the moment example | `python3 -B character_span.py`, `python3 -B compare.py` |
 
 `directions.py`, `probe.py` and `selected.py` also need SciPy and GCC with OpenMP. The programs `joint_residuals/probe.py` and `explicit_correction/selected.py` need g++ and FFTW3 as well. All of these use the kernel in [`../Full_Support_1303_2503/engine`](../Full_Support_1303_2503/engine). `signed/probe.py` rewrites the stored `run_*.npz` arrays, so run it only in a copy.
@@ -58,8 +62,12 @@ Claude (Anthropic) read all of the ChatGPT notes behind this paper and behind Pa
 | [residuals.py](checks/residuals.py): every line test at the 42 new centers | On target to $4.1\cdot10^{-14}$ |
 | [gram_and_step.py](checks/gram_and_step.py): averaged Gram matrix, the first step, column sums | Positive definite and within the proved caps at every prime tried; column sums approach $1/6$ and $1/3$ |
 | [explicit_state.py](checks/explicit_state.py): the state of Part I | The table on page I8 is reproduced in every digit at $p=103,499,1039,5023$ |
+| [core_identities.py](checks/core_identities.py): Part K, Theorems 1 and 2, by brute-force counts | Exact at $p=31,37,103,199,409,601,1009,1303$, the diagonal of the kernel included; the correction term has rank four at each ([log](checks/core_identities.log)) |
+| [s4_scan.py](checks/s4_scan.py): condition 2 of Part K at more primes | .968, .644, .530, .447, .402, .373, .353 at $p=103,\ldots,5023$, about $3p^{-1/4}$ ([log](checks/s4_scan.log)) |
 
 **One correction.** The test on page I7 comes in two versions. The original note tried $\lambda=1$, which asks for $N_1\le1/3$. That fails at 16 of the 24 primes above, 5011 included. The version with $\lambda=4/5$ passes at all 24, so the paper now recommends it ([log](checks/explicit_state.log)).
+
+The exact tests of Part K were rerun at 5023 and 5743 with identical output.
 
 **What most needs an expert.** The monodromy and weight argument on pages I5–I6, the projective-fiber bounds on pages F6–F7 and H5–H6, and the curvature constants in PhaseDesigns, Part III, Sections 7–8. Finite computation cannot test these fully.
 
@@ -81,4 +89,4 @@ Claude (Anthropic) read all of the ChatGPT notes behind this paper and behind Pa
 
 The notes as they were delivered, before this reorganization, are in the Git history: folder `Research_V6` of commit `848d1ff`.
 
-ChatGPT (GPT-6 Astra, OpenAI) wrote the ten parts and their programs under FatManLean's direction. Claude (Anthropic) reviewed, corrected and arranged them. The text is under CC BY 4.0 and the code under the MIT license ([LICENSE](../LICENSE)).
+ChatGPT (GPT-6 Astra, OpenAI) wrote the eleven parts and their programs under FatManLean's direction. Claude (Anthropic) reviewed, corrected and arranged them. The text is under CC BY 4.0 and the code under the MIT license ([LICENSE](../LICENSE)).

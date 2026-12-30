@@ -12,7 +12,7 @@
 
 - 42 more primes, 4297 through 5011, with a [much faster generator and exact verifier](Full_Support_1303_2503/engine/README.md).
 - [PhaseDesigns](PhaseDesigns.pdf) has a new Part III. It proves that the averaged derivative has full rank at every prime $p \equiv 1 \pmod 3$, and it lowers the error left after one explicit step from .958, .970, .981 to .927, .954, .971.
-- A new paper, [Toward every prime](Every_Prime/Every-Prime.pdf), collects the tests that would settle the open cases and says which parts are proved.
+- A new paper, [Toward every prime](Every_Prime/Every-Prime.pdf), collects the tests that would settle the open cases and says which parts are proved. Its Part K proves the exact form of the Gram matrix behind the hardest remaining inequality, and turns the last condition at the explicit corrected state into quantities that can be computed.
 
 **Cite this work:** FatManLean (2026), *Exact projective 3-designs from a single Clifford orbit*, Zenodo, [doi.org/10.5281/zenodo.25695471](https://doi.org/10.5281/zenodo.25695471). This DOI always leads to the newest archived version. Version 1.0.0 (27 December 2026, every prime through 4296) has its own DOI, [10.5281/zenodo.25695472](https://doi.org/10.5281/zenodo.25695472). Papers and data are CC BY 4.0 and code is MIT; see [LICENSE](LICENSE).
 

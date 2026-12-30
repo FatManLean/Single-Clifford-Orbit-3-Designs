@@ -68,7 +68,7 @@ Assuming (A) as λ_min ≥ 0.2 and (B) as κ ≤ 2.84√p, Proposition 2 of the 
    - Continuation along the variety where all line tests are equal: it needs the absence of folds, which is the same spectral input.
 
 10. **Rigorous reduction of (A) to the core inequality** (`reduction.py`, `reduction2.py`).
-   - On the ordinary rows the true Gram matrix is G_O = A + Z, where A = I + E·K_S and Z has rank exactly 4 (residual about 2·10⁻¹⁵ at p = 1303 and 2539). Z combines the four exceptional characters (trivial, χ₂ and the two cubic characters) restricted to S and divided by √p, and a further term in the span of 1 and χ₂: entries −4/p outside the block where χ₂ = +1 on both labels, and −4/p² everywhere. Its nonzero eigenvalues are about −0.70, −0.17, −0.16 and +0.04, the same at both primes. This form was found and checked numerically (`zformula.py`, residual below 10⁻¹⁵); it is not yet derived from Part II. The argument does not need it: it only uses that Z has small rank.
+   - On the ordinary rows the true Gram matrix is G_O = A + Z, where A = I + E·K_S and Z has rank exactly 4 (residual about 2·10⁻¹⁵ at p = 1303 and 2539). Z combines the four exceptional characters (trivial, χ₂ and the two cubic characters) restricted to S and divided by √p, and a further term in the span of 1 and χ₂: entries −4/p outside the block where χ₂ = +1 on both labels, and −4/p² everywhere. Its nonzero eigenvalues are about −0.70, −0.17, −0.16 and +0.04, the same at both primes. This form was found and checked numerically (`zformula.py`, residual below 10⁻¹⁵); it is now proved in [Toward every prime](../../../Every_Prime/Every-Prime.pdf), Part K, Theorem 1. The argument does not need it: it only uses that Z has small rank.
    - Lemma. Let λ < a ≤ λ_min(A), f(x) = 1/(x − λ), and let q be the polynomial of degree 2k that matches f at a and matches f and f′ at nodes x₁, …, x_k > a. Then q − f = −f^(2k+1)(ξ)/(2k+1)! · (x − a) Π(x − x_i)², and f^(2k+1) < 0, so q ≥ f on [a, ∞). Hence Uᵀ(A − λ)⁻¹U ⪯ Uᵀq(A)U, which uses only the moments UᵀA^mU for m ≤ 2k. So λ_min(A − UUᵀ) ≥ λ as soon as λ_max(Uᵀq(A)U) < 1. The same bound on a Schur complement handles the isotropic and repeated rows as a border. Every choice of nodes is valid; they are optimized numerically.
    - Results, as lower bounds for λ_min(G) (true values 0.263, 0.262 and 0.258):
 
@@ -160,7 +160,7 @@ Assuming (A) as λ_min ≥ 0.2 and (B) as κ ≤ 2.84√p, Proposition 2 of the 
    - Still open: the inequality itself. It concerns the bottom of the spectrum of 𝒢 at scale 1/p, so the moment barrier of item 20 applies to it too.
 
 24. **The core kernel is an elliptic-curve Frobenius trace, and the bottom of the spectrum looks generic** (`kappa_ec.py`, `kappa_ec2.py`, `bottom_vec.py`; Section 7 of the note).
-   - For r ≠ 1, p·κ(r) = −a_p(E_r) − 1 − χ₂(r), where E_r is the plane cubic w³ − w = r·z³ − z and a_p(E_r) = p + 1 − #E_r(F_p). It holds for every r ≠ 1 at p = 31, 37, 43, 61, 103, 223, 409 and 1009. A proof sketch is in the note.
+   - For r ≠ 1, p·κ(r) = −a_p(E_r) − 1 − χ₂(r), where E_r is the plane cubic w³ − w = r·z³ − z and a_p(E_r) = p + 1 − #E_r(F_p). It holds for every r ≠ 1 at p = 31, 37, 43, 61, 103, 223, 409 and 1009. A proof sketch is in the note; the full proof, with the diagonal value p·κ(1) = −2 − χ₂(3), is Part K, Theorem 2, of [Toward every prime](../../../Every_Prime/Every-Prime.pdf).
    - So the core inequality says: for every f supported on S, Σ χ₂(T) f(T) f(T′) a_p(E_{T/T′}) ≤ 0.78·p·‖f‖², up to rank-two terms and an O(1/p) diagonal.
    - The bottom eigenvector of I + E·K_S looks like a random vector: participation ratio 2.8–3.0 (3 for a Gaussian vector), equal weight on square and non-square labels, no correlation above noise with χ₂, χ₃, χ₆ or log T. The lowest spacings are of order n^(−2/3), as at a random-matrix edge. Checked at p = 2539, 2551, 4111 and 6007.
    - This was a direct attempt to prove the spectral bound behind Conjecture 14 (23 December 2026). It did not succeed. What it shows is that the needed bound is an edge statement for a matrix of elliptic-curve Frobenius traces restricted to a set, with no visible structure at the edge.
@@ -169,7 +169,8 @@ Assuming (A) as λ_min ≥ 0.2 and (B) as κ ≤ 2.84√p, Proposition 2 of the 
    - the average Ḡ of the class Gram matrices is positive definite for every p ≡ 1 (mod 3), so G itself is invertible for every p ≡ 7, 19 (mod 24);
    - λ_min(A) ≥ 0.22, with the repeated row included, implies λ_min(Ḡ) > 0.013 for p ≥ 4297 with no moment conditions (compare items 10 and 19);
    - several sufficient tests at a corrected state replace the condition at the phase;
-   - for p ≡ 7, 19 (mod 24) an explicit correction without a matrix inverse has a linear error bounded at every p ≥ 5011.
+   - for p ≡ 7, 19 (mod 24) an explicit correction without a matrix inverse has a linear error bounded at every p ≥ 5011;
+   - Part K proves the formula for Z of item 10 and the kernel identity of item 24, and turns the remaining test at the corrected state into the core inequality, a six-column moment test and a fourth-power bound on the change in the derivative.
 
    None of this proves the inequality of item 23 or the universal statement.
 
