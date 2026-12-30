@@ -1,0 +1,9 @@
+{
+  "upstream_generate": 296.672,
+  "upstream_verify": 777.001,
+  "fast_generate": 6.914,
+  "fast_verify": 152.339,
+  "fast_combined": 159.253,
+  "generation_ratio": 42.908880532253406,
+  "verification_ratio": 5.100473286551703
+}

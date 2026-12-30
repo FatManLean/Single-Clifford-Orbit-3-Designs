@@ -1,0 +1,51 @@
+Constructing all 717 rows of the initial Jacobian
+Integer Weyl evaluations at three centers
+row 0 in case 2
+row 60 in case 2
+row 120 in case 2
+row 180 in case 2
+row 240 in case 2
+row 300 in case 2
+row 360 in case 2
+row 420 in case 2
+row 480 in case 2
+row 540 in case 2
+row 600 in case 2
+row 660 in case 2
+evaluated, remaining 2
+row 0 in case 1
+row 60 in case 1
+row 120 in case 1
+row 180 in case 1
+row 240 in case 1
+row 300 in case 1
+row 360 in case 1
+row 420 in case 1
+row 480 in case 1
+row 540 in case 1
+row 600 in case 1
+row 660 in case 1
+evaluated, remaining 1
+row 0 in case 0
+row 60 in case 0
+row 120 in case 0
+row 180 in case 0
+row 240 in case 0
+row 300 in case 0
+row 360 in case 0
+row 420 in case 0
+row 480 in case 0
+row 540 in case 0
+row 600 in case 0
+row 660 in case 0
+evaluated, remaining 0
+Weyl output digest 157c75c76c7c4beb1ea70675e0d79f65f0d1e3e10f540113aa59b45236be8e5b
+Last center residual 1.5268180940108322e-07
+Integer Gram check passed both bounds
+Update 1 linear defect 7.494492897737282e-17 center defect 2.9565887553065466e-16
+Update 2 linear defect 1.1903668244317808e-18 center defect 3.143622577520867e-14
+Update 3 linear defect 2.6705758153976357e-20 center defect 3.269425590062031e-14
+Integer Gram check passed upper bound
+Integer Gram check passed both bounds
+Certified derivative and horizontal projection
+PASS  p = 4297, c = 5. All three steps, matrix bound and local zero.

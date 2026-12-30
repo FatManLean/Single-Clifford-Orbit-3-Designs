@@ -1,0 +1,28 @@
+7 OK
+13 OK
+19 OK
+31 OK
+37 OK
+43 OK
+61 OK
+73 OK
+97 OK
+ok 73
+ok 97
+ok 193
+ok 241
+ok 313
+ok 337
+ok 409
+ok 433
+ok 457
+ok 577
+ok 601
+ok 673
+ok 769
+ok 937
+gaps 30000 (385, 42, 0) []
+gaps 500000 (5137, 623, 2) [(256441, 13683, 27760), (271729, 13571, 22752)]
+pair 30000 (385, 42, 0) []
+pair 500000 (5137, 623, 2) [(256441, 13683, 27760), (271729, 13571, 22752)]
+PASS. These checks concern the Jacobian and polynomial identities only.

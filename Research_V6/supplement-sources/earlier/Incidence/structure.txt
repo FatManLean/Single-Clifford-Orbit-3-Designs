@@ -1,0 +1,5 @@
+Split primes through 1201: 95
+Primes equal to 7 modulo 12 through 1201: 50
+Direct marked-triple comparisons, 37 through 79: 65
+Coefficient and difference rows, 37 through 1201: 8902
+Full row rank confirmed at 91 primes

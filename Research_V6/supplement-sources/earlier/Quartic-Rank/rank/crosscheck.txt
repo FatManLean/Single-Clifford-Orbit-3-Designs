@@ -1,0 +1,2 @@
+PASS Weyl comparison 15 primes, max error 4.63e-14
+PASS exact projective-line leading terms 19 primes

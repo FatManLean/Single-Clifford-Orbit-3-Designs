@@ -1,0 +1,262 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,top=.97in,bottom=.94in,headheight=16pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F49}
+\definecolor{jade}{HTML}{00665E}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,allcolors=jade,hypertexnames=false,pdftitle={Can the quartic state always be corrected?},pdfauthor={FatManLean project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{jade} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
+\fancyhead[R]{\small\sffamily\color{ink} One qudit \quad $\cdot$ \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{ink}The quartic correction \quad / \quad Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{jade}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus .5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\partpage}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}{\small\color{jade}\sffamily\bfseries #1}\par\vspace{1pt}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{jade}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\HH}{H_{\rm Haar}}
+\newcommand{\ep}{e_p}
+\newcommand{\Av}{\mathop{\rm Av}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ud}{\mathrm d}
+\newcommand{\qed}{\hfill$\square$}
+\raggedbottom
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\epsilon}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\NN}{\mathcal N}
+\begin{document}
+\pdfbookmark[1]{Main results}{start}
+{\sffamily\bfseries\color{jade}QUARTIC PHASES \quad / \quad CONVERGENCE}\par
+{\sffamily\fontsize{24}{27}\selectfont\bfseries\color{ink}Can the quartic state always be corrected?\par}
+{\large\sffamily\color{jade}A failed fixed inverse and a convergent adaptive iteration\par}
+{\small FatManLean directed this project. ChatGPT developed the arguments, calculations and draft. Wolfram Language checked selected scalar bounds. Independent mathematical review is pending.}
+\sub{The question}
+In prime dimension $p$, apply a uniformly chosen Clifford operation to one pure state. Can a state close to the quartic phase reproduce the exact third moment of a Haar-random pure state? We study a proposed correction of the quartic phase from [1, \S6]. The proposal uses a linear inverse computed at the starting state. Our results distinguish the behavior of this map from existence of an exact design.
+
+\callout{\textbf{The main example, $p=577$.} With the minimum-norm right inverse held fixed, the proposed map takes a point in its prescribed ball outside that ball. With the minimum-norm inverse recomputed at each step, the exact normalized Newton iteration converges from the exact quartic phase to a single-orbit projective 3-design. The limiting vector is at Euclidean distance strictly between $0.021520$ and $0.021522$ from the start.}
+
+The two conclusions are computer-assisted theorems. The first concerns a particular inverse and ball. It leaves open convergence of the fixed map from its center, and makes no assertion about other choices of inverse. The second follows from bounds for actual Newton iterates, including propagation of rounding errors.
+
+\sub{What holds uniformly}
+For every prime $p\ge577$, Section 2 gives a local second derivative bound of $56p$. With this estimate, three inequalities at a single iterate suffice to prove convergence. Section 5 verifies them after two steps at 577. No argument here shows that an appropriate iterate exists for every prime.
+
+\sub{What is certified in finite dimensions}
+We give five further existence certificates at $541,547,571,577,601$. Combined with [1], this covers \textbf{all 110 primes through 601}, as well as every larger prime congruent to two modulo three. The five new certificates allow complex coordinates. The real-fiducial coverage in [1] still extends through 523. The first prime outside the combined proof is 607.
+
+\partpage{01 \quad / \quad MODEL}{The equations and the two iterations}
+Let $p\ge5$ be prime and let $\ep(t)=\exp(2\pi i t/p)$ for $t\in\F$. The target moment is the normalized projector onto the symmetric cube of $\C^p$. The Clifford orbit is taken with uniform weights on distinct rays. No assertion about a unitary 3-design is needed.
+
+For $u=(a,b)$ let $D_u=\ep(ab/2)X^aZ^b$, with $X\ket j=\ket{j+1}$ and $Z\ket j=\ep(j)\ket j$. Write $f_z(u)=z^\dagger D_u z$. For $s\ne0,-1$ take $v=(1,s,-1-s)$ and set
+\[
+ F_s(z)=\sum_{u\in\F^2}\prod_{j=1}^3 f_z(v_ju)
+           -\frac{3p}{p+2}\norm{z}^6 .
+\]
+Use one ratio per orbit under $s\mapsto1/s$ and $s\mapsto-1-s$, taking the smallest positive representative. There are $n=\lfloor p/6\rfloor+1$ equations. The sum is real by reversal $u\mapsto-u$. By the orbit criterion [1, \S1] a nonzero zero of $F$ gives the required state on normalization. See also [2, Proposition 6].
+
+\sub{The quartic start}
+Let $w_x=p^{-1/2}\ep(-x^4)$. The exact moment calculation [1, Theorem 3] gives
+\[
+ F_s(w)=\frac{4(p-1)}{p(p+2)},\qquad
+ \eps=\norm{F(w)}=\frac{4(p-1)\sqrt n}{p(p+2)} .
+\]
+We work in real coordinates on $\C^p$ and use Euclidean norms, including the induced operator norm. Put $J_z=DF(z)$. At points of full row rank write
+\[
+ B_z=J_z^T(J_zJ_z^T)^{-1},\qquad
+ h(z)=-B_zF(z),\qquad \beta(z)=\norm{h(z)},\qquad \sigma(z)=\smin(J_z).
+\]
+Thus $B_z$ is the unique right inverse producing the least Euclidean norm solution for each right-hand side.
+
+\textbf{Fixed inverse.} For $y\in\R^n$, define $T(y)=y-F(w+B_wy)$. The test in [1, \S6] asks for a derivative bound of $1/2$ throughout $\norm y\le2\eps$. Since $\norm{T(0)}=\eps$, this would force $T$ to map that closed ball into itself.
+
+\textbf{Adaptive iteration.} Put $z_0=w$ and $z_{k+1}=\NN(z_k)$ with
+\[
+ \NN(z)=\frac{z+h(z)}{\norm{z+h(z)}}.
+\]
+For real $t>0$, homogeneity gives $h(tz)=t h(z)$. Normalizing the iterates of the unnormalized map $P(z)=z+h(z)$ therefore gives the same normalized sequence.
+
+\partpage{02 \quad / \quad ANALYTIC ESTIMATE}{A uniform test for convergence}
+\callout{\textbf{Theorem A.} For every prime $p\ge577$ and every $z$ with $\norm{z-w}\le1/\sqrt p$, we have $\norm{D^2F(z)}\le56p$. If a unit iterate $z$ has full row rank and
+\[
+ \sqrt p\,\norm{z-w}\le0.9,\qquad
+ 20\sqrt p\,\beta(z)\le1,\qquad 224p\,\beta(z)\le\sigma(z),
+\]
+then the adaptive iteration converges to an exact design fiducial.}
+
+\sub{Proof of the derivative bound}
+For $u\ne0$, $|f_w(u)|\le2/\sqrt p$. Indeed the pure clock sum vanishes by orthogonality. For a nonzero shift the exponent is a cubic with nonzero leading coefficient, and the additive Weil bound [3, Eq.~(1)] applies. Thus on the stated ball, writing $R=1+1/\sqrt p$,
+\[
+ \norm z\le R,\qquad \max_{u\ne0}|f_z(u)|\le\mu=(4+1/\sqrt p)/\sqrt p .
+\]
+The second inequality follows by expanding the two linear terms and the quadratic term in $z-w$. For $f_{a,b}(u)=a^\dagger D_u b$, Weyl orthogonality gives
+$\sum_u|f_{a,b}(u)|^2=p\norm a^2\norm b^2$.
+
+Each component has six positions available to differentiate. In any of the 30 ordered choices of two distinct positions at least one of the three Weyl factors remains untouched. On nonzero labels bound that factor by $\mu$, and the other two by Cauchy--Schwarz and the preceding identity. The two remaining undifferentiated positions cost at most $R^2$. The zero label combines with the norm term with coefficient $1-3p/(p+2)$ of modulus less than two. For unit directions,
+\[
+ \norm{D^2F(z)}\le30\sqrt n\,(p\mu R^2+2R^4)<56p .
+\]
+Indeed after division by $p$ one can replace $p^{-1/2}$ by $1/24$ and $n/p$ by $1/6+1/576$ to get a bound below $55.20$.
+
+\sub{Proof of the convergence test}
+Write $H=56p$, $\beta=\beta(z)$ and $\sigma=\sigma(z)$. The case $\beta=0$ is immediate. Follow $P$ without normalization. In the ball of radius $2\beta$ about $z$ the derivative bound holds and the least singular value is at least $\sigma-2H\beta\ge\sigma/2$. For any step of length $b\le\beta$ whose segment lies there, the new residual is at most $Hb^2/2$ by Taylor's formula. Thus the next step is at most $Hb^2/\sigma\le b/4$. Induction keeps all segments inside the ball since the sum of lengths is at most $4\beta/3$. The limit is nonzero and satisfies $F=0$. Normalize by homogeneity. \qed
+
+\partpage{03 \quad / \quad COUNTEREXAMPLE}{The fixed map leaves its ball at 577}
+\textbf{Theorem B (computer-assisted).} For $p=577$ the starting Jacobian has full row rank. There exists $y$ with $\norm y<0.135$ and $\norm{T(y)}>0.159$, while $0.135<2\eps<0.136$. Hence the fixed-inverse test in Section 1 fails with $B_w$.
+
+\sub{How the witness avoids an approximate inverse}
+Choose the rational vector $a$ in \texttt{direction.json}, with denominator $10^{15}$. Set $d=J_w^Ta$ and $y=J_wd$. Since $d$ belongs to the row space, the identity $B_wy=d$ is exact. We can thus test $T(y)$ without rounding a pseudoinverse.
+
+Let $W$ be the rational approximation to $w$ in Section 6 and let $X$ be the endpoint in the same data file, with denominator $2^{57}$. Write $E=J_W^Ta$, $Y=J_WE$. The integer program \texttt{failure.py} verifies
+\[
+\begin{gathered}
+ \norm a<1/5,\quad\norm{J_W}_F<100,\quad \norm E<0.13,\quad
+ \norm{W+E-X}<10^{-12},\\
+ \norm Y<0.134,\qquad \norm{Y-F(X)}>0.160 .
+\end{gathered}
+\]
+The subscript $F$ on a matrix norm denotes the Frobenius norm. The Gram matrix test of Section 5 gives $\sigma(W)>0.70$. The weaker inverse norm bound in the standalone failure check also suffices for rank.
+
+\sub{Transfer to the exact quartic phase}
+For $\norm z\le1.01$ one may simply bound the untouched factor by $\norm z^2$ on all labels. Including the norm term separately gives
+\[
+ \norm{D^2F(z)}\le 30(p+3)\sqrt n\,1.01^4 <180000
+ \quad (p=577,\ n=97).
+\]
+As $\norm{w-W}<1.25\cdot10^{-16}$ this gives $\norm{J_w-J_W}<10^{-9}$, proving rank stability. Hence $\norm{d-E}<2\cdot10^{-10}$ and $\norm{y-Y}<3\cdot10^{-8}$ by the triangle inequality. Also $\norm{w+d-X}<3\cdot10^{-10}$.
+
+The segment between $w+d$ and $X$ has norm below $1.2$. By the same Weyl estimate applied with one derivative, $\norm{DF}\le6(p+3)\sqrt n\,1.2^5<90000$ there. Consequently $\norm{F(w+d)-F(X)}<3\cdot10^{-5}$. The bounds on $Y$ now give the asserted bounds on $y$ and $T(y)$. The radius follows by squaring the formula for $\eps$. \qed
+
+The witness points in a direction of high curvature. A failure anywhere in the prescribed ball suffices to reject the proposed uniform bound. The adaptive iteration visits a much smaller neighborhood.
+
+\partpage{04 \quad / \quad CONTROL OF ROUNDING}{Following the exact Newton iteration}
+\textbf{Theorem C (computer-assisted).} For $p=577$ the normalized minimum-norm Newton iteration from $w$ converges. The second iterate satisfies Theorem A. The normalized limit $z_\infty$ obeys
+\[
+ 0.021520<\norm{z_\infty-w}<0.021522.
+\]
+
+\sub{Comparing two minimum-norm steps}
+Let $x$ denote a true iterate and $c$ a nearby rational center, with $\norm{x-c}\le e$. Suppose $J$ is $H$-Lipschitz on their segment, both pseudoinverses have norm at most two, and $\norm{h(c)}\le b$. Then
+\[
+ \norm{P(x)-P(c)}\le L e,\qquad
+ \norm{h(x)}\le b+(L+1)e,\qquad L=2+4H(b+e).
+\]
+To prove this, put $Q=I-B_xJ_x$, the orthogonal projector onto $\ker J_x$. Write $h(c)=J_c^Ta$ with $\norm a\le2b$ using the smallest singular value of $J_c$. Since $QJ_x^T=0$, the kernel component of $P(x)-P(c)$ has norm at most $e+2Heb$. For the complementary component use
+\[
+ J_x(P(x)-P(c))
+ =J_x(x-c)-F(x)+F(c)-(J_x-J_c)h(c).
+\]
+The norm on the right is at most $He^2/2+Heb$. Multiplying by $B_x$ and adding the two bounds proves the first inequality. Subtract $x-c$ for the second.
+
+Whenever the two images under $P$ have norms at least $0.95$, the distance between their normalizations is bounded by $Le/0.95$. This follows by expanding the squared distance of two vectors of lengths $r,s$ as $(r-s)^2+rs\norm{\hat u-\hat v}^2$, where $\hat u,\hat v$ are the unit directions.
+
+\sub{The finite comparison}
+Take $H=180000$ from Section 3. Use $c_0=W$ and the four further dyadic centers in \texttt{steps.json}. The bounds below are rounded outwards. Section 5 explains their verification.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$k$ & $b_k$ bounding $\beta(c_k)$ & $e_k$ bounding $\norm{z_k-c_k}$\\
+\midrule
+0 & $0.022$ & $1.25\cdot10^{-16}$\\
+1 & $0.0014$ & $2.2\cdot10^{-12}$\\
+2 & $5\cdot10^{-6}$ & $2.5\cdot10^{-9}$\\
+3 & $10^{-10}$ & $1.6\cdot10^{-8}$\\
+4 & $10^{-12}$ & $4\cdot10^{-8}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\partpage{05 \quad / \quad ADAPTIVE CONVERGENCE}{Why the comparison proves convergence}
+\sub{Exact tests at the centers}
+Write $J=J_{c_k}$ and $G=JJ^T$. For each center the program \texttt{adaptive.py} checks $0.9999<\norm{c_k}<1.0001$ and constructs a rational matrix $C$ with
+\[
+ \norm C_F<2,\qquad \norm{I-CG}_F<0.01 .
+\]
+Hence $G$ is invertible with $\norm{G^{-1}}<2/0.99$ and $\sigma(c_k)>0.70$. For $v=-J^TCF(c_k)$ the verifier checks $\norm{Jv+F(c_k)}<10^{-23}$. Since $v$ lies in the row space, $\norm{v-h(c_k)}<2\cdot10^{-23}$. Including this error gives the recorded bounds $b_k$.
+
+For $k<4$ the program compares $c_k+v$ normalized to $c_{k+1}$. It uses the integer square root of the squared norm of the numerator at a common denominator $T$. The length of the numerator exceeds $0.96T$ and $T>10^{30}$. Using its floor instead of its exact length changes the normalized vector by less than $2/T$. The computed distance is below $49\cdot10^{-15}$. Including the step error gives $\norm{\NN(c_k)-c_{k+1}}<5\cdot10^{-14}$.
+
+\sub{Induction and the two-step test}
+Given the bound $e_k$ in the table, the true singular value is at least $0.70-He_k>0.6$. Both step norms are below $0.03$ by Section 4, so both images have norm above $0.95$. The rational checks give
+\[
+ \frac{(2+4H(b_k+e_k))e_k}{0.95}+5\cdot10^{-14}<e_{k+1}
+ \qquad (0\le k<4).
+\]
+Starting with $e_0$ proves the full table. In particular
+$\sqrt{577}\norm{z_2-w}<0.53$,
+$224\cdot577\,\beta(z_2)<0.649$ and $\sigma(z_2)\ge0.69955$.
+Also $20\sqrt{577}\,\beta(z_2)<1$. This proves convergence by Theorem A.
+
+\sub{Locating the limit}
+For a tighter location, $\beta(z_4)<\delta=1.3\cdot10^{-7}$. In the unnormalized ball of radius $2\delta$ around $z_4$ one has $H\delta/[2(0.6-2H\delta)]<1/4$. The Taylor argument of Section 2 bounds the total unnormalized motion by $2\delta$. Normalizing moves the limit by at most another $2\delta$ since $z_4$ is unit. Thus the error in replacing $\norm{z_\infty-w}$ by $\norm{c_4-c_0}$ is at most $4\delta+e_4+e_0$. The two strict distance inequalities follow by integer squaring. \qed
+
+\partpage{06 \quad / \quad INTEGER ARITHMETIC}{How the certificates can be checked}
+\sub{Constructing the starting approximation}
+For a rational approximation to $2\pi$ use $32\arctan(1/5)-8\arctan(1/239)$, taking 32 terms of each alternating series. Set $S=10^{32}$ and round each term down in units of $1/S$. The error in $2\pi$ is below $2\cdot10^{-29}$ by the alternating series bound and the sum of the roundoff bounds.
+
+Use signed fourth-power residues to reduce angles to $[-\pi,\pi]$ before angle rounding. Evaluate the degree-64 Taylor polynomial for $e^{it}$ by the descending recurrence $a\gets1+ita/k$, beginning at $a=1$ and $k=64$. Round each component down to multiples of $1/S$ at each step. For $|t|\le3.15$ the series remainder is at most $3.15^{65}/65!$ and the total recurrence error is at most $\sqrt2 e^{3.15}/S$. Use $\lfloor S/\sqrt p\rfloor/S$ as normalization. The error per component before final rounding is less than $10^{-25}$. For $D=2^{57}$ the final nearest-integer rounding gives
+\[
+ \norm{w-W}\le\sqrt{2p}\,(1/(2D)+10^{-25})<1.25\cdot10^{-16}
+ \qquad(p=577).
+\]
+
+\sub{Evaluating all equations and derivatives}
+For a fixed shift $a$, form three arrays. In slot $j$ place $z_i\bar z_{i+av_j}$ at index $v_j(2i+av_j)$. Each index map is bijective. Clock orthogonality in Section 1 gives the first term of $F_s$ as $p$ times the sum over $a$ of the zero coefficient of the threefold cyclic convolution. A convolution of the other two arrays supplies the coefficients for differentiating either endpoint of the remaining slot. Evaluate the real part, pairing conjugate contributions automatically. Euler's degree-six identity recovers the value from the full gradient.
+
+All centers are constant on classes of equal fourth powers. Such classes are precisely the orbits of dilations by $r^4=1$. Every component of $F$ is invariant under these permutations, so its full gradient at a center is constant on the same classes. Divide each shared derivative by the class size to obtain a full-coordinate derivative. Inner products then use class multiplicities. This gives the actual minimum-norm step in the full Euclidean space.
+
+For the packed products in \texttt{complex\_rows.cpp}, add $2^{118}$ to the real, imaginary or summed components of each slot before encoding. The radix $2^{256}$ exceeds $4p(2^{118})^2$ throughout the checked range. The program subtracts the offset terms exactly. Each complex product uses three real convolutions. A separate modular Weyl calculation checks every value and a directional derivative at all six evaluation points for Theorems B and C.
+
+\partpage{07 \quad / \quad FINITE COVERAGE}{Five further primes and the remaining question}
+\textbf{Theorem D (computer-assisted).} In each of the five dimensions below a full-support complex fiducial gives one exact orbit, is constant on classes of equal fourth powers, and is within $0.6/\sqrt p$ of $w$. These certificates use a separate local existence argument and make no claim about convergence of a particular search trajectory.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$p$ & Sextics & Motion $\times10^{18}$ & Contraction $\times10^9$ & Distance $\times10^8$\\
+\midrule
+541 & 91 & 14297 & 174734 & 1441710\\
+547 & 92 & 1678 & 263206 & 1201181\\
+571 & 96 & 2927 & 243040 & 1186035\\
+577 & 97 & 2214 & 280676 & 2152112\\
+601 & 101 & 479 & 328610 & 2042590\\
+\bottomrule
+\end{tabular}
+\end{center}
+Entries are upper bounds rounded upwards, except for the prime and the number of sextics. Use the $n$ equations $(p+2)R_s-3=0$, where $pR_s$ is the first term of $F_s$, and add $\norm z^2-1=0$. Call this system $E$. For each center in \texttt{centers.json}, vary $m=n+1$ specified real variables in a maximum-norm box of radius $\rho=10^{-12}$. Let $J$ be the selected Jacobian at the center. The first two bounds in the table are for
+\[
+ \norm{CE}_\infty,\qquad
+ \norm{I-CJ}_\infty+\norm C_\infty\,240m(p+2)\rho
+\]
+with a rational preconditioner $C$. The second derivative factor follows as in [1, \S\S7--8]. Each active direction has Euclidean norm at most $2\sqrt m$ for maximum norm one. The center norm check ensures $\norm z<1.02$ in the box. Each of the 30 differentiated six-slot terms is bounded by the product of its slot norms using Weyl orthogonality after division by $p$. The norm row also satisfies the bound. Thus the map $x\mapsto x-CE(x)$ has motion at the center below $\rho/4$ and Lipschitz constant below $1/2$. It maps the box into itself, and its fixed point solves $E=0$ because $C$ is invertible. The support and distance checks are those of [1, \S\S8,11]. \qed
+
+\sub{What remains}
+The universal question is open in this analysis. For $p\equiv1\pmod3$ beyond 601, it would suffice to show that the adaptive iteration reaches the three bounds in Theorem A. The numerical tests at 607, 613, 619, 673 and 769 meet them after two steps. These trials do not count towards certified coverage.
+
+\partpage{08 \quad / \quad REPRODUCTION}{Checks, sources and scope}
+\sub{Reproducing the proofs}
+The companion archive contains the inputs, Python verifier, C++ source and reference outputs. The arithmetic proof needs Python 3.10 or newer, a C++17 compiler and GMP. The optional independent modular check also needs NumPy. No search or external data download is needed.
+
+The \texttt{quartic/} directory contains \texttt{failure.py} for the fixed-inverse witness, \texttt{adaptive.py} for the comparison with the true iterates, and \texttt{verify.py} for the five separate existence proofs. The combined runner \texttt{recheck.py} shares the initial evaluation. The proof does not rely on precomputed derivative tables. The README gives commands and output descriptions.
+
+\sub{A second implementation}
+For each prime $p$, the separate evaluator chooses a prime $\ell\equiv1\pmod{4p}$. In $\mathbb F_\ell$ it evaluates the Weyl formula of Section 1 with elements of orders $p$ and four representing the two complex roots of unity. The conjugated factors use the opposite sign for the imaginary part. For each sextic the evaluator compares the value and one directional derivative with the integer calculation reduced modulo $\ell$. It uses all shifts, with no packed convolution or reduction by dilation symmetry.
+
+This comparison passed for $6\cdot97=582$ rows along the trajectory and fixed-map test, and for all 477 rows of the five existence certificates. It is a consistency check. The integer inequalities supply the proofs.
+
+\sub{References}
+[1] FatManLean project, \emph{Cubic and quartic phases for Clifford orbit 3-designs}, research draft, included in the companion archive. See Theorems 1, 3 and 4 and Sections 1 and 6--11. Its earlier finite data are based on \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/tree/be94faa9bbb1348565289c967c9135f7405657ff}{\emph{One Clifford orbit in 53 prime dimensions}, commit \texttt{be94faa}}.
+
+[2] H. Zhu, C. Mao and C. Yi, \emph{Third moments of qudit Clifford orbits and 3-designs based on magic orbits}, Commun. Math. Phys. \textbf{407}, article 242, \href{https://doi.org/10.1007/s00220-026-05583-8}{DOI 10.1007/s00220-026-05583-8}. Numbering follows \href{https://arxiv.org/abs/2410.13575v1}{arXiv:2410.13575v1}.
+
+[3] D. Wan and Q. Wang, \href{https://www.math.uci.edu/~dwan/IndexChar.pdf}{\emph{Index bounds for character sums with polynomials over finite fields}}, Section 1, equation (1), for the additive Weil bound.
+
+\sub{Scope of the claim}
+This study concerns one-qudit state designs under the Clifford group. A single counterexample to the proposed sufficient test leaves the general existence question intact. No general lower bound for the singular values along the adaptive path has been proved here.
+\end{document}

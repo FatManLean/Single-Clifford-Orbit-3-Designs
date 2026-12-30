@@ -1,0 +1,356 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.94in,top=.97in,bottom=.94in,headheight=16pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F49}
+\definecolor{jade}{HTML}{00665E}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,allcolors=jade,hypertexnames=false,pdftitle={Real solutions and the Clifford design resultant},pdfauthor={FatManLean project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{jade} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
+\fancyhead[R]{\small\sffamily\color{ink} One qudit \quad $\cdot$ \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{ink}The Clifford design resultant \quad / \quad Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{jade}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus .5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\partpage}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}{\small\color{jade}\sffamily\bfseries #1}\par\vspace{1pt}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{jade}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\HH}{H_{\rm Haar}}
+\newcommand{\ep}{e_p}
+\newcommand{\Av}{\mathop{\rm Av}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ud}{\mathrm d}
+\newcommand{\qed}{\hfill$\square$}
+\raggedbottom
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\epsilon}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\V}{\mathcal V}
+\newcommand{\pH}{\mathsf H}
+\newcommand{\del}{\delta}
+\newcommand{\om}{\omega}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\ii}{{\rm i}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\fr}[1]{\norm{#1}_{\rm F}}
+\newcommand{\pr}{\mathbb{RP}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\PP}{\mathbb P}
+
+\linespread{1.105}\begin{document}
+\pdfbookmark[1]{Results}{start}
+{\sffamily\bfseries\color{jade}CLIFFORD ORBITS \quad / \quad RESEARCH NOTE}\par
+{\sffamily\fontsize{23}{26}\selectfont\bfseries\color{ink}Real solutions and the Clifford\\design resultant\par}
+{\small FatManLean directed the project. ChatGPT developed the arguments, calculations and draft. Independent mathematical review is pending.}
+
+\sub{What can prevent a single orbit?}
+For primes $p=6r+1$, one needs $n=r+1$ simultaneous real equations to match the third moment of a uniform Clifford orbit to the Haar moment. We prove that the complexified equations cut out exactly the expected dimension, both for real amplitudes and for the full state space. For $p\ge37$ the intersections are reduced. In particular, every component has points where the derivatives are independent.
+
+\callout{\textbf{A criterion for a regular solution.} In the full state space, a regular physical solution exists if and only if the normalized resultant on some real $n$-dimensional subspace is negative. A positive value always occurs. The proofs for $p\ge37$ are uniform and use no numerical certificates.}
+
+\sub{A stronger finite conclusion}
+For each of the \textbf{95 primes} $p\equiv1\pmod6$ through 1201, there is a fixed real $p$-by-$n$ matrix $A$ such that for \emph{every} prescribed $y\in\R^p$ with $y\ne0$, some $At+\ii y$ normalizes to an exact single-orbit design. We prove existence of $A$ without computing its entries. The statement concerns amplitudes before normalization. We prove that $n$ real directions are optimal.
+
+The 49 new real certificates include six primes beyond the previous existence range. With the earlier results this covers \textbf{all 197 primes through 1201}. The next open case in this project is 1213.
+
+\sub{What is still missing}
+Complexification allows nonphysical points. The remaining goal is to force a negative sign for general $p$, or find a physical zero in some other way. A singular physical zero alone would also suffice for the original problem.
+
+\partpage{01 \quad / \quad THE EQUATIONS}{Two real models and their complexifications}
+For a prime $p=6r+1$ take $v_s=(1,s,-1-s)$ with $s\in\F\setminus\{0,-1\}$. Identify triples under permutations and nonzero scaling. Take one ratio per class. Burnside's count gives $(p-2+3+4)/6=n$ since each transposition fixes one ratio and each three-cycle fixes two. One class has a repeated entry. One is isotropic, with $1+s+s^2=0$. For $z\in\C^p$ put
+\[
+ R_s(z)=\sum_{\substack{A,B\in\F^3,\ B-A=a v_s\ \text{for some }a\\
+                  v_s\cdot(A+B)=0}}
+ \prod_{j=1}^3 z_{A_j}\overline{z_{B_j}},\qquad
+ P_s(z)=(p+2)R_s(z)-3\norm z^6 .
+\]
+Reversal gives real values and $P(\bar z)=P(z)$. By the line criterion [1,2], a nonzero zero normalizes to a pure state whose uniform projective Clifford orbit is an exact complex projective 3-design.
+
+Write $P^0(x)=P(x)$ for $x\in\R^p$ and $P^1(x,y)=P(x+\ii y)$ for $(x,y)\in\R^{2p}$. Both have integer coefficients. Use $Q$ for either and $N$ for the respective variable count. A \emph{regular solution} is a nonzero real point of $Q=0$ where $DQ$ has rank $n$. In the complexification $X_Q\subset\PP^{N-1}_{\C}$ the real coordinates are allowed independent complex values. For example, the two formal arguments $x+\ii y,x-\ii y$ then need not be conjugates.
+
+\sub{Theorem 1. Geometry in all split primes}
+Both $X_Q$ are complete intersections of dimension $N-1-n$ and degree $6^n$ counted with multiplicity. For $p\ge37$ both schemes are reduced. Consequently, in this range their singular loci have dimension at most $N-2-n$.
+
+\sub{Theorem 2. Detecting a regular point}
+For a real $N$-by-$n$ matrix $A$ put $D_Q(A)=\Res_t Q(At)$, with the homogeneous resultant normalized to $+1$ on $(t_1^6,\ldots,t_n^6)$. This polynomial is nonzero for generic $A$. For $p\ge37$ it takes both signs exactly when $Q$ has a regular solution. For $P^1$ a positive value always occurs. Sections 9--10 and the finite results also give the sign conclusions at the four smaller primes.
+
+\partpage{02 \quad / \quad REDUCTION}{A cubic system in characteristic two}
+Reduce $P^0$ over $K=\overline{\mathbb F}_2$. Reversal pairs all terms except $A=B$. The result in row $s$ is the square of
+\[
+ \sum_{i+s j-(1+s)k=0} x_i x_j x_k+\left(\sum_i x_i\right)^3 .
+\]
+Take a primitive $p$th root $\zeta$ in $K$ and set $Y_t=\sum_j x_j\zeta^{tj}$. This is an invertible Fourier change since $p$ is odd. Character orthogonality and $1/p=1$ in $K$ cancel the zero frequency, giving the cubic
+\[
+ G_s(Y)=\sum_{t\in\F^\times}Y_tY_{st}Y_{-(1+s)t}.
+\]
+Here $Y_0$ is free. Work first in the $m=p-1=6r$ other coordinates. All label operations still take place in $\F$. The repeated row is $\sum_tY_t^2Y_{-2t}$. The other rows are squarefree in each monomial. The isotropic triples occur three times and the other distinct-entry triples once. Different rows have disjoint monomial supports, hence the cubics are independent.
+
+\sub{A symmetry bound for cubics}
+Every nonzero combination $F=\sum_s\lambda_sG_s$ is invariant under
+\[
+ Y_t\longmapsto\zeta^t Y_t,\qquad Y_t\longmapsto Y_{bt}\quad(b\ne0).
+\]
+These transformations act irreducibly on the linear forms. The first has simple spectrum, and the others are transitive on its eigenlines.
+
+\callout{\textbf{Lemma.} If a nonzero cubic in $m$ variables over $K$ has an irreducible linear symmetry group, then every component of $\{\nabla F=0\}$ has codimension at least $m/3$.}
+
+We first bound the dimension of a linear subspace on which $F$ vanishes. Then we produce such a subspace from a tangent space. The argument uses that three is invertible and permits characteristic two.
+
+\partpage{03 \quad / \quad PROOF OF THE LEMMA}{What the symmetries force}
+Suppose $F$ vanishes on a linear subspace of codimension $c<m/3$. Start a coordinate basis with $c$ forms cutting it out. Give these weight $m-c$ and the others weight $-c$. Every monomial contains one of the first $c$ forms and has weight at least $m-3c>0$.
+
+Among all bases and all real weight vectors of sum zero and Euclidean norm one, maximize the least weight of a monomial occurring in $F$. A maximum $\mu>0$ exists. Only finitely many monomial supports occur, and for each support the objective is continuous on a compact sphere.
+
+A weighted basis gives a decreasing filtration, the spaces spanned by forms of weight at least each threshold. The objective depends only on this weighted filtration. Changing between adapted bases can only increase the least weight by substitution, and the reverse substitution gives the other inequality.
+
+\sub{Uniqueness of the maximizing filtration}
+Any two flags admit a common adapted basis. For increasing flags $U_i,V_j$, take in each $U_i\cap V_j$ a complement to
+\[
+ (U_{i-1}\cap V_j)+(U_i\cap V_{j-1}).
+\]
+The resulting bases together split both flags by induction on $i+j$. Thus two maximizing filtrations give weights $a,b$ on the same basis. Their average still has least monomial weight at least $\mu$ by concavity. If $a\ne b$, its norm is strictly below one, and rescaling increases the objective. This proves uniqueness. Every symmetry must preserve the filtration, contradicting irreducibility since the weights are nonconstant.
+
+\sub{A tangent subspace}
+Take a smooth point $u$ of a reduced irreducible component of the gradient locus. Each tangent vector $v$ lifts to a formal arc $u+tv+t^2w+t^3q+\cdots$ on that component by smoothness over the perfect field $K$. Euler's identity gives $F=0$ along the arc. Differentiating the gradient gives $D^2F(u)v=0$. The coefficient of $t^3$ in $F$ along the arc is
+\[
+ F(v)+D^2F(u)[v,w]+DF(u)[q]=F(v).
+\]
+This follows by expansion with no division by two. Thus $F$ vanishes on the tangent vector space, whose dimension equals that of the component. The linear bound proves the lemma. \qed
+
+\partpage{04 \quad / \quad DIMENSION}{The derivative rank cannot collapse}
+Let $c$ be the codimension of a component of $\nabla F=0$. If the coefficient $\lambda_1$ of the repeated row is nonzero, then $c\ge3r+1$. Indeed restrict to the coordinate space supported on the integer interval $[1,3r+1]$. The derivative at label $-2i$ contains $\lambda_1Y_i^2$ and terms $Y_jY_k$ with distinct $j,k$ and $j+k=2i$ modulo $p$. The interval of possible sums has width $6r<p$, so equality holds over the integers. Choose the least $i$ with $Y_i\ne0$. The distinct terms all vanish. This space therefore meets the gradient locus only at zero, giving the bound by dimension.
+
+\sub{An incidence count}
+Consider $Y$ and a projective coefficient vector $[\lambda]$ for which $\nabla F(Y)=0$. Projecting onto $Y$ gives exactly the rank loss locus of $DG$. When $\lambda_1\ne0$ the parameter dimension is $r$, so the projected codimension is at least $3r+1-r=2r+1$. Otherwise the lemma gives at least $2r-(r-1)=r+1=n$.
+
+A component of $G=0$ of codimension smaller than $n$ would lie in that rank loss locus, by considering a smooth point of its reduction. This is impossible. The height theorem now gives pure codimension $n$ and the complete intersection property.
+
+\sub{Returning to characteristic zero}
+Restore the free variable $Y_0$. Squaring the equations does not change the underlying zero set. For $P^0$ in each degree, the coefficient matrix of all monomial multiples of the generators has rank over $\mathbb Q$ at least its rank modulo two. The quotient Hilbert function in characteristic zero is thus bounded above by the one in characteristic two. Its growth gives codimension at least $n$, hence exactly $n$.
+
+Every component for $P^1$ meets $y=0$ in codimension at most $p$ within that component, by projective dimension. The section is exactly $X_{P^0}$, forcing codimension $n$ also for $P^1$. Both systems are homogeneous complete intersections. Their Hilbert series $(1-T^6)^n/(1-T)^N$ gives degree $6^n$.
+
+\partpage{05 \quad / \quad THE CUBIC VARIETY}{One component in characteristic two}
+We prove that the \emph{unsquared} cubic system is integral for $r\ge6$. It suffices to improve the ambient codimension of rank loss to $n+2$. The case $\lambda_1\ne0$ already qualifies. Suppose $\lambda_1=0$ and exactly $d$ of the other $r$ coefficients vanish. The parameter dimension is $r-1-d$.
+
+Fix a nonzero label $k$. For at least $q=m-4-6d$ indices $i$, the Hessian entry in row $i$, column $j=-k-i$, is a nonzero scalar times $Y_k$. Indeed $i=-k,k,-2k,-k/2$ cover the zero or repeated labels. Each omitted triple class costs at most six more choices. No other label can occur at that matrix entry since all triples sum to zero.
+
+\sub{A triangular minor}
+On a component of $\nabla F=0$ of codimension $c$, the Hessian rank is at most $c$ by the tangent kernel at smooth points and closedness of minor vanishing. If $c<m$, take a nonzero point on the component supported on $[1,c+1]$ by projective dimension. Let $k$ be its least nonzero index. Keep the qualifying rows $i\le m-c$ in increasing order, with columns $-k-i$ in corresponding order.
+
+The diagonal is nonzero. Below it, row $i'>i$ needs the label $k+i-i'<k$. If positive this gives zero by minimality. Zero is not a variable. If negative, adding $p$ gives an index greater than $c+1$ by the cutoff on $i'$. Hence $c\ge q-c$, also trivial for $c=m$. Combining this with the lemma, the projected codimension is at least
+\[
+ \max(2r,3r-2-3d)-(r-1-d)
+ =\max(r+1+d,2r-1-2d).
+\]
+For $r\ge6$ this is at least $r+3$ by considering $d=0,1$ and $d\ge2$.
+
+The cubic complete intersection is Cohen--Macaulay, and regular in codimension one. Serre's criterion [3] gives normality. Here every irreducible component contains the origin, whose local ring is a domain by normality. Thus there is only one component. Adding $Y_0$ preserves integrality. The reduced support of the squared system is therefore irreducible. \qed
+
+\partpage{06 \quad / \quad A DIVIDED DERIVATIVE}{Recovering the derivative lost on squaring}
+Every entry of $DP^0$ is even over the integers. Set $B=DP^0/2$ \emph{before} reduction. We exhibit a point on the special fiber where $B$ has rank $n$. Return to the original coordinates $x$. Write $l=(p-1)/2$, $[j]=\min(j,p-j)$ for positive residues, and set
+\[
+ x_0=h,\qquad x_j=u_{[j]},\qquad u_1=1,\quad u_2=\cdots=u_l=e
+\]
+over $K(h,e)$ with $h,e$ indeterminates. Every row of $P^0$ vanishes modulo two here. In the cubic of Section 2, simultaneous negation pairs all triples except the zero triple and $\sum x_j=h$.
+
+For the line sum, differentiation of only the second triple gives its half derivative by reversal. Negate that triple's indices using evenness, and use the column indexed by $-j$ for $1\le j\le l$. Thus one sums over $A+B'=a v_s$, $v_s\cdot(B'-A)=0$, marking in turn each occurrence of $j$ in $B'$ and multiplying the five unmarked entries. Below, $u_b$ means $u_{[b]}$ for nonzero field labels. The norm term contributes $h^4u_j$ to every row.
+
+\sub{Counting the highest powers of $h$}
+Put $v=(1,s,t)$, $t=-1-s$, $U=1-st$. In the isotropic case $U=0$, the leading line term is $h^3 u_{sj}u_{tj}$. Indeed one triple can be all zero and the other is a multiple of $v$. The three possible marks coincide modulo two. A nonzero multiple has no zero entries. If $a=0$, zeros are shared and two shared zeros force both triples zero.
+
+When $U\ne0$, at most two zeros occur for a nonzero pair. The coefficient $C_s(j)$ of $h^2$ is
+\[
+ \sum_{b\in E}\ \prod_{c\in E\setminus\{b\}}u_{jc/b}
+ \ +\ u_j\sum_{\alpha\ne\beta}u_{jv_\alpha/v_\beta}^{\,2},
+ \qquad E=(U,st,s,t).
+\]
+In the second sum the indices run over distinct positions in $v$. In the first sum keep multiplicities and delete only the marked occurrence. The next section verifies the count and extracts a simple matrix.
+
+\partpage{07 \quad / \quad COUNTING THE TERMS}{A difference matrix on a finite interval}
+If two zeros are in $A$, taking its first slot nonzero gives $A=a(U,0,0)$ and $B'=a(st,s,t)$. The other choices give the same four labels up to scaling and permutation, since for slot $i$ the four labels after multiplication by $v_i$ are $U$ and the three pairwise products. Swapping triples supplies the fourth possible mark. The three choices give the first sum of $C_s$. One shared zero forces $a=0$ and yields the second sum. For zeros in different slots $A_i=B'_j=0$, $i\ne j$, the remaining slot $k$ has $A_k=-a v_i$, $B'_k=-a v_j$. The two nonzero entries on either side have labels modulo sign $[av_i],[av_j]$. Swapping $i,j$ gives identical marked contributions, which cancel.
+
+\sub{Taking the coefficient of $e$}
+Use columns $j=2,\ldots,l$. For $1\le b\le l-1$ let $\delta_b$ denote a unit vector on the vertices $1,\ldots,l$ and write $(\Delta f)_j=f_j+f_{j-1}$. The map $\Delta$ is injective on vectors with $f_l=0$. Divide the ratios $q=1,\ldots,p-2$ into pairs $q,-1-q$, with vertex $\min(q,p-1-q)$, allowing the singleton at $l$.
+
+For a distinct-entry nonisotropic row the second sum of $C_s$ gives at order $e$ the vector $\Delta\one_{S_s}$, with $S_s$ its set of vertices. Indeed the six ordered ratios run over its class once. The coefficient at column $j$ counts ratios equal to $\pm j$, and these correspond to vertices $j,j-1$. The isotropic row at order $h^3 e$ gives the same rule for its single vertex since its two ratios are $s,t$. The repeated row has zero second sum by pairing.
+
+\sub{Collisions in the first sum}
+An order-$e$ term needs two unmarked labels equal up to sign. The repeated class $s=1$ gives $E=(3,-2,1,-2)$, contributing at $[1/2]=l$ and $[3/2]=l-1$. Its vector is $\Delta\delta_{l-1}$. For distinct entries, a collision among the pairwise products would force equal or opposite slots. Opposite slots are impossible. A collision involving $U$ reduces by permutation to $U=\pm st$.
+
+\partpage{08 \quad / \quad FULL RANK}{Why the exceptional class causes no loss}
+The equality $U=-st$ is impossible. The equality $U=st$ gives $s^2+t^2=0$, so there is a single exceptional class when $-1$ is a square, absent otherwise. Represent it by $s=i$ with $i^2=-1$, $1<i<l$. Then $E=(i,it,i,t)$. The two possible single marks contributing at order $e$ give columns $[t]=i+1$ and $[t/i]=i-1$. These cancel precisely $\Delta(\delta_{i-1}+\delta_i)$ from the second sum. The three ratio vertices come from the pairs of
+\[
+ i,\ -i,\ -1-i,\ -1+i,\ (i-1)/2,\ (-1-i)/2 .
+\]
+Thus the exceptional class retains its third vertex. These computations use $p\ge37$.
+
+The resulting vectors are independent. Before applying $\Delta$, all distinct-entry classes have disjoint nonempty support in $1,\ldots,l-1$. The repeated row gives $\delta_{l-1}$. Vertex $l-1$ belongs to the class of $(1,2,-3)$ since $l-1=-3/2$ in $\F$. That class also contains vertex $2$ and is neither exceptional nor isotropic for $p\ge37$. This proves independence.
+
+\sub{Passing from the coefficients to the original equations}
+Keep the repeated row of $B$. Subtract it from each other row. The highest $h$ terms are now $h^4u$ in the kept row, the isotropic $h^3$ term and the nonisotropic $h^2(C_s-C_1)$. At $e=0$ the kept coefficient is the first unit vector. All other leading rows vanish at $e=0$ even in column 1, by the same formulas. Their linear terms on columns $2,\ldots,l$ are independent, since taking those differences and keeping the repeated vector is an invertible row operation on the independent list above. Expanding a minor first in $h$, then in $e$, proves full rank over $K(h,e)$.
+
+If a characteristic-zero component lay in the rank loss locus, impose $P^0=0$ and all maximal minors of the integral $B$. Its dimension could only increase on reduction by the Hilbert function argument. Yet the special support is irreducible of the same dimension as $X_{P^0}$ and the minor check cuts it properly. This contradiction proves generic smoothness on every component. Each component of $X_{P^1}$ meets $y=0$ in dimension at least $p-1-n$, hence contains a component of that section and a point of full rank. Complete intersections have no embedded components, so generic reducedness proves Theorem 1. \qed
+
+\partpage{09 \quad / \quad THE SIGN}{A regular real point forces both signs}
+The complex projective dimension of $X_Q$ is $N-1-n$. A generic projective $(n-1)$-plane misses it. This follows by counting incident pairs, since containing a fixed point imposes $N-n$ conditions on an $n$-dimensional vector space. Thus $D_Q$ is a nonzero polynomial.
+
+\sub{Why the sign is a degree}
+When $D_Q(A)\ne0$, write $f([t])=Q(At)/\norm{Q(At)}$ using a unit representative. The even degree gives a map $\pr^{n-1}\to S^{n-1}$. Then
+\[
+ \operatorname{sgn}D_Q(A)=(-1)^{\deg_2 f}.
+\]
+For generic sextics $F_j$ the first $n-1$ have $6^{n-1}$ simple projective intersections $\xi$ in $t_n=1$. The homogeneous Poisson formula [4] gives the product of $F_n(\xi)$ times the sixth power of the resultant of the leading forms on $t_n=0$. The latter factor is positive. Complex conjugates pair. Negative real factors count precisely the preimages of the negative last direction, a regular value. Arbitrarily small generic perturbations of the sextics preserve both signs and the homotopy class on a compact domain. This proves the identity, also when particular Macaulay minors used in [1] vanish.
+
+\sub{Crossing at a regular zero}
+Given a regular real ray $[x]$, choose a generic real $n$-plane through it. It has no other complex projective intersection and avoids nonzero projective tangent directions there. Indeed, in the quotient by the ray the projective space has dimension $N-2$. The closure of the projected remaining variety has dimension at most $N-1-n$ and the tangent directions at most $N-2-n$. A generic projective $(n-2)$-plane misses both. Real choices exist by Zariski density.
+
+Use $x$ as first column. The derivatives in the other $n-1$ columns have independent images. Move the first column as $x+\tau w$, choosing $DQ(x)w$ to complete the basis. In the chart $t_1=1$ this gives a single transverse zero of the family at $\tau=0$. For small nonzero $\tau$ there are no complex intersections by the complex inverse function theorem and projective compactness. Removing a ball around the real zero leaves a normalized map on a cylinder with a hole. Its boundary degrees sum to zero modulo two. The hole has degree one, so the two signs differ.
+
+\partpage{10 \quad / \quad THE CONVERSE}{What a sign change detects}
+Suppose $p\ge37$ and there is no regular real point. The real projective zeros are then contained in the singular locus and have real dimension at most $N-2-n$ by Theorem 1. Among real $n$-planes, those containing one of these rays form a set of codimension at least two by the incidence count.
+
+A nonreal projective point requires its entire real two-plane to be contained in the real $n$-plane after passing to real and imaginary parts. This costs $2(N-n)$ conditions, whereas the complex projective zero set has real dimension $2(N-1-n)$. This exceptional set also has codimension at least two. The same bounds hold in the space of full-rank matrices by choosing frames. Matrices of lower rank have codimension $N-n+1$.
+
+The closed semialgebraic exceptional set cannot disconnect matrix space. For example, from two prescribed points outside it choose an intermediate point avoiding both cones of lines through the exceptional set. Each cone has dimension at most the ambient dimension minus one. The sign is therefore constant. Together with Section 9 this proves the two-sign criterion.
+
+\sub{A positive plane for the full system}
+Use a plane $U\oplus V$ with $n-1$ real-part directions and one imaginary-part direction. Choose both subspaces generically over the reals. After complexification, points with both parts nonzero cost
+\[
+ (p-n+1)+(p-1)=2p-n
+\]
+conditions on the pair of subspaces. The variety has dimension $2p-1-n$. On either coordinate axis the variety is $X_{P^0}$ of dimension $p-1-n$, below the corresponding incidence cost. Hence a generic such plane misses the complex zeros.
+
+Conjugation preserves this real plane and the tests. On its real projective space, the fixed sets have dimensions $n-2$ and zero. A regular value of the normalized map can be chosen outside their images. All preimages pair, giving positive sign by Section 9. This completes Theorem 2 in the uniform range. For $7,13,19,31$ the regular real solutions of [1] themselves force both signs by Section 9, so the stated equivalence also holds there. \qed
+
+\partpage{11 \quad / \quad CONSEQUENCES}{Prescribing the imaginary part}
+\callout{\textbf{Theorem 3.} For every $p=6r+1$ prime through $1201$ there exists a single integral $p$-by-$n$ matrix $A$ such that
+\[
+ \forall y\in\R^p\setminus\{0\}\quad
+ \exists t\in\R^n\qquad P(At+\ii y)=0 .
+\]
+The same conclusion holds for any further such prime admitting a regular real solution.}
+
+Indeed Sections 12--13 and [1] give a regular real solution. Section 9 gives a negative plane for $P^0$. The sign persists under rational approximation and clearing denominators by a common positive scalar preserves it. The projective map on this plane has odd degree modulo two.
+
+Fix $y\ne0$. If the displayed conclusion failed, normalize
+\[
+ P(\cos\theta\,Au+\ii\sin\theta\,y),
+ \qquad \norm u=1,\qquad 0\le\theta\le\pi/2 .
+\]
+The expression never vanishes, by the resultant at $\theta=0$ and homogeneity elsewhere. Changing the sign of $u$ conjugates and negates the input, preserving $P$. Thus it gives a homotopy on $\pr^{n-1}$ to a constant, impossible by the degree [1]. The resulting vector is nonzero because of its imaginary part. \qed
+
+\sub{A consequence for any negative plane}
+For either system a negative plane forces a real zero in \emph{every} real vector subspace of dimension $2r+1$ containing the plane. Otherwise the normalized map extends to $\pr^{2r}$. Its pullback of the mod-two degree-$r$ generator of $S^r$ restricts nontrivially to $\pr^r$. It must therefore be $a^r$, where $a$ generates $H^1(\pr^{2r},\mathbb F_2)$. But $a^{2r}\ne0$ while the square on the sphere is zero. This contradiction works without reducedness.
+
+\sub{Meaning for the universal problem}
+The completely uniform target for $P^1$ is a strict negative inequality for one real matrix in each dimension. The sign test for $P^0$ gives the additional completion property. Neither the complex dimension count nor the existence of a positive plane gives the negative inequality.
+
+\partpage{11A \quad / \quad OPTIMALITY}{How many real directions are necessary?}
+\callout{\textbf{Theorem 4.} Let $p=6r+1$ be any prime. If a fixed real subspace $U\subset\R^p$ permits a correction $x\in U$ with $P(x+\ii y)=0$ for every nonzero $y\in\R^p$, then $\dim U\ge n$. Thus Theorem 3 uses the smallest possible number of real directions.}
+
+Write $k=\dim U$. Consider the equations in $k+p$ variables on $U\oplus\R^p$, and complexify. On setting the first $k$ coordinates to zero one gets exactly $P^0(y)=0$ by global phase invariance. Section 4 gives this affine cone dimension $p-n$. Intersecting a homogeneous component with $k$ linear equations through the origin can lower its dimension by at most $k$. Hence the complex solution set has dimension at most $p+k-n$.
+
+If $k<n$, the Zariski closure of its projection to the $y$ coordinates has dimension less than $p$. It misses a nonempty open set of real $y$ since $\R^p$ is Zariski dense. In fact the exceptional $y$ admitting corrections form a set of measure zero. This bound holds also for correction spaces chosen without using any determinant.
+
+\sub{Fifty cases with arbitrary starting vectors}
+If $p\equiv7\pmod{12}$, then $r$ is odd. For a negative plane in Theorem 3, $\pr^r$ is orientable and the projective map has odd integer degree. Lifting to $S^r$ multiplies the degree by two. Thus for the same fixed real $A$,
+\[
+ \forall b\in\C^p,\quad \forall q\in\R^n,\quad
+ \exists t\in\R^n\qquad P(At+b)=q .
+\]
+Indeed on $\norm u=1$, $T^{-6}(P(TAu+b)-q)$ converges uniformly to the nonvanishing $P(Au)$. On a sufficiently large sphere the normalized map retains nonzero degree, so cannot extend over the ball without a zero. At $q=0$ this gives a design whenever $b$ lies outside the real plane. If $b$ lies in the plane, the only corrected vector solving the equations is zero, since the plane has nonzero resultant. There are 50 primes of this congruence class through 1201. \qed
+
+\partpage{12 \quad / \quad FINITE CERTIFICATES}{Real regular points through 1201}
+For the 25 split primes through 257 use the earlier sparse real certificates. For the 21 from 271 through 523 use the real extension certificates [1]. Those proofs include a norm row and a nonsingular selected minor at the solution. Replacing the constant targets by $3\norm x^6$ subtracts multiples of that norm row in the differential at a unit vector. The homogeneous tests retain rank $n$.
+
+\sub{The 49 further primes}
+At every split prime $541\le p\le1201$ use real amplitudes constant on nonzero multiplicative classes of size $k=4$ if $p\equiv1\pmod4$, otherwise $k=2$. With primitive root $g$ label $0$ by 0 and $g^i$ by $1+(i\bmod ((p-1)/k))$. Let $T$ lift shared coordinates to real amplitudes. Then $\norm T=\sqrt k$. Set $L(x)=pP(Tx)/(p+2)$. File \texttt{centers.json} gives $g,k$ and signed numerators for the center $x_*$ at denominator $2^{60}$.
+
+The integer evaluator returns $V,J$ approximating $L,DL$ with errors $10^{-11}$ in Euclidean norm and $10^{-6}$ in Frobenius norm, as justified in Section 13. Round a proposed right inverse to a matrix $B$ at scale $10^{11}$. Using integer arithmetic with upward bounds, verify
+\[
+ b\ge\fr B,\qquad E\ge\norm V+10^{-11},\qquad
+ \eta\ge\fr{I-JB}+10^{-6}b .
+\]
+In the reference run over all 49 cases,
+\[
+ b\le2.06,\quad E<1.19\cdot10^{-11},\quad
+ \eta+540000b^2(2E)<5.64\cdot10^{-5}.
+\]
+Also $2bE<10^{-6}$ and $2bE<\min_j |x_{*,j}|$. The map $v\mapsto v-L(x_*+Bv)$ on the closed ball of radius $2E$ moves zero by at most $E$ and has derivative norm below $1/2$ by Section 13. It contracts the ball into itself. At the fixed point $L=0$ and $DL\,B$ is invertible. The displacement bound preserves full support. Normalization preserves the zero and rank. The 49 cases include six new dimensions for the original existence question, namely $1117,1123,1129,1153,1171,1201$.
+
+\partpage{13 \quad / \quad ERROR BOUNDS}{Validating the integer computation}
+Use the integer chirp evaluator of [1, Sections 9--11] with its prime limit raised to 1201 and $k\le4$. Write Q$m$ for scale $2^m$, $u=(a,b)$ and $\ep(t)=\exp(2\pi\ii t/p)$. For $z=Tx_*$ let
+\[
+ f(u)=\sum_j z_j\bar z_{j+a}\ep(b(j+a/2)),\qquad
+ pR_s=\sum_u f(u)f(su)f(tu),\quad t=-1-s .
+\]
+Evenness makes $f$ real. The program verifies $|\norm z^2-1|<10^{-6}$ and $p\sum |z_j|^4<5$. Root generation is unchanged. The Q63 products, Q60 roots and Q60 final value give per-entry error
+\[
+ 1201\cdot2^{-63}+1.001\cdot2^{-60}+2^{-61}<\epsilon=1.35\cdot10^{-16}.
+\]
+Weyl orthogonality gives $\norm f_2<35$ with rounding. Put
+\[
+ g(u)=f(su)f(tu)+f(u/s)f(tu/s)+f(u/t)f(su/t).
+\] Rounding $g$ to Q60 and each shift sum of $fg$ to Q55, the total test vector error is below
+\[
+ \sqrt{201}\big(3\cdot35^2\epsilon+
+ 1201\cdot35\cdot2^{-61}/3+1201\cdot2^{-56}/3\big)<10^{-11}.
+\]
+The norm term is exact. Stored off-origin values are below $1/4$ in modulus by direct check. Within parameter distance $10^{-6}$ the true bound is $0.251$ by unitarity and $\norm T\le2$, with state norm below $1.0001$. Each of 30 ordered derivative pairs leaves an undifferentiated factor. Bound this factor by the off-origin maximum and the other two by Weyl orthogonality and Cauchy--Schwarz. At zero the centered coefficient has modulus below two. Thus
+\[
+ \norm{D^2L}\le4\cdot30\sqrt{201}
+ (1201\cdot0.251\cdot1.0001^2+2\cdot1.0001^4)<540000.
+\]
+
+\sub{Transform inputs}
+Each shift row of $f$ has norm below $2.24$ by Parseval and the fourth powers check. Thus rows of $g$ have $\ell^1$ norm below $15.1$ and Euclidean error below $6(2.24)\epsilon+35\cdot2^{-61}<2\cdot10^{-15}$. The remaining bounds are detailed on the next page.
+
+\partpage{14 \quad / \quad DERIVATIVE ERRORS}{Transform bounds and integer ranges}
+Let $W(a,k)=\sum_b g(a,b)\ep(bk)$. Differentiation gives the directional derivative of $pR_s$ as $2\Rea\sum_{a,j}d_j\bar z_{j+a}W(a,j+a/2)$ [1]. Dilation permutes contributions within each shared class. The chirp identity uses $bk=b^2/2-(b-k)^2/2+k^2/2$. The padded length $M$ is 2048 or 4096.
+
+The directly summed Q52 kernel transform has error at most
+$2402(3\cdot2^{-60}+2^{-119})+2^{-52}<7\cdot10^{-15}$ per entry and computed modulus at most 192 by check. For the already rounded row of $g$, the Q57 input chirp costs less than $6\cdot10^{-16}$ in row norm. The unnormalized forward stages have norm $\sqrt2$, intermediate row norm below 970 by $\sqrt M\cdot15.1<967$, and local error below
+$\sqrt2(970\cdot2^{-60}+46\cdot2^{-57})<2\cdot10^{-15}$. The sum through at most 12 stages is below $4\cdot10^{-13}$. Kernel multiplication costs at most
+\[
+ 192(4\cdot10^{-13})+970(7\cdot10^{-15})+64\cdot2^{-48}<9\cdot10^{-11}.
+\]
+The normalized inverse stages have norm $1/\sqrt2$, row norm below 187000, and local error below $187000\cdot2^{-60}+64\cdot2^{-48}<5\cdot10^{-13}$. Divide the preceding product error by $\sqrt M$ and add the geometric sum, final Q48 chirp rounding and $\sqrt p$ times the input $g$ error. The row error is below $10^{-11}$. Cauchy--Schwarz over shifts and class lifting give total derivative error below
+$4\sqrt{201p}\cdot1.001\cdot10^{-11}+\sqrt{201\cdot601}\,2^{-48}<10^{-6}$.
+
+\sub{Integer ranges}
+The Q63 pairs, Q123 sums and Q120 shift sums fit by [1], using the same coordinate and row bounds. Q57 forward entries stay below 15.2 in real units by disjoint input paths. Q48 inverse entries before halving stay below 5900 by the kernel bound. Products with Q60 roots fit signed 128 bits. We have $\fr g<106$ and $\fr W<3700$. Thus absolute sums in each Q108 gradient accumulator are below $35\cdot1.001\cdot3700<130000$ in real units. The Q48 final derivative fits signed 64 bits by the six-slot bound $6p\sqrt k\norm z^5+1<15000$. The weighted Q55 value is range-checked before conversion.
+
+\partpage{15 \quad / \quad VERIFICATION}{Checks, dependencies and references}
+\sub{How to check the claims}
+The companion archive includes source, centers, output and prior work. Run \texttt{python3 -B replay.py} from the extracted directory with Python 3.10 or newer, NumPy and a C++20 compiler named \texttt{g++} supporting signed 128-bit integers. For only the fast structural checks use \texttt{--structure}. For the integer proof at 1117 alone use \texttt{python3 -B check.py 1117}.
+
+The structural check enumerates the marked triples independently of the formula in Sections 6--8 at small primes. It also checks the adjacent differences and rank at all split primes from 37 through 1201. These finite comparisons are diagnostics for the uniform proof. Separately, \texttt{audit.py} evaluates all shifts and frequencies numerically at the 49 centers. The largest residual norm in the reference run is below $1.85\cdot10^{-12}$. Only the integer inequalities and analytic bounds certify the nearby roots.
+
+\sub{Dependencies and scope}
+The argument for the complex intersections does not use a prior numerical solution. The small-prime part of Theorem 2 and the finite part of Theorem 3 do use prior certificates. The contribution here is the dimension and reducedness argument for these particular equations and its use in the sign criterion. The project studies exactness of a single orbit of states. No unitary 3-design assertion is involved.
+
+\sub{References}
+{\small
+[1] FatManLean project, \emph{Degree tests for single Clifford orbit designs}, archived under \texttt{prior/}. Its earlier supplements include \emph{Cubic and quartic phases for Clifford orbit 3-designs}, Sections 1, 3 and 7, and the original sparse real certificates. The previous range was all primes through 1109 and the remaining class was $p=1\bmod6$.
+
+[2] H. Zhu, C. Mao and C. Yi, \href{https://doi.org/10.1007/s00220-026-05583-8}{\emph{Third moments of qudit Clifford orbits and 3-designs based on magic orbits}}, \href{https://arxiv.org/abs/2410.13575v1}{arXiv:2410.13575v1}, Proposition 6.
+
+[3] The Stacks Project, \href{https://stacks.math.columbia.edu/tag/031O}{Serre's criterion for normality}, Section 10.157.
+
+[4] C. D'Andrea and M. Sombra, \href{https://arxiv.org/abs/1310.6617}{\emph{A Poisson formula for the sparse resultant}}, for the product formula and its classical setting. Section 9 uses only the homogeneous case.
+\par}
+\end{document}

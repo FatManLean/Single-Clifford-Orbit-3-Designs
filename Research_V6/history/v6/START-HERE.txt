@@ -1,0 +1,26 @@
+Single Clifford orbit designs | Cumulative research archive v6
+
+Start with lift/Explicit-Correction.pdf, an eight-page research draft.
+Theorem 1 gives an explicit short step at the chosen phase in two
+residue classes. Theorem 2 estimates every column of the averaged
+Gram matrix for split primes. The nonlinear test remains conditional.
+Use lift/README.txt to replay the new calculations.
+
+No new prime certificate or universal existence proof is claimed.
+Verify the extracted files with sha256sum -c SHA256SUMS.
+All v5 files have been retained byte for byte. The previous root
+index and checksum list now live under history/v5/.
+
+Previous reading guide
+
+1. Open product/Joint-Residuals.pdf for the ten-page update.
+   Pages 2-3 give a joint test for the three corrections. Pages 4-6
+   give the cubic phase average. Pages 7-8 contain a one-step route.
+   Pages 9-10 report numerical tests. See product/README.txt for replay.
+2. signed/Signed-Correlations.pdf is the eight-page update 4.
+3. phase-mean/Phase-Averages.pdf is the nine-page update 3.
+4. directional/Directional.pdf is the seven-page update 2.
+5. Single-Clifford-Supplement.pdf is the original 55-page supplement.
+6. Certificate-4327.pdf, cert_4327.json and Clifford-Fast-4327.zip
+   are unchanged. extension/ holds 40 more certificates through 5011
+   with timing and replay logs. STATUS.txt describes that batch.

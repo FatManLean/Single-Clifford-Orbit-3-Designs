@@ -1,0 +1,392 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,top=.97in,bottom=.94in,headheight=16pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F49}
+\definecolor{jade}{HTML}{00665E}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,allcolors=jade,hypertexnames=false,pdftitle={Can a singular point stop the quartic correction?},pdfauthor={FatManLean project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{jade} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
+\fancyhead[R]{\small\sffamily\color{ink} One qudit \quad $\cdot$ \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{ink}Singular points and continuous paths \quad / \quad Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{jade}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus .5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\partpage}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}{\small\color{jade}\sffamily\bfseries #1}\par\vspace{1pt}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{jade}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\HH}{H_{\rm Haar}}
+\newcommand{\ep}{e_p}
+\newcommand{\Av}{\mathop{\rm Av}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ud}{\mathrm d}
+\newcommand{\qed}{\hfill$\square$}
+\raggedbottom
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\epsilon}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\V}{\mathcal V}
+\newcommand{\pH}{\mathsf H}
+\newcommand{\del}{\delta}
+\newcommand{\om}{\omega}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\ii}{{\rm i}}
+\begin{document}
+\pdfbookmark[1]{Results}{start}
+{\sffamily\bfseries\color{jade}CLIFFORD ORBITS \quad / \quad CONTINUATION}\par
+{\sffamily\fontsize{23}{26}\selectfont\bfseries\color{ink}Can a singular point stop the\\quartic correction?\par}
+{\large\sffamily\color{jade}Two exact examples, a curvature test and 41 certified paths\par}
+{\small FatManLean directed the project. ChatGPT developed these arguments, calculations and draft. Independent mathematical review is pending.}
+
+\sub{What changed}
+A single pure state generates an exact projective 3-design when the third moment of its uniformly sampled Clifford orbit agrees with the Haar moment. The quartic phase misses this target by the same amount in each line test. The previous rank calculation [1] suggested following states where all the tests agree. A positive local minimum on that set would require a singular point.
+
+\callout{\textbf{Rank loss alone is too weak a test.} In dimension 7 we exhibit a singular point at positive common error and give an explicit direction in which the error falls while equality is maintained. In dimension 13 an entire family of singular points reaches the exact target. Neither example requires a numerical search.}
+
+\sub{A stronger necessary condition for a counterexample}
+For primes $p\equiv1\pmod3$, consider the minimum of the sum of the squared errors on the full unit sphere. If the minimum is positive, a real symmetric matrix $A$ at the minimizing state must have at most $(p-1)/6$ negative eigenvalues and must satisfy
+\[
+ \frac{(2p-2)\tr(A^4)}{(\tr(A^2))^2}>12(2\sqrt3-3)>5.56.
+\]
+Here $A$ is the Hessian of a specific linear combination of the tests, with the coefficients held fixed. Section 4 gives the proof. A bound excluding this combination of properties would settle the remaining primes. We do not have that bound.
+
+\sub{A path all the way to the target}
+The computer-assisted result in Section 6 constructs a continuous family of exact solutions to the interpolated equations in 41 prime dimensions, including 1033. The family stays regular throughout. The proof bounds the errors between sample points. This is a different statement from convergence of a particular numerical iteration.
+
+Combined with [2--4], this supplies single-orbit certificates for \textbf{all 174 primes through 1033}, as well as every larger prime congruent to two modulo three. The first prime outside this coverage is 1039. The new construction permits complex coordinates.
+
+\partpage{01 \quad / \quad SETUP}{What would count as an obstruction?}
+Fix a prime $p=6r+1$ and let $\ep(a)=\exp(2\pi\ii a/p)$. For $s\in\F\setminus\{0,-1\}$ put $v=(1,s,-1-s)$ and define
+\[
+ R_s(z)=\sum_{\substack{A,B\in\F^3,\ B-A=av\ \text{for some }a\in\F\\
+                 v\cdot(A+B)=0}}
+ \prod_{j=1}^3 z_{A_j}\bar z_{B_j}.
+\]
+Use one representative under scaling and permutation of $v$. There are $n=r+1$ representatives. The tests are real by reversal. On the unit sphere in $\C^p$ put
+\[
+ F_s(z)=pR_s(z)-\frac{3p}{p+2},\qquad
+ w_x=\ep(-x^4)/\sqrt p,\qquad
+ \del=\frac{4(p-1)}{p(p+2)} .
+\]
+The line criterion in [2, Section 1] gives $F=0$ precisely for a single exact Clifford design orbit. The quartic identity [2, Theorem 3] is $F(w)=\del\one$ with $\one\in\R^n$ the vector of ones. If $F(z)=c\one$, the third moment is
+\[
+ M(z)=(1-\alpha)H+\alpha S,\qquad
+ \alpha=\frac{(p+2)c}{p(p-1)} ,
+\]
+where $H$ is the Haar moment and $S$ the stabilizer moment. At $w$ the coefficient $\alpha$ is $4/p^2$.
+
+\sub{Two different questions}
+Let $\V$ be the subspace of vectors constant on classes of equal fourth powers. The first question concerns the connected component of $w$ in the set of unit vectors in $\V$ where the tests agree. If $DF$ has full row rank at $w$, the common error decreases locally by the implicit function theorem. If that component misses zero, its positive minimum is strictly below $\del$. At a minimizer $DF$ must lose rank on the sphere in $\V$, since otherwise one could decrease the error again. Theorem A of [1] gives several conditions guaranteeing the initial rank.
+
+The second question is whether there exists any exact state, without a symmetry restriction. The minimum of $\norm{F}^2$ on the full unit sphere answers it. A positive minimum would imply a much stronger second-order condition than the rank test. This route does not require the initial rank theorem.
+
+\sub{The distinction matters}
+The examples in Sections 2--3 are in $\V$. We make no assumption that they lie on the same connected component as $w$. Section 6 separately proves that the quartic component reaches zero in the stated finite set of dimensions.
+
+\partpage{02 \quad / \quad AN EXACT FAMILY}{A whole singular family reaches zero}
+Consider a superposition of two stabilizer states. Its coordinates are
+\[
+ z_j=\frac{1+u\one_{j=0}}{\sqrt D},\qquad
+ u=x+\ii y,\quad D=p+2x+|u|^2 .
+\]
+All nonzero labels have equal coordinates. Call a ratio exceptional if $s^2+s+1=0$. There are two such ratios representing one class. Write $R$ for the common ordinary value and $R_*$ for the exceptional value. Then
+\begin{align*}
+ D^3R&=p^3+6p^2x+6p\Rea(u^2)+9p|u|^2+C(u),\\
+ C(u)&=|1+u|^6-1-6x-6\Rea(u^2)-9|u|^2,\\
+ D^3(R_*-R)&=2(p-1)\Rea(u^3).
+\end{align*}
+
+\textbf{Counting proof.} Expand the six factors by marking coordinates required to be zero. There are $p^3$ pairs before marking, $p^2$ with any one mark and $p$ with any two. Indeed the linear constraints of two marks are independent. For one mark on each side, equality of the sums and sums of squares forces the two remaining pairs to be permutations. If a third mark is present on either side, the two triples then share a zero position, forcing $a=0$ and the entire triple to vanish. Three marks all on one side force the origin except when $v\cdot v=0$, when they allow $p$ choices. Any fourth mark again forces the origin. The origin-only contributions of degrees at least three sum to $C(u)$. This proves the formulas.
+
+\callout{\textbf{Theorem 1.} At $p=13$ there is a real analytic arc of unit vectors with equal tests, everywhere rank deficient, whose common error passes from above $\del$ through zero. In particular this gives an explicit algebraic single-orbit fiducial.}
+
+\textbf{Proof.} Set $u=(-3+\ii\sqrt3)t$ with $0\le t\le1$. Then $\Rea(u^3)=0$. The common value decreases from one to $1243/6859<1/5$ by the derivative on the next page. The exact state is obtained at the unique root in $(0,1)$ of
+\[
+ 5(1728t^6-2592t^5+1728t^4-648t^3+1872t^2-3042t+2197)
+ =(12t^2-6t+13)^3 .
+\]
+All gradients are fixed by every nonzero dilation, since the tests and the state are invariant. This fixed subspace has complex dimension two. Removing normalization and global phase leaves at most two real gradient dimensions. There are three tests. Thus the rank is deficient throughout, even on the unrestricted sphere. \qed
+
+\partpage{03 \quad / \quad A SADDLE}{Why a rank drop can be harmless}
+\sub{The limit of the two-state construction}
+The equality condition from Section 2 is $x(x^2-3y^2)=0$. Along $x=0$ one has
+\[
+ R=\frac{p+3}{4p}+\frac{3(p-1)(y^2-p)^2}{4p(y^2+p)^2}>\frac3{p+2}
+\]
+for $p\ge7$. The other lines are $u=(-3\pm\ii\sqrt3)t$ for real $t$. Then
+\[
+ R'(t)=\frac{-72t(p-1)(p-12t^2)(p+12t^2-15t)}
+                   {(p+12t^2-6t)^4}.
+\]
+The final quadratic is positive for $p\ge7$. The minima on the two half-lines occur at $t=\pm\sqrt{p/12}$. At either minimum
+\[
+ R-\frac3{p+2}=\frac{(12t^2-1)(16t^3-24t^2+4t+3)}
+ {2(4t-1)^3(6t^2+1)}.
+\]
+For $p\ge19$ the positive root exceeds $5/4$. The cubic is positive there and increasing thereafter. At the negative root the cubic and $(4t-1)^3$ are both negative. Thus the family cannot solve any remaining prime $p\ge19$.
+
+\sub{A local escape in dimension seven}
+\textbf{Theorem 2.} Take $p=7$ and $u=\ii\sqrt7$. The common value is $5/14$, giving $c=1/6$ strictly between zero and $\del$. On the full unit sphere $DR_*=0$ and $DR\ne0$ there. Nevertheless, the equal-test set admits a local curve of strictly decreasing common error.
+
+Indeed $\partial_xR=9/98$ and $\partial_x(R_*-R)=-9/98$. Both $y$ derivatives vanish. The dilation argument from Section 2 makes these derivatives sufficient. Write $d=(0,1,-1,0,0,-1,1)$ and normalize the vector
+\[
+ \one+(\ii\sqrt7+x)e_0+t d .
+\]
+The derivative of either test in $t$ vanishes at $(0,0)$ by dilation averaging. Hence $R_*=R$ determines a real analytic $x(t)$ with $x(0)=x'(0)=0$. The exceptional value along this curve is
+\[
+ R_*=\frac5{14}-\frac3{14}t^2+O(t^3).
+\]
+To compute the coefficient set $x=0$, since $DR_*=0$. For the unnormalized vector $b$ use
+\[
+ R_*=\frac{\sum_h|\sum_j b_{h+j}b_{h+2j}b_{h+4j}|^2}{(14+4t^2)^3}.
+\]
+Its numerator has constant term $980$ and quadratic coefficient $252$. The imaginary-axis formula above gives an increasing direction as well. The singularity is a saddle. \qed
+
+\partpage{04 \quad / \quad NECESSARY CURVATURE}{A stronger obstruction in every split prime}
+Use the full unit sphere with its real Euclidean metric. Let $J$ denote its differential of $F$. For a state $z$ form the function $f(u)=F(z)^TF(u)$ with $F(z)$ held fixed. At a critical point of $f$, denote its spherical Hessian on the real $(2p-2)$-dimensional space perpendicular to $z$ and $\ii z$ by $A$.
+
+\callout{\textbf{Theorem 3.} If no exact single orbit exists at $p=6r+1$, there is a unit $z$ with $0<\norm{F(z)}<\sqrt n\,\del$, $J_z^TF(z)=0$ and
+\[
+ \tr A=-12(p+2)\norm{F(z)}^2,\quad
+ 1\le\operatorname{ind}_-(A)\le r,\quad
+ \frac{12r\,\tr(A^4)}{(\tr(A^2))^2}>12(2\sqrt3-3).
+\]
+The index counts negative eigenvalues with multiplicity.}
+
+\textbf{Proof.} Minimize $\frac12\norm F^2$. Compactness gives a minimizer and the derivative gives stationarity. The strict improvement from the quartic is proved in Section 5. The Hessian of the objective on horizontal directions is $J^T J+A\succeq0$. Since $F(z)\ne0$ annihilates $J$, its rank is at most $n-1=r$. A negative subspace of $A$ of dimension greater than $r$ would meet $\ker J$ nontrivially.
+
+Each $F_s$ extends to the homogeneous harmonic polynomial $pR_s(u)-3p\norm u^6/(p+2)$ on $\R^{2p}$. Indeed its Laplacian is an invariant of bidegree $(2,2)$, necessarily a multiple of $\norm u^4$ by the Clifford second-moment identity [5]. Equivalently, in the two-copy Weyl expansion translations force opposite labels and the symplectic group acts transitively on nonzero labels, leaving only identity and swap. The sextic has zero sphere mean by the Haar line value. Integrating its Laplacian in polar coordinates shows the multiple vanishes. Thus the spherical eigenvalue is $-6(2p+4)$. The phase direction contributes zero at stationarity, proving the trace formula.
+
+For real $x$ and $t>0$, $x^4-3t^2x^2+2t^3x=x(x-t)^2(x+2t)$ is nonnegative for $x\ge0$ and at least $-Kt^4$ otherwise, where $K=9/4+3\sqrt3/2$ by differentiation. Summing over eigenvalues and using the negative trace gives
+\[
+ \tr A^4>3t^2\tr A^2-Krt^4 .
+\]
+Choose $t^2=3\tr(A^2)/(2Kr)$ and use $9/(4K)=2\sqrt3-3$. \qed
+
+\sub{When this also tests the equal-error obstruction}
+Suppose $F(z)=c\one$ with $c>0$ is a local minimum of the common value on the full equal-test locus. If $J$ has corank one and its left null vector $y$ can be normalized by $y^T\one=1$, then the same index and fourth-moment bounds apply to the Hessian of $y^TF$, with trace $-12(p+2)c$. Indeed projecting $F$ onto $\one^\perp$ gives regular constraints with tangent space $\ker J$. Since $y^TF$ is stationary and agrees with the common value there, its Hessian is nonnegative on this tangent space. The argument uses the full sphere. A minimum confined to $\V$ need not obey the full-space bound.
+
+\partpage{05 \quad / \quad INITIAL DESCENT}{The quartic cannot be the best approximation}
+Here is an argument for all primes $p\equiv1\pmod3$, including the class where full initial rank has only a sufficient test in [1]. It gives strict improvement of the squared residual. It does not keep each component equal.
+
+\sub{One coordinate suffices for a first decrease}
+Put $C(u)=u_1u_2u_3$ on the plane $\sum_i u_i=0$ over $\F$, and $V=C(v)$. For $q\ne0$ define the cubic curve sum
+\[
+ B_v(q)=\sum_{C(u)=2q/(3V)}\ep(v\cdot u/6)
+\]
+on that plane. In the tangent direction $d_t(j)=w_j\ep(tj)$, $t\ne0$, the derivative of $F_s$ is $6\Rea B_v(t^4)/p$ by [1, Section 1]. Briefly, write the triple midpoint as $h\one+b(v_2-v_3,v_3-v_1,v_1-v_2)$ and $B-A=av$. The difference of fourth power sums is $-3hVC(u)/2$ for $u=(a-6b,a+6b,-2a)$. Marking one input with the character of frequency $t$ and summing over $h$ imposes $C(u)=2t/(3V)$. Rescaling by $t$ and permuting coordinates gives the stated derivative.
+
+Consider the tangent vector $d=\sum_{t\ne0}d_t$, so $d_j=(p\one_{j=0}-1)w_j$. The derivative of $\sum_s F_s$ along $d$ is $3/p$ times the algebraic integer
+\[
+ Z=\sum_{s,t\ne0}\big(B_v(t^4)+\overline{B_v(t^4)}\big),
+\]
+where $s$ runs over the chosen representatives. Reduce $\zz[\ep(1)]$ modulo $1-\ep(1)$, sending each phase to one in $\F$. For each $s$ there are $p-2$ projective directions with $C\ne0$. On each direction the equation for a nonzero radial coordinate $b$ is $b^3=\text{constant}\cdot t^4$. Across all $t\ne0$ there are exactly $p-1$ solutions, since the fourth power permutes the three cube classes. Consequently
+\[
+ Z\equiv 2n(p-2)(p-1)\ne0\pmod{1-\ep(1)}.
+\]
+This establishes the strict decrease in Theorem 3 by choosing the appropriate sign of $d$, since $F(w)=\del\one$.
+
+\sub{Checking the seven-dimensional saddle}
+For the constrained multiplier selecting $7R_*$ at the saddle, the horizontal Hessian has seven negative eigenvalues. Its normalized fourth moment is $12797/4056$. The exact computation in \texttt{symbolic.py} uses the ambient Hessian of $7R_*(z)-(5/2)\norm z^6$ at the unit state and discards its radial and phase zeros. This is the constrained multiplier of Section 4, distinct from the squared-error multiplier $F(z)$. The example illustrates the index test for a proposed constrained minimum.
+
+\partpage{06 \quad / \quad A REGULAR PATH}{From the quartic to a design in 41 cases}
+\callout{\textbf{Theorem 4 (computer-assisted).} For every prime $p\equiv1\pmod3$ through 313, and every prime $p\equiv1\pmod{24}$ through 1033, there is a real analytic path of unit vectors $z(x)$ in $\V$, $-1\le x\le1$, with
+\[
+ z(-1)=w,\qquad F(z(x))=\del(1-x)\one/2 .
+\]
+The differential of $F$ restricted to the unit sphere of $\V$ has full row rank throughout. In particular the endpoint at 1033 is a single-orbit exact design.}
+
+There are 41 distinct primes in the union. These include all 25 primes in the unresolved residue class among the original 53 dimensions from 5 through 257. The theorem is about complex fiducials. It asserts existence of a regular path. It need not be the specific minimum-norm flow of [1].
+
+\sub{What must be verified}
+For arbitrary $y\in\V$ define the vector $G_x$ by
+\[
+ G_{x,s}(y)=pR_s(y)-\rho(x)\norm y^6,\qquad
+ \rho(x)=\frac{3p}{p+2}+\frac{\del}2(1-x).
+\]
+Take a degree-five polynomial center $\gamma(x)$ with $\gamma(-1)=w$ and a fixed linear map $B:\R^n\to\V$. Suppose that uniformly in $x$
+\[
+ \norm B\le b,\quad \norm{G_x(\gamma(x))}\le E,\quad
+ \norm{I-DG_x(\gamma(x))B}\le d<1,\quad
+ \norm{\gamma(x)-w}\le a .
+\]
+Let $H_2$ bound the second derivative with respect to $y$ on $\norm{y-w}\le1/\sqrt p$. Put $R=2E/(1-d)$. The verifier checks
+\[
+ 4H_2 b^2E<(1-d)^2,\quad \sqrt p(a+bR)<0.6,\quad
+ (1-d-H_2b^2R)/b>0.2.
+\]
+
+\textbf{Proof.} On $\norm u\le R$, the map $u\mapsto u-G_x(\gamma(x)+Bu)$ has Lipschitz constant at most $d+H_2 b^2R<(1+d)/2$. Its displacement at zero is at most $E$, so it maps the ball into itself. Its unique fixed point $u(x)$ is interior and depends real analytically on $x$ by the implicit function theorem. At $x=-1$ it equals zero. The product $DG_x B$ at the corrected point is invertible and gives a right inverse of norm below five for $DG_x$. Homogeneity makes the radial derivative zero there. Normalization preserves rank and gives the required path. \qed
+
+\partpage{07 \quad / \quad BETWEEN SAMPLE POINTS}{Bounding a polynomial on the whole interval}
+Use $T_j(\cos\theta)=\cos(j\theta)$. The data in \texttt{paths.json} specify
+\[
+ \gamma(x)=w+\sum_{j=1}^5 a_j\big(T_j(x)-(-1)^j\big).
+\]
+Each $a_j$ is dyadic with denominator $2^{60}$, constant on fourth-power classes. Let $v_j$ bound the Euclidean norm of the $j$th Chebyshev coefficient, with $v_0$ including the constant correction to $w$. Then $a=2\sum_{j>0}v_j$ suffices in Section 6. Set $V(t)=\sum_{j=0}^5 v_j t^j$ and $Q(t)=p+3p/(p+2)+\del(1+t)/2$.
+
+\sub{Tail bounds without sampling assumptions}
+Each six-linear term for $pR_s$ is bounded in modulus by $p$ times the product of the six slot norms. Indeed use the Weyl sum from Section 8, bound one bilinear factor by the product of its norms, and apply Cauchy--Schwarz and Weyl orthogonality to the other two. The corresponding bound for the norm term has constant one. Products of Chebyshev polynomials have nonnegative coefficients summing to one and degree at most the sum of degrees. Consequently the sums of the norms of the coefficients of degree at least $M$ in the residual and the Jacobian are at most
+\[
+ e_F=\sqrt n\sum_{j\ge M}[t^j]Q(t)V(t)^6,\qquad
+ e_J=6\sqrt n\sum_{j\ge M}[t^j]Q(t)V(t)^5 .
+\]
+For $e_J$ the norm is the operator norm. The derivative inserts a unit vector in one of six slots.
+
+\sub{Recovering the low degrees}
+Evaluate at $x_i=\cos((2i+1)\pi/(2M))$, $0\le i<M$. Use $M=20$ below 101, $12$ from 101 to 500, and $10$ above 500. The cosine coefficients of the degree-below-$M$ interpolant to values $Y_i$ are
+\[
+ \widehat Y_j=\frac{2-\one_{j=0}}{M}\sum_i T_j(x_i)Y_i,\qquad 0\le j<M .
+\]
+Each higher cosine at these nodes aliases to a signed lower cosine or zero, by periodicity and reflection. Thus replacing the true polynomial by this interpolant costs at most twice the tail bound in the supremum norm.
+
+Sum the computed coefficient norms of the residual and add $2e_F$ plus arithmetic errors to get $E$. For $I-DG_xB$, sum the computed Frobenius norms and add $2be_J$ plus arithmetic errors to get $d$. This explains how finitely many samples certify the full interval even when the degree exceeds the sample count.
+
+\partpage{08 \quad / \quad CURVATURE AND GRADIENTS}{What is evaluated at each node}
+For $u=(a,b)\in\F^2$ define the Weyl coefficient
+\[
+ f(a,b)=\sum_j y_j\bar y_{j+a}\ep(b(j+a/2)).
+\]
+With $t=-1-s$ one has $pR_s(y)=\sum_u f(u)f(su)f(tu)$ by summing the clock coordinate. Weyl orthogonality gives $\norm f_2=\sqrt p\norm y^2$. For different slot vectors the analogous norm is $\sqrt p$ times their two norms.
+
+\sub{Uniform curvature}
+At $w$ each nonzero label has modulus at most $2/\sqrt p$. For zero shift this follows by clock orthogonality. For nonzero shift it is the cubic additive Weil bound [6]. Thus in the specified ball $\norm y\le L=1+1/\sqrt p$ and $|f(u)|\le\mu=4/\sqrt p+1/p$ off zero. Each of 30 ordered choices of two derivatives leaves one Weyl pair untouched. Bound it by $\mu$ and apply Cauchy--Schwarz to the other two. The zero label combines with the norm term with coefficient $1-\rho(x)$ of modulus below two. This proves the bound
+\[
+ H_2=30\sqrt n\left(p\mu L^2+2L^4\right)
+\]
+or any upward rounding. This works even in the small dimensions here.
+
+\sub{Shared-coordinate derivatives}
+Write $f_j(u)=f(ju)$. At the even centers $f$ is real. Set
+\[
+ g=f_s f_t+ f_{1/s} f_{t/s}+ f_{1/t} f_{s/t},\qquad
+ W(a,k)=\sum_b g(a,b)\ep(bk).
+\]
+Relabeling gives $pR_s=\sum_u f(u)g(u)/3$. Direct differentiation and pairing opposite labels give
+\[
+ D(pR_s)[d]=2\Rea\sum_{j,a}d_j\bar y_{j+a}W(a,j+a/2).
+\]
+If $r^4=1$ then $f(ra,b)=f(a,rb)$. The implementation uses one representative per shift class with its multiplicity. Differentiating in a shared coordinate sums the full entries over that class. Since the gradient is fixed by the same dilations, division by the class size recovers each individual entry. All inner products restore the multiplicities. The radial gradient subtracted from the resulting row is $6\rho(x)\norm y^4y$ in real coordinates.
+
+\textbf{Geometry of the correction.} The program chooses $B$ by approximately inverting the mean sampled Jacobian on its row space. It rounds the proposal to a rational matrix, then tests that matrix. Floating-point accuracy of the proposal is not a hypothesis.
+
+\partpage{09 \quad / \quad NUMERICAL RIGOR}{Bounds for the integer evaluator}
+Write Q$m$ for signed integers in units $2^{-m}$. Nearest component rounding costs at most $2^{-m}$ in complex modulus. These are bounds for the modified evaluator in this archive. The ranges used are $7\le p\le1099$ and $n\le184$.
+
+\sub{Angles, centers and correlations}
+As in [3, Section 8], use $2\pi=32\arctan(1/5)-8\arctan(1/239)$ with 40 alternating terms and flooring at scale $10^{40}$. The angle error is below $2\cdot10^{-37}$. For signed residues use the degree-70 exponential polynomial, with descending Horner updates $a\gets1+\ii t a/k$ from $a=1$. The error beyond the angle error is at most $3.15^{71}/71!+\sqrt2 e^{3.15}10^{-40}$. After nearest Q60 rounding the root error is below $2^{-60}$.
+
+The quartic start uses those roots and $\lfloor10^{40}/\sqrt p\rfloor/10^{40}$ before Q60 rounding. At the sample nodes the program evaluates each cosine directly from the same root table and rounds the sum to Q60. The exact polynomial is anchored at the true $w$. The two vector roundings, the scaled phase errors and the cosine errors cost less than $(2\sqrt p+2)2^{-60}<10^{-16}$, using $\sum_{j>0}v_j<1/8$. The sampled vectors satisfy $0.99\le\norm y\le1.01$ and $\sqrt p\,|y_j|\le1.2$ by integer checks.
+
+Form $y_j\bar y_{j+a}$ at Q63 and use Q60 roots. Pair opposite midpoints before rounding the real answer to Q60. Since $\sum_j|y_j y_{j+a}|\le1.021$, the error per entry is below
+\[
+ 1100\cdot2^{-63}+1.021\cdot2^{-60}+2^{-61}<1.3\cdot10^{-16}.
+\]
+The full array has norm below 34 including rounding. One Q60 rounding yields $g$ from three products. Summing $fg$ per shift and rounding to Q55 gives per-row value error below
+\[
+ 3(34)^2(1.3\cdot10^{-16})+1100(34)2^{-61}/3+1100\cdot2^{-56}/3 .
+\]
+The first term telescopes the three factors before rounding $g$. Multiply by $\sqrt n$ and add the center error times $6\sqrt n(p+3)1.02^5$. With the Q60 node error in $\rho$, the final value error in vector norm is below $3\cdot10^{-11}$.
+
+\sub{Preparing the gradient transform}
+By Parseval each shift row of every scaled $f$ has norm below $1.22$. Each row of $g$ has $\ell^1$ norm below $4.5$ and $\ell^2$ error below $6(1.22)(1.3\cdot10^{-16})+34\cdot2^{-61}<1.1\cdot10^{-15}$.
+
+\partpage{10 \quad / \quad INTEGER FOURIER TRANSFORM}{Bounding every derivative}
+Compute $W$ by the chirp identity
+\[
+ \ep(bk)=\ep(b^2/2)\ep(-(b-k)^2/2)\ep(k^2/2).
+\]
+Use the least power of two $N\ge2p-1$, between 16 and 4096. The kernel contains lags $1-p,\ldots,p-1$. Its transform is a direct sum of Q60 root products rounded to Q60, followed by Q52 rounding. Each entry differs by less than $2200(3\cdot2^{-60}+2^{-119})+2^{-52}<7\cdot10^{-15}$. The program checks the stored modulus is at most 192.
+
+\sub{Error propagation}
+Multiplying a stored row of $g$ by the first chirp and rounding at Q58 costs less than $2\cdot10^{-16}$ in row norm. The unnormalized forward butterfly has operator norm $\sqrt2$. Intermediate row norms are below 290 since $4.5\sqrt N\le288$. One stage costs at most
+\[
+ \sqrt2(290\cdot2^{-60}+46\cdot2^{-58})<7\cdot10^{-16}
+\]
+in local error. Through 12 stages geometric summation gives error below $1.3\cdot10^{-13}$. Multiplication by the kernel at Q51 gives error below
+\[
+ 192(1.3\cdot10^{-13})+290(7\cdot10^{-15})+64\cdot2^{-51}<3\cdot10^{-11}.
+\]
+The inverse butterfly has norm $1/\sqrt2$. Its local error is at most $56000\cdot2^{-60}+64\cdot2^{-51}<10^{-13}$ using $290\cdot192<56000$. Include the last chirp rounding and the earlier $g$ error. The final row error is bounded by
+\[
+ \frac{3\cdot10^{-11}}{\sqrt N}+\frac{10^{-13}}{1-1/\sqrt2}
+ +34\cdot2^{-51}+150\cdot2^{-60}+34(1.1\cdot10^{-15})<10^{-11}.
+\]
+Cauchy--Schwarz in Section 8 costs at most $2\sqrt p\norm y$ per row. After Q48 output and transfer to the exact center, the Frobenius error is below $10^{-7}$ before Q26 conversion. For the transfer a crude second derivative bound $30\sqrt n(p+3)1.02^4$ suffices.
+
+\sub{Ranges}
+The Q63 pairs fit since $|y_j|^2\le1.44/p$. The correlation accumulator stays below $1.022\cdot2^{123}$, and each $fg$ sum below $5\cdot2^{120}$. The forward entries stay below 4.51 by disjoint input paths and the row $\ell^1$ bound. At Q51 even inverse pre-halving sums stay below 1750. Products with Q60 roots fit signed 128 bits. A Q111 gradient accumulator stays below $4p\cdot4.51\cdot(1.2/\sqrt p)2^{111}$. Its 62-bit shift incorporates the derivative factor two at Q48.
+
+\partpage{11 \quad / \quad LINEAR ALGEBRA}{From rational samples to a certificate}
+Let $A_i$ be the approximation to $DG_{x_i}(\gamma(x_i))$ in Q26. Two scalar roundings, one after class division and one for the radial term, add at most $2^{-26}$ per full entry. Thus the total matrix error is at most
+\[
+ \epsilon_A=10^{-7}+\sqrt{2pn}\,2^{-26}.
+\]
+The proposed map $B$ also uses Q26. For its norm take $b=\sqrt{\norm{B^TB}_F}$ rounded upward. The exact defect matrix $Z_i=A_i B-I$ has scale $2^{52}$. Its entries are checked to have magnitude below 16 before rounding to Q30. In each weighted dot product the full lengths of the two vectors are bounded by 32 and 3, or by 3 and 3. Hence even the absolute product sums fit signed 64 bits by Cauchy--Schwarz.
+
+\sub{The cosine transforms}
+For residuals use exact rational values at the rounded centers followed by Q60 rounding. The vector error per sample, including a cosine weight, is below $10^{-10}$ by Section 9. For the cosine error one may use $\norm{G_x(y)}\le\sqrt n(p+3)1.02^6$. For defects use cosines rounded from Q60 to Q24. The error per weighted sample in Frobenius norm is at most
+\[
+ \epsilon_Z=n2^{-31}+16n2^{-24}+b\epsilon_A .
+\]
+The cosine products are accumulated at scale $2^{54}$. Even $32\cdot16\cdot2^{54}=2^{63}$ is above the range needed since $M\le20$. The remaining square sums use arbitrary precision integers. For the residual add $2M\cdot10^{-10}$ to the coefficient norm sum, and for the defect add $2M\epsilon_Z$. The tail charges from Section 7 finish both bounds. All square roots used as upper bounds are rounded up by integer arithmetic.
+
+\sub{Selected margins}
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$p$ & $b$ below & $d$ below & $E$ below & $\sqrt p(a+bR)$ below & $\sigma$ above\\
+\midrule
+7 & 0.351 & 0.148 & $3.01\cdot10^{-6}$ & 0.287 & 2.43\\
+73 & 1.137 & 0.713 & $1.23\cdot10^{-6}$ & 0.590 & 0.203\\
+577 & 1.278 & 0.372 & $2.68\cdot10^{-9}$ & 0.525 & 0.491\\
+1033 & 1.435 & 0.341 & $2.06\cdot10^{-9}$ & 0.500 & 0.459\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is a lower bound for the least singular value at the corrected point before normalization. Divide it by at most $(1+0.6/\sqrt p)^5$ after normalization. In 1033 the stronger distance bound of $0.5/\sqrt p$ before normalization gives a normalized distance less than $0.505/\sqrt p$, since $\norm{y/\norm y-w}\le\norm{y-w}/\sqrt{\norm y}$.
+
+\partpage{12 \quad / \quad REPRODUCTION}{How to inspect the evidence}
+The primes in the path computation are
+\[
+\begin{array}{rrrrrrrrr}
+7&13&19&31&37&43&61&67&73\\
+79&97&103&109&127&139&151&157&163\\
+181&193&199&211&223&229&241&271&277\\
+283&307&313&337&409&433&457&577&601\\
+673&769&937&1009&1033&&&&
+\end{array}
+\]
+Across 566 sample vectors the verifier checks 22,586 rows and their derivatives. A separate evaluator uses every shift in the original Weyl formula and differentiates its three factors along a deterministic random direction at each selected node. At 84 nodes it compared 2,748 values and 2,748 directional derivatives. The largest absolute discrepancies were below $3\cdot10^{-15}$ and $7\cdot10^{-15}$ in the reference run. These floating-point comparisons supplement the proof. All ten nodes at 1033 are included.
+
+\sub{Verification}
+Extract the companion archive and run \texttt{python3 -B replay.py --jobs 4} with Python 3.10 or newer, NumPy and a C++20 compiler supporting signed 128-bit integers. Add \texttt{--prime 1033} to restrict the path computation. The optional algebra check uses SymPy. The README gives the independent comparison command and describes the files. Earlier work has its own verification archive under \texttt{prior/}.
+
+\sub{What remains}
+The spectral bound in Theorem 3 is a necessary condition for failure. The missing step is to exclude a stationary state with small nonzero residual and the required curvature, or to construct regular paths uniformly in the prime. Neither follows from the finite path computations. The exact examples also show why a search for singular points should include a second-order test.
+
+\sub{References}
+{\small
+[1] FatManLean project, \emph{A cubic curve controls the quartic Clifford derivative}, Sections 1 and 7, included with the prior archive.
+
+[2] FatManLean project, \emph{Cubic and quartic phases for Clifford orbit 3-designs}, Sections 1 and 5. The earlier 53 cases originate in \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/tree/be94faa9bbb1348565289c967c9135f7405657ff}{\emph{One Clifford orbit in 53 prime dimensions}}.
+
+[3] FatManLean project, \emph{Prime dimensions, finite phases and two Newton steps}, Sections 8--10, included in the prior archive.
+
+[4] FatManLean project, \emph{Can the quartic state always be corrected?}, Theorems A and D.
+
+[5] H. Zhu, \href{https://arxiv.org/abs/1510.02619}{\emph{Multiqubit Clifford groups are unitary 3-designs}}, Theorem 1 for the odd-prime Clifford second moment. For the third-moment criterion see H. Zhu, C. Mao and C. Yi, \href{https://doi.org/10.1007/s00220-026-05583-8}{\emph{Third moments of qudit Clifford orbits and 3-designs based on magic orbits}}, arXiv:2410.13575v1, Proposition 6.
+
+[6] D. Wan and Q. Wang, \href{https://www.math.uci.edu/~dwan/IndexChar.pdf}{\emph{Index bounds for character sums with polynomials over finite fields}}, equation (1), for the additive Weil bound.
+\par}
+\end{document}

@@ -1,0 +1,364 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.94in,top=.97in,bottom=.94in,headheight=16pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F49}
+\definecolor{jade}{HTML}{00665E}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,allcolors=jade,hypertexnames=false,pdftitle={Curvature and sixfold symmetry in Clifford designs},pdfauthor={FatManLean project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{jade} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
+\fancyhead[R]{\small\sffamily\color{ink} One qudit \quad $\cdot$ \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{ink}Curvature and sixfold symmetry \quad / \quad Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{jade}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus .5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\partpage}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}{\small\color{jade}\sffamily\bfseries #1}\par\vspace{1pt}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{jade}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\HH}{H_{\rm Haar}}
+\newcommand{\ep}{e_p}
+\newcommand{\Av}{\mathop{\rm Av}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ud}{\mathrm d}
+\newcommand{\qed}{\hfill$\square$}
+\raggedbottom
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\epsilon}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\V}{\mathcal V}
+\newcommand{\pH}{\mathsf H}
+\newcommand{\del}{\delta}
+\newcommand{\om}{\omega}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\ii}{{\rm i}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\fr}[1]{\norm{#1}_{\rm F}}
+\begin{document}
+\pdfbookmark[1]{Results}{start}
+{\sffamily\bfseries\color{jade}CLIFFORD ORBITS \quad / \quad RESEARCH NOTE}\par
+{\sffamily\fontsize{23}{26}\selectfont\bfseries\color{ink}Curvature and sixfold symmetry\\in Clifford designs\par}
+{\small FatManLean directed the project. ChatGPT developed the arguments, computations and draft. Independent mathematical review is pending.}
+
+\sub{A sharper necessary condition}
+For a prime $p=6r+1$, a positive minimum of the squared third-moment error would have to concentrate negative curvature in at most $r$ of $12r$ real tangent directions. Which directions matter? The row space of the error Jacobian is the only place where the positive term in the loss Hessian can act.
+
+\callout{Write $\beta$ for the fraction of squared Hessian norm in those rows and $\kappa$ for the normalized fourth spectral moment. A positive local minimum requires
+\[
+ 0<\beta\le 1/4\quad\Longrightarrow\quad
+ \kappa>12\big(1/\beta-3+3\beta\big).
+\]
+This raises the required value above $21$ if $\beta\le1/4$ and above $111$ if $\beta\le1/12$. The old unconditional threshold is about $5.5692$.}
+
+\sub{How a restricted minimum can conceal a saddle}
+In dimension 73 we certify a strict positive minimum among states invariant under twelve dilations, with global phase removed. There are 65 negative directions for the full loss Hessian. A continuous path to an exact regular design retains six dilations. The normalized fourth moment is between $2.1825$ and $2.1828$. The measured $\beta$ would require it to exceed 172 at a positive minimum, larger than even the dimension bound of 144.
+
+\sub{A common ansatz for all 25 split primes through 257}
+In every such prime there is also an exact full-support fiducial constant on cosets of the sixth roots of unity. Only the class of $1$ needs a nonreal amplitude. This second construction uses one extra real variable beyond a real symmetric state. It has a square, nonsingular system after fixing scale.
+
+\textbf{Scope.} These are stronger structural results in dimensions already covered. No general bound on $\beta$ or $\kappa$ is established. Existence of one exact orbit for every prime remains open in this project.
+
+\partpage{01 \quad / \quad SETUP}{The two parts of the Hessian}
+Let $p=6r+1$ be prime. For $s\in\F\setminus\{0,-1\}$ put $v=(1,s,-1-s)$ and
+\[
+ R_s(z)=\sum_{\substack{A,B\in\F^3,\ B-A=av\ {\rm for\ some}\ a\in\F\\
+                 v\cdot(A+B)=0}}
+ \prod_{j=1}^3 z_{A_j}\bar z_{B_j},\qquad
+ L_s(z)=pR_s(z)-\frac{3p}{p+2}\norm z^6.
+\]
+Take one representative per class under permutation and common rescaling of $v$. There are $n=r+1$ tests [1]. Reversal makes them real. On the unit sphere in $\C^p$ write $F=L|_S$ and $\Phi=\norm F^2/2$. The line criterion [1,2] identifies $F=0$ with a uniform single Clifford orbit having the Haar third moment. All norms are Euclidean or induced operator norms unless subscripted $\mathrm F$ for Frobenius.
+
+\sub{A necessary condition at every positive local minimum}
+Use the horizontal real tangent space $E=z^\perp_{\C}$ of dimension $d=12r$, removing phase. At a stationary point let $J=DF|_E$ and let $A$ be the spherical Hessian on $E$ of $u\mapsto F(z)^TF(u)$ with coefficients frozen. Then
+\[
+ J^TF(z)=0,\quad \nabla^2\Phi=J^TJ+A,\quad
+ \tr A=-12(p+2)\norm{F(z)}^2 .
+\]
+For the trace identity, the Euclidean Laplacian of each $L_s$ is a Clifford invariant of bidegree $(2,2)$. The Clifford second moment forces a multiple of $\norm z^4$. The sextic has zero sphere mean, so averaging in polar coordinates makes that multiple zero. The spherical Laplacian has eigenvalue $-6(2p+4)$ and phase contributes zero [1, Sec.~4].
+
+Let $P$ project onto $\operatorname{im}J^T$ and $Q=I-P$. At a positive local minimum
+\[
+ k=\rank J\le r,\qquad C=QAQ|_{\ker J}\succeq0,\qquad 1\le\ind_-(A)\le k.
+\]
+Indeed $F(z)\ne0$ is in the left kernel, the loss quadratic form on $\ker J$ equals $C$, and a larger negative subspace would intersect $\ker J$. A counterexample to existence would give such a minimum by compactness, with
+$\norm F<4(p-1)\sqrt n/[p(p+2)]$ by [1, Secs.~4--5].
+
+\callout{\textbf{A test using only two traces.} A positive minimum requires $\tr C\ge0$ and $(\tr C)^2\ge\tr C^2$ by expansion in nonnegative eigenvalues. At the example in Section 5, the first condition holds but the second fails by a factor exceeding 2300.}
+
+\partpage{02 \quad / \quad ALIGNMENT}{Which directions carry the curvature?}
+Set $T=\tr A^2>0$ and define
+\[
+ \kappa=\frac{d\,\tr A^4}{T^2},\qquad
+ \beta=\frac{\fr{PA}^2}{T},\qquad
+ a=\frac{\fr{PAP}^2}{T}.
+\]
+In an adapted orthonormal basis, $\beta$ is the sum of squares in the first $k$ rows divided by the sum over the whole matrix. It includes the off-diagonal block once. In particular $\beta$ measures alignment with the actual differential.
+
+\callout{\textbf{Theorem 1.} At every positive local minimum, $0<a\le\beta\le1$. If $1-2\beta+a>0$, then
+\[
+ \kappa>\frac{d}{k}\left[\beta^2+\frac{(1-2\beta+a)^3}{a}\right].
+\]
+In particular for $0<\beta\le1/4$, $\kappa>(d/k)(1/\beta-3+3\beta)$.}
+
+\textbf{Proof.} The negative total trace and $C\succeq0$ give
+\[
+ 0\le\tr C<-\tr(PAP)\le\sqrt{kaT},\qquad
+ \tr C^2=(1-2\beta+a)T.
+\]
+The second equality counts both copies of the off-diagonal block. If $C\ne0$, interpolation of its nonnegative eigenvalues gives
+$(\tr C^2)^3\le(\tr C)^2\tr C^4$ by H\"older. Also
+\[
+ \tr A^4=\fr{A^2}^2
+ \ge\fr{PA^2P}^2+\fr{QA^2Q}^2
+ \ge\frac{\beta^2 T^2}{k}+\tr C^4.
+\]
+Here $PA^2P$ has trace $\beta T$ and rank at most $k$. The other block dominates $C^2$ in positive semidefinite order, hence also in Frobenius norm. Combining proves the claim.
+
+For $\beta\le1/4$, the function $(1-2\beta+a)^3/a$ is decreasing on $0<a\le\beta$ since its derivative has the sign of $2a-(1-2\beta)$. Substitute $a=\beta$ and simplify. \qed
+
+\sub{One consequence beyond the quarter threshold}
+For $1/4\le\beta<1/2$, minimize at $a=(1-2\beta)/2$ to get
+$\kappa>12[\beta^2+27(1-2\beta)^2/4]$.
+Thus if $\kappa\le6$, a positive minimum must have
+$\beta>(27-\sqrt{29})/56>0.385$.
+This is a condition on a distinguished subspace of dimension at most $d/12$.
+
+\partpage{03 \quad / \quad SPECTRAL LIMITS}{How much can eigenvalues alone tell us?}
+Take a uniformly sampled eigenvalue of $A$ and divide it by $\sqrt{T/d}$ to get $X$. Write $\mathbb E X=-m<0$, $\mathbb E X^2=1$, $\mathbb E X^3=\gamma$, $\mathbb E X^4=\kappa$. These are raw moments. For $c\ge0$ let
+\[
+ u=\frac{3c-2+\sqrt{(3c-2)^2+16c}}8,\qquad K_c=u(1+u)^2(c-u).
+\]
+The minimum of $x(x-t)^2(x+ct)$ for $x\le0$ is $-K_ct^4$ for $t>0$, by setting $x=-ut$ and differentiating. The polynomial is nonnegative for $x\ge0$. At a positive local minimum $\Pr(X<0)\le k/d$, hence
+\[
+ \kappa\ge(2-c)t\gamma+(2c-1)t^2+cmt^3-K_c(k/d)t^4.
+\]
+For $c=2$, $K_2=9/4+3\sqrt3/2$ and $t^2=18/K_2$ recovers the earlier strict bound $\kappa>12(2\sqrt3-3)$. This scalar moment argument has prior art [3,4]. For $c=3/2$, $K_c=2$ and $t=\sqrt6$, giving
+\[
+ \boxed{\kappa\ge6+\tfrac{\sqrt6}{2}\gamma+9\sqrt6\,m.}
+\]
+In particular $\kappa\le6$ forces $\gamma\le-18m$ as well as the alignment condition on the preceding page.
+
+\sub{Sharpness under the stated abstract assumptions}
+For the old bound, put $b=(1+\sqrt3)/2$. Use $r$ eigenvalues $-b$, $\lfloor br\rfloor$ eigenvalues $1$ and zeros to dimension $12r$. Trace is strictly negative and the index is $r$. The resulting $\kappa$ tends to
+$12(b^2-b+1)/(b(b+1))=12(2\sqrt3-3)$. Thus a higher constant cannot follow from index and negative trace alone.
+
+For Theorem 1 let $P$ select $r$ entries $-1$ and take $\ell$ entries $(1-\epsilon)r/\ell$ in the complement, the rest zero. As $\epsilon\downarrow0$,
+$\beta\to\ell/(r+\ell)$ and $\kappa\to12(1/\beta-3+3\beta)$ with the limiting $\beta$. Taking ratios $\ell/r$ approaching any value in $(0,1/3]$ proves limiting sharpness on this interval. One can take $J^TJ=P$. These are abstract matrices. Realizing them with Clifford derivatives would require additional work.
+
+\partpage{04 \quad / \quad SYMMETRY}{Why one imaginary amplitude can help}
+For $k\mid p-1$, write $V_k$ for vectors fixed by dilations by the order-$k$ subgroup of $\F^\times$. Its complex dimension is $1+(p-1)/k$. Every $L_s$ is invariant by change of variables. At $z\in V_k$, the horizontal gradients lie in $V_k$, so
+\[
+ \rank J\le 2(p-1)/k,\qquad V_k^\perp\subseteq\ker J.
+\]
+At a real $z$ the gradients are also real by conjugation invariance. Thus a critical point on the real unit sphere in $V_6$ is stationary on the full sphere. The real slice has $r$ tangent dimensions and $n=r+1$ tests. Rank loss is automatic there.
+
+\sub{A local escape criterion valid for every split prime}
+Let $z$ be a real stationary unit state in $V_6$ with $F(z)\ne0$ and $\rank J=r$. Fix $r$ orthonormal real tangent columns $U$ spanning the real slice. For a coset $D$ of the sixth roots, let $h=\one_D/\sqrt6$ and let $d_0$ be the horizontal projection of $\ii h$. If $d_0^T A d_0<0$, a local curve of states
+\[
+ \frac{z+Uu(t)+\ii\sqrt{s(t)}h}{\norm{z+Uu(t)+\ii\sqrt{s(t)}h}}
+\]
+has tests exactly $(1-t)F(z)$ for small $t\ge0$, with $s(t)>0$ for $t>0$.
+
+\textbf{Proof.} By conjugation both the numerator tests and the normalizing factor are even in $\sqrt s$. They define a real analytic map in $(u,s)$ near zero. Its $u$ columns span $F(z)^\perp$. Pairing its last column with $F(z)$ gives $d_0^TA d_0/2$ by stationarity, since the phase direction is null. This is nonzero. The implicit function theorem applies and
+$s'(0)=-2\norm{F(z)}^2/(d_0^TA d_0)>0$. A dilation sends $D$ to the class of $1$. \qed
+
+\sub{A computable sufficient sign test}
+If the sum of the above quadratic forms over the $r$ nonzero cosets is negative, some single coset works. The same argument applies with an involution replacing conjugation when it fixes $z,U$ and reverses the added direction. In particular, when $12\mid p-1$, the complex $V_{12}$ slice modulo norm and phase has real dimension $r$. Section 6 uses this version and proves continuation all the way to zero in one case. The local sign test alone has no such global implication.
+
+\partpage{05 \quad / \quad A CERTIFIED SADDLE}{A strict restricted minimum in dimension 73}
+\textbf{Theorem 2 (computer-assisted).} In $V_{12}$ at $p=73$ there is a strict local minimum modulo norm and phase with $0.00011188736<\norm F<0.00011188737$. In the full space it is a stationary point of rank 12 with the following horizontal inertia.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Quadratic form & Negative & Positive & Zero\\
+\midrule
+$A$ &72&72&0\\
+$A$ on $\ker J=V_{12}^\perp$ &65&67&0\\
+$J^TJ+A$ &65&79&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The restriction to the kernel in the missing output direction is nondegenerate and indefinite. This is the usual corank-one fold condition.
+
+\sub{Locating the point}
+The primitive root is 5 and $5^6=3\bmod73$. Group $0$ separately and $5^j$ by $j\bmod6$. The real matrix $V$ repeats the seven complex entries in these classes, with real parts before imaginary parts. Read $x$ from \texttt{center.json}, set $S=10^{60}$ and $b=Vx/S$. Fix the seventh complex coordinate, which is real and positive. Let $W$ insert the other 12 real parameters. Work in the chart $X=b+VWu$, using $N=\norm X^2$ and loss $\norm{L(X)}^2/(2N^6)$.
+
+Integer line counts in \texttt{algebra.py} and \texttt{proof.py} give $|N(0)-1|<10^{-10}$, chart gradient norm $<10^{-50}$ and chart Hessian $\succ I$ at zero. On the ball of radius $10^{-35}$ the third derivative is bounded by $10^{18}$ (Section 8). Thus the Hessian stays above $I/2$ and the gradient points outward on the boundary. Compactness and strict convexity give a unique interior critical point $X_*$. Dilation invariance puts the full gradient in $V_{12}$. Scale and phase invariance supply the two directions omitted by the chart. Consequently $z_*=X_*/\norm{X_*}$ is fully stationary.
+
+The smallest singular value of the normalized tests in the chart exceeds $0.01$ at the center by an exact Gram test and remains positive. The fixed horizontal sector has dimension 12, so its orthogonal complement is exactly $\ker J$. The loss Hessian is block diagonal by invariance. These facts give the last row from the kernel restriction and strict convexity.
+
+\partpage{06 \quad / \quad AN EXACT PATH}{From twelve dilations to six}
+\textbf{Theorem 3 (computer-assisted).} A continuous path from $z_*$ in $V_6$ reaches a full-support exact design. The endpoint is regular for the full sphere tests. Its projective unitary Clifford stabilizer has order six.
+
+Multiply the two singleton columns of $VW$ by 1 and all others by $1/4$ to obtain $U$, so $\norm U\le1$. Read $d$ from \texttt{direction.json} at denominator $10^{12}$, grouping nonzero exponents modulo 12. It has norm below $1.01$. Dilation by 3 fixes $X_*,U$ and negates $d$. Thus
+\[
+ G(w)=L(X_*+Uu+\sqrt s\,d),\qquad w=(u,s)\in\R^{13},
+\]
+is polynomial, since odd powers of $\sqrt s$ cancel. We solve $G(w)=(1-t)G(0)$ for every $0\le t\le1$. Normalization changes this right side by a positive scalar, preserving the zero at the endpoint.
+
+\sub{Uniform bounds}
+Write $R=4\cdot10^{-5}$. The implemented checks of Section 8 yield a real square $B$ and $h=-BG(0)$ satisfying
+\[
+\begin{gathered}
+ \norm B<3,\quad \norm{I-BDG(0)}<10^{-7},\quad
+ \sup_{\norm w\le R}\norm{D^2G(w)}<240,\\
+ \norm h<35\cdot10^{-6},\qquad 10^{-5}<h_s<10.4\cdot10^{-6}.
+\end{gathered}
+\]
+On $\norm w\le tR$ the map $w\mapsto w-B[G(w)-(1-t)G(0)]$ has derivative norm at most $10^{-7}+720R<0.03$. Its distance from $th$ is bounded by
+$t(10^{-7}R+360R^2)<0.6\cdot10^{-6}t$.
+It maps the ball into itself. Iteration from zero converges uniformly in $t$ to the unique fixed point there. The derivative estimate makes $B$ and $DG$ invertible throughout. We obtain $9.4\cdot10^{-6}t<s(t)<11\cdot10^{-6}t$ for $t>0$. At $t=1$ the square root is smooth and the homogeneous tests vanish, so normalization preserves full row rank. \qed
+
+\sub{Size of the displacement}
+Before normalization the displacement from $b$ is at most $4\cdot10^{-35}+R+1.01\sqrt{11\cdot10^{-6}}<0.0034$. For nonzero vectors $x,y$, the distance of their normalizations is at most $\norm{x-y}/\min(\norm x,\norm y)$ by the cosine law. Thus the normalized path stays within $0.0035$ of $b/\norm b$.
+
+\partpage{07 \quad / \quad VERIFICATION}{Checking the Hessian and the orbit}
+\sub{Exact derivatives and inertia}
+Use the six slots of the defining line sum. With free increment $a$ and first two inputs $i,j$, the last input is
+$l=(i+sj+(1+s+s^2)a)/(1+s)$ in $\F$.
+The outputs are $i+a,j+sa,l-(1+s)a$. Group input and output triples separately by the multisets of their coordinate classes. This gives an integer matrix of counts, symmetric by reversal. Multiplication by the vector of cubic monomials on each side evaluates $R_s$. The chart calculation differentiates these monomials. A second enumeration in \texttt{hessian.py} differentiates distinct pairs of slots before grouping. The full form pulled back to the chart agrees exactly with the first calculation for the unnormalized weighted sextics.
+
+At a unit $z$, define the ambient matrix
+\[
+ M(z)=\sum_s L_s(z)D^2L_s(z)-\norm{L(z)}^2(6I+24zz^T)
+\]
+in real coordinates. At a critical point, homogeneity and phase invariance show $M$ annihilates $z,\ii z$ and restricts to $A$ on $E$. Indeed the corresponding homogeneous polynomial with the radial multiple subtracted has zero gradient there. The verifier rounds $M(b/\norm b)$ down entrywise at scale $10^{13}$. The Frobenius distance to $M(z_*)$ is below $E_0=2\cdot10^{-11}$, including the center error from Section 8.
+
+Floating-point eigenvectors propose rational subspaces only. On each signed block with basis $Y$, strict diagonal dominance with positive diagonal is checked for $Y^T(\pm M_{\rm round}-10^{-7}I)Y$ over the rationals. This certifies definiteness after perturbation. In the kernel calculation apply $12(I-V(V^TV)^{-1}V^T)$ exactly to the proposals. The certified dimensions exhaust each space.
+
+\sub{Moment enclosures}
+Both Frobenius norms are below $0.1$. The error in trace power $j=2,3,4$ is at most $j E_0(0.1)^{j-1}$ by telescoping and Cauchy--Schwarz. The same quadratic bound works after projecting one or both sides, and trace error is at most $13 E_0$. At $z_*$ the fixed sector differs from the active horizontal space by two null directions. Integer comparisons in \texttt{proof.py} give
+\[
+ 2.1825<\kappa<2.1828,\quad 0.03<\gamma<0.04,\quad
+ 0.057<\beta<0.058,\quad \tr C^2>2300(\tr C)^2>0.
+\]
+In fact $\tr C>0$. Since $\kappa\le d$ identically, the bound on $\beta$ already excludes a positive full minimum by Theorem 1.
+
+\partpage{08 \quad / \quad ERROR BOUNDS}{From a rational center to the exact path}
+\sub{Derivative bounds}
+Each six-linear term for the vector $L$ is bounded by $\sqrt{13}(73+3)<300$ times the product of slot norms. In the Weyl expansion of $pR_s$, bound one paired factor by the product of its two norms and apply Cauchy--Schwarz and Weyl orthogonality to the other two [1, Sec.~8]. This works for six distinct slot vectors.
+
+Throughout the chart ball in Section 5, $0.99<\norm X<1.01$ and $\norm{VW}<4$. For $j\le3$ the chart derivatives of $L$ are bounded by $300(6)_j4^j1.01^6$, with falling factorial $(6)_j$. For $N$, the first and second derivative bounds are 9 and 32 and higher derivatives vanish. Through order three the derivatives of $N^{-6}$ are below $10^7$ by the chain rule. The product rule gives the stated $10^{18}$ bound for the third derivative of the loss, and the same bound suffices for the first two derivatives of $L/N^3$.
+
+For $M$ evaluated after normalization, substitute
+\[
+ M=\frac{\sum_s L_s(X)D^2L_s(X)}{N^5}
+ -\frac{\norm{L(X)}^2}{N^6}\left(6I+\frac{24XX^T}{N}\right).
+\]
+The same bounds give a first chart derivative below $10^{18}$ in Frobenius norm, allowing a factor 13 from operator to Frobenius norm. Multiplying by $10^{-35}$ gives an error below $10^{-17}$ in each use.
+
+\sub{Jets of the path equations}
+The program \texttt{path.py} evaluates $L(b+qd)$ and its $U$ derivatives at $q=0,1,2,3$ by integer counts in $V_6$. Evenness makes them polynomials of degrees at most three and two in $q^2$. Exact interpolation gives all derivatives through order two at the origin, using the chart calculation for the pure $u$ terms. Replacing $b$ by $X_*$ changes each of these tensors by less than $10^{-20}$ in Frobenius norm, by the slot bound, $\norm{X_*-b}<4\cdot10^{-35}$ and at most $13^3$ entries.
+
+At $b$, direct rational checks give $\norm B<3$, inverse defect below $10^{-8}$, $\norm h<34.1\cdot10^{-6}$, $10.2\cdot10^{-6}<h_s<10.3\cdot10^{-6}$ and second derivative Frobenius norm below 201. For the higher terms the following bound on their second derivatives on the entire ball is checked exactly.
+\[
+ 300(1.01)^6\!\!\sum_{\substack{i+2j\le6\\i+j\ge3}}\!\!
+ \binom6i\binom{6-i}{2j}(i+j)(i+j-1)R^{i+j-2}<30 .
+\]
+It counts $i$ insertions of $Uu$ and $2j$ of $d$ followed by two derivatives in $(u,s)$. This proves the bounds of Section 6.
+
+\partpage{09 \quad / \quad ORBIT SIZE}{Counting the surviving symmetries}
+Write $b_0=b/\norm b$. The exact class data give $\min_j|(b_0)_j|>0.02$ and $\max_j|(b_0)_j|^2>0.03$. The displacement estimate of Section 6 preserves full support and nonconstant magnitudes. A nonidentity Weyl displacement cannot fix such a ray. A nonzero shift would force constant magnitudes by cycling all coordinates. A nontrivial pure clock fixes only coordinate rays.
+
+In odd prime dimension the projective unitary Clifford group is the semidirect product of Weyl labels with $\mathrm{SL}(2,p)$ [5]. Parity belongs to the six retained dilations. Conjugating a prospective stabilizer element $(v,M)$ by parity and multiplying by the original inverse gives the displacement $-2v$, so $v=0$.
+
+\sub{An independent test of the symplectic part}
+For a unit vector $y$ let
+\[
+ f_y(a,b')=\sum_j y_j\bar y_{j+a}\exp\big(2\pi\ii b'(j+a/2)/p\big)
+\]
+using field arithmetic in the exponent. A symplectic stabilizer preserves the modulus of this function. For states separated by $\epsilon$ each expectation changes by at most $2\epsilon$ by unitarity. Thus any candidate $M$ must satisfy
+\[
+ \big||f_{b_0}(Mv)|-|f_{b_0}(v)|\big|\le 4(0.0035)
+\]
+for every label $v$. The program \texttt{orbit.py} enumerates all $73(73^2-1)$ determinant-one matrices. Testing a short list of labels with the relaxed cutoff $0.015$ leaves just the 12 diagonal dilations generated by 3.
+
+The expectations at the even center are real. The computation rounds their absolute real parts down at scale $10^8$. Phase error is below $10^{-20}$ by the following coarse bounds. Machin's formula with 40 arctangent terms and scale $10^{40}$ gives $2\pi$ within $10^{-35}$ by the alternating series remainder and integer rounding. For $|x|\le3.15$, the degree-70 exponential Taylor remainder is bounded by $3.15^{71}/71!$. Horner rounding accumulates below $2e^{3.15}10^{-40}$. The sum of absolute coordinate pair products is at most one.
+
+\callout{Odd powers of 3 negate the nonzero $d$ component and fix the nonzero complementary component. Their sum cannot be fixed up to phase. Exactly six dilations survive for $t>0$. The endpoint therefore has
+$73^3(73^2-1)/6=345{,}447{,}096$ distinct projective orbit points.}
+
+\partpage{10 \quad / \quad TWENTY-FIVE PRIMES}{Only six entries need a complex phase}
+\textbf{Theorem 4 (computer-assisted).} For every prime $p=6r+1$ through 257 there exists a full-support exact fiducial of the form
+\[
+ z_j=x_{[j]}+\ii y\,\one_{\{j^6=1\}},\qquad x_{[j]},y\in\R ,
+\]
+where $[0]$ is a singleton and the other classes are multiplicative cosets of $H=\{j:j^6=1\}$. The design equations have an invertible derivative in the $r+1$ variables remaining after fixing one real parameter to set scale. The projective unitary orbit has at most $p^3(p^2-1)/6$ points. This construction uses separate certificate data from Section 6.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+7&13&19&31&37\\
+43&61&67&73&79\\
+97&103&109&127&139\\
+151&157&163&181&193\\
+199&211&223&229&241\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Proof by exact local bounds}
+Use the homogeneous tests $L$ before normalizing. With a primitive root $g$ put $[g^j]=1+(j\bmod r)$ and $[0]=0$. The data in \texttt{six.json} give $g$, the nonreal class 1, the zero-based index of the fixed parameter and the $r+2$ numerators in order $x_0,\ldots,x_r,y$, at denominator $10^{16}$. Let $w$ denote the remaining parameters. The linear insertion has norm at most $\sqrt6$. At each center the integer calculation in \texttt{six.py} verifies
+\[
+ 0.999<\norm z<1.001,\quad \norm L<10^{-11},\quad
+ \norm B<12,\quad \norm{I-BD_wL}<10^{-3}
+\]
+for a rational approximate inverse $B$. Each parameter has absolute value above $10^{-6}$. The line enumeration keeps one simultaneous dilation representative for each nonzero triple of free labels, restores multiplicity six and counts the origin once. Values and derivatives use the two cubic factors and line reversal.
+
+On the parameter ball of radius $10^{-9}$, $\norm z<1.01$. The slot estimate gives $\norm{D_w^2L}\le30\sqrt n(p+3)\cdot6(1.01)^4<350000$. Hence $w\mapsto w-BL(w)$ has derivative norm below $0.006$ and moves the center by less than $1.2\cdot10^{-10}$. Contraction proves a regular zero in the ball. Normalization preserves full support and the asserted form. Dilations by $H$ fix the vector. \qed
+
+\partpage{11 \quad / \quad THE REMAINING PROBLEM}{A square system and a parity obstruction}
+The ansatz in Theorem 4 has a useful feature for every split prime. Conjugation makes $L(x+\ii y\one_H)$ even in $y$. Writing $s=y^2$ gives
+\[
+ L(x+\ii y\one_H)=P_6(x)+sP_4(x)+s^2P_2(x)+s^3P_0,
+\]
+where the subscripts are homogeneous degrees in the real class amplitudes. At any solution with $y\ne0$, scale and conjugation allow $y=1$. One can therefore seek a real zero of a square polynomial map on $\R^{r+1}$. The 25 certificates support this approach. No sign or continuation argument forcing a zero in every dimension has yet been obtained.
+
+\sub{Why a simple mod-two degree argument stalls}
+Suppose no nonzero real $x\in V_6$ solves the tests. Then
+\[
+ f\colon\mathbb{RP}^{r}\longrightarrow S^r,\qquad [x]\longmapsto L(x)/\norm{L(x)}
+\]
+is smooth. A nonzero mod-two degree would force a solution in the ansatz. Indeed a zero-free ansatz would give a homotopy to a constant by normalizing the tests at
+$\cos(t)x+\ii\sin(t)\one_H/\sqrt6$, for unit $x$ and $0\le t\le\pi/2$. Changing the sign of $x$ does not affect the tests.
+
+\textbf{Proposition.} Whenever $f$ is defined its mod-two degree is zero.
+
+\textbf{Proof.} The normalized discrete Fourier transform preserves the real part of $V_6$. The vectors are even and dilation invariance is preserved since the Fourier transform inverts dilations. Its square is parity, hence it acts as an involution. It is nontrivial on this projective space, exchanging the zero-coordinate basis ray with the uniform ray. The line tests are Fourier invariant, either by the Weyl formula or by Clifford invariance. Thus $f$ is constant on the involution orbits.
+
+The fixed set consists of projectivizations of the two proper eigenspaces. Their images have measure zero. Pick a regular value outside those images by Sard's theorem. Its inverse image is finite and pairs under the involution. The mod-two count is zero. \qed
+
+\callout{\textbf{A precise remaining target.} Proving both $\beta\le1/4$ and $\kappa\le21$ at every small positive stationary candidate of Section 1 would suffice. Alternatively, a direct argument for a zero of the square polynomial system would settle the split primes without a global curvature bound. Neither sufficient condition is asserted here.}
+
+\partpage{12 \quad / \quad REPRODUCIBILITY}{What the calculations establish}
+\sub{Running the checks}
+Extract \texttt{Curvature.zip}. In its main directory run \texttt{python3 -B replay.py} with Python 3.10 or later and NumPy. No external data, compiler or optimizer is needed. The main checks are the restricted stationary point, full and kernel inertia, projected moments, local-to-global path, symmetry count and all 25 one-class certificates. The path and the one-class certificates at 73 use different inputs. The archive includes the prior work in \texttt{prior/Continuation.zip}.
+
+The integer calculations use Python integers in NumPy object arrays for all large scalar products. Fixed-width arrays serve for small labels, indices and counts. Real eigensolvers and inverse calculations only propose bases or preconditioners. All required inequalities, including strict diagonal dominance, are checked after rounding the proposals to integers. The analytic estimates in this note supply the implications of these checks. This is a computer-assisted argument, with no formal proof assistant verification.
+
+\sub{Independent numerical diagnostic}
+The separate program \texttt{audit.py} recomputes every one-class center using all shifts and frequencies in the Weyl formula and checks the square derivative by central differences after normalization. In the reference run the largest residual norm was below $2.28\cdot10^{-13}$ and the smallest observed singular value exceeded $0.105$. This numerical check is supplementary. The exact inequalities use the direct line formula instead.
+
+\sub{References}
+{\small
+[1] FatManLean project, \emph{Can a singular point stop the quartic correction?}, Sections 1, 4, 5 and 8. The included archive contains the earlier line criterion, proofs and verification material.
+
+[2] H. Zhu, C. Mao and C. Yi, \href{https://doi.org/10.1007/s00220-026-05583-8}{\emph{Third moments of qudit Clifford orbits and 3-designs based on magic orbits}}, \href{https://arxiv.org/abs/2410.13575v1}{arXiv:2410.13575v1}, Proposition 6.
+
+[3] S. He, J. Zhang and S. Zhang, \emph{Bounding probability of small deviation: a fourth moment approach}, Math. Oper. Res. 35 (2010), 208--232, Theorem 2.1.
+
+[4] M. Kwan and Y. Wigderson, \href{https://mkwn.github.io/IBFT.pdf}{\emph{The inertia bound is far from tight}}, Lemmas 2.1--2.2, for a convenient statement and discussion of prior moment inequalities.
+
+[5] D. M. Appleby, H. Yadsan-Appleby and G. Zauner, \href{https://www.rintonpress.com/xxqic13/qic-13-78/0672-0720.pdf}{\emph{Galois automorphisms of a symmetric measurement}}, Quantum Inf. Comput. 13 (2013), 672--720, Theorem 1.
+\par}
+\end{document}

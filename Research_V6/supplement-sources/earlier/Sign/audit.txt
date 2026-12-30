@@ -1,0 +1,4 @@
+congruence defect < 322006 * 10^-12
+congruence defect < 352961 * 10^-12
+PASS   p = 1213   n = 203   sigma > 2.47   E < 0.000109
+Full label check. Maximum differences over 203 values and 406 derivative entries: 2.2651128028497246e-15 3.2807126261571295e-14

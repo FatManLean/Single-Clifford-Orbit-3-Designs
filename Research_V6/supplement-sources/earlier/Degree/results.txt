@@ -1,0 +1,6 @@
+PASS 1039 174 |B| 16.2 E 8.09e-12 contraction 0.003073531024 parameter radius 2.62116e-10
+PASS 1051 176 |B| 9.83 E 8.07e-12 contraction 0.00113274512112 parameter radius 1.586562e-10
+PASS 1063 178 |B| 20.9 E 8.07e-12 contraction 0.005096991648 parameter radius 3.37326e-10
+PASS 1069 179 |B| 13.72 E 8.06e-12 contraction 0.00219850016576 parameter radius 2.211664e-10
+PASS 1087 182 |B| 9.53 E 8.08e-12 contraction 0.00106625933568 parameter radius 1.540048e-10
+PASS 1093 183 |B| 12.34 E 8.06e-12 contraction 0.00177972152384 parameter radius 1.989208e-10

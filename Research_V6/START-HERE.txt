@@ -1,0 +1,79 @@
+Single Clifford orbit 3-designs | V6.1 review handoff
+Packaging and evidence checks only. Research content remains V6.
+
+Read Clifford-Research-V6-Complete.pdf. All 104 pages and 88 embedded
+files are present. Use the extracted source tree for code review.
+The earlier V6 index and checksum list are in history/v6/. Every file
+of that release is retained. The original 55-page supplement has its
+own embedded source archive and historical coverage statements.
+
+Questions for independent review
+
+1. Check the finite proofs separately from the analytic conjecture.
+   The 4297 replay is in replay-4297/. The 4327 witness is cert_4327.json.
+   The 40 extension witnesses, receipts and logs are in extension/.
+   The historical repository corpus preceding 4297 is referenced by
+   the supplement. This package does not contain that entire corpus.
+2. Check the V5 hypotheses and constants on PDF pages 87-96. On pages
+   97-104 review the change of correction, the elliptic curve trace
+   estimate, the multiplicities and the nonlinear comparison. Verify
+   which statements hold at one phase and which only after averaging.
+3. Identify gaps, including any dependence on external results, by
+   page and equation. Distinguish independent exact replays from
+   numerical tests. The all-primes claim is open. No certificate
+   beyond 5011 is claimed.
+
+Verify the handoff from its extracted root
+
+  sha256sum -c SHA256SUMS --quiet
+  python3 -B Review/verify_handoff.py
+
+The Python check needs PyMuPDF. It compares text and rendered pages
+with the source PDFs, checks the attachment digests and compares
+certificates to receipt hashes and logs. It also compares the engine
+and analytical files with their copies inside the PDF. The PDF's own
+attachment manifest is checked independently of the outer manifest.
+Integrity checks cannot replace a mathematical replay.
+
+Where to find the kernels
+
+  speed/engine/symmetric.c   accelerated exact value and Jacobian kernel
+  speed/engine/dot.c         exact product helper
+  speed/engine/reduce.c      numerical reduction for candidate generation
+  speed/engine/verify.py     accelerated certificate verifier
+  speed/engine/generate.py   candidate generator
+  speed/original/            original verifier and arithmetic
+  product/deriv.cpp          floating-point derivative kernel used by V5/V6
+  lift/selected.py           V6 nonlinear and derivative diagnostic
+  lift/construct.py          V6 explicit candidate
+
+The speed/ directory is already extracted. Skip the unzip steps
+in older notes. See speed/README.txt for hardware and dependencies.
+Run tests in a working copy. Some tests compile temporary binaries.
+The accelerated checker needs x86-64 Linux with AVX-512 IFMA.
+
+  python3 -B speed/engine/selftest.py extension/cert_5011.json
+  gcc -O3 -march=native speed/engine/symmetric.c -o symmetric
+  python3 -B speed/engine/test_rows.py extension/cert_5011.json ./symmetric
+  python3 -B speed/engine/test_rows.py cert_4327.json ./symmetric
+  python3 -B lift/selected.py 103
+
+These are the targeted tests in Review/kernel-tests.txt and
+Review/derivative-test.txt. The row comparison uses one modulus
+and 11 rows per prime. The diagnostic at 103 checks code paths only.
+
+For a full replay of the individual cases, keep assertions enabled.
+
+  (cd replay-4297 && python3 -B replay.py)
+  python3 -B speed/engine/verify.py cert_4327.json
+  python3 -B speed/engine/verify.py extension/cert_5011.json
+
+For all 40 extension certificates using a POSIX shell
+
+  for f in extension/cert_*.json; do
+    python3 -B speed/engine/verify.py "$f" || break
+  done
+
+To run the stock verifier instead, see speed/README.txt.
+Use lift/README.txt for the larger floating-point diagnostics.
+See Review/REBUILD.txt for PDF assembly instructions.

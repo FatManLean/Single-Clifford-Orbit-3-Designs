@@ -1,0 +1,3 @@
+7 12 rows. Determinant signs -1 1 product negative
+13 153 rows. Determinant signs 1 -1 product negative
+19 2024 rows. Both determinants nonzero modulo 1009. Sign of product follows from the separate parity check.

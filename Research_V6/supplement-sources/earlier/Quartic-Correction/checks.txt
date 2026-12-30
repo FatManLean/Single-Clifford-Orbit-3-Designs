@@ -1,0 +1,26 @@
+PASS 577: dyadic input norm < 0.134, output norm > 0.160
+PASS 577: Gram inverse test, Frobenius defect < 0.01
+PASS 577: 0.135 < 2 epsilon < 0.136. See the proof for propagation to the true quartic state.
+PASS 0 Gram inverse and minimum-norm step bound 11/500
+PASS 1 Gram inverse and minimum-norm step bound 7/5000
+PASS 2 Gram inverse and minimum-norm step bound 1/200000
+PASS 3 Gram inverse and minimum-norm step bound 1/10000000000
+PASS 4 Gram inverse and minimum-norm step bound 1/1000000000000
+PASS 577: two-step sufficient condition
+PASS adaptive convergence at 577 and distance strictly between 0.021520 and 0.021522
+qinit 577 2309 97 PASS
+qend 577 2309 97 PASS
+step1 577 2309 97 PASS
+step2 577 2309 97 PASS
+step3 577 2309 97 PASS
+step4 577 2309 97 PASS
+PASS 541 92 14297 174734 1441710
+541 15149 91 PASS
+PASS 547 93 1678 263206 1201181
+547 8753 92 PASS
+PASS 571 97 2927 243040 1186035
+571 9137 96 PASS
+PASS 577 98 2214 280676 2152112
+577 2309 97 PASS
+PASS 601 102 479 328610 2042590
+601 7213 101 PASS

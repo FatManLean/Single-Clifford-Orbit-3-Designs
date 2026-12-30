@@ -1,0 +1,9 @@
+PASS 7 YES in the real span, 2 ratio classes, motion/radius and contraction below 1/10000000000 559/10000000000
+PASS 13 YES in the real span, 3 ratio classes, motion/radius and contraction below 1/10000000000 2831/10000000000
+PASS 19 YES in the real span, 4 ratio classes, motion/radius and contraction below 1/10000000000 15589/10000000000
+PASS 31 YES in the complex span, 6 ratio classes, motion/radius and contraction below 1/10000000000 61769/10000000000
+PASS 37 YES in the complex span, 7 ratio classes, motion/radius and contraction below 1/10000000000 292519/10000000000
+PASS 43 YES in the complex span, 8 ratio classes, motion/radius and contraction below 1/10000000000 34361/1000000000
+PASS 271 NO in the complex span, 46 ratio classes, exact identity
+PASS 313 NO in the complex span, 53 ratio classes, exact identity
+All eight exact checks passed.

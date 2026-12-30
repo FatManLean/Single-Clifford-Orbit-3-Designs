@@ -1,0 +1,577 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.94in,top=.97in,bottom=.94in,headheight=16pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F49}
+\definecolor{jade}{HTML}{00665E}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,allcolors=jade,hypertexnames=false,pdftitle={Forcing a negative Clifford design resultant},pdfauthor={FatManLean project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{jade} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
+\fancyhead[R]{\small\sffamily\color{ink} One qudit \quad $\cdot$ \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{ink}Forcing the sign \quad / \quad Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{jade}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus .5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\partpage}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}{\small\color{jade}\sffamily\bfseries #1}\par\vspace{1pt}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{jade}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\HH}{H_{\rm Haar}}
+\newcommand{\ep}{e_p}
+\newcommand{\Av}{\mathop{\rm Av}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ud}{\mathrm d}
+\newcommand{\qed}{\hfill$\square$}
+\raggedbottom
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\epsilon}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\V}{\mathcal V}
+\newcommand{\pH}{\mathsf H}
+\newcommand{\del}{\delta}
+\newcommand{\om}{\omega}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\ii}{{\rm i}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\fr}[1]{\norm{#1}_{\rm F}}
+\newcommand{\pr}{\mathbb{RP}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\PP}{\mathbb P}
+
+\linespread{1.08}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\LLL}{\mathcal{L}}
+\newcommand{\prj}{\mathbb{P}}
+\begin{document}
+\pdfbookmark[1]{Main results}{start}
+{\sffamily\bfseries\color{jade}CLIFFORD ORBITS \quad / \quad SIGN PROBLEM}\par
+{\sffamily\fontsize{23}{26}\selectfont\bfseries\color{ink}Forcing a negative Clifford\\design resultant\par}
+{\small FatManLean project. Mathematical argument and computations by ChatGPT. Research draft awaiting independent review.}
+
+\sub{The precise gap}
+For primes $p\equiv1\pmod6$ the project seeks an $n$-dimensional real subspace of $\C^p$ on which the normalized resultant of the design equations is negative, where $n=(p+5)/6$. For $p\ge1213$ this note gives local sign tests and a rational inequality for the whole family. The sign is certified at $1213$ by two applications of the contraction argument. The universal sign remains open.
+
+\callout{\textbf{Unconditional cancellation.} On the entire ball of radius $1/\sqrt p$ about any quartic phase $w$, the homogeneous tests $F$ of Section 1 satisfy
+\[
+              \norm{D^2F}\le 67 p^{3/4}.
+\]
+Inside radius $0.33/\sqrt p$ the constant falls to $54.2$. The gain comes from comparing different rows before taking absolute values.}
+
+\sub{A sharper local test}
+At a unit point within that ball, a single positive definite matrix of size $n$ suffices for a negative resultant. Only the value and first two derivatives enter the matrix. An explicit Fourier calculation bounds every higher term uniformly. This test is stronger than necessary, since it also proves that a zero has independent derivatives.
+
+\sub{What works at 1213}
+The first corrected point passes the test using only first derivatives and the uniform curvature bound. A second point also works with an elementary curvature estimate. Sections 9--11 give the integer checks. Both arguments force the sign via a regular solution, which also gives an exact single-orbit projective 3-design.
+
+\sub{The uniform target}
+Section 12 reduces a sufficient condition to one rational comparison for each prime. Three explicit corrections determine the comparison. A single sufficiently good quartic phase class forces it even if all others fail.
+
+\partpage{01 \quad / \quad SETUP}{The sign and the local equations}
+Write $p=6r+1\ge1213$ prime, $n=r+1$, $e(t)=\exp(2\pi\ii t/p)$. Use the real Euclidean structure on $\C^p$. Choose one $v=(1,s,-1-s)$ per class up to permutation and scaling, with $s\ne0,-1$ in $\F$. For $u=(a,b)$ write
+\[
+ D_u=e(ab/2)X^aZ^b,\qquad f_{x,y}(u)=x^\dagger D_u y,\qquad f_x=f_{x,x},
+\]
+where $X$ shifts by one and $Z$ multiplies coordinate $j$ by $e(j)$. Define
+\[
+ F_v(x)=\sum_u\prod_{i=1}^3 f_x(v_i u)-\frac{3p}{p+2}\norm{x}^6.
+\]
+These real sextics are a positive rescaling of the equations of [1]. A nonzero zero gives a single-orbit projective 3-design on normalization. The sign sought is $\Res_t F(At)<0$ for some real $2p$-by-$n$ matrix $A$, normalizing the homogeneous resultant to $+1$ on the pure sixth powers.
+
+\sub{Why a regular solution suffices}
+We use [1, Section 4], recalled in the appendix, which gives complex projective dimension $2p-1-n$ for the complexified equations. A generic real $n$-plane through a regular solution ray meets no other complex zero and contains no tangent direction modulo the ray. Indeed the projected variety in $\prj^{2p-2}$ has dimension at most $2p-1-n$, so a generic $\prj^{n-2}$ misses it and the smaller tangent direction space.
+
+Move the first column, representing the ray, transversely to the other $n-1$ derivative images. In a chart at the ray this creates one transverse zero in the parameterized system. Compactness and the inverse function theorem exclude all other crossings nearby. On crossing, the mod-two degree of the normalized even map on $\mathbb{RP}^{n-1}$ changes by one. Its parity determines the resultant sign by the Poisson formula (appendix). One side therefore has negative sign. This implication only uses dimension and local regularity.
+
+\sub{Quartic reference}
+Let $w_j=p^{-1/2}e(-cj^4)$ with any $c\in\F^\times$. Then all rows of $F(w)$ equal $4(p-1)/(p(p+2))$ [2]. The following estimates are uniform in $c$.
+
+\partpage{02 \quad / \quad A LOCAL SIGN TEST}{One matrix that forces the sign}
+Take a unit $x$ with $\norm{x-w}\le p^{-1/2}$. Choose a real linear isometry $B$ from $\R^n$ into $x^{\perp_{\C}}$. Write $f=F(x)$, $A=DF(x)B$ and let the row $s$ of $C$ be the flattened symmetric matrix of
+\[
+                u\longmapsto\tfrac12 D^2F_s(x)[Bu,Bu].
+\]
+Use all $n^2$ ordered entries, so that $C(u\otimes u)$ is the quadratic vector. Put $\rho=\tfrac12p^{-3/4}$.
+
+\callout{\textbf{Theorem 1.} A sufficient condition for a negative resultant is
+\[
+ AA^\top\succ 8p^{3/2}ff^\top+2p^{-3/2}CC^\top+
+                 \frac{288}{p}I_n .\tag{1}
+\]
+Here $U\succ V$ means $U-V$ is positive definite.}
+
+\textbf{Proof.} Write $F(x+Bu)=f+Au+C(u\otimes u)+R(u)$. Sections 3--4 show that on $\norm u\le\rho$,
+\[
+             \norm{R(u)}/\rho\le 4/\sqrt p,\qquad
+             \norm{DR(u)}\le 12/\sqrt p . \tag{2}
+\]
+Condition (1) makes $A$ invertible. For a real test vector $t$, put
+\[
+ e_0=|t^\top f|/\rho,\qquad h=\rho\norm{C^\top t},\qquad d=\norm{t}/\sqrt p .
+\]
+Then $\norm{A^\top t}^2>2e_0^2+8h^2+288d^2$ for $t\ne0$. By weighted Cauchy--Schwarz both $e_0+h+4d$ and $2h+12d$ are strictly smaller than $\norm{A^\top t}$. The respective squared weight sums are $1/2+1/8+16/288<1$ and $4/8+144/288=1$.
+
+Apply these inequalities with $t=A^{-\top}v$, $\norm v=1$. By duality the map
+$u\mapsto-A^{-1}(f+C(u\otimes u)+R(u))$ sends the closed ball into its interior and has derivative norm strictly below one there by compactness. Its fixed point is nonzero after lifting to $x+Bu$ and gives a regular solution since the restricted derivative is invertible. Section 1 forces the sign. \qed
+
+\partpage{03 \quad / \quad FOURIER ESTIMATE}{Two copies of the quartic phase}
+For a vector $y$ let $M_y(a,b)=y_{a+b}y_{a-b}$, with $a,b\in\F$. Then $\fr{M_y}=\norm y^2$. Changing coordinates from two indices to their midpoint and half difference sends $D_{(a,b)}^{\otimes2}$ to $D_{(a,2b)}\otimes I$. Weyl orthogonality on the first factor gives
+\[
+ \sum_u |f_{z,y}(u)|^4=p\fr{M_y M_z^\dagger}^2 .
+\]
+On removing unitary diagonal factors from $M_w$ the remaining matrix is
+\[
+                      p^{-1}e(-12c\,a^2 b^2).
+\]
+It is a scaled Fourier matrix with row and column labels selected by squaring. Each label occurs at most twice. Thus $\norm{M_w}_{\op}\le 2/\sqrt p$ and
+\[
+                    \norm{f_{w,y}}_4\le\sqrt2\norm y .
+\]
+The estimate holds with the two arguments reversed by label reversal. For $M_wM_w^\dagger$ an entry has modulus $1/p$ when $a^2=a'^2$ and $p^{-3/2}$ otherwise by the quadratic Gauss sum. Counting $2p-1$ pairs of the first type gives
+\[
+      \sum |f_w|^4=3-3/p+1/p^2,\qquad \norm{f_w}_{4,u\ne0}\le 2^{1/4}.
+\]
+
+\sub{Bounds at the corrected point}
+For any unit $v\in x^{\perp_\C}$ write $f=f_x$, $\ell=f_{x,v}+f_{v,x}$ and $q=f_v$ in this section. The general bounds $\norm{f_{a,b}}_\infty\le\norm a\norm b$ and $\norm{f_{a,b}}_2=\sqrt p\norm a\norm b$ give $\norm{f_{a,b}}_4\le p^{1/4}\norm a\norm b$. Expanding $x=w+(x-w)$ and applying the triangle inequality yields
+\[
+ \norm f_{4,u\ne0}\le 2^{1/4}+2\sqrt2\,p^{-1/2}+p^{-3/4}<1.276=K ,
+\]
+\[
+ \norm\ell_4\le 2(\sqrt2+p^{-1/4})<3.168=L,\qquad
+ \norm\ell_2=\sqrt{2p}.
+\]
+The last identity uses orthogonality of $x$ and $v$. Also $\ell(0)=0$, $\norm q_2=\sqrt p$ and $\norm q_\infty\le1$.
+
+\partpage{04 \quad / \quad THE REMAINDER}{All higher terms, uniformly}
+Expand $\prod_i(f+t\ell+t^2q)(v_i u)$ in the real variable $t$, with $f,\ell,q$ as in Section 3. The bounds below apply to each row, also for the corresponding symmetric multilinear coefficients with arbitrary unit inputs from $B\R^n$. Indeed polarizing $q$ replaces it by $(f_{a,b}+f_{b,a})/2$ with the same bounds. Polarization of the norm powers uses inner products bounded by one. Symmetrization averages permutations of inputs.
+
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Order & Upper bound $b_j$ per row \\
+\midrule
+3 & $(\sqrt2 L^2+6LK)\sqrt p<38.5\sqrt p$\\
+4 & $3p+3L^2\sqrt p+6$\\
+5 & $6p$\\
+6 & $p+2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For order three use H\"older with exponents $2,4,4$ on $\ell^3$ and $q\ell f$, always away from zero. For order four the three $q^2 f$ terms cost at most $p$ each, and each $\ell^2 q$ costs $L^2\sqrt p$. Combine the zero label with centering, where the coefficient has modulus below two. For order five use $\norm\ell_\infty\le2$. For order six bound $q^3$ by one supremum and two Euclidean norms. Multiplication by each nonzero $v_i$ permutes the labels.
+
+Multiplying by $\sqrt n$ and summing now gives
+\[
+ \sqrt{np}\sum_{j=3}^6 b_j\rho^{j-1}<4,\qquad
+ \sqrt{np}\sum_{j=3}^6 j b_j\rho^{j-1}<12 .
+\]
+After substitution all powers of $p$ outside $\sqrt{1+5/p}$ are nonpositive. At $1213$ upper bounds are $3.972$ and $11.948$. This proves (2).
+
+\sub{A version using three scalar quantities}
+Put $\eta=p\norm{A^{-1}f}$, $\gamma=p^{-1/2}\norm{A^{-1}C}_{\op}$ and $\beta=\norm{A^{-1}}_{\op}$. At radius $s\rho$ with $0<s\le1$, it suffices that both numbers below be smaller than one:
+\[
+ \frac{2\eta/s+s\gamma/2}{p^{1/4}}+\frac{4s^2\beta}{\sqrt p},
+ \qquad
+ \frac{s\gamma}{p^{1/4}}+\frac{12s^2\beta}{\sqrt p}.
+\]
+These bound the ball image ratio and derivative norm, respectively. For example $\eta\le1,\gamma\le5,\beta\le1$ suffice at $s=4/5$ for all $p\ge1213$.
+
+\partpage{05 \quad / \quad PURE SECOND DERIVATIVES}{Cancellation between different equations}
+We next prove the unconditional curvature estimate. Fix a unit direction $z$ and take the coefficient of $t^2$ in $F_v(w+tz)$. Summing over the second Weyl coordinate gives the uncentered expression
+\[
+ p\sum_{B=A+av,\ v\cdot(A+B)=0}\prod_{j=1}^3 x_{A_j}\bar x_{B_j},
+ \qquad x=w+tz .
+\]
+For this section $A,B$ are triples. Put $U=v\cdot v/2$, $V=v_1v_2v_3$. For the $r$ rows with $U\ne0$, $B=O_v A=A-(v\cdot A)v/U$ is an orthogonal reflection. Consider two marked input positions of $A=(i,j,k)$, say the first two, where the factors are replaced by $z_i,z_j$. Up to diagonal phases on $z$, their contribution is a quadratic form with matrix
+\[
+ K_v(i,j)=p^{-1}\sum_k e(cP_v),\qquad P_v=\sum_\nu(B_\nu^4-A_\nu^4).
+\]
+Write $d=(v_2-v_3,v_3-v_1,v_1-v_2)$ and $A=h\one+q d-av/2$. The basis is invertible since $U\ne0$. Expansion as in [2] gives
+\[
+ P_v=3hVa(a-6q)(a+6q).
+\]
+In coordinates $b=j-i$, $y=k-i$, $T=2i+j$ this becomes
+\[
+ P_v=L_v(y+T)R_v(y,b),\quad
+ R_v=\prod_{\nu=1}^3(y-c_\nu b),\quad L_v=-4V^2/U^3 .
+\]
+Indeed $(y,b)$ and $(a,q)$ are invertibly related on quotienting by constants. The three lines are distinct, and setting $i=j=0$ in the reflection gives $P_v(0,0,k)=-4V^2 k^4/U^3$. This shows that no cubic factor is independent of $y$ and fixes the leading coefficient.
+
+\sub{What distinguishes two rows}
+The nonzero numbers $L_v$ distinguish classes. If $V'^2/U'^3=V^2/U^3$, then $\lambda=V'U/(VU')$ obeys $\lambda^2=U'/U$ and $\lambda^3=V'/V$. The triples $v'$ and $\lambda v$ have identical elementary symmetric functions, so agree up to permutation. This distinction survives every choice of marked slots.
+
+\partpage{05A \quad / \quad THE CRITICAL VALUES}{Why the quartic sums separate}
+For different rows the homogeneous quartic
+\[
+          H=P_v(i,j,k)-P_{v'}(i,j,k')
+\]
+in four variables has at most finitely many projective singular points over the algebraic closure. To see this, first work over $K=\overline{\F}(T,b)$. The derivative of $(y+T)R_v$ with respect to $y$ is
+\[
+                     T R'_v+R_v+yR'_v .
+\]
+It is primitive and linear in $T$ over $\overline{\F}[b,y]$, since $\gcd(R_v,R'_v)=1$. Hence it is irreducible there and, with constant leading coefficient $4$ in $y$, irreducible as a cubic over $K$. Its three roots are conjugate and the monic polynomial in the three corresponding critical values of $P_v$ is a power of an irreducible polynomial over $K$.
+
+Its coefficients are polynomials in $T,b$ by symmetry. If two rows shared any critical value over $\bar K$, the two monic cubics of critical values would coincide. But at $b=0$ the critical points are $0,0,-3T/4$ and the exceptional value is $-27L_v T^4/256$, different in each row. Thus their resultant is nonzero. Its homogeneous zero set in $\PP^1_{[T:b]}$ is finite. Each singular point of $H$ must project there, with at most nine choices of the two critical points. If $T=b=0$, both cubics force $y=y'=0$, impossible projectively.
+
+\sub{A smooth slice defined over the base field}
+A generic projective plane misses these singular points and is tangent nowhere to the smooth locus. Indeed the tangent planes form an image of dimension at most two in a dual space of dimension three. Parametrize planes in an affine chart by replacing one variable by a linear form in the other three. The resultant of the three partials of the restricted quartic is nonzero as a polynomial in these parameters. Its degree is at most $3\cdot 3^2\cdot4=108$, by multihomogeneity. Euler's identity applies since $p>4$. As $108<p$, some choice over $\F$ gives a smooth plane section.
+
+On each of the $p$ affine translates the leading ternary quartic is the same smooth form. Deligne's estimate [3] bounds the sum of $e(cH)$ on that translate by $27p^{3/2}$. Including the factor $p^{-2}$ gives
+\[
+ |\langle K_v,K_{v'}\rangle_{\rm F}|\le27\sqrt p,\qquad
+                  \fr{K_v}^2\le9p .
+\]
+The diagonal bound uses the one-variable estimate $3\sqrt p$ in $k$.
+
+\partpage{06 \quad / \quad MIXED SECOND DERIVATIVES}{A conic for the mixed terms}
+The Gram matrix in Section 5A has norm at most its largest absolute row sum. Testing the matrices against the unit tensor of two marked inputs therefore costs at most $\sqrt{9p+27(r-1)\sqrt p}$ in row-vector norm. The same argument works for any input pair and by conjugation for output pairs. There are six such pairs in all.
+
+For one input and one output mark, cyclically permute the output triple so the two marks coincide in position. For a three-cycle $S$,
+$SO_v=S^{-1}O_v S=O_{S^{-1}v}$, since $S+S^{-1}=-I$ on the sum-zero plane and the skew part $S-S^{-1}$ changes sign under a reflection there. The product in the other slots is unchanged. The Weyl formula for a matched pair now gives, after rescaling the label,
+\[
+ \sum_u f_z(u)m_\alpha(u),\qquad
+ m_\alpha(u)= f_w(\alpha u)f_w((1-\alpha)u),\quad
+                  \alpha=-v_j/v_i
+\]
+with $i\ne j$ for the relabeled triple. Here $f_w$ is real and even by parity of $w$. Off the origin $|f_w|\le2/\sqrt p$ by the cubic estimate, since
+\[
+ f_w(\lambda,\mu)=p^{-1}\sum_d e\big(c(4\lambda d^3+\lambda^3d)+\mu d\big),
+\]
+and at $\lambda=0,\mu\ne0$ it vanishes. Consequently $\norm{m_\alpha}_{2,u\ne0}^2\le4$ by Weyl orthogonality.
+
+\sub{Off-diagonal correlation}
+For different rows let $a=\alpha(1-\alpha)$ and $b=\beta(1-\beta)$. Then $ab\ne0$ and $a\ne b$, since the two roots of the same quadratic would give the same triple up to scaling and permutation. We claim
+\[
+ \langle m_\alpha,m_\beta\rangle_{u\ne0}=
+ \frac{1}{p^2}\sum_{\lambda\ne0}
+ \sum_{a(4X^2-1)=b(4Y^2-1)}
+ e\big(c\lambda^4 a(4X^2-1)
+ ((1-2\alpha)X-(1-2\beta)Y)\big).
+\]
+To verify this, use two midpoint variables $d_1,d_2$ for the first product, with weighted mean $h=\alpha d_1+(1-\alpha)d_2$ and difference $\lambda X$. For the conjugated product use weight $\beta$ and difference $\lambda Y$. Summing over $\mu$ identifies their means and contributes $p$.
+
+\partpage{06A \quad / \quad THE SECOND VARIATION}{The cost of the mixed terms}
+Before subtracting the second phase, the first phase without the frequency term is $c$ times
+\[
+  4\lambda h^3+\lambda^3h+
+       a(4X^2-1)\big(3\lambda^3 h+\lambda^4(1-2\alpha)X\big).
+\]
+The first two terms cancel. Summing over $h$ contributes a second factor of $p$ and forces the displayed conic of Section 6. This proves the correlation identity.
+
+The projective conic is smooth since $ab(a-b)\ne0$ and has at most $p+1$ rational points (by lines through a rational point, if one exists). At most four points have $4X^2=1$. At most two more lie on the remaining linear factor, which cannot be identically zero since $a\ne b$. At the other points the sum over $\lambda\ne0$ has modulus at most $3\sqrt p+1$. Thus
+\[
+ |\langle m_\alpha,m_\beta\rangle_{u\ne0}|
+ \le \frac{6p+(p+1)(3\sqrt p+1)}{p^2}\le\frac4{\sqrt p}.
+\]
+For each of the nine mixed pairs, the off-origin contribution has Euclidean norm at most $\sqrt{4p+4(r-1)\sqrt p}$ by the Gram bound and $\norm{f_z}_2=\sqrt p$.
+
+\sub{Cancellation at zero}
+The nine mixed terms contribute exactly nine at the origin. Write $u=\Rea(w^\dagger z)$. Centering subtracts $3p(3+12u^2)/(p+2)$ from the quadratic coefficient. The absolute value left over is at most $18/(p+2)+36u^2$. The pure terms were counted in full in Section 5.
+
+For the single isotropic row use all fifteen pairs directly in the Weyl formula. Each leaves one untouched $f_w$, bounded off the origin by $2/\sqrt p$. The two remaining factors each have Euclidean norm $\sqrt p$. At the origin each contribution after centering has modulus at most two. The isotropic coefficient is therefore bounded by $30\sqrt p+30$.
+
+\partpage{07 \quad / \quad A UNIFORM ESTIMATE}{Curvature near every quartic phase}
+\callout{\textbf{Theorem 2.} For every $p=6r+1\ge1213$ prime and every nonzero quartic coefficient $c$, the full real Hessian satisfies
+\[
+ \sup_{\norm{y-w}\le t/\sqrt p}\norm{D^2F(y)}
+ \le H_t p^{3/4},\qquad
+ H_1=67,\qquad H_{0.33}=54.2 .
+\]
+Here the norm takes the supremum over two Euclidean unit inputs, measuring the output in Euclidean norm.}
+
+\textbf{Proof.} At $w$, bound the quadratic coefficient for any unit direction by $\sqrt{A_0^2+(30\sqrt p+30)^2}$, where Sections 5--6A give
+\[
+\begin{aligned}
+ A_0={}&6\sqrt{9p+27(r-1)\sqrt p}
+          +9\sqrt{4p+4(r-1)\sqrt p}\\
+       &+(36+18/(p+2))\sqrt r .
+\end{aligned}
+\]
+Divided by $p^{3/4}$ this bound is below $24.11$, using $r\le p/6$ and evaluating the resulting decreasing expression at $1213$.
+
+Set $\delta=\norm{y-w}$. In the other four slots replace one or more $w$ by $y-w$. The total change in the vector of quadratic coefficients is at most
+\[
+ \sqrt n\big[(60\delta+90\delta^2)(2\sqrt p+3)
+                  +(60\delta^3+15\delta^4)(p+3)\big].
+\]
+Indeed, with two or more $w$ remaining, either there is an untouched pair, costing $2\sqrt p+1$ before centering by the argument for the isotropic row, or two different Weyl factors contain $w$. In the latter case use Section 3 and H\"older with exponents $4,4,2$ to get $2\sqrt p$. With fewer copies use exponents $\infty,2,2$. Centering costs at most three per choice of slots, with the origin combined with centering in the untouched case.
+
+For $\delta\le t/\sqrt p$ the last bound divided by $p^{3/4}$ is at most $9.171$ at $t=1$ and $2.909$ at $t=0.33$ by substitution at $1213$, since all terms decrease. Double the coefficient bounds and use real polarization with the parallelogram identity. This proves both estimates. \qed
+
+\partpage{08 \quad / \quad FORCING THE SIGN}{A test with no computed Hessians}
+Let $T$ be any real linear isometry into $\C^p$, with at least $n$ columns. It may be the identity. At a point $y$ write
+\[
+ f=F(y),\quad D=DF(y)T,\quad G=DD^\top,\qquad
+ \sigma=\sqrt{\lambda_{\min}(G)},\quad E=\sqrt{f^\top G^{-1}f}
+\]
+when $G$ is positive definite. The quantity $E$ is the norm of the shortest correction for the linearized equations in the chosen subspace.
+
+\callout{\textbf{Theorem 3.} For either $(t,H_t)=(1,67)$ or $(0.33,54.2)$, a negative resultant follows if $G\succ0$ and
+\[
+ \sqrt p\,(\norm{y-w}+2E)\le t,\qquad
+               2H_t p^{3/4} E < \sigma . \tag{3}
+\]
+No unit norm or tangency condition on the center is needed.}
+
+\textbf{Proof.} Restrict the variable to the row space of $D$. On this space the right inverse $R=D^\top G^{-1}$ satisfies $RD=I$ and $\norm R=1/\sigma$. For $\norm u\le2E$, Theorem 2 and Taylor's formula give
+\[
+ \norm{u-RF(y+Tu)}\le E+\frac{H_t p^{3/4}}{2\sigma}\norm u^2.
+\]
+For $E>0$ the right side is below $2E$ and the derivative norm of this map is at most $2H_tp^{3/4}E/\sigma<1$. Its fixed point solves $F=0$ because $R$ is injective. The derivative restricted to the correction space is invertible there. For $E=0$ the center is already a regular solution. The distance condition excludes the zero vector in either case. Section 1 applies. \qed
+
+\sub{The remaining uniform problem}
+One candidate $y$ is obtained by minimizing $\norm{F(w)+DF(w)h}$ over $h\perp_{\C} w$ with $\norm h\le p^{-1/2}$, choosing the shortest minimizer and normalizing $w+h$. The quartic coefficient is free. For example, it would suffice for every remaining prime to have one such $y$ with
+\[
+ \sqrt p\norm{y-w}\le0.8,\qquad pE\le1,\qquad
+                        134(pE)/\sigma<p^{1/4}.
+\]
+The first two bounds give the distance condition with $t=1$. A rank theorem alone gives no quantitative lower bound on $\sigma$.
+
+\partpage{09 \quad / \quad AN INTEGER CERTIFICATE}{The sign in dimension 1213}
+\callout{\textbf{Theorem 4.} For $p=1213$, some real $203$-plane in $\C^{1213}$ has negative normalized resultant. The proof constructs a regular solution in the sense of Section 1, without a numerical evaluation of the resultant itself.}
+
+Take $c=1$. Order the $304$ fourth powers modulo $p$ by increasing least residue, including zero. Use real then imaginary coordinates. The isometry $T$ repeats each coordinate on its class after dividing by the square root of its multiplicity. The divisor is one at zero and two elsewhere. The file \texttt{center.json} specifies $y$ by \emph{amplitude} numerators in that order with denominator $2^{60}$, before any conversion to isometric coordinates. The center was obtained from the correction of Section 8. The proof depends only on the supplied integers.
+
+\sub{Two positive definite matrices}
+At this center the verifier of Section 10 gives rational $q,J$ with
+$\norm{q-f}<10^{-11}$, $\fr{J-D}<10^{-6}$, $\norm q<10^{-3}$, $\fr J<100$, and $\sqrt p\norm{y-w}<0.318$. It checks exactly, with $e_*=109/10^6$,
+\[
+ JJ^\top-6.11I\succ0,\qquad
+ JJ^\top-e_*^{-2}qq^\top-0.001 I\succ0. \tag{4}
+\]
+For each matrix $M$ on the left a rounded inverse Cholesky factor $C$ with denominator $10^9$ is proposed. The actual check is $\fr{CMC^\top-I}<10^{-4}$ by integer sums of squares. This proves positive definiteness without needing any accuracy guarantee on the floating-point factor.
+
+Replacing $J$ by $D$ costs less than $0.000201$ in operator norm. Replacing $q$ by $f$ in the scaled outer product costs less than $0.000002$. Thus $\sigma>2.47$ and $G\succ e_*^{-2}ff^\top$. Conjugating by $G^{-1/2}$ gives $E<e_*$. Since $\sqrt{1213}<35$ and $1213^{3/4}<207$,
+\[
+ 0.318+70 e_*<0.33,\qquad 108.4\cdot207 e_*<2.47.
+\]
+This proves (3) and Theorem 4. \qed
+
+\sub{Scope}
+This is a computer-assisted proof of the sign at one prime. The uniform cancellation estimate applies to every prime in the stated range. The existence of a center passing (3) throughout that range remains open.
+
+\partpage{10 \quad / \quad VERIFICATION}{Controlling the input to the matrix tests}
+The following details specialize the integer evaluator of [1, Sections 13--14] to this center. Q$m$ denotes units of $2^{-m}$. Round real and imaginary parts to nearest unless otherwise indicated. The code checks $\big|\norm y^2-1\big|<10^{-10}$, $p\sum_j|y_j|^4<5$ and $\max_j |y_j|<0.071$.
+
+For roots of unity of orders $1213$ and $4096$ use $2\pi=32\arctan(1/5)-8\arctan(1/239)$ with 40 alternating terms each and floors at scale $10^{40}$. The angle error is below $2\cdot10^{-37}$. For signed residues use the exponential Taylor polynomial through degree 70 with descending Horner steps $a\gets1+\ii t a/k$ and component floors at the same scale. The additional error is at most $3.15^{71}/71!+\sqrt2 e^{3.15}10^{-40}$. After Q60 rounding the root error is below $2^{-60}$. Multiplying by the floored inverse square root at scale $10^{40}$ and rounding to Q60 gives vector error below $10^{-16}$. The measured scaled distance from that vector is below $0.317$.
+
+\sub{Values}
+By evenness $f_y(a,b)=\sum_j y_j\bar y_{j+a} e(b(j+a/2))$ is real. Q63 pairs times the Q60 roots, summed and rounded to Q60, give per-entry error at most
+\[
+ p\,2^{-63}+1.001\cdot2^{-60}+2^{-61}<\epsilon=1.35\cdot10^{-16}.
+\]
+For $s$ of Section 1 and $l=-1-s$, let
+\[
+ g(u)=f_y(su)f_y(lu)+f_y(u/s)f_y(lu/s)+f_y(u/l)f_y(su/l).
+\]
+The uncentered value is $\sum_u f_y(u)g(u)/3$. The global Euclidean norm of $f_y$ including rounding is below 35. Its shift rows have norm below $2.24$ by Parseval and the fourth powers check. Round $g$ to Q60 and each shift sum of $f_y g$ to Q55. Telescoping the three factors bounds total vector error by
+\[
+ \sqrt{203}\big(3\cdot35^2\epsilon+
+ p\cdot35\cdot2^{-61}/3+p\cdot2^{-56}/3\big)<7.3\cdot10^{-12}.
+\]
+Subtract the exact centering term and round to $10^{-15}$ for $q$. This preserves the asserted $10^{-11}$ bound.
+
+\partpage{10A \quad / \quad VERIFICATION}{The derivative and integer ranges}
+For each shift the rounded $g$ has $\ell^1$ norm below $15.1$ by Cauchy--Schwarz and Euclidean error below $6(2.24)\epsilon+35\cdot2^{-61}<2\cdot10^{-15}$. Write $W(a,k)=\sum_b g(a,b)e(bk)$. The uncentered derivative is
+\[
+                 2\Rea\sum_{a,j} d_j\bar y_{j+a}W(a,j+a/2).
+\]
+This follows by differentiating the three factors, changing labels, then pairing opposite labels. For a fourth root of unity $\alpha$ in $\F$, $f_y(\alpha a,b)=f_y(a,\alpha b)$. Thus a single shift per class suffices for class-constant inputs and directions, with multiplicity.
+
+Use $bk=b^2/2-(b-k)^2/2+k^2/2$ and length $4096$ padded convolution. The kernel on lags $1-p$ to $p-1$ is transformed directly with Q60 products, then rounded to Q52. Its entrywise error is below $2426(3\cdot2^{-60}+2^{-119})+2^{-52}<7\cdot10^{-15}$, with computed modulus at most 192 by check.
+
+The input chirp at Q57 costs below $6\cdot10^{-16}$ in row norm. Forward radix-two stages have norm $\sqrt2$, intermediate vector norm below 970 and local rounding error below $\sqrt2(970\cdot2^{-60}+46\cdot2^{-57})<2\cdot10^{-15}$. A geometric sum over twelve stages gives error below $4\cdot10^{-13}$. The Q48 kernel multiplication costs at most
+\[
+ 192(4\cdot10^{-13})+970(7\cdot10^{-15})+64\cdot2^{-48}<9\cdot10^{-11}.
+\]
+Inverse stages have norm $1/\sqrt2$, intermediate norm below $187000$ and local error below $187000\cdot2^{-60}+64\cdot2^{-48}<5\cdot10^{-13}$. Divide the product error by 64 and add the geometric sum, final chirp cost $35\cdot2^{-48}+1100\cdot2^{-60}$ and $35$ times the input $g$ error. The result is below $10^{-11}$ per shift in Euclidean norm. Cauchy--Schwarz over shifts costs at most $2\sqrt p\norm y$ per derivative row. After Q48 output, exact centering, division by the class square roots and rounding to $10^{-15}$, the Frobenius error is below $10^{-6}$.
+
+{\small Q123 pair sums fit signed 128 bits by $\sum_j|y_jy_{j+a}|\le1.001$. Q120 shift sums have absolute sum below $15.2$. Forward entries stay below $15.2$ by disjoint input paths. Before halving, inverse values are below $5900$ in Q48. The Q108 derivative accumulators are below $35\cdot1.001\cdot3700$ by $\fr W<3700$ and Cauchy--Schwarz. The final Q48 entries fit by $12p\norm y^5+1<15000$.}
+
+\partpage{11 \quad / \quad SECOND CHECK}{A second route to the same sign}
+The file \texttt{second.json} uses the same ordering and denominator as \texttt{center.json}. This point takes one further linear correction. The integer verifier repeats Sections 10--10A and checks, using the same congruence method,
+\[
+  \sqrt p\norm{y-w}<0.319,\qquad JJ^\top\succ4.1 I,\qquad \norm q<10^{-6}.
+\]
+Consequently $\sigma>2$, $\norm{F(y)}<1.01\cdot10^{-6}$ and $E<5.1\cdot10^{-7}$. At distance at most $2E$ from this $y$ the state norm is below $1.0001$. For each of the thirty ordered pairs differentiated in one row, bound the three Weyl factors by exponents $2,2,\infty$. Add the centering contribution to obtain
+\[
+       \norm{D^2F}\le 30\sqrt{203}\,(1213+3)(1.0001)^4<550000 .
+\]
+Thus $2\cdot550000 E<\sigma$. The contraction proof of Section 8 works directly with this bound. This second proof shares the integer evaluator and the sign implication of Section 1 but uses no estimate on quartic exponential sums.
+
+\sub{Reproducing the two checks}
+In the companion archive run \texttt{python3 check.py} with Python 3.10 or later, NumPy and a C++20 compiler named \texttt{g++} supporting signed 128-bit integers. The program compiles \texttt{count.cpp} in a temporary directory, verifies the center files and checks the negative sign criterion at each point. No network access is used.
+
+The separate numerical check \texttt{python3 audit.py} runs the first certificate, then recomputes the Weyl sums over all shifts and frequencies and differentiates the three factors separately along two reproducible directions. It checks all 203 values and 406 directional derivative entries. This comparison serves only to detect implementation errors. The proof uses the integer inequalities.
+
+\sub{What remains}
+For a uniform application of Section 8 it would suffice to control both the linearized correction and the smallest singular value at one center for each prime. The curvature argument is uniform. The two verified centers are specific to $1213$.
+
+\partpage{12 \quad / \quad THE UNIFORM TARGET}{One rational inequality for all phases}
+The following reduction removes the choices of a center, a subspace and a lower singular value bound from the statement of a sufficient test. It gives a specific conjecture for all remaining primes.
+
+Use the full real derivative $D(x)=DF(x)$, $G(x)=D(x)D(x)^\top$, $\mu=p^{-2}$ and $B(x)=(G(x)+\mu I)^{-1}$. From $x_0=w_c$ take exactly three steps
+\[
+ x_{i+1}=x_i-D(x_i)^\top B(x_i)F(x_i),\qquad i=0,1,2.
+\]
+There is no normalization. At $y=x_3$ write $B=B(y)$, $\alpha=F(y)^\top B F(y)$, $\delta=\norm{y-w_c}$. Define
+\[
+ S_c=\tfrac54 p\delta^2+40p\alpha+
+            \big(4p^{-4}+268^4p^3\alpha^2\big)\tr(B^2).
+\]
+These numbers are nonnegative and defined even if the derivative loses rank.
+
+\callout{\textbf{Theorem 5.} A sufficient condition for the negative sign is
+\[
+          M_p=\frac{1}{p-1}\sum_{c\ne0}\frac{1-S_c}{(1+S_c)^3}>0. \tag{5}
+\]
+The number $M_p$ is rational. One phase with $S_c\le1/2$ forces (5), regardless of the other phases.}
+
+\textbf{Proof of sufficiency.} A positive sum requires some $S_c<1$. Since $\norm B^2\le\tr(B^2)$, this gives $\mu\norm B<1/2$. Thus $G=B^{-1}-\mu I\succ B^{-1}/2$, implying $\sigma^2>1/(2\norm B)$ and $E^2\le2\alpha$ in Section 8. Cauchy--Schwarz gives
+\[
+ p(\delta+2E)^2\le\tfrac54p\delta^2+20pE^2<1.
+\]
+Also $268^2p^{3/2}\alpha\norm B<1$, so $(134p^{3/4}E)^2<\sigma^2$. These imply both inequalities in (3) with $t=1$.
+
+Multiplying $c$ by a fourth power permutes the state coordinates by dilation. Negating $c$ conjugates the state. Both operations are orthogonal, preserve $F$ by the triple formula, and commute with every correction. Hence $S_c$ is constant on cosets of $H=\langle-1,(\F^\times)^4\rangle$.
+
+\partpage{12A \quad / \quad THE UNIFORM TARGET}{A coefficient comparison over the rationals}
+The index $d=[\F^\times:H]$ is one for $p\equiv7,19\bmod24$, two for $p\equiv13\bmod24$ and four for $p\equiv1\bmod24$. All $d$ classes have the same size by cyclicity of $\F^\times$. The function $(1-s)/(1+s)^3$ on $s\ge0$ has minimum $-1/27$ at $s=2$ and is at least $4/27$ on $[0,1/2]$. One such good class therefore outweighs even three others at their worst.
+
+\sub{Rationality with an explicit formula}
+Work in $\mathcal A=\mathbb Q[X]/(X^p-1)$ with involution $X^*=X^{-1}$. Use $z=\sqrt p\,x$ and start at $z_j=X^{-j^4}$. Use the triple expression in Section 5 to compute $P(z)=p^{-3}F(z)$ with conjugation replaced by $*$. Encode its real gradients by complex columns of a matrix $U$, one per equation. Each column is twice the formal derivative with respect to $z^*$, evaluated after differentiating. At $X=e(c)$ we have
+\[
+ P(z)=F(x),\qquad G(x)=p\Rea(U^\dagger U),\qquad
+                  z_{\rm next}=z-p U B P(z).
+\]
+Here $\Rea(a)=(a+a^*)/2$. The distance squared is computed from $z-z_0$ by its squared norm divided by $p$. Every required inverse exists in $\mathcal A$, since it is nonsingular at every $p$th root of unity, including $1$, by $\mu>0$ and $S_c\ge0$.
+
+Compute $(1-S)/(1+S)^3=\sum_{j=0}^{p-1} b_j X^j$ in this algebra. Character orthogonality gives the exact identity
+\[
+            M_p=b_0-\frac{1}{p-1}\sum_{j=1}^{p-1}b_j .  \tag{6}
+\]
+This proves rationality and completes Theorem 5. \qed
+
+\sub{How much can averaging lose?}
+For an exact test of whether some $S_c<1$, use one representative per coset in $\prod_{cH}(T+S_c-1)$. Its coefficients are rational since Galois conjugation permutes the factors. It has a negative coefficient precisely when some $S_c<1$. Indeed that case gives a positive root, whereas all $S_c\ge1$ give nonnegative coefficients. This test has degree at most four, though computing its coefficients still involves the full system.
+
+\partpage{12B \quad / \quad THE UNIFORM TARGET}{What a proof of positivity still needs}
+\callout{\textbf{Open inequality.} For the specific three corrections in Section 12, prove that the constant coefficient $b_0$ in (6) is greater than the mean of the other coefficients. This would suffice for a universal sign theorem in the remaining range. A failure at a prime would only rule out this particular sufficient condition.}
+
+\sub{A weaker spectral requirement}
+For example, it would suffice in just one phase class per prime to have all three estimates
+\[
+        \sqrt p\,\delta\le0.6,\qquad
+        \alpha\le\frac{1}{400000p^2},\qquad
+        \tr(B^2)\le p .
+\]
+Substitution into Section 12 bounds $S_c$ by
+\[
+       0.45+\frac{1}{10000p}+\frac{4}{p^3}
+                     +\frac{268^4}{400000^2}<0.483.
+\]
+In particular a lower bound on every singular value by an absolute constant is unnecessary for this approach. The trace bound by itself allows the largest eigenvalue of $B$ to be as large as $\sqrt p$.
+
+\sub{A diagnostic in the two phase classes at 1213}
+The three unnormalized corrections here differ from the construction of the integer centers in Sections 9 and 11. The following values from \texttt{score.py} are floating-point diagnostics for (5) only. The gradients remain fixed by fourth-root dilations, so the computation in isometric class coordinates gives the full Gram matrices.
+
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+$c$ & $\sqrt p\,\delta$ & $\alpha$ & $\tr(B^2)$ & $S_c$ \\
+\midrule
+1 & 0.317662 & $2.66\cdot10^{-28}$ & 0.616055 & 0.126136\\
+2 & 0.316396 & $2.53\cdot10^{-28}$ & 0.629239 & 0.125133\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $2^{303}\equiv495\not\equiv\pm1\bmod1213$, so these exhaust the cosets. They give $M_{1213}\approx0.613057$. The very small values of $\alpha$ are sensitive to numerical roundoff. The integer sign certificate is independent of this diagnostic.
+
+The exact rational reformulation transfers the unresolved issue to a particular family of coefficients. Their definition through matrix inverses leaves a substantial estimation problem. I have no proof of (5) uniformly in $p$.
+
+\partpage{A \quad / \quad APPENDIX}{Why the dimension argument works}
+Here is the dimension argument from [1, Sections 2--4]. Let $P^0$ be the integral forms $(p+2)F/p$ from Section 5 on real amplitudes. Write $P^1$ for the same equations on real and imaginary components. Denote their complex projective zero sets by $X_{P^0}, X_{P^1}$.
+Reduce $P^0$ over $K=\overline{\mathbb F}_2$. Reversal pairs all terms except $A=B$. The result in row $s$ is the square of
+\[
+ \sum_{i+s j-(1+s)k=0} x_i x_j x_k+\left(\sum_i x_i\right)^3 .
+\]
+Take a primitive $p$th root $\zeta$ in $K$ and set $Y_t=\sum_j x_j\zeta^{tj}$. This is an invertible Fourier change since $p$ is odd. Character orthogonality and $1/p=1$ in $K$ cancel the zero frequency, giving the cubic
+\[
+ G_s(Y)=\sum_{t\in\F^\times}Y_tY_{st}Y_{-(1+s)t}.
+\]
+Here $Y_0$ is free. Work first in the $m=p-1=6r$ other coordinates. All label operations still take place in $\F$. The repeated row is $\sum_tY_t^2Y_{-2t}$. The other rows are squarefree in each monomial. The isotropic triples occur three times and the other distinct-entry triples once. Different rows have disjoint monomial supports, hence the cubics are independent.
+
+\sub{A symmetry bound for cubics}
+Every nonzero combination $F=\sum_s\lambda_sG_s$ is invariant under
+\[
+ Y_t\longmapsto\zeta^t Y_t,\qquad Y_t\longmapsto Y_{bt}\quad(b\ne0).
+\]
+These transformations act irreducibly on the linear forms. The first has simple spectrum, and the others are transitive on its eigenlines.
+
+\callout{\textbf{Lemma.} If a nonzero cubic in $m$ variables over $K$ has an irreducible linear symmetry group, then every component of $\{\nabla F=0\}$ has codimension at least $m/3$.}
+
+We first bound the dimension of a linear subspace on which $F$ vanishes. Then we produce such a subspace from a tangent space. The argument uses that three is invertible and permits characteristic two.
+
+\partpage{B \quad / \quad APPENDIX}{Proof of the symmetry bound}
+Suppose $F$ vanishes on a linear subspace of codimension $c<m/3$. Start a coordinate basis with $c$ forms cutting it out. Give these weight $m-c$ and the others weight $-c$. Every monomial contains one of the first $c$ forms and has weight at least $m-3c>0$.
+
+Among all bases and all real weight vectors of sum zero and Euclidean norm one, maximize the least weight of a monomial occurring in $F$. A maximum $\mu>0$ exists. Only finitely many monomial supports occur, and for each support the objective is continuous on a compact sphere.
+
+A weighted basis gives a decreasing filtration, the spaces spanned by forms of weight at least each threshold. The objective depends only on this weighted filtration. Changing between adapted bases can only increase the least weight by substitution, and the reverse substitution gives the other inequality.
+
+\sub{Uniqueness of the maximizing filtration}
+Any two flags admit a common adapted basis. For increasing flags $U_i,V_j$, take in each $U_i\cap V_j$ a complement to
+\[
+ (U_{i-1}\cap V_j)+(U_i\cap V_{j-1}).
+\]
+The resulting bases together split both flags by induction on $i+j$. Thus two maximizing filtrations give weights $a,b$ on the same basis. Their average still has least monomial weight at least $\mu$ by concavity. If $a\ne b$, its norm is strictly below one, and rescaling increases the objective. This proves uniqueness. Every symmetry must preserve the filtration, contradicting irreducibility since the weights are nonconstant.
+
+\sub{A tangent subspace}
+Take a smooth point $u$ of a reduced irreducible component of the gradient locus. Each tangent vector $v$ lifts to a formal arc $u+tv+t^2w+t^3q+\cdots$ on that component by smoothness over the perfect field $K$. Euler's identity gives $F=0$ along the arc. Differentiating the gradient gives $D^2F(u)v=0$. The coefficient of $t^3$ in $F$ along the arc is
+\[
+ F(v)+D^2F(u)[v,w]+DF(u)[q]=F(v).
+\]
+This follows by expansion with no division by two. Thus $F$ vanishes on the tangent vector space, whose dimension equals that of the component. The linear bound proves the lemma. \qed
+
+\partpage{C \quad / \quad APPENDIX}{From dimension to the sign}
+Let $c$ be the codimension of a component of $\nabla F=0$. If the coefficient $\lambda_1$ of the repeated row is nonzero, then $c\ge3r+1$. Indeed restrict to the coordinate space supported on the integer interval $[1,3r+1]$. The derivative at label $-2i$ contains $\lambda_1Y_i^2$ and terms $Y_jY_k$ with distinct $j,k$ and $j+k=2i$ modulo $p$. The interval of possible sums has width $6r<p$, so equality holds over the integers. Choose the least $i$ with $Y_i\ne0$. The distinct terms all vanish. This space therefore meets the gradient locus only at zero, giving the bound by dimension.
+
+\sub{An incidence count}
+Consider $Y$ and a projective coefficient vector $[\lambda]$ for which $\nabla F(Y)=0$. Projecting onto $Y$ gives exactly the rank loss locus of $DG$. When $\lambda_1\ne0$ the parameter dimension is $r$, so the projected codimension is at least $3r+1-r=2r+1$. Otherwise the lemma gives at least $2r-(r-1)=r+1=n$.
+
+A component of $G=0$ of codimension smaller than $n$ would lie in that rank loss locus, by considering a smooth point of its reduction. This is impossible. The height theorem now gives pure codimension $n$ and the complete intersection property.
+
+\sub{Returning to characteristic zero}
+Restore the free variable $Y_0$. Squaring the equations does not change the underlying zero set. For $P^0$ in each degree, the coefficient matrix of all monomial multiples of the generators has rank over $\mathbb Q$ at least its rank modulo two. The quotient Hilbert function in characteristic zero is thus bounded above by the one in characteristic two. Its growth gives codimension at least $n$, hence exactly $n$.
+
+Every component for $P^1$ meets $y=0$ in codimension at most $p$ within that component, by projective dimension. The section is exactly $X_{P^0}$, forcing codimension $n$ also for $P^1$. Both systems are homogeneous complete intersections. 
+\sub{Resultant parity}
+For generic real sextics on an $n$-plane the first $n-1$ equations have $6^{n-1}$ simple intersections in the chart $t_n=1$. By the homogeneous Poisson formula [4] the resultant is the product of the last equation there times a nonzero sixth power. Conjugate roots pair. Negative factors count the preimages of the negative last coordinate direction under the normalized map, hence give its degree modulo two. Continuity and homotopy extend the sign identity to any plane of nonzero resultant. In the transverse crossing of Section 1, remove a small ball about the unique zero in the parameter cylinder. The sum of the boundary degrees vanishes modulo two and the new sphere has degree one. The two end signs therefore differ.
+
+\partpage{D \quad / \quad APPENDIX}{Checks and references}
+\sub{Checking the two decompositions}
+In the numerical audit of Section 11 the largest discrepancies were below $2.3\cdot10^{-15}$ for the values and $3.3\cdot10^{-14}$ for directional derivatives. Separately, for $p=31,37,43,61,73,97$ the script \texttt{identities.py} compares every nonisotropic quadratic coefficient at $c=1$ for a test direction against the pure and mixed decomposition. It also compares adjacent nonisotropic rows using the conic expression. In the reference run the maximum discrepancies were below $1.1\cdot10^{-14}$ and $8.1\cdot10^{-16}$ respectively. These comparisons are numerical checks only.
+
+\sub{Checking the constants}
+The script \texttt{constants.py} uses rational endpoints and integer square roots. It checks the numerical bounds for the Taylor remainder, the two radii in Theorem 2, the one-phase estimate and the transform errors.
+
+\sub{References}
+[1] FatManLean project, \emph{Real solutions and the Clifford design resultant}, Sections 1--4, 9 and 13--14. The preceding appendices reproduce the dimension argument needed here.
+
+[2] FatManLean project, \emph{Cubic and quartic phases for Clifford orbit 3-designs}, Sections 1, 2 and 5.
+
+[3] N. M. Katz, \href{https://web.math.princeton.edu/~nmk/ESES.pdf}{\emph{Estimates for \textquotedblleft Singular\textquotedblright{} Exponential Sums}}, IMRN 1999, No. 16, introduction, stating Deligne's smooth leading form bound. For a polynomial of degree $d$ prime to $p$ in $m$ variables whose leading form cuts out a smooth projective hypersurface, the magnitude of its complete sum for a nontrivial additive character is at most $(d-1)^m p^{m/2}$.
+
+[4] C. D'Andrea and M. Sombra, \href{https://arxiv.org/abs/1310.6617}{\emph{A Poisson formula for the sparse resultant}}, classical homogeneous case.
+\end{document}

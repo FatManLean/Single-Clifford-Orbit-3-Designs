@@ -1,0 +1,242 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,top=.97in,bottom=.94in,headheight=16pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F49}
+\definecolor{jade}{HTML}{00665E}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,allcolors=jade,hypertexnames=false,pdftitle={Single Clifford orbit 3-designs | Signed character correlations},pdfauthor={Research note for the FatManLean project}}
+\pagestyle{empty}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{jade} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
+\fancyhead[R]{\small\sffamily\color{ink} One qudit \quad $\cdot$ \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{ink}Clifford orbit 3-designs \quad / \quad Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{jade}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus .5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\partpage}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}{\small\color{jade}\sffamily\bfseries #1}\par\vspace{1pt}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{jade}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\operatorname{Re}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Ci}{\mathcal C}
+\newcommand{\id}{\mathbf 1}
+\begin{document}
+\pagestyle{fancy}
+\partpage{01 \quad / \quad RESEARCH UPDATE 4}{Signed character correlations}
+\textbf{Single Clifford orbit designs in prime dimension.} FatManLean project.
+Argument, implementation and numerical study prepared by ChatGPT under human direction. Research draft for independent review. This note continues p. 8 of \emph{Phase averages and Newton directions} (update 3).
+
+\sub{The question}
+At a quartic phase $c$, the quadratic error in a Newton step contains a sum of character components $b_j$. Its squared norm is the diagonal energy $D=\sum_j\norm{b_j}^2$ plus a signed cross term. Bounding the absolute value of every inner product separately loses the cancellation of interest.
+\[
+ \Ci=2\R\sum_{j<k}\langle b_j,b_k\rangle
+     =\norm{\sum_j b_j}^2-D.
+\]
+For the actual three directions at $p=5113$, the computed ratios $\Ci/D$ were $-3.49\%$, $+2.60\%$ and $-5.43\%$. This motivates a bound that tolerates either sign.
+
+\callout{\textbf{Conditional bound, proved on pages 2--3.}
+For $p\ge5011$, if the normalized lag energy $V$ is at most 16 and the unpaired triple norm $\norm H_2$ is at most 165, then $|\Ci|<D/3$ for $D>0$. The argument uses no independence assumption. It works for the components of the actual direction at a chosen phase.}
+
+\sub{What this buys}
+After normalization as on page 4, the following is sufficient for the proposed one-step inequality:
+\[
+ V\le16,\qquad \norm H_2\le165,\qquad
+ \norm M+\tau+\sqrt{4D/3}\le2.
+\]
+Here $M$ is the fixed-input mean of the quadratic difference. The number $\tau$ includes everything in the new residual beyond that quadratic difference, including a linear defect if present.
+
+\sub{What remains open}
+There is no uniform proof of these hypotheses. In particular $H$ still involves correlations of the directions constructed from the original equations. The new bounds replace a pointwise signed sum by aggregate inequalities and provide a way to test them. Pages 5--6 describe a fast transform. Pages 7--8 report numerical checks. No certificate range or authorship statement in the archived papers is changed.
+
+\partpage{02 \quad / \quad AN EXACT IDENTITY}{Separate triples containing an opposite pair}
+Put $m=p-1$. Index the phase characters by $j\in\mathbb Z/m$ using a generator of $\F^\times$. Set $b_0=0$. Throughout the note the inner product is linear in the first entry. For any fixed array $b$ of row vectors with $D>0$, define
+\[
+ a_t=\norm{\sum_j b_j e^{-2\pi ijt/m}}^2,\qquad
+ W_t=\sqrt p\,(a_t/D-1).
+\]
+The mean of $a_t$ is $D$ by Parseval, $\Ci=a_0-D$, and $W_t$ is real. Write
+\[
+ r_0=0,\qquad
+ r_s=\frac{\sqrt p}D\sum_j\langle b_{j+s},b_j\rangle\quad(s\ne0).
+\]
+Then $W_t=\sum_s r_s e^{-2\pi ist/m}$ and $r_{-s}=\bar r_s$. In particular
+\[
+ V=\sum_s|r_s|^2=\frac1m\sum_t W_t^2 .
+\]
+These are cyclic sums, with no extra factor in convolution of coefficient arrays.
+\sub{Lemma 1}
+Define the sum over ordered triples with no opposite pair by
+\[
+ H_s=\sum_{\substack{i+j+k=s\\ i+j,\,i+k,\,j+k\ne0}}r_i r_j r_k .
+\]
+Then
+\[
+ \boxed{(r*r*r)_s=H_s+3V r_s-(3-\id_{2s=0})|r_s|^2r_s .}
+\]
+\textbf{Proof.} For the condition $i+j=0$ alone, $k=s$, so the contribution is $Vr_s$. The same holds for each of the other two choices. In each pairwise intersection two indices equal $s$ and one equals $-s$, giving $|r_s|^2r_s$. All three conditions hold together exactly when $2s=0$ and the three indices are $s$. In this case $r_s$ is real. Inclusion--exclusion gives the formula. $\square$
+
+\callout{The order-two index $m/2$ must be retained. Counting three pairwise intersections without restoring the triple intersection would give an incorrect coefficient there. The formula also holds for $s=0$, since $r_0=0$.}
+
+\partpage{03 \quad / \quad POINTWISE CONTROL}{A sufficient bound for either sign}
+\textbf{Theorem 2.} Let $h=\norm H_2$ with the unnormalized Euclidean norm. For every $t$,
+\[
+ |W_t^3-3VW_t|\le\sqrt{p-1}\,h+3 V^{3/2}. \tag{1}
+\]
+In particular, if $V\le16$, $h\le165$ and $p\ge5011$, then $|a_t-D|<D/3$ simultaneously for all $t$.
+\sub{Proof}
+Transform Lemma 1. The transform of $H$ has absolute value at most $\sqrt m\,h$ by Cauchy--Schwarz. The intersection correction has absolute value at most $3\sum_s|r_s|^3\le3V^{3/2}$. This gives (1). If $|W_t|\ge\sqrt p/3$, the function $x^3-3Vx$ is positive and increasing for $x\ge\sqrt p/3$ under the stated assumptions. Hence
+\[
+ \sqrt p\,(p/27-16)\le\sqrt{p-1}\,165+192 .
+\]
+This is impossible because $5011/27-16>165+192/70$ and $\sqrt p>70$. Taking $t=0$ bounds the signed sum. $\square$
+
+\sub{A sharper numerical comparison}
+Let $u$ be the largest nonnegative root of
+\[
+ u^3-3Vu=\sqrt{p-1}\,h+3V^{3/2}.
+\]
+The same argument gives $|\Ci|/D\le u/\sqrt p$. The replay software finds this root by monotone bisection on $[\sqrt V,\infty)$ with a finite upper bracket. If $V,h$ stay bounded with $p$, the resulting relative bound is $O(p^{-1/3})$.
+
+\sub{Why the third power is useful}
+Variance alone gives $|W_0|\le\sqrt{mV}$, which need not make $|\Ci|/D$ small even when $V$ is bounded. Cubing makes the left side grow faster than the Cauchy--Schwarz cost, provided one controls $h$. The terms arising from a pair of opposite indices have been removed exactly before the estimate is applied.
+
+\callout{Equation (1) is unconditional. A proof that $V$ and $h$ satisfy the displayed numerical caps for the Newton directions is still required. Computing them for finitely many primes does not supply this proof.}
+
+\partpage{04 \quad / \quad APPLICATION}{The actual frozen Newton direction}
+Use the notation of updates 2 and 3. The initial vector is $w=w_c$, $w_c(j)=e(-cj^4)/\sqrt p$ with $e(t)=\exp(2\pi it/p)$. At the current point $y$ let $J$ be the original horizontal derivative at $w$ and $d=-J^+F(y)$. If the residual is zero there is nothing to prove. Otherwise put
+\[
+ s=\sqrt p/\norm{F(y)},\qquad
+ \xi=(2(y-w)+d)/w,\qquad \eta=s\,d/w.
+\]
+Division is coordinatewise. For each phase $b$ let $Q_b$ be the quadratic coefficient at $w_b$ in relative coordinates and use its symmetric real polarization.
+\[
+ M=\E_{b\ne0}Q_b[\xi,\eta],\qquad Z_b=Q_b[\xi,\eta]-M.
+\]
+The two arrays $\xi,\eta$ are frozen at the chosen $c$, also for this average. The polarization identity gives $Q_c[\xi,\eta]$ equal to the scaled quadratic difference. Put
+\[
+ \tau=\norm{sF(y+d)-Q_c[\xi,\eta]}.
+\]
+If $J$ has full row rank, only degrees three to six remain in this difference. Otherwise it includes $s(I-JJ^+)F(y)$.
+
+\sub{Fourier convention}
+Let $g$ generate $\F^\times$, $\chi_j(g^t)=\exp(2\pi ijt/m)$ and
+\[
+ b_j=\overline{\chi_j(c)}\,\E_{b\ne0}\chi_j(b)Z_b .
+\]
+Thus $a_t=\norm{Z_{cg^t}}^2$ in Lemma 1, and $D=\E_{b\ne0}\norm{Z_b}^2$. The bound on all $a_t$ includes the desired $t=0$ without any claim that the Newton input remains the same at the other phases.
+
+\sub{Corollary 3}
+Under Theorem 2's caps,
+\[
+ \frac{\sqrt p\norm{F(y+d)}}{\norm{F(y)}}\le\norm M+\tau+\sqrt{4D/3}.
+\]
+This follows from the triangle inequality. If $D=0$, $Z_c=0$ and one drops the last term without forming $r$. Proving this right side at most 2 at each of three consecutive steps for the same starting phase would establish the proposed residual bound. A complete existence proof via supplement p. 32 would still need the displacement and corrected derivative tests.
+\partpage{05 \quad / \quad FAST TRANSFORM}{Computing every phase at once}
+The new implementation computes the centered quadratic and hence the full signed sum for one pair of relative inputs in $O(p^2\log p)$ arithmetic and $O(p^2)$ memory, given field tables and row representatives. Generating Newton inputs and evaluating the separate nonlinear tail are outside this complexity claim.
+
+\sub{Step 1. From a slot table to a projective array}
+Use the notation of update 3, pp. 5--7. A polarized slot table $X$ is a symmetrized outer product with conjugations on the output side. Fix $\chi\ne1$, put $\psi=\bar\chi$ extended by zero, and $\gamma=\sum_{c\ne0}\chi(c)e(c)$. The common translation sum and its projective version are
+\[
+ Y(A,B)=\sum_h\psi(h)X(h+A,h+B),\quad
+ W(A,B)=\sum_{\lambda\ne0}\psi(\lambda^3)Y(\lambda A,\lambda B).
+\]
+Here $W(A,B)$ is local notation for the transform, distinct from the real sequence $W_t$ of Lemma 1. Substituting $h=\lambda u$ yields
+\[
+ \boxed{W(r,r+1)=\sum_u\psi(u)C_{\psi^4}(r+u),\quad
+ C_\theta(x)=\sum_{\lambda\ne0}\theta(\lambda)X(\lambda x,\lambda(x+1)).}
+\]
+One multiplicative FFT per $x$ produces all $C_\theta$. One additive circular correlation per $\psi$ produces all $r$ on the projective chart $[r:r+1]$. The remaining point $[1:1]$ uses the diagonal of $X$ by additive correlation followed by direct summation over $\lambda$. Each stage costs at most $O(p^2\log p)$ over all characters.
+
+\sub{Step 2. The binary cubics}
+For a row $v$, two marked slots give linear forms $(A,B)=(L_i,L_j)$ in $(a,q)$. When independent, write $P=3Va(a-6q)(a+6q)$ in those coordinates as $\alpha U+\beta T$. Here $V=\prod v_i$ locally. The two forms from update 3 are
+\[
+ (U,T)=\begin{cases}
+ (AB(A+B),(A-B)(2A+B)(A+2B))&\text{same side},\\
+ ((A-B)(A^2+B^2),(A-B)AB)&\text{opposite sides}.
+ \end{cases}
+\]
+The projective fiber argument on p. 6 of update 3 supplies this representation. The code solves for the two coefficients and checks them at additional points.
+\partpage{06 \quad / \quad FAST TRANSFORM}{Recovering the rows and the signed sum}
+\sub{Step 3. One additive correlation for all regular rows}
+Take the representatives on page 5. Fold the array into
+\[
+ J_z=\sum_{T\ne0,\ U/T=z}\psi(T)W(A,B),\qquad
+ J_\infty=\sum_{T=0}\psi(U)W(A,B).
+\]
+For $\alpha\ne0$ the contribution is
+\[
+ \frac{\gamma}{p^2(p-1)}\psi(\alpha)
+ \left(J_\infty+\sum_z\psi(z+\beta/\alpha)J_z\right).
+\]
+For $\alpha=0$ the bracket and factor $\psi(\alpha)$ together are replaced by $\psi(\beta)\sum_z J_z$. These follow by homogeneity and multiplicativity. Since all regular rows use the same $J$, an additive FFT correlation gives every required shift.
+
+\sub{Step 4. Dependent pairs and assembly}
+For $B=sA$ put $D(t)=\sum_{L_i=t}\psi(P)$. Homogeneity gives $D(t)=\psi(t^3)D(1)$ when $t\ne0$. The unscaled answer is $D(0)Y(0,0)+D(1)W(1,s)$. With $r=1/(s-1)$ one has $W(1,s)=\psi(r^3)W(r,r+1)$. Both $D$ values come from counting powers of the field generator and applying a multiplicative FFT. Multiply the result by $\gamma/(p^2(p-1))$.
+
+There are three same-input pairs, their conjugate output contributions and nine mixed pairs. The code adds the conjugates with the character index reversed. The zero harmonic is set to zero. Transforming the resulting row vectors across characters produces the entire energy array $a_t$. The saved runs use $c=1$.
+
+\sub{Independent checks}
+For 7, 13, 19, 31, 37 and 73, \texttt{test.py} directly expands the defining six-slot product at every nonzero phase on random complex inputs. It compares those values after centering with the fast transform. It also sums all distinct character pairs explicitly, computes the lags both ways and enumerates all ordered triples without opposite pairs. The largest discrepancy across these checks was below $10^{-12}$. This is a floating-point consistency check.
+\callout{\textbf{Reproducibility.} The archive contains the energy arrays for all runs. The lightweight replay computes $V$, $h$, the cross term and the bound without rerunning the nonlinear generator or any certificate verification.}
+\partpage{07 \quad / \quad NUMERICAL RESULTS}{Both signs occur in the computations}
+These are floating-point evaluations at $c=1$ of three successive corrections. The first two primes are controls. The last four are the first split primes beyond 5011 in the four classes $7,19,13,1$ modulo 24 respectively. The first column after step is diagonal energy. The next gives $100\Ci/D$. The budget is $\norm M+\tau+\sqrt{4D/3}$ and the last column is the directly evaluated scaled residual.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}r@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+$p$&Step&$D$&Cross (\%)&$V$&$h$&Budget&Actual\\\midrule
+4441 & 1 & 1.0644 & -3.73 & 11.893 & 94.20 & 1.5987 & 1.0683\\
+4441 & 2 & 2.2702 & +8.66 & 12.177 & 118.36 & 1.8091 & 1.5734\\
+4441 & 3 & 2.2119 & +13.20 & 11.847 & 99.52 & 1.7793 & 1.5881\\
+\addlinespace[3pt]
+5011 & 1 & 0.0351 & +5.69 & 11.561 & 99.10 & 0.3621 & 0.2432\\
+5011 & 2 & 0.0860 & -2.94 & 11.988 & 99.12 & 0.4094 & 0.2987\\
+5011 & 3 & 0.0841 & -3.45 & 11.996 & 98.60 & 0.3397 & 0.2848\\
+\addlinespace[3pt]
+5023 & 1 & 0.0354 & +4.86 & 12.315 & 114.37 & 0.3636 & 0.2336\\
+5023 & 2 & 0.0844 & +7.08 & 11.864 & 99.87 & 0.3858 & 0.3014\\
+5023 & 3 & 0.0873 & +1.19 & 12.167 & 106.32 & 0.3627 & 0.2988\\
+\addlinespace[3pt]
+5059 & 1 & 0.0355 & -3.53 & 11.821 & 98.15 & 0.3644 & 0.2446\\
+5059 & 2 & 0.0855 & -5.65 & 12.202 & 104.58 & 0.3993 & 0.2902\\
+5059 & 3 & 0.0885 & -4.35 & 12.167 & 112.46 & 0.3546 & 0.2898\\
+\addlinespace[3pt]
+5077 & 1 & 0.1181 & -2.38 & 12.055 & 102.09 & 0.5867 & 0.3743\\
+5077 & 2 & 0.2655 & -5.05 & 12.117 & 104.96 & 0.6486 & 0.5022\\
+5077 & 3 & 0.2753 & +3.35 & 12.299 & 112.57 & 0.6150 & 0.5331\\
+\addlinespace[3pt]
+5113 & 1 & 0.9953 & -3.49 & 12.145 & 96.29 & 1.5480 & 1.0499\\
+5113 & 2 & 2.2271 & +2.60 & 11.716 & 105.50 & 1.7684 & 1.5128\\
+5113 & 3 & 2.4793 & -5.43 & 12.356 & 99.98 & 1.9154 & 1.5276\\
+\bottomrule\end{tabular*}\end{center}
+At 4441 the cutoff in Theorem 2 does not apply. The smaller root-bound ratio $u/\sqrt p$ from p. 3 is numerically below one third for each of its steps. See \texttt{lags.log} for that column and for the mean and remainder norms.
+
+\sub{The tightest of the twelve new comparisons}
+For 5113 at step three, $D\simeq2.47931$, $\Ci\simeq-0.13460$, $\norm M\simeq0.08292$ and $\tau\simeq0.01430$. Substituting the permitted positive cross term $D/3$ in place of the computed negative one still gives a budget of $1.9154$. The actual ratio is about $1.5276$.
+
+\callout{These numbers test a sufficient condition. The tail is measured from the computed step itself, so the budget is not an independent prediction. No interval enclosure was performed for these new diagnostics. The rigorous certificate range remains unchanged.}
+
+\partpage{08 \quad / \quad THE NEXT ESTIMATE}{What would establish a universal bound?}
+\sub{A version using the available margin}
+The fixed caps are sufficient, not necessary. Put $B=2-\norm M-\tau$. Suppose $B>0$ and $D>0$, and define $x=\sqrt p\,(B^2/D-1)$. A sufficient condition at that step is
+\[
+ x\ge\sqrt V,\qquad x^3-3Vx\ge\sqrt{p-1}\,h+3V^{3/2}.
+\]
+Indeed the upper root in (1) is then at most $x$ by monotonicity, so $a_0\le B^2$. This can be less demanding when the diagonal energy is small.
+
+\sub{The remaining analytic work}
+The calculations suggest prioritizing the following estimates for the actual inputs, without imposing a sign on the cross term.
+\begin{enumerate}
+\item Bound $V=p\,\E_t(a_t/D-1)^2$. In the twelve comparisons above 5011 its numerical range was $11.71$ to $12.36$ (rounded outward). A proof needs a concentration estimate for the phase energies of the frozen inputs.
+\item Bound the convolution over triples with no opposite pair. The observed maximum of $h$ in those twelve steps was below 115. Removing the paired terms proves an identity, not an upper bound on the rest. A bound on the sixth moment remains substantive.
+\item Control $D$, $M$ and $\tau$ together. The formula for $M$ and the fixed-input root mean square estimate are in update 3. Its general estimate on $D$ is too large to close the comparison here. The higher-degree tail and any failure of linear cancellation must be bounded independently for an analytic proof.
+\end{enumerate}
+
+\sub{Evidence and scope}
+The new code computes all $p-1$ phase energies for each of 18 directions. The saving comes from the two FFT correlations on pages 5 and 6. The selected-phase inputs stay fixed during this calculation. Recomputing the Newton directions at each comparison phase would change the sum and invalidate the use of Parseval here.
+
+See \texttt{README.txt} for the short replay and full reconstruction. The original papers and previous updates are retained in this archive. Neither the universal three-step estimate nor the universal existence theorem has been proved.
+\end{document}

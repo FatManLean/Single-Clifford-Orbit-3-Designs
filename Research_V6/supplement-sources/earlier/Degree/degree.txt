@@ -1,0 +1,9 @@
+Symmetric plane at 19
+face counts [3, 3, 1, 1, 1, 1, 1, 1] original degree -12 projective parity 0 total visits 16548
+face counts [-3, -3, -1, -1, -1, -1, -1, -1] original degree -12 projective parity 0 total visits 11228
+Asymmetric plane at 7
+face counts [-1, -1, 0, 0] original degree -2 projective parity 1 total visits 32
+Asymmetric plane at 13
+face counts [0, 0, -1, 1, 0, 0] original degree 0 projective parity 1 total visits 850
+Asymmetric plane at 19
+face counts [-2, -2, 0, 0, 1, 1, 0, 0] original degree -2 projective parity 1 total visits 25140

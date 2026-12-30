@@ -1,0 +1,19 @@
+Cubic and quartic phases for Clifford orbit 3-designs
+
+To the extent of rights held by FatManLean, the Python and C++ software
+in this distribution is available under the MIT License in LICENSE-MIT.
+
+The research data in this distribution, including the JSON centers,
+witnesses and plain-text calculation logs, are available under Creative
+Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+Please credit FatManLean, Cubic and quartic phases for Clifford orbit
+3-designs, research data, and identify changes when redistributing data.
+The previous/ folder retains the original notices and attribution for
+One Clifford orbit in 53 prime dimensions. See README.md for the source.
+
+The PDF manuscript, LaTeX source and Markdown text are outside these
+grants. Third-party material remains subject to its own terms. No
+exclusive rights in mathematical facts or results are claimed.

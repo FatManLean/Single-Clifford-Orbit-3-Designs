@@ -1,0 +1,409 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,top=.97in,bottom=.94in,headheight=16pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F49}
+\definecolor{jade}{HTML}{00665E}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,allcolors=jade,hypertexnames=false,pdftitle={Prime dimensions, finite phases and two Newton steps},pdfauthor={FatManLean project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{jade} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
+\fancyhead[R]{\small\sffamily\color{ink} One qudit \quad $\cdot$ \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{ink}Finite phases and Newton convergence \quad / \quad Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{jade}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus .5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\partpage}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}{\small\color{jade}\sffamily\bfseries #1}\par\vspace{1pt}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{jade}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\HH}{H_{\rm Haar}}
+\newcommand{\ep}{e_p}
+\newcommand{\Av}{\mathop{\rm Av}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ud}{\mathrm d}
+\newcommand{\qed}{\hfill$\square$}
+\raggedbottom
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\epsilon}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\dd}{\delta}
+\begin{document}
+\pdfbookmark[1]{Results}{start}
+{\sffamily\bfseries\color{jade}CLIFFORD ORBITS \quad / \quad EXACT STATE DESIGNS}\par
+{\sffamily\fontsize{23}{26}\selectfont\bfseries\color{ink}Prime dimensions, finite phases\\and two Newton steps\par}
+{\large\sffamily\color{jade}A gate restriction, an exact sampler and 31 convergence proofs\par}
+{\small FatManLean directed the project. ChatGPT developed these arguments, computations and draft. Independent mathematical review is pending.}
+\sub{The question}
+Can one pure state in every prime dimension generate an exact complex projective 3-design under the Clifford group? This paper establishes a restriction on how such a state can be prepared. It also proves convergence of a specific correction to the quartic phase in 31 further prime dimensions. The general single-orbit question remains open in this work.
+
+\callout{\textbf{A restriction valid for every prime $p\ge5$.} Start in a computational basis state and allow one-qudit Clifford operations and diagonal gates with arbitrary roots of unity on the diagonal. No finite such circuit can prepare a single exact design fiducial. The restriction applies to exact preparation. It places no barrier on approximating a solution.}
+
+\sub{An exact alternative within the restricted gate set}
+Choose one of $K$ slots uniformly, prepare the state specified there, then choose a uniform Clifford operation. Repeated states are allowed. We prove
+\[
+ \frac{p+2}{\gcd(3,p+2)}\le K_{\min}\le7(p+2)
+\]
+and strengthen the lower bound for $p\equiv4,7\pmod9$. The explicit construction needs at most 17 distinct preparations, regardless of $p$. These bounds concern the number of equal-probability slots. They do not count distinct Clifford orbits. This sampler works for every prime $p\ge5$.
+
+\sub{One orbit with unrestricted amplitudes}
+For each of the 31 primes $607\le p\le1021$ congruent to one modulo three, the exact adaptive Newton sequence from $p^{-1/2}\exp(-2\pi i x^4/p)$ reaches a provable convergence region after two updates. Its limit gives a single exact design orbit within $0.471/\sqrt p$ of the starting state. The two updates alone need not give exact equality.
+
+Together with [1,2] this covers every prime through 1031, or \textbf{173 primes}, and all larger primes congruent to two modulo three. The first prime outside this coverage is 1033. The new certificates allow complex amplitudes.
+
+\sub{Distinct states per orbit}
+Among the original 53 dimensions, Section 11 gives designs with exactly half the maximum number of rays in 25 cases. In 11 of those, one quarter also suffices. These are separate families of symmetric complex solutions.
+
+\partpage{01 \quad / \quad AN ARITHMETIC OBSTRUCTION}{Which exact preparations are excluded?}
+Work in prime dimension $p\ge5$. Write $\ep(t)=\exp(2\pi i t/p)$ on $\F$. For $s\ne0,-1$ put $v=(1,s,-1-s)$. For a unit vector $z$ define
+\[
+ R_s(z)=\sum_{\substack{A,B\in\F^3,\ B-A=av\text{ for some }a\\v\cdot(A+B)=0}}
+       z_{A_1}z_{A_2}z_{A_3}\overline{z_{B_1}z_{B_2}z_{B_3}} .
+\]
+The uniform Clifford orbit of rays gives the Haar third state moment exactly when $R_s(z)=3/(p+2)$ for all $s$. For mixtures use the corresponding average of the tests. See [1, \S1] and [3, Proposition 6]. The rays of each orbit receive equal weights.
+
+\sub{The denominator test}
+Let $\mathcal O$ be the ring of all algebraic integers in $\C$, and $\RR=\mathcal O[1/(2p)]$. Its rational elements are exactly $\ZZ[1/(2p)]$, since a rational algebraic integer is an integer. The ring is stable under complex conjugation.
+
+\textbf{Theorem 1.} Suppose $K$ equally weighted unit fiducials have projector entries in $\RR$. If their orbit mixture is exact, then
+\[
+  \frac{p+2}{\gcd(3,p+2)}\ \bigm|\ K .
+\]
+Indeed every summand of $R_s$ is a product of three projector entries. Therefore $3K/(p+2)$ belongs to $\RR$. Since $\gcd(p+2,2p)=1$, the displayed divisibility follows. In particular $K=1$ is impossible.
+
+\textbf{Circuit consequence.} A basis state and any diagonal gate with root-of-unity entries have coordinates or matrix entries in $\RR$. Up to global phase, each single-qudit Clifford is generated by shifts, clock phases, dilations, quadratic phases and the finite Fourier transform. This follows by eliminating an $\mathrm{SL}_2(\F)$ label matrix with shears, diagonal matrices and the Fourier swap, then using displacements for the kernel. All generator entries are in $\RR$, including $1/\sqrt p=\sqrt p/p$. The obstruction follows by closure under multiplication and addition. The argument also covers additional gates with entries in this ring. It does not cover arbitrary conditional renormalization after a measurement.
+
+\sub{An extra factor at some split primes}
+Suppose $p\equiv1\pmod3$ and let $\omega\in\F$ have order three. At $s=\omega$ the triples are $A=h\one+xv$, $B=h\one+yv$ with $\one=(1,1,1)$, since $v\cdot v=0$. Cycling the slots acts on $(x,y)$ by simultaneous multiplication by $\omega$. Only $(0,0)$ is fixed. Thus $R_\omega\equiv\sum_h |z_h|^6\equiv1\pmod{3\RR}$ by cubing $\sum_h|z_h|^2=1$. Summing over slots gives $K(p-1)/(p+2)\in3\RR$. Hence $3(p+2)/\gcd(9,p-1)$ divides $K$. This is $p+2$ unless $p\equiv1\pmod9$, when it is $(p+2)/3$. \qed
+
+\partpage{02 \quad / \quad AN EXACT SAMPLER}{Five changes of phase at the origin}
+The lower bound of Section 1 grows linearly in $p$. We next construct an upper bound with the same order of growth. Use the basis state $S=|0\rangle$, the quartic phase $Q_x=\ep(-x^4)/\sqrt p$ and cubic preparations $Z_{j,c}$, where
+\[
+  (Z_{j,c})_x=\frac1{\sqrt p}
+ \begin{cases}
+   \alpha_j & x=0,\\
+   \ep(-cx^3) & x\ne0 ,
+ \end{cases}\qquad
+ (\alpha_0,\ldots,\alpha_4)=
+ (1,e^{i\pi/3},i,e^{2i\pi/3},-1).
+\]
+In the $j$th cubic group use equal multiplicities for $c$ representing the cosets of the cubes in $\F^\times$. A dilation relabels $c$ by a cube, so this equals uniform averaging over all nonzero $c$. There is one representative if $p\equiv2\pmod3$ and three otherwise. Each state can be prepared using the stated gates.
+
+\callout{\textbf{Lemma.} Set $I_s=\one_{s^2+s+1=0}$. In units of $p^{-3}$ the tests have values
+\[
+\begin{array}{rcl}
+ p^3 R_s(S)&=&p^3,\\
+ p^3 R_s(Q)&=&3p^2-2p,\\
+ p^3\Av_c R_s(Z_{j,c})&=&2p^2+3jp-3j^2+I_s j^2(j-3).
+\end{array}
+\]}
+
+\textbf{Proof.} The first value is immediate. For the remaining two, set $V=v_1v_2v_3$ and $u=(v_2-v_3,v_3-v_1,v_1-v_2)$. Every pair in the test has the unique form
+\[
+ A=h\one+bu-av/2,\quad B=h\one+bu+av/2 .
+\]
+Write $\Delta_m=\sum_i(B_i^m-A_i^m)$. Expansion gives $\Delta_1=\Delta_2=0$,
+$\Delta_3=(3V/4)a(a-6b)(a+6b)$ and $\Delta_4=4h\Delta_3$. The three lines where $\Delta_3=0$ contain $3p-2$ points in $(a,b)$. Summing over $h$ proves the quartic value. Averaging $\ep(c\Delta_3)$ gives weight one on those lines and $-1/(p-1)$ elsewhere. The cubic total before modifying the origin is $2p^2$.
+
+Put $d=\alpha_j-1$. Expand the product of the six factors $1+d\one_{A_i=0}$ and $1+\bar d\one_{B_i=0}$ against those weights. A single marked slot fixes $h$ and gives $2p$. One mark on each side leaves $p$ points, all of weight one since the remaining two entries have the same sum and sum of squares. Two on the same side leave a line where only the origin has weight one, giving sum zero. These counts are detailed in [1, \S2].
+
+\partpage{03 \quad / \quad SLOT COUNTS}{A rule for every prime}
+For at least three marks the origin is the only solution except for three on a single side when $I_s=1$. In that case there is a line of total weight zero, changing the origin-only answer by $-2\Rea(d^3)$. Indeed three equal zero inputs force $B=av$, which is permitted for nonzero $a$ exactly when $v\cdot v=0$. Mixed marks force a common zero and equality of the two multisets, then a fixed slot and $a=0$.
+
+Thus the expression to simplify is
+\[
+ 2p^2+12p\Rea d+9p|d|^2+
+ \left(|1+d|^6-1-6\Rea d-6\Rea(d^2)-9|d|^2\right)-2I_s\Rea(d^3).
+\]
+Use $\Rea d=-j/2$, $|d|^2=j$ and $|1+d|=1$. This proves the lemma. \qed
+
+\sub{Theorem 2. At most $7(p+2)$ uniform slots suffice}
+Order the counts as $(S,N_0,N_1,N_2,N_3,N_4,Q)$, reusing $S,Q$ for their multiplicities. For $p=5$ take $(1,20,0,0,0,0,0)$, and for $p=7$ take $(2,39,12,6,0,3,1)$. For $p\equiv2\pmod3$, $p\ge11$, take $(1,20,1,p-7,3,0,2p-12)$. Both one-coset cases ($p=5$ and $p\equiv2\pmod3$ above 5) use $3(p+2)$ slots.
+
+For the remaining primes, which satisfy $p\equiv1\pmod3$, write $p=b+54t$ with $t\ge0$ and use the vector $A+tB$ in the row below. Divide every $N_j$ equally among the three cubic representatives.
+\begin{center}
+\small
+\begin{tabular}{@{}rllr@{}}
+\toprule
+$b$ & $A$ & $B$ & $K/(p+2)$\\
+\midrule
+13 & $(3,51,6,9,3,3,15)$ & $(0,24,102,9,12,15,162)$ & 6\\
+19 & $(3,54,0,12,21,3,12)$ & $(0,45,30,9,72,6,108)$ & 5\\
+25 & $(3,51,24,0,42,3,66)$ & $(0,0,60,18,72,12,216)$ & 7\\
+31 & $(2,51,6,9,21,3,73)$ & $(0,27,30,9,36,6,162)$ & 5\\
+37 & $(2,60,24,12,6,6,163)$ & $(0,15,72,0,12,9,270)$ & 7\\
+43 & $(3,60,42,15,30,9,21)$ & $(0,33,72,0,48,9,54)$ & 4\\
+49 & $(2,45,48,12,6,9,82)$ & $(0,15,72,0,12,9,108)$ & 4\\
+55 & $(4,72,132,6,24,18,29)$ & $(0,30,144,0,24,18,54)$ & 5\\
+61 & $(5,57,78,9,210,12,70)$ & $(0,0,60,18,180,12,108)$ & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+All counts are nonnegative. In the split case $N_1+2N_2=8N_4$, cancelling the exceptional term. Direct substitution gives
+\[
+ (p+2)\left[Sp^3+Q(3p^2-2p)+\sum_j N_j(2p^2+3jp-3j^2)\right]=3Kp^3 .
+\]
+For a short verification, both sides have degree at most four in $t$. The included \texttt{slots.py} checks $t=0,\ldots,4$ for every row, purely as a polynomial identity. This proves the assertion for all $t$. \qed
+
+\partpage{04 \quad / \quad A SHARP PHASE BOUND}{An optimality property of the quartic}
+There is an additional obstruction to repairing the quartic phase simply by changing its exponent. It uses the exceptional ratio in the split case. We measure the largest absolute error of an individual $R_s$ test across all nonzero phase coefficients. This is a particular error measure, distinct from trace distance.
+
+\textbf{Theorem 3.} Let $p\equiv1\pmod3$, and let $\omega$ have order three in $\F^\times$. Suppose $f:\F\to\F$ satisfies
+\[
+ f(x)+f(\omega x)+f(\omega^2 x)=\text{constant}.
+\]
+For $z_{c,x}=p^{-1/2}\ep(-cf(x))$, $c\ne0$, one has
+\[
+ \Av_c R_\omega(z_c)\ge\frac{3p-2}{p^2}.
+\]
+Consequently
+\[
+ \max_{c\ne0,\,s\ne0,-1}\left|R_s(z_c)-\frac3{p+2}\right|
+ \ \ge\ \frac{4(p-1)}{p^2(p+2)} .
+\]
+The quartic $f(x)=x^4$ attains equality. The hypothesis includes every positive monomial degree not divisible by three.
+
+\sub{Proof by counting collisions}
+Set $G_h(x)=\sum_{i=0}^2 f(h+\omega^i x)$. By the representation of $R_\omega$ in Section 1,
+\[
+ p^3R_\omega(z_c)=\sum_h\left|\sum_x\ep(cG_h(x))\right|^2 .
+\]
+Let $M$ count the ordered triples $(h,x,y)$ with $G_h(x)=G_h(y)$. At $h=0$ all $p^2$ pairs qualify. At each other $h$ there are at least $1+3(p-1)$ pairs from $y=\omega^i x$. Thus $M\ge p^2+(p-1)(3p-2)$. Character orthogonality now gives
+\[
+ p^3\Av_cR_\omega(z_c)=\frac{pM-p^3}{p-1}\ge 3p^2-2p .
+\]
+For $f(x)=x^4$ we have $G_h(x)=3h^4+12hx^3$, so there are no further collisions when $h\ne0$. The quartic formula in Section 2 gives the same value at every ratio and every $c\ne0$. Subtracting $3/(p+2)$ gives the claimed sharp bound. \qed
+
+\sub{The scope of optimality}
+This result bounds the worst coefficient in a full coefficient family. It is not a lower bound for each coefficient separately. If all the states are related by Clifford dilations, as for a monomial of degree relatively prime to $p-1$, their test values agree and the bound applies to each state. The analytic and numerical constructions that use unrestricted amplitudes need not obey this bound.
+\partpage{05 \quad / \quad UNRESTRICTED AMPLITUDES}{Convergence in 31 more dimensions}
+\callout{\textbf{Theorem 4 (computer-assisted).} For every prime $607\le p\le1021$ with $p\equiv1\pmod3$, start at $w_x=p^{-1/2}\ep(-x^4)$. After two normalized minimum-norm Newton steps the exact iterate satisfies the convergence test below. The limiting unit vector $z_\infty$ generates one exact orbit and $\sqrt p\,\norm{z_\infty-w}<0.471$.}
+
+For all $z\in\C^p$ use the real polynomial map
+\[
+ F_s(z)=pR_s(z)-\frac{3p}{p+2}\norm z^6 .
+\]
+Here the line formula of Section 1 is used without normalizing. Use the smallest positive representative of each orbit under $s\mapsto s^{-1}$ and $s\mapsto-1-s$. There are $n=\lfloor p/6\rfloor+1$ rows [2]. With real Euclidean coordinates let $J_z=DF(z)$, $\sigma(z)=\smin(J_z)$ and, at full row rank,
+\[
+ h(z)=-J_z^T(J_zJ_z^T)^{-1}F(z),\qquad
+ \beta(z)=\norm{h(z)},\qquad
+ \NN(z)=\frac{z+h(z)}{\norm{z+h(z)}}.
+\]
+We study $z_0=w$, $z_{k+1}=\NN(z_k)$. The estimates refer to the exact real iteration.
+
+\sub{The uniform convergence test}
+For primes $p\ge577$, [2, Theorem A] gives $\norm{D^2F}\le56p$ in $\norm{z-w}\le1/\sqrt p$. For clarity, define
+\[
+ f(a,b)=\sum_i z_i\bar z_{i+a}\ep(b(i+a/2)),\qquad
+ pR_s(z)=\sum_{u\in\F^2}f(u)f(su)f((-1-s)u).
+\]
+The identity follows by summing $b$. At $w$, $|f(u)|\le 2/\sqrt p$ for $u\ne0$ by the additive Weil bound for the cubic difference [4], or by clock orthogonality. Throughout the ball put $R=1+1/\sqrt p$, $\mu=(4+1/\sqrt p)/\sqrt p$. Then $\norm z\le R$ and $|f(u)|\le\mu$ off zero. Two derivatives leave one untouched factor. Bound it by $\mu$, use Weyl orthogonality and Cauchy--Schwarz on the other two, and combine the zero label with the norm term. This gives $30\sqrt n(p\mu R^2+2R^4)<56p$.
+
+Consequently convergence follows at a unit iterate $z$ of full row rank if
+\[
+ \sqrt p\,\norm{z-w}\le0.9,\quad 20\sqrt p\,\beta(z)\le1,\quad
+ 224p\,\beta(z)\le\sigma(z).
+\]
+Indeed the unnormalized iteration stays within $2\beta(z)$, where the least singular value stays above or equal to $\sigma(z)/2$. Taylor's bound makes each subsequent step at most a quarter as long. Homogeneity permits normalization. The normalized limit is within $4\beta(z)$ of $z$.
+
+\partpage{06 \quad / \quad ERROR PROPAGATION}{Proving that two updates suffice}
+The file \texttt{inputs.json} supplies three dyadic centers $c_k$ per prime, denominator $2^{60}$. The code checks $0.99999\le\norm{c_k}\le1.00001$, $|(c_k)_i|\le1/20$ and $\sqrt p\norm{c_k-c_0}<0.47$. Each center is constant on classes of equal fourth powers. Sections 7--9 give bounds at all 93 centers. Here we transfer them to true iterates.
+\begin{center}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+$k$ & $\beta(c_k)<b_k$ & $\norm{z_k-c_k}\le e_k$ & Lower bound for $\sigma(c_k)$\\
+\midrule
+0 & $0.025$ & $10^{-16}$ & $0.62$\\
+1 & $0.0011$ & $3\cdot10^{-10}$ & $0.62$\\
+2 & $1.3\cdot10^{-6}$ & $10^{-7}$ & $0.62$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{First compare unnormalized updates}
+Set $H=56\cdot1024$. Suppose $\norm{x-c_k}\le e=e_k$ and $b=b_k$. The segment stays inside the ball of Section 5 since $\sqrt p\le32$. Thus $\sigma(x)\ge0.62-He>0.61$. Both pseudoinverses have norm below two. Write $P(x)=x+h(x)$ and $L=2+4H(b+e)$. Then
+\[
+ \norm{P(x)-P(c_k)}\le Le,\qquad \beta(x)\le b+(L+1)e.
+\]
+For the part in $\ker J_x$, the first bound uses $h(c_k)=J_{c_k}^Ta$ with $\norm a\le2b$, so projection gives at most $e+2Heb$. For the perpendicular part, apply $J_x$ to the difference. Taylor's formula bounds the resulting norm by $He^2/2+Heb$. Apply the pseudoinverse and add the two bounds. Subtract $x-c_k$ for the second claim.
+
+\sub{Then normalize and enter the convergence region}
+Section 7 supplies a vector $v$ at each center with $\norm{h(c_k)-v}<1.86\cdot10^{-10}$, where the strict inequality uses unrounded upper bounds. The computed direction error may safely be bounded by $1.9\cdot10^{-10}$. For $k<2$ normalizing $c_k+v$ gives a vector within $2\cdot10^{-12}$ of $c_{k+1}$. All unnormalized images have norm at least $0.95$. Normalization thus costs a factor at most $1/0.95$. The bound
+\[
+ \frac{Le+1.9\cdot10^{-10}}{0.95}+2\cdot10^{-12}<e_{k+1}
+\]
+proves the table by induction from $e_0$ in Section 8.
+
+At $k=2$, $\beta(z_2)<1.64\cdot10^{-6}$, so $224p\beta(z_2)<0.377<0.61$. The other two tests are immediate. Finally $0.47+32(e_0+e_2+4\beta(z_2))<0.471$, proving Theorem 4. \qed
+
+\partpage{07 \quad / \quad LINEAR ALGEBRA}{Checking rank and each proposed step}
+Write $F,J$ for the exact value and Jacobian at a center. Sections 8--9 establish bounds for rational approximations $q,A$,
+\[
+ \norm{F-q}<2\cdot10^{-12},\qquad \norm{J-A}_F<2\cdot10^{-9}.
+\]
+The subscript denotes the Frobenius norm. A derivative in a shared coordinate is divided by its multiplicity to recover each full entry, since the equation is invariant under dilations $r^4=1$ and the center is fixed. All inner products include the multiplicities. All rank and step bounds use the full real Euclidean geometry.
+
+\sub{A rational lower bound for the least singular value}
+Round entries of $A$ to scale $2^{23}$ to get $B$, and entries of $BB^T$ to scale $2^{22}$ to get $G$. The code proposes a matrix $C$ at scale $2^{22}$ and checks exactly
+\[
+ \norm C_F<2.5,\qquad \norm{I-CG}_F<0.01 .
+\]
+Since $n\le172$, $\norm{BB^T-G}_F\le172/2^{23}$. Hence $\norm{I-CBB^T}<0.011$, giving $\smin(B)\ge\sqrt{0.989/2.5}$. Subtract the two errors $\sqrt{2pn}/2^{24}$ and $2\cdot10^{-9}$ to obtain $\sigma(c_k)>0.62$. In the two signed 64-bit matrix products the first has at most $2048$ summands counting multiplicity, each of magnitude at most $2^{50}$. The second is bounded by $172\cdot2.5\cdot512\cdot2^{44}$. The checker enforces the ranges beforehand.
+
+\sub{An approximate minimum-norm direction}
+Propose a rational vector $a$ of denominator $2^{55}$, set $v=A^Ta$ and verify
+\[
+ \norm a<0.04,\quad \norm v<b_k-2\cdot10^{-10},\quad
+ \norm{Av+q}<10^{-12}.
+\]
+The component of $v-h(c_k)$ in $\ker J$ is bounded by $\norm{J-A}\norm a$. The remaining component is bounded by $2\norm{Jv+F}$. The sum is strictly below
+\[
+ 2\cdot10^{-9}(0.04)+2\left(10^{-12}+2\cdot10^{-12}+2\cdot10^{-9}(0.025)\right)
+ =1.86\cdot10^{-10}.
+\]
+This proves the step bounds. For the transition check, the numerator of $c_k+v$ has common denominator $2^{105}$. Replacing its length by its integer floor costs less than $2/2^{105}$ since the computed length exceeds $0.96$ times that denominator. The distance using the floor is below $10^{-12}$. The numerical linear solves merely choose $C,a$. No floating-point accuracy assumption enters the tests.
+
+\partpage{08 \quad / \quad WEYL SUMS}{Bounding the value error}
+Write Q$m$ for signed integers interpreted in units of $2^{-m}$. All complex roundings are componentwise to nearest, with complex error below $2^{-m}$. The verifier uses $577\le p\le1024$ as an arithmetic range, and Theorem 4 uses only the 31 primes listed in Section 10.
+
+\sub{Roots and starting point}
+Use $2\pi=32\arctan(1/5)-8\arctan(1/239)$, taking 40 terms of each alternating series and flooring at scale $10^{40}$. The error is less than $2\cdot10^{-37}$. For signed residues evaluate the degree-70 Taylor polynomial of $e^{it}$ using descending Horner steps $a\gets1+ita/k$ starting at $a=1$, flooring components at that scale. The error in addition to the angle error is at most $3.15^{71}/71!+\sqrt2 e^{3.15}10^{-40}$. After nearest Q60 rounding the complex root error is below $2^{-60}$. The start uses these roots and $\lfloor10^{40}/\sqrt p\rfloor/10^{40}$, then Q60 rounding. Its vector error is below $10^{-16}$.
+
+\sub{Computing the real correlations}
+For even $z$ the Weyl value $f(a,b)$ is real, since opposite midpoints are conjugate. For $r^4=1$, $f(ra,b)=f(a,rb)$. Store one shift from each class, compute $z_i\bar z_{i+a}$ at Q66, use Q60 phase roots at $b(i+a/2)$ and accumulate in signed 128-bit integers. Pair opposite midpoints before rounding the real result to Q60. Since $\sum_i |z_i z_{i+a}|\le1.001$, the error per entry is below
+\[
+ 1024\cdot2^{-66}+1.001\cdot2^{-60}+2^{-61}<1.6\cdot10^{-17}.
+\]
+For $t=-1-s$ put $f_j(u)=f(ju)$ and
+\[
+ g=f_s f_t+f_{1/s}f_{t/s}+f_{1/t}f_{s/t}.
+\]
+Use one Q60 rounding after the sum of products. The uncentered value $pR_s$ equals $\sum_u f(u)g(u)/3$ by relabeling. The program rounds each shift sum to Q55 and weights by multiplicity. The norm term is handled by exact integers.
+
+With $\norm f_2=\sqrt p\norm z^2$ over the full label grid, the exact and rounded arrays have norm below $32.01$. Expanding the triple-product difference one factor at a time bounds the error per row by
+\[
+ 3(32.01)^2(1.6\cdot10^{-17})
+  +1024(32.01)2^{-61}/3+1024\cdot2^{-56}/3.
+\]
+Multiplication by $\sqrt n<14$ gives $\norm{F-q}<2\cdot10^{-12}$.
+
+\partpage{09 \quad / \quad FIXED-POINT FOURIER TRANSFORM}{Bounding the derivative error}
+For a fixed shift, $\norm{f_j(a,\cdot)}_2\le\sqrt p\norm z\max_i|z_i|<1.61$ by Parseval, including the rounding margin. Thus the Q60 array $\tilde g$ has row $\ell^1$ norm below eight, and each row has error in $\ell^2$ below $6(1.61)(1.6\cdot10^{-17})+32\cdot2^{-61}<2\cdot10^{-16}$.
+
+Write $Q(a,j)=\sum_b g(a,b)\ep(bj)$. Differentiating the products, and using opposite labels to combine conjugate terms, gives
+\[
+ D(pR_s)[d]=2\Rea\sum_{i,a}d_i\bar z_{i+a} Q(a,i+a/2).
+\]
+The identity $\ep(bj)=\ep(b^2/2)\ep(-(b-j)^2/2)\ep(j^2/2)$ gives a length-2048 convolution without wraparound error. The program implements the following bounds with $N=2048$.
+
+\textbf{Kernel.} The transform of the middle factor, on lags $1-p,\ldots,p-1$, is computed by direct products of Q60 roots, each rounded to Q60 before summation, then rounded to Q52. Each coefficient error is below $2048(3\cdot 2^{-60}+2^{-119})+2^{-52}<7\cdot10^{-15}$. The code checks that the stored modulus is at most 192.
+
+\textbf{Forward transform.} Multiply $\tilde g$ by the first phase and round to Q58. This costs below $2\cdot10^{-16}$ in row norm, using $\norm{\tilde g}_2\le8$. The 11 radix-two stages have exact norm $\sqrt2$ each. Intermediate vector norms stay below 365 since $\sqrt N\cdot8<363$. Root and product rounding at a stage cost at most $\sqrt2(365\cdot2^{-60}+32\cdot2^{-58})<7\cdot10^{-16}$. The propagated error is below $9\cdot10^{-14}$ by geometric summation.
+
+\textbf{Inverse transform.} Multiply by the stored kernel at Q51. The resulting error is below $192(9\cdot10^{-14})+365(7\cdot10^{-15})+46\cdot2^{-51}<2.0\cdot10^{-11}$. In the inverse transform each stage has norm $1/\sqrt2$ and arithmetic error below $70100\cdot2^{-60}+46\cdot2^{-51}<10^{-13}$. The norm bound 70100 follows from $365\cdot192$ with rounding margin. After the last phase multiplication the error per row is below
+\[
+ \frac{2\cdot10^{-11}}{\sqrt N}+\frac{10^{-13}}{1-1/\sqrt2}
+ +32\cdot2^{-51}+256\cdot2^{-60}+32(2\cdot10^{-16})<10^{-12}.
+\]
+The last term includes the initial error of $\tilde g$. Cauchy--Schwarz in the derivative formula costs at most $2\norm z\sqrt p$ per Jacobian row. Shared gradients are output at Q48 and the radial adjustment at Q50. Adding $\sqrt{2p}(2^{-49}+2^{-50})$ per row and multiplying by $\sqrt n$ proves $\norm{J-A}_F<2\cdot10^{-9}$.
+
+\partpage{10 \quad / \quad COMPUTATIONAL EVIDENCE}{Integer ranges and the 31 cases}
+\sub{Why the arithmetic fits}
+Before Q66 rounding, each pair has magnitude at most $1/400$. The absolute sum of rounded pair magnitudes is below $1.001$ including root error, so the direct correlation accumulator stays below $1.001\cdot 2^{126}$ in magnitude. The three products for $g$ and the per-shift sum of $fg$ each stay below $9\cdot 2^{120}$ by the row bounds in Section 9. The Q55 sum is accumulated in 128 bits and checked before conversion.
+
+In the forward transform every intermediate entry has magnitude below $8.01$ since the exact butterfly outputs are sums over disjoint input subsets with unit phases and the propagated error is below $10^{-12}$. The kernel uses at most 2048 Q60 summands in 128 bits. Its Q52 modulus check gives $8.01\cdot192<1540$ for the pointwise product, with room for rounding. Each inverse stage takes half sums and rotated half differences. Even before halving, magnitudes stay below $3080$, which fits Q51. Products with Q60 roots fit signed 128 bits.
+
+By the error estimate, each final transformed entry has modulus below $8.01$. At most $4p$ weighted terms enter one shared gradient component. The Q111 accumulator is bounded by $4p\cdot 8.01\cdot 2^{111}/20<2^{127}$. Shifting by 62 bits includes the factor of two in differentiation and gives Q48. Section 7 treats the integer matrix products. The remaining checks use arbitrary precision integers.
+
+\sub{Inventory and margins}
+The primes for Theorem 4 are
+\[
+\begin{array}{rrrrrrrr}
+607&613&619&631&643&661&673&691\\
+709&727&733&739&751&757&769&787\\
+811&823&829&853&859&877&883&907\\
+919&937&967&991&997&1009&1021&
+\end{array}
+\]
+Across these primes, the largest recorded upper bounds on $\norm v$ were $0.017281394898$, $0.000776490662$ and $0.000001258288$ at stages zero, one and two, respectively. All three came from $p=673$. The largest upper bounds on $\norm C_F$ and $\norm{I-CG}_F$ were $1.95450$ and $0.00054874$, both at $p=1009$.
+
+\sub{A separate calculation}
+An independent implementation of the sum uses all shifts and differentiates each of the three factors directly along two directions in the shared coordinates. Across 93 centers it checked 12,474 uncentered values and 24,948 directional derivatives. The largest discrepancies, rounded to two significant figures, were $5.8\cdot10^{-15}$ and $6.2\cdot10^{-15}$. This floating-point audit is a consistency check. Sections 5--9 supply the error bounds.
+
+\partpage{11 \quad / \quad SYMMETRIC ORBITS}{Exactly how many rays are needed here?}
+Let $G$ be the projective one-qudit Clifford group, with $|G|=p^3(p^2-1)$. Write $K_4$ for the subgroup of dilations $x\mapsto rx$ with $r^4=1$. Its order is $k=\gcd(4,p-1)$.
+
+\callout{\textbf{Theorem 5.} For every prime $7\le p\le1031$ with $p\equiv1\pmod3$, and every $d$ dividing $k$, there are continuously many distinct exact design orbits of size
+\[
+ \frac{p^3(p^2-1)}d .
+\]
+Their fiducials can have full support and lie within $0.6/\sqrt p$ of $w$. This gives half-size orbits in 82 dimensions and quarter-size orbits in 38. No minimality is asserted.}
+
+\sub{Excluding additional symmetries}
+First consider any unit vector $z$ fixed by $K_4$ and within that distance of $w$. If $Uz$ is proportional to $z$, adjust the phase of $U$ so that $Uz=z$. Then $\norm{Uw-w}<1.2/\sqrt p$, so
+\[
+ \left|\langle w,Uw\rangle\right|>1-\frac{18}{25p}.
+\]
+No nonidentity displacement meets this test by $2/\sqrt p$ from Section 5, even at $p=7$. Parity $x\mapsto-x$ fixes $z$. The commutator of parity with $U$ is a displacement, since $-I$ is central on Weyl labels. It must be trivial projectively. In the decomposition of a Clifford into displacement and a linear symplectic lift this forces the displacement to vanish, since parity reverses it and $p$ is odd.
+
+For clarity, choose lifts generated by quadratic phases, dilations and the Fourier transform, all commuting with parity. A triangular label matrix preserving clock labels up to scaling uses just a dilation and quadratic phase. Every other label matrix is a product of a triangular matrix, a Fourier swap and a triangular matrix, by elimination. The possible overlaps in modulus are therefore
+\[
+ \frac1p\left|\sum_x\ep((r^4-1)x^4+ax^2)\right|,\qquad
+ \frac1{p^{3/2}}\left|\sum_{x,y}\ep(x^4-y^4+ax^2+bxy+cy^2)\right|
+\]
+with $r,b\ne0$. Exclude $r^4=1,a=0$ in the first expression, precisely the allowed dilations.
+
+For $p\ge83$ the first overlap is at most $3/\sqrt p$ by [4]. The second is at most $9/\sqrt p$ by Deligne's bound [5], since the degree-four form $x^4-y^4$ has no projective common zero of its two partial derivatives. Both bounds are smaller than $1-18/(25p)$. The remaining primes are checked in Section 12. Thus the stabilizer is exactly $K_4$.
+
+\partpage{12 \quad / \quad LOCAL FAMILIES}{Breaking only the desired symmetries}
+\sub{The small-prime separation check}
+For $p=7,13,19,31,37,43,61,67,73,79$, the program \texttt{symmetry.py} enumerates the two overlaps of Section 11. It rounds the roots in Section 8 to Q16 with complex error below $1/D$, $D=2^{16}$. For the double sum multiply the three rounded factors for $x^4+ax^2$, $bxy$ and $-y^4+cy^2$. Integer matrix products accumulate the result in Q48. The worst component bound $4p^2D^3<2^{63}$ covers all additions. With $M$ the maximum squared integer modulus, an upper bound on the unnormalized sum is
+\[
+ \frac{\lfloor\sqrt M\rfloor+1+4p^2 D^2}{D^3}
+\]
+since $(1+1/D)^3-1<4/D$. For the first sum use the analogous bound $(\lfloor\sqrt M\rfloor+1+p)/D$ at Q16. Squaring verifies both strict inequalities. The tightest case was $p=7$ with bounds below $0.785$ and $0.875$ against a threshold above $0.897$. A separate two-dimensional Fourier calculation reproduced the maxima within the stated rounding margins.
+
+\sub{The local dimension}
+For each prime in Theorem 5 take a symmetric exact solution from [1, Theorem 4], [2, Theorem D] or Theorem 4 here. In the last case minimum-norm steps preserve $K_4$ by equivariance. The rank bound persists to the limit by the ball estimate in Section 5, and the gradients are fixed by $K_4$. The norm equation adds an independent row since homogeneity makes all the other gradients orthogonal to the solution. The earlier certificates verify the same rank condition on the symmetric subspace.
+
+For each $d\mid k$ let $V_d$ be the complex subspace fixed by the subgroup of order $d$. It has dimension $1+(p-1)/d$ by counting dilation classes. The equations have full row rank already on $V_k\subseteq V_d$. Thus on $V_d$ the unit solutions near this point form a smooth real manifold of dimension
+\[
+ 2\left(1+\frac{p-1}d\right)-n-1.
+\]
+A sufficiently small neighborhood excludes all stabilizers outside $K_4$ by finiteness. The origin coordinate is nonzero, so a dilation fixing a ray there fixes the vector. Every strictly larger subgroup gives a lower dimensional submanifold. Removing these leaves a relatively open set with stabilizer of order exactly $d$. After quotienting by phase the dimension is still positive. A finite group identifies only finitely many rays in each orbit. The orbit-stabilizer formula proves Theorem 5. \qed
+
+\textbf{In the original 53 dimensions.} The primes from 5 to 257 include 25 cases of $p\equiv1\pmod3$, including 11 with $p\equiv1\pmod{12}$. Theorem 5 applies to those dimensions using symmetric complex fiducials. The original sparse real vectors are separate witnesses.
+
+\partpage{13 \quad / \quad REPRODUCTION}{What to verify and what remains open}
+\sub{Running the checks}
+Extract the companion archive and run \texttt{python3 -B replay.py --jobs 4} inside its main directory. This compiles the Fourier evaluator in a temporary directory, recalculates the data for all 31 primes, checks the exact inequalities, and runs the schedule and symmetry tests. It requires Python 3.10 or newer, NumPy and a C++20 compiler with signed 128-bit integers. The calculation needs no private files or network connection. The input file holds the three centers for each prime. Its coordinates use increasing distinct residues of fourth powers, with real parts followed by imaginary parts.
+
+Add \texttt{--audit} for the independent floating-point checks and the integer phase histograms. The histogram check evaluates all 155 ratio classes for primes from 5 through 83 directly from triples. For an example of the exact sampling rule, run \texttt{python3 -B slots.py 1033}. Earlier results have their own verification instructions in the included archive under \texttt{prior/}.
+
+\sub{The missing argument}
+For $p\equiv2\pmod3$, $p\ge5$, [1] constructs one orbit analytically where [3, Section X.C] uses two. The small primes 2 and 3 are covered separately in [1]. Theorem 1 here explains why the same goal requires leaving the restricted preparation model. Theorem 2 provides an exact mixture within that model. Neither resolves unrestricted single-orbit existence for all $p\equiv1\pmod3$.
+
+The first uncovered prime is 1033. A useful sufficient result would control the least singular value and the correction length at a suitable iterate uniformly in $p$. The finite inequalities in Sections 6--10 do not yield such a bound. The separate question of real fiducials beyond 523 also remains for primes congruent to one modulo three.
+
+\sub{References}
+{\small
+[1] FatManLean project, \emph{Cubic and quartic phases for Clifford orbit 3-designs}, research draft, included. Earlier data originate in \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/tree/be94faa9bbb1348565289c967c9135f7405657ff}{\emph{One Clifford orbit in 53 prime dimensions}, commit \texttt{be94faa}}.
+
+[2] FatManLean project, \emph{Can the quartic state always be corrected?}, research draft, included with its verification archive.
+
+[3] H. Zhu, C. Mao and C. Yi, \emph{Third moments of qudit Clifford orbits and 3-designs based on magic orbits}, Commun. Math. Phys. \textbf{407}, article 242, \href{https://doi.org/10.1007/s00220-026-05583-8}{DOI 10.1007/s00220-026-05583-8}. Numbering follows \href{https://arxiv.org/abs/2410.13575v1}{arXiv:2410.13575v1}.
+
+[4] D. Wan and Q. Wang, \href{https://www.math.uci.edu/~dwan/IndexChar.pdf}{\emph{Index bounds for character sums with polynomials over finite fields}}, Section 1, equation (1).
+
+[5] P. Deligne, \href{https://doi.org/10.1007/BF02684373}{\emph{La conjecture de Weil I}}, Publ. Math. IH\'ES \textbf{43}, 273--307, Theorem 8.4. See also N. Katz, \href{https://web.math.princeton.edu/~nmk/charsum15.pdf}{\emph{Estimates for mixed character sums}}, introduction.
+\par}
+\end{document}

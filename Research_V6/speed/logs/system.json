@@ -1,0 +1,10 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "visible_cpus": 9,
+  "avx512ifma": true,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "platform": "x86_64",
+  "gcc_version": "14.2.0"
+}

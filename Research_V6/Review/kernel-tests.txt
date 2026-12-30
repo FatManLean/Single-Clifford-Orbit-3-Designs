@@ -1,0 +1,5 @@
+PASS seven malformed or unsupported input rejections
+PASS ten signed matrix products against arbitrary-precision Python
+PASS both convolution branches, boundary and interior checks for 14 lengths
+Exact match 5011 11 rows incl. repeated and isotropic, 750 positions, 16511 residues.
+Exact match 4327 11 rows incl. repeated and isotropic, 661 positions, 14553 residues.

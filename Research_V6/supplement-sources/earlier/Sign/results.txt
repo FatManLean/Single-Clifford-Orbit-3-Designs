@@ -1,0 +1,5 @@
+congruence defect < 322006 * 10^-12
+congruence defect < 352961 * 10^-12
+PASS   p = 1213   n = 203   sigma > 2.47   E < 0.000109
+congruence defect < 334856 * 10^-12
+PASS   second center   sigma > 2   residual < 0.00000101

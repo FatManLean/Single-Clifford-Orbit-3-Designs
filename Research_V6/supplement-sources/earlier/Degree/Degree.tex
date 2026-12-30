@@ -1,0 +1,319 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.94in,top=.97in,bottom=.94in,headheight=16pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F49}
+\definecolor{jade}{HTML}{00665E}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,allcolors=jade,hypertexnames=false,pdftitle={Degree tests for single Clifford orbit designs},pdfauthor={FatManLean project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{jade} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
+\fancyhead[R]{\small\sffamily\color{ink} One qudit \quad $\cdot$ \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{ink}Degree and single orbits \quad / \quad Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{jade}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus .5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\partpage}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}{\small\color{jade}\sffamily\bfseries #1}\par\vspace{1pt}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{jade}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\HH}{H_{\rm Haar}}
+\newcommand{\ep}{e_p}
+\newcommand{\Av}{\mathop{\rm Av}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ud}{\mathrm d}
+\newcommand{\qed}{\hfill$\square$}
+\raggedbottom
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\epsilon}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\V}{\mathcal V}
+\newcommand{\pH}{\mathsf H}
+\newcommand{\del}{\delta}
+\newcommand{\om}{\omega}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\ii}{{\rm i}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\fr}[1]{\norm{#1}_{\rm F}}
+\newcommand{\pr}{\mathbb{RP}}
+\newcommand{\LL}{\mathcal L}
+\begin{document}
+\pdfbookmark[1]{Results}{start}
+{\sffamily\bfseries\color{jade}CLIFFORD ORBITS \quad / \quad PROJECTIVE DEGREE}\par
+{\sffamily\fontsize{23}{26}\selectfont\bfseries\color{ink}Degree tests for single Clifford\\orbit designs\par}
+{\small FatManLean directed the project. ChatGPT developed the arguments, calculations and draft. Wolfram Language checked a polynomial factorization. Independent mathematical review is pending.}
+
+\sub{The new opportunity}
+The sixfold construction uses real amplitudes except for one shared complex amplitude. Its obvious parity argument fails because the Fourier transform pairs real solutions of an auxiliary problem. Two routes survive that cancellation. One keeps the orientation signs of the pairs. The other changes the real subspace before counting.
+
+\callout{\textbf{An exact result at 19.} Fix any complex vector outside the four-dimensional real space of vectors constant on the sixth-root classes. Adding a suitable real vector from that fixed space gives a nonzero vector that normalizes to an exact design fiducial. The proof counts an integer degree of $-12$ on the real space.}
+
+\sub{A sufficient condition in every remaining prime}
+For a prime $p=6r+1$ set $n=r+1$. Choose a real $p$-by-$n$ matrix $A$. Two explicit integer determinants for an integral $A$ give the following implication.
+\[
+ \det M_A\,\det N_A<0\quad\Longrightarrow\quad
+ \forall y\in\R^p\setminus\{0\}\ \exists t\in\R^n\quad
+ \LL(At+\ii y)=0 .
+\]
+Here $\LL$ is the vector of homogeneous design tests. The imaginary part is prescribed \emph{before} normalization. We verify the sign for asymmetric subspaces at $7,13,19$. No choice of $A$ with the required sign is proved for general $p$.
+
+\sub{Six further primes}
+The original sixfold construction works at $1039,1051,1063,1069,1087,1093$. Together with [1], this covers \textbf{all 186 primes through 1109}. The next uncovered prime in the project is 1117. These six proofs use local certificates independently of the degree test. The general existence question remains open.
+
+\partpage{01 \quad / \quad DEFINITIONS}{Two ways to force a zero}
+For $p=6r+1$ prime, write $v_s=(1,s,-1-s)$ with $s\ne0,-1$ in $\F$. Identify ratios by permutations and common nonzero scaling. Take the least positive representative in each class to get $n=r+1$ rows. For $z\in\C^p$ define
+\[
+ R_s(z)=\sum_{\substack{B-A=a v_s\ \text{for some }a\in\F\\
+                  v_s\cdot(A+B)=0}}
+ \prod_{j=1}^3 z_{A_j}\bar z_{B_j},\qquad A,B\in\F^3 ,
+\]
+\[
+ \LL_s(z)=(p+2)R_s(z)-3\norm z^6,\qquad
+ L_s(z)=\frac{p}{p+2}\LL_s(z).
+\]
+The ratio count follows from the six permutations, with three transpositions fixing one point each and two three-cycles fixing two points each. Reversal gives real values and invariance under conjugation. By the line criterion [1,2], a nonzero common zero normalizes to a pure state whose uniform projective Clifford orbit has exactly the Haar third moment.
+
+\sub{Theorem 1. A real subspace criterion}
+Let $A:\R^n\to\R^p$ be linear and put $P(t)=\LL(At)$. Suppose $P$ has no nonzero real zero, which also implies injectivity of $A$. Put $f=P/\norm P$ on $S^{n-1}$. Since $P$ is even, $f$ descends to $\bar f:\pr^{n-1}\to S^{n-1}$.
+
+\textbf{(a)} If the ordinary degree of $f$ is nonzero, for every $b\in\C^p$ and $q\in\R^n$ there is $t\in\R^n$ with $\LL(At+b)=q$. For $q=0$ and $b\notin A\R^n$ this gives a design after normalization.
+
+\textbf{(b)} If $\bar f$ has nonzero degree modulo two, for every nonzero $y\in\R^p$ there is $t$ with $\LL(At+\ii y)=0$.
+
+\textbf{Proof.} For (a), on $\norm u=1$ the expression $T^{-6}(\LL(TAu+b)-q)$ tends uniformly to $P(u)$ as $T\to\infty$. The latter has norm bounded away from zero. Normalization therefore preserves the degree for large $T$ by straight-line homotopy. A zero-free ball would extend the boundary map, forcing degree zero.
+
+For (b), assume there is no such $t$. For unit $u$ normalize
+$\LL(\cos(\theta)Au+\ii\sin(\theta)y)$ for $0\le\theta\le\pi/2$. This never vanishes, by the hypothesis at zero and rescaling elsewhere. Sending $u$ to $-u$ is conjugation followed by negation and leaves the tests unchanged. This gives a homotopy on projective space from $\bar f$ to a constant, a contradiction. \qed
+
+\partpage{02 \quad / \quad SYMMETRY}{When can the signed count survive?}
+Let $H=\{a\in\F^\times:a^6=1\}$ and $V\subset\R^p$ consist of vectors constant on $\{0\}$ and the $r$ nonzero multiplicative cosets of $H$. Choose the obvious class-indicator basis for $A$. If $P$ already has a nontrivial real zero we are done in this dimension. Otherwise consider the degrees of Theorem 1.
+
+\sub{Theorem 2. A restriction on the symmetric slice}
+The projective degree modulo two is zero. The ordinary degree is zero unless $p\equiv19\pmod{24}$. In the latter class it is divisible by $4r$. These are restrictions on this particular subspace.
+
+\textbf{Proof.} The unitary discrete Fourier transform $U$ preserves $V$. Indeed its vectors are real and even, and dilations are inverted under $U$. On $V$, $U^2=I$ since the square is parity. The induced projective involution is nontrivial because it exchanges the origin basis ray with the uniform ray. Clifford invariance gives $\LL(Uz)=\LL(z)$, also immediate from the Weyl sums in Section 9. A regular value off the images of the two proper fixed eigenspaces has its preimages paired, proving the first claim. Using class coordinates instead of an orthonormal basis simply conjugates the action followed by radial projection.
+
+If $r$ is even the antipodal map on $S^r$ reverses orientation, so the ordinary degree vanishes. If $r$ is odd then $p\equiv3\pmod4$. The trace of $U$ on $V$ is zero. Indeed the projector onto its complexification is the average of dilations by $H$, giving trace
+\[
+ \frac{1}{6\sqrt p}\sum_{a\in H}\sum_{j\in\F}\ep(aj^2)=0,\qquad
+ \ep(x)=\exp(2\pi\ii x/p).
+\]
+The terms for $a$ and $-a$ cancel because $-1$ is a nonsquare and the two sets of nonzero squares after scaling partition $\F^\times$. Hence $\det U|_V=(-1)^{(r+1)/2}$. This forces zero degree also for $r\equiv1\pmod4$.
+
+For $r\equiv3\pmod4$, a generator of the dilation quotient cycles the $r$ nonzero classes and preserves orientation. Together with $U$ it generates a dihedral group of size $2r$, since $U$ inverts the generator and moves the origin ray. Adjoin $-I$, which preserves orientation and is outside that group. A generic regular value avoids the images of all proper fixed spaces. Each free orbit contributes $4r$ preimages with the same sign. Finally $6r+1\equiv19\pmod{24}$ precisely in this remaining case. \qed
+
+\partpage{03 \quad / \quad DETERMINANTS}{A sign test in arbitrary dimension}
+Write $P_i(t)=\LL_i(At)$ and $d=5n+1$. List all degree-$d$ monomials $t^a$ in the same order for rows and columns. At least one exponent is at least six. For the first such index $j$ take the row of coefficients of
+\[
+ t^{a-6e_j}P_j(t).
+\]
+This is the Macaulay matrix $M$. Construct $N$ identically after replacing only $P_n$ by $t_n^6$. Each matrix has $\binom{6n}{n-1}$ rows. We use a second full matrix to compare signs. The usual Macaulay resultant formula uses a principal submatrix [3].
+
+\callout{\textbf{Theorem 3.} If $\det M\det N\ne0$, $P$ has no nonzero real zero and
+\[
+ (-1)^{\deg_2\bar f}=\operatorname{sgn}(\det M\det N).
+\]
+A negative product suffices in Theorem 1(b).}
+
+\textbf{Proof.} A common projective zero would give a null vector by monomial evaluation. Work first with generic real sextics. The first $n-1$ forms have $m=6^{n-1}$ simple complex projective intersections by B\'ezout, all in the chart $t_n=1$ by invertibility of $N$. Generic simplicity also follows by perturbing the system $t_j^6-t_n^6$, $j<n$.
+
+The matrices differ only in the $m$ rows with $a_i\le5$ for all $i<n$. In those rows the last form multiplies precisely the box monomials $\prod_{i<n}t_i^{a_i}$ on the chart. Their evaluation matrix at the $m$ points is generically invertible. At the displayed example it is a tensor product of six-point Vandermonde matrices, so the exceptional determinant condition is proper (equivalently use the square of that determinant to forget the ordering).
+
+Append the $m$ monomial evaluation columns to a complementary basis in the column space. The unchanged rows annihilate those columns. The remaining block for $M$ is the corresponding block for $N$ with column $j$ multiplied by $P_n$ at the $j$th point. Hence
+\[
+ \det M/\det N=\prod_{\xi}P_n(\xi,1).
+\]
+Nonreal points pair with their conjugates. Negative real factors count the preimages of the negative last coordinate direction under $\bar f$, and simplicity makes them regular. This proves the formula for generic inputs. A sufficiently small generic perturbation preserves both determinant signs and gives a homotopy of normalized maps by compactness, proving the full assertion. \qed
+
+\partpage{04 \quad / \quad EXACT COUNTS}{Three small primes, four real subspaces}
+\textbf{Theorem 4 (computer-assisted).} At $p=19$, the real sixfold space $V$ satisfies Theorem 1(a). At each of $7,13,19$, the corresponding real matrix in \texttt{slices.json} satisfies Theorem 1(b).
+
+\sub{The signed computation}
+At 19 the order of classes is $0,H,2H,4H$ and the ratios are $1,2,3,7$. On the boundary of $[-1,1]^4$ first use the output coordinates
+\[
+ (-P_1,\ P_2-P_1,\ P_3-P_1,\ P_4-P_1),
+\]
+where the subscripts now index the four rows. This output change has determinant $-1$. Ordered by coordinate, negative face first, the oriented counts for the first positive ray are $3,3,1,1,1,1,1,1$. The degree in the original coordinates is therefore $-12$. With a different output basis of positive determinant, the eight counts are $-3,-3,-1,-1,-1,-1,-1,-1$. This attains the smallest possible nonzero magnitude from Theorem 2.
+
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+$p$ & Real subspace & Ordinary degree & Projective parity & Matrix size\\
+\midrule
+7 & asymmetric & $-2$ & 1 & 12\\
+13 & asymmetric & 0 & 1 & 153\\
+19 & asymmetric & $-2$ & 1 & 2024\\
+19 & sixfold & $-12$ & 0 & 2024\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The asymmetric matrices have entries in $\{-1,0,1\}$. Their output changes are recorded in the same file. At 7 and 13, fraction-free elimination gives signs $(-,+)$ and $(+,-)$ for $(\det M,\det N)$ respectively. At 19, integer elimination modulo 1009 proves both determinants nonzero for the asymmetric slice. The negative product sign in this last case follows from the exact parity and Theorem 3. No determinant sign is inferred from a floating-point evaluation.
+
+\sub{Geometric consequence at 19}
+For every $b\in\C^{19}\setminus V$ there exists $x\in V$ such that $\LL(b+x)=0$. The allowed adjustment has only four real coordinates and the corrected vector cannot vanish. In particular take $b=\ii\one_H$ to recover a six-entry phase solution. In contrast, the degree computation proves that the real space $V$ itself contains no nonzero zero. This shows why the added direction matters.
+
+\partpage{05 \quad / \quad PROOF OF THE COUNTS}{Computing degree with integer signs}
+\sub{Independent polynomial constructions}
+The program \texttt{degree.py} first collects the coefficients by counting pairs in the line definition. The free labels are the first two inputs $i,j$ and the shift $a$. The third input is $(i+sj+(1+s+s^2)a)/(1+s)$. For general real slices collect the coefficients of the cubic product of the three linear forms on each side, then multiply.
+
+As a check, use a separate midpoint enumeration with
+\[
+ w=(v_2-v_3,v_3-v_1,v_1-v_2),\quad
+ A=h\one+bw-av/2,\quad B=h\one+bw+av/2 .
+\]
+Here $\one,w$ span $v^\perp$ even at isotropic ratios. Evaluate at every nonnegative integer parameter tuple summing to six. These nodes determine a homogeneous sextic. On the affine hyperplane where the sum is six, the first $n-1$ coordinates form the usual integral simplex of total degree at most six. Products of binomial polynomials give a triangular interpolation basis. Homogeneity then determines the polynomial on the whole space.
+
+\sub{Boundary recursion}
+Replace the sphere by the oriented boundary of the cube using radial projection. For a $k$-dimensional box with $k+1$ output functions, count the local contribution to the positive first coordinate ray. The following rules also prove that the normalized maps used in the count are defined.
+
+\textbf{Discard.} If the first function is strictly negative or any later function has a strict sign on the entire box, its contribution is zero.
+
+\textbf{Reduce.} If the first is strictly positive, the oriented count is the Brouwer degree of the remaining $k$ functions at zero in the box. In the positive hemisphere their coordinates give the standard orientation. Evaluate this degree by the normalized boundary map, recursively using the same rules with those $k$ functions. The outward-face signs are $\pm(-1)^{j-1}$ at the upper and lower faces in coordinate $j$, respectively. In dimension zero the positive scalar contributes one and a negative scalar contributes zero.
+
+\textbf{Subdivide.} Otherwise bisect into two boxes and add the contributions. All sign decisions are strict. Successful recursion shows that no counted ray hits a seam, since each reduction proves that the remaining functions have no common zero on that box boundary. Equivalently one may perturb the ray to a nearby regular value using the finite strict margins. For projective parity take one face of each antipodal pair and reduce the sum modulo two. The antipodal identification is free and the target misses the face intersections.
+
+\partpage{06 \quad / \quad ANALYTIC EXCLUSION}{Why a fifth-power shortcut fails}
+\sub{Completing the sign check}
+For each coordinate write $x=2t-1$ on $[0,1]$. The degree-six Bernstein coefficient at index $i$ for $x^k$ is
+$\sum_{j=0}^{\min(i,k)}(-1)^{k-j}2^j\binom kj\binom ij/\binom6j$.
+The implementation multiplies by 60 in each coordinate to clear denominators. Nonnegative Bernstein basis functions sum to one, so coefficients of one strict sign prove that sign on the box. Midpoint subdivision uses de Casteljau averaging at positive scale $2^6$. All signs use integers. The two symmetric runs visit 16,548 and 11,228 boxes and boundary pieces respectively, including vertices.
+
+\sub{An alternative phase tested analytically}
+\textbf{Theorem 5.} Let $p>19$ be prime, $p\equiv1\pmod3$ and $5\nmid p-1$. No vector
+$z_j=\ep(-cj^5)+u\one_{\{j=0\}}$, $c\ne0$, $u\in\C$, normalizes to a design.
+
+\textbf{Proof.} Use the midpoint notation of Section 5. Set $U=1+s+s^2$, $V=-s(1+s)$ and $\Delta_k=\sum_j(B_j^k-A_j^k)$. Direct expansion gives
+\[
+ \Delta_3=\tfrac{3V}4a(a-6b)(a+6b),\qquad
+ \Delta_5=\tfrac5{12}\Delta_3\,Q,\qquad
+ Q=U(a^2+12b^2)+24h^2.
+\]
+If a quintic form on a $k$-dimensional parameter space has $Z$ projective zeros, then its additive sum equals $1+pZ-(p^k-1)/(p-1)$, since scaling to the fifth power permutes nonzero scalars. For $U\ne0$, the smooth conic $Q=0$ has $p+1$ points. For example $a^2+12b^2$ splits over the field, so the equation is equivalent to $XY=h^2$. The three cubic lines have $3p+1$ points in union and meet the conic in $3(1+\chi(-2U))$ points, where $\chi$ is the quadratic character. Their common point is off the conic. Thus the unmodified sum is
+\[
+ R_s\big((\ep(-cj^5))_j\big)=p(3p-2-3\chi(-2U)).
+\]
+The spike could work only if the corrections remove this difference. The next section calculates them.
+
+\partpage{07 \quad / \quad TWO TEST GROUPS}{The surviving difference}
+Omit the two isotropic ratios and those where some ratio of two entries of $v$ is the negative of a primitive cube root of unity. The latter set has at most six elements, being a single permutation class. For each remaining $s$ we claim
+\[
+\begin{split}
+ R_s(z)={}&p(3p-2-3\chi(-2U))+24p\Rea u+9p|u|^2+C(u),\\
+ C(u)={}&|1+u|^6-1-6\Rea u-6\Rea(u^2)-9|u|^2 .
+\end{split}
+\]
+
+\textbf{One marked zero.} On $A_1=0$ substitute $h=a/2-b(1+2s)$. As a binary quadratic the resulting $Q$ has discriminant $-432 U^2$ (in the coefficient convention $B^2-4AC$ for $Aa^2+Bab+Cb^2$), a nonzero square. It supplies two distinct points in addition to the three cubic points. To see disjointness, let $e_1,e_2$ be the common elementary sums of either triple. We have $Q=4(e_1^2-e_2)$. On a cubic point the triples are permutations by Newton's identities. If $Q=0$ as well, the triple $(0,x,y)$ satisfies $x^2+xy+y^2=0$. Neither $x$ nor $y$ vanishes. For $a=0$ use $v\cdot A=0$ and for $a\ne0$ use that a fixed-point-free permutation of three positions is cyclic. Either case forces an omitted ratio. The same argument works for each marked slot. Five projective zeros give sum $4p$ on each marked plane.
+
+\textbf{More marks.} Two marks on opposite sides leave a line of $p$ pairs with the same multiset, by the equal sums and sums of squares of the two remaining coordinates. Two on one side leave a line on which $\Delta_5$ is nonzero off the origin. Indeed the remaining entry is nonzero by $U\ne0$, so $Q\ne0$, and a permutation would share a zero position, forcing $a=0$ and then the origin. The line sum is zero. Three or more marks force the origin by these arguments. Expansion gives the claimed expression.
+
+Finally $\sum_s\chi(-2U)=-\chi(-2)$ over the full field by the quadratic character sum, or by counting the solutions of $y^2=U$ via a difference of squares. Removing $0,-1$ leaves $(p-4\mp3\chi(-2))/2$ occurrences of the two signs. Both counts exceed six for the primes here. Their surviving sums differ by $6p$ and normalization cannot equalize them. \qed
+
+\partpage{08 \quad / \quad LARGE PRIMES}{Six further single-orbit certificates}
+\textbf{Theorem 6 (computer-assisted).} For each prime in the table there is a full-support fiducial constant on the nonzero multiplicative cosets of $H$, with only the class $H$ nonreal. Each generates an exact projective 3-design under a single Clifford orbit. The differential on this family has full row rank at the solution.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$p$ & Tests & $b$ & $10^{12}E$ & Contraction below\\
+\midrule
+1039 &174&16.20&8.09&0.0031\\
+1051 &176&9.83&8.07&0.0012\\
+1063 &178&20.90&8.07&0.0051\\
+1069 &179&13.72&8.06&0.0022\\
+1087 &182&9.53&8.08&0.0011\\
+1093 &183&12.34&8.06&0.0018\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Exact local argument}
+Take coordinates $x=(x_0,\ldots,x_{n-1},y)$, with $z_j=x_{[j]}+\ii y\one_H(j)$. A primitive root $g$ specifies $[g^k]=1+(k\bmod r)$ and $[0]=0$. The linear lift to $z$ has norm $\sqrt6$. Write $G(x)=L(z)$. Each center in \texttt{centers.json} has denominator $2^{60}$. Write $x_*$ for that rational center. Sections 9--10 justify approximate values $V$ and derivatives $J$ with
+\[
+ \norm{V-G(x_*)}<8\cdot10^{-12},\qquad
+ \fr{J-DG(x_*)}<10^{-6}.
+\]
+A floating-point pseudoinverse proposal is rounded at scale $10^{11}$ to $B$. Exact integer products and upward rounding check
+\[
+ \fr B\le b,\quad \norm{G(x_*)}\le E,\quad
+ \norm{I-DG(x_*)B}\le\eta,\qquad
+ \eta+720000 b^2(2E)<1/2.
+\]
+Here $\eta$ includes $10^{-6}b$ for derivative error. On $\norm v\le 2E$ consider
+$v\mapsto v-G(x_*+Bv)$. The displacement in parameters is bounded by $2bE$, below both $10^{-6}$ and every center parameter in magnitude. The Hessian bound from Section 9 gives the displayed contraction bound. The origin moves by at most $E$, so the ball maps to itself. Its fixed point gives an exact nonzero solution. The same derivative estimate gives full row rank. Homogeneity allows normalization without changing membership in the family. \qed
+
+\partpage{09 \quad / \quad WEYL SUMS}{Value errors and the Hessian bound}
+The following estimates are for the six large cases only. The code adapts the integer evaluator of [1] to six-element classes and to the larger coordinate variation here. Write Q$m$ for signed integers at scale $2^m$. Nearest component rounding costs at most $2^{-m}$ in complex modulus. All numerical inequalities refer to the actual dyadic center. With $t=-1-s$ and $u=(a,b)$ let
+\[
+ f(u)=\sum_j z_j\bar z_{j+a}\ep\big(b(j+a/2)\big),\qquad
+ pR_s=\sum_u f(u)f(su)f(tu).
+\]
+The second identity follows by summing $b$. The label arithmetic is in $\F$. Here $z$ is even, so $f$ is real, and $f(ha,b)=f(a,hb)$ for $h\in H$. The verifier checks $|\norm z^2-1|<10^{-6}$ and $p\sum_j|z_j|^4<5$.
+
+\sub{Value calculation}
+The roots are in Q60 with error below $2^{-60}$. Machin's formula with 40 arctangent terms at decimal scale $10^{40}$ has error below $10^{-35}$ for $2\pi$. Degree-70 exponential Horner evaluation for angles of magnitude at most $3.15$ adds less than $3.15^{71}/71!+2e^{3.15}10^{-40}$ before final rounding. The integer products $z_j\bar z_{j+a}$ are rounded at Q63. Pairing opposite midpoints, then rounding the real sum to Q60, costs per label at most
+\[
+ \epsilon_f=1.3\cdot10^{-16}
+ >1100\cdot2^{-63}+1.001\cdot2^{-60}+2^{-61}.
+\]
+Orthogonality gives $\norm f_2=\sqrt p\norm z^2<34$ including room for rounding. Reindex the three derivative contributions using
+\[
+ g(u)=f(su)f(tu)+f(u/s)f(tu/s)+f(u/t)f(su/t).
+\]
+Then $pR_s=\sum_u f(u)g(u)/3$. Round $g$ to Q60 and each shift sum to Q55. Telescoping the original three factors and bounding the remaining rounding errors gives a per-test bound
+\[
+ 3\cdot34^2\epsilon_f+1100\cdot34\cdot2^{-61}/3+1100\cdot2^{-56}/3
+ <4.62\cdot10^{-13}.
+\]
+The norm term is exact. Multiplying by $\sqrt{184}$ proves the value allowance.
+
+\sub{Second derivative}
+All stored off-origin $|f|$ are below $1/4$, checked before symmetry expansion. For parameter distance below $10^{-6}$, the true values stay below $0.251$ by unitarity, and $\norm z<1.0001$. Each of 30 ordered derivative pairs leaves an undifferentiated Weyl factor. Cauchy--Schwarz and Weyl orthogonality on the other two give the bound on the next page.
+
+\partpage{10 \quad / \quad GRADIENT}{Integer derivative bounds}
+At label zero the coefficient after centering has magnitude below two. Including the class lift gives
+\[
+ \norm{D^2G}\le 6\cdot30\sqrt{184}
+ \big(1100\cdot0.251\cdot1.0001^2+2\cdot1.0001^4\big)<720000.
+\]
+For $W(a,k)=\sum_b g(a,b)\ep(bk)$ the real directional derivative of $pR_s$ is
+$2\Rea\sum_{a,j}d_j\bar z_{j+a}W(a,j+a/2)$ by differentiation and evenness of the center. In the shared coordinates, changing $a$ by a dilation simply permutes the contributing $j$ in each class. Thus one shift per class with its multiplicity suffices.
+
+\sub{Bounds on the transform}
+Every shift row of $f$ has norm below $2.24$ by Parseval and $p\sum|z_j|^4<5$. Each row of $g$ has $\ell^1$ norm below $15.1$ by Cauchy--Schwarz and $\ell^2$ error below $6(2.24)\epsilon_f+34\cdot 2^{-61}<2\cdot10^{-15}$. Compute $W$ by
+$\ep(bk)=\ep(b^2/2)\ep(-(b-k)^2/2)\ep(k^2/2)$
+and cyclic convolution padded to length $N=4096$. The kernel transform sums Q60 root products directly, then rounds to Q52. Each stored modulus is checked below or equal to 192 and each error is below $2200(3\cdot2^{-60}+2^{-119})+2^{-52}<7\cdot10^{-15}$.
+
+The input chirp multiplication rounds to Q57 with row error below $6\cdot10^{-16}$. The unnormalized forward butterflies have norm $\sqrt2$ per stage. Intermediate row norms are below $970$ since $\sqrt N\cdot15.1<967$. Each local error is below $\sqrt2(970\cdot2^{-60}+46\cdot2^{-57})<2\cdot10^{-15}$. Geometric summation through 12 stages gives error below $4\cdot10^{-13}$. Multiplying by the kernel at Q48 gives row error below
+$192(4\cdot10^{-13})+970(7\cdot10^{-15})+64\cdot2^{-48}<9\cdot10^{-11}$.
+
+The normalized inverse butterfly has norm $1/\sqrt2$ and row norms are below $187000$. Local error is below $187000\cdot2^{-60}+64\cdot2^{-48}<5\cdot10^{-13}$. Divide the previous row error by 64 and add the geometric sum of these errors, the final chirp rounding and $\sqrt p$ times the input $g$ error. The total row error is below $10^{-11}$. Cauchy--Schwarz over shifts bounds the gradient error per row of tests by $2\sqrt p\norm z\cdot10^{-11}$ before class lifting. Multiplying by $\sqrt{6\cdot184}$ and adding the final Q48 rounding proves the claimed $10^{-6}$ allowance with room to spare.
+
+\partpage{11 \quad / \quad VERIFICATION}{Arithmetic ranges and reproducibility}
+\sub{Integer ranges for Section 10}
+The large-prime evaluator uses signed 64-bit components and signed 128-bit products. The Q63 pairs fit since each coordinate has real and imaginary parts strictly below $1/2$ in modulus. The absolute Q123 correlation sum is bounded by $1.002\cdot2^{123}$ by Cauchy--Schwarz. The Q60 values of $f,g$ have modulus below $1.001,3.01$ and an absolute Q120 shift sum of $fg$ is below $16\cdot2^{120}$. The final weighted value is accumulated in 128 bits and checked before conversion.
+
+The Q57 forward entries are below 15.2 in modulus by disjoint input paths and the row $\ell^1$ bound. The Q48 inverse entries before halving are below 5900 by the kernel bound and averaging. Products with Q60 roots fit 128 bits. For the gradient use $\fr g<103$, since each product in $g$ costs at most $1.001\fr f$. Thus $\fr W<3500$ by Parseval. The absolute sum for a Q108 accumulator is at most $\sqrt p\norm z\fr W<120000$ in real units, also after expanding representative shifts with multiplicities. The final Q48 shared derivative fits since its magnitude is below $6p\sqrt6\norm z^5+1<17000$ by the six-slot estimate of [1].
+
+\sub{Checks and limitations}
+Extract the companion archive and run \texttt{python3 -B replay.py}. The topological checks require Python and NumPy. The large-prime proofs also use a C++20 compiler supporting signed 128-bit integers. See the README for partial verification commands. The six independent floating-point checks in \texttt{audit.py} use all Weyl shifts and frequencies and have residual norms below $9.6\cdot10^{-14}$ in the reference run. They serve as a diagnostic only. The finite claims are computer-assisted arguments awaiting independent review.
+
+\sub{References}
+{\small
+[1] FatManLean project, \emph{Curvature and sixfold symmetry in Clifford designs}. The archive under \texttt{prior/} includes the earlier papers and verification material, in particular \emph{Can a singular point stop the quartic correction?} for the previous coverage and integer transform method, and \emph{Cubic and quartic phases for Clifford orbit 3-designs} for the line criterion.
+
+[2] H. Zhu, C. Mao and C. Yi, \href{https://doi.org/10.1007/s00220-026-05583-8}{\emph{Third moments of qudit Clifford orbits and 3-designs based on magic orbits}}, \href{https://arxiv.org/abs/2410.13575v1}{arXiv:2410.13575v1}, Proposition 6.
+
+[3] C. D'Andrea, G. Jeronimo and M. Sombra, \href{https://arxiv.org/abs/2004.14622}{\emph{The Canny--Emiris conjecture for the sparse resultant}}, Section 5 and equation (5.3) for the classical Macaulay matrix formula.
+\par}
+\end{document}

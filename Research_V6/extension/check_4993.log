@@ -1,0 +1,10 @@
+{"elapsed": 1.4899, "stage": "modular jobs", "moduli": 7, "derivative_moduli": 6, "workers": 8}
+{"elapsed": 29.562, "modulus": 7, "derivative": false, "kernel_sec": 28.0677}
+{"elapsed": 257.0307, "modulus": 6, "derivative": true, "kernel_sec": 255.5377}
+{"elapsed": 257.5123, "modulus": 2, "derivative": true, "kernel_sec": 256.0215}
+{"elapsed": 257.9162, "modulus": 3, "derivative": true, "kernel_sec": 256.4247}
+{"elapsed": 258.5696, "modulus": 4, "derivative": true, "kernel_sec": 257.0775}
+{"elapsed": 264.286, "modulus": 1, "derivative": true, "kernel_sec": 262.7956}
+{"elapsed": 264.843, "modulus": 5, "derivative": true, "kernel_sec": 263.3504}
+{"elapsed": 268.102, "stage": "lifted values and Jacobian", "motion": 3.2036996130427927e-14, "inverse_norm": 181.9595323553344}
+{"elapsed": 273.6578, "p": 4993, "PASS": true, "margin": 0.426654788879288, "motion": 3.2036996130427927e-14, "defect": 7.374323091245874e-12, "variation": 0.07334521111333771, "radius": 1.2827613250623342e-13, "equations": 833, "full_support": true, "moduli": 7}

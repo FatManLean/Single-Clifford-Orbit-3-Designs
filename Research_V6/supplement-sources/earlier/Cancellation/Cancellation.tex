@@ -1,0 +1,465 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=.94in,top=.97in,bottom=.94in,headheight=16pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F49}
+\definecolor{jade}{HTML}{00665E}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,allcolors=jade,hypertexnames=false,pdftitle={Cubic cancellation and the Clifford design resultant},pdfauthor={FatManLean project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{jade} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
+\fancyhead[R]{\small\sffamily\color{ink} One qudit \quad $\cdot$ \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{ink}Cubic cancellation \quad / \quad Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{jade}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus .5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\partpage}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}{\small\color{jade}\sffamily\bfseries #1}\par\vspace{1pt}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{jade}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\HH}{H_{\rm Haar}}
+\newcommand{\ep}{e_p}
+\newcommand{\Av}{\mathop{\rm Av}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ud}{\mathrm d}
+\newcommand{\qed}{\hfill$\square$}
+\raggedbottom
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\epsilon}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\V}{\mathcal V}
+\newcommand{\pH}{\mathsf H}
+\newcommand{\del}{\delta}
+\newcommand{\om}{\omega}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\ii}{{\rm i}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\fr}[1]{\norm{#1}_{\rm F}}
+\newcommand{\pr}{\mathbb{RP}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\PP}{\mathbb P}
+
+\linespread{1.02}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\LLL}{\mathcal{L}}
+\newcommand{\prj}{\mathbb{P}}
+\begin{document}
+\pdfbookmark[1]{Results}{start}
+{\small\sffamily\color{jade}\bfseries RESEARCH NOTE \quad / \quad SINGLE CLIFFORD ORBITS}\par
+{\sffamily\fontsize{24}{27}\selectfont\color{ink}\bfseries Cubic cancellation and the\\Clifford design resultant\par}
+{\large\sffamily\color{jade}A uniform curvature bound and a partial sign theorem\par}
+{\small Research directed by FatManLean. Mathematical development and drafting by ChatGPT. Independent review is pending.}
+
+\sub{The question}
+Can the normalized homogeneous resultant of the $n=(p+5)/6$ line tests be made negative by restricting them to a real $n$-plane? This would give a single Clifford orbit with the exact Haar third moment. We study primes $p\equiv1\pmod3$, $p\ge1213$. The full sign remains open in general.
+
+\callout{\textbf{Theorem 1.} For every nonzero quartic coefficient $c$, the entire system satisfies
+\[
+ \sup_{\norm{y-w_c}\le t/\sqrt p}\norm{D^2F(y)}\le H_t\sqrt p,
+ \qquad (t,H_t)=(1,236),\ (0.5,181),\ (0.33,163).
+\]
+This improves the order $p^{3/4}$ in [1]. The crucial step is to sum first in the variable that occurs linearly in both quartic phases.}
+
+\sub{How much of the sign can be forced?}
+Call a row ordinary if its three entries are distinct and it is nonisotropic. There are $(p-7)/6$ such rows.
+
+\callout{\textbf{Theorem 2.} From \emph{any} pool of $m\ge1$ ordinary rows one can select $k=\max(1,\lfloor m/h\rfloor)$ rows with a negative resultant on some real $k$-plane. They have a common regular zero $w_c+z$ for some $c\ne0$, with $w_c^\dagger z=0$ and $\norm z\le0.14/\sqrt p$.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$p\bmod24$ & $7,19$ & $13$ & $1$ \\
+\midrule
+$h$ & 25 & 34 & 50 \\
+\bottomrule
+\end{tabular}
+\end{center}
+For $p\equiv7,19\pmod{24}$ one can also prescribe \emph{every} row in a set of up to $\lfloor\sqrt p/5\rfloor$ ordinary rows and use any $c\ne0$.}
+
+A partial sign gives no conclusion for the omitted rows. Section 10 gives a sharper sufficient inequality for all rows at once.
+
+\partpage{01 \quad / \quad THE EQUATIONS}{What the sign would establish}
+Let $p=6r+1\ge1213$ be prime. All label arithmetic is in $\F$, with $e(t)=\exp(2\pi\ii t/p)$. On $\C^p$ use the real Euclidean metric. Let $X$ shift basis labels by one and $Z$ multiply basis vector $j$ by $e(j)$. For $u=(a,b)$ put
+\[
+ D_u=e(ab/2)X^a Z^b,\quad f_{x,y}(u)=x^\dagger D_u y,\quad f_x=f_{x,x}.
+\]
+Choose triples $v=(1,s,-1-s)$, $s\ne0,-1$, up to scaling and permutation. Put $C(v)=v_1v_2v_3=V$, $U=v\cdot v/2=1+s+s^2$. The ordinary classes have six ratios each. The repeated class has three and the isotropic class $U=0$ has two. Thus there are $r-1$ ordinary classes and $n=r+1$ in total.
+
+The real sextics are
+\[
+ F_v(x)=\sum_{u\in\F^2}\prod_{j=1}^3 f_x(v_j u)-\frac{3p}{p+2}\norm x^6.
+\]
+The line test criterion [2] identifies a nonzero common zero of the full family, after normalization, with a single-orbit projective 3-design. For $k$ selected rows we seek a real $2p$-by-$k$ matrix $A$ with $\Res_t F_{\rm sel}(At)<0$, setting the resultant of the coordinate sixth powers to $+1$.
+
+\sub{From a regular zero to a negative value}
+We use the complete intersection result of [1, Appendices A--C] and [2]. The complexified full system in $2p$ coordinates has codimension $n$. Every subset of $k$ rows has codimension $k$. Indeed a component of smaller codimension would still have codimension less than $n$ after imposing the remaining homogeneous equations, by the height bound on cones.
+
+At a regular real solution ray choose a generic real $k$-plane through it. Projection from the ray gives a variety of dimension at most $2p-1-k$ in $\PP^{2p-2}$, missed by the generic $\PP^{k-2}$. The plane also misses the tangent directions modulo the ray. Hence the ray is the sole projective zero and the derivative there has rank $k-1$ on the plane.
+
+Moving the first column, representing the ray, in a direction transverse in derivative image gives a simple crossing. Locally one solves $k-1$ independent equations and the last vanishes to first order. The resultant has a simple factor there by the Poisson formula [1, Appendix C]. This gives both signs. For $k=1$ the conclusion follows directly by varying the vector.
+
+\partpage{02 \quad / \quad THE QUARTIC PHASE}{Summing the linear variable first}
+Let $w=w_c$ have coordinates $w_j=p^{-1/2}e(-cj^4)$ with $c\ne0$. Summing over the frequency $b$ gives the uncentered polynomial
+\[
+ p\sum_{B=A+av,\ v\cdot(A+B)=0}\prod_{i=1}^3 x_{A_i}\bar x_{B_i}.
+\]
+Write $d_v=(v_2-v_3,v_3-v_1,v_1-v_2)$, $A=h\one+q d_v-av/2$. The vectors $\one,d_v$ span $v^\perp$, even for $U=0$. Expansion gives
+\[
+ P_v=\sum_i(B_i^4-A_i^4)=3hVa(a-6q)(a+6q).
+\]
+The sum over $h$ leaves $3p-2$ pairs $(a,q)$. Thus $F_v(w)=4(p-1)/(p(p+2))$ in every row.
+
+\sub{Two input slots}
+In the coefficient of $t^2$ in $F_v(w+tz)$, $\norm z=1$, mark two unconjugated slots, say the first two. For $U\ne0$ one has $B=O_v A=A-(v\cdot A)v/U$. Write $A=(i,j,k)$, $b=j-i$, $y=k-i$, $T=2i+j$. The marked term is $z'^\top K_v z'$ with $z'_i=e(ci^4)z_i$ and
+\[
+ K_v(i,j)=p^{-1}\sum_k e(cP_v),\qquad P_v=(T+y)R_s(y,b),
+\]
+\[
+ R_s(y,b)=\frac{-4s(s+1)}{U^3}(b+sy)(y-(s+1)b)((s+1)y-sb).
+\]
+Indeed $a=-v\cdot A/U$, $q=d_v\cdot A/(6U)$ and $3h=T+y$. The same formulas hold after relabeling the marked slots and rescaling $v$.
+
+\callout{The change $(i,j)\mapsto(T,b)$ is invertible. Summing the Frobenius product over $T$ exactly, with the first matrix unbarred, gives
+\[
+ \langle K_v,K_{v'}\rangle_{\rm F}=
+ \frac1p\!\sum_{\substack{y,y',b\\R_s(y,b)=R_{s'}(y',b)}}
+ e\big(c(y-y')R_s(y,b)\big). \tag{1}
+\]}
+Equation (1) is a sum over the affine cone of a plane cubic. Its phase is homogeneous of degree four. Both facts enter the estimate.
+\partpage{03 \quad / \quad THE CURVE ESTIMATE}{Cancellation along projective rays}
+Let $Y$ be a geometrically integral plane curve of degree $e_0\le3$ over $\F$. Write $g$ for the genus of its normalization. Let $Q$ be a homogeneous quartic with a simple zero at some smooth geometric point of $Y$. Write $N=\#Y(\F)$, let $Z$ count rational zeros of $Q$ on $Y$, and let $s_0$ count distinct geometric zeros on the normalization. Then $s_0\le4e_0$.
+
+\sub{The estimate}
+Put $L=p^{-1}\sum_{x\in{\rm cone}(Y)(\F)}e(cQ(x))$. Then
+\[
+ \left|L-\frac{1+pZ-N}{p}\right|
+ \le 3(2g-2+s_0)+\frac{9}{\sqrt p}\one_{\{Y\ {\rm singular}\}}. \tag{2}
+\]
+Indeed, for one nonzero vector $x$ on a rational ray, its unnormalized contribution is
+\[
+ \sum_{\lambda\ne0}e(c\lambda^4 Q(x))
+ =p\one_{Q(x)=0}-1+
+ \sum_{\substack{\chi^4=1\\\chi\ne1}}G(\chi)\bar\chi(cQ(x)).
+\]
+Here characters vanish at zero, $G(\chi)=\sum_{a\ne0}\chi(a)e(a)$ and $|G(\chi)|=\sqrt p$. This follows by counting fourth roots by characters. The origin contributes one more.
+
+\sub{Why the character bound applies}
+For each nontrivial character shown, the projective summand is well defined since changing representatives multiplies $Q$ by a fourth power. On the normalization remove the $s_0$ zeros of $Q$. Divide $Q$ locally by a nonvanishing linear form to the fourth power. The resulting Kummer characters agree on overlaps since their quotients come from fourth powers. A simple zero ensures nontrivial geometric monodromy.
+
+The Weil bound for a multiplicative character on a curve gives $(2g-2+s_0)\sqrt p$ for this sum. For clarity, the rank-one local system is tame, of finite order prime to $p$. Its compactly supported cohomology in degrees zero and two vanishes by nonproperness and geometric nontriviality. The Euler characteristic formula gives dimension $2g-2+s_0$ in degree one. Frobenius eigenvalues there have modulus at most $\sqrt p$ by the curve bound, equivalently by passing to the finite cyclic cover and taking the character summand. This is the Kummer estimate underlying [3].
+
+A singular integral plane cubic has one singular point with at most two preimages. Replacing the normalized sum by the original changes each character sum by at most three. There are at most three characters. This proves (2).
+
+\partpage{04 \quad / \quad THE PURE TERMS}{Separating distinct triples}
+The three roots of $R_s(y,1)$ in their displayed order are
+\[
+ a_1=-1/s,\qquad a_2=s+1,\qquad a_3=s/(s+1).
+\]
+They are distinct for $U\ne0$. Each is a negative ratio of two entries of $v$, so distinct classes have disjoint root sets. Also
+\[
+ \frac{a_2-a_1}{a_3-a_1}=s+1.
+\]
+Reordering the roots acts on the ratio by the group generated by $t\mapsto1/t$ and $t\mapsto1-t$. The same two transformations on $s+1$ arise by permuting entries of $v$ and rescaling. Indeed $s\mapsto-1-s$ and $s\mapsto-s/(1+s)$ suffice. Thus root sets from distinct classes cannot be affinely equivalent, even over the algebraic closure.
+
+\sub{The off-diagonal estimate}
+The cubic $R_s(y,b)=R_{s'}(y',b)$ is geometrically integral for distinct classes. A factorization would have a linear factor. It cannot be $b$, and on $b=1$ it must involve both variables since both leading coefficients are nonzero. The resulting affine substitution would identify the root sets.
+
+On this cubic $Q=(y-y')R_s(y,b)$ has nine simple zeros at the ordered pairs of roots on $b=1$. Indeed both cubic derivatives are nonzero there, so $R_s$ is a local parameter, and $y-y'$ is nonzero. Use $g\le1$, $s_0\le12$ and $N\le 2p$ by the curve bound (also for a singular cubic by normalization). Equations (1)--(2) give
+\[
+ |\langle K_v,K_{v'}\rangle_{\rm F}|
+ \le 12+1/p+36+9/\sqrt p<50.
+\]
+
+\sub{The diagonal estimate}
+For equal rows the cubic splits into the line $y=y'$ and a smooth conic. Indeed after translation and scaling the cubic polynomial is $x^3+ax+d$, where $a\ne0$ since $(s+1)^2-(s+1)+1=U\ne0$. The conic is $x^2+xx'+x'^2+ab^2=0$ in homogeneous coordinates. The line contributes $p$ to (1). The conic has six simple zeros from unequal root pairs, $g=0$, $s_0\le8$ and $N=p+1$. Its contribution has modulus at most $7+18=25$. The double-counted intersection has phase zero. Hence $\fr{K_v}^2\le p+26$.
+
+For $k$ nonisotropic rows the Gram matrix norm is at most $p+50k$ by its absolute row sums. Pair each matrix with a unit tensor of marked inputs. The three input pairs and their conjugates together cost at most $6\sqrt{p+50k}$ in Euclidean output norm.
+
+\partpage{05 \quad / \quad THE MIXED TERMS}{A second cancellation on a conic}
+For one input and one output mark, cyclically permute the outputs to put the marks in the same position. This preserves the row class. Indeed $SO_v=S^{-1}O_vS=O_{S^{-1}v}$ for a three-cycle $S$, since on the sum-zero plane a reflection conjugates $S$ to its inverse. Rescaling the Weyl label gives a contribution
+\[
+ \sum_u f_z(u)m_\alpha(u),\quad
+ m_\alpha(u)=f_w(\alpha u)f_w((1-\alpha)u),\quad
+ \alpha=-v_j/v_i,\quad j\ne i
+\]
+for the relabeled triple. Here $f_w$ is real and even by parity, and
+\[
+ f_w(\lambda,\mu)=p^{-1}\sum_d e\big(c(4\lambda d^3+\lambda^3d)+\mu d\big).
+\]
+It vanishes at $\lambda=0,\mu\ne0$ and has modulus at most $2/\sqrt p$ away from the origin by the cubic Weil estimate.
+
+\sub{Exact correlation}
+Write $a=\alpha(1-\alpha)$ and $b=\beta(1-\beta)$. For the inner product away from the origin,
+\[
+ \langle m_\alpha,m_\beta\rangle_*=
+ \frac1{p^2}\sum_{\lambda\ne0}
+ \sum_{a(4X^2-1)=b(4Y^2-1)}
+ e\big(c\lambda^4 a(4X^2-1)((1-2\alpha)X-(1-2\beta)Y)\big).
+\]
+In the first product let the two midpoint variables have weighted mean $h=\alpha d_1+(1-\alpha)d_2$ and difference $\lambda X$. In the second use weight $\beta$ and difference $\lambda Y$. Summing over $\mu$ identifies the means and contributes $p$. Before subtraction the first phase divided by $c$, omitting frequency, is
+\[
+ 4\lambda h^3+\lambda^3h+
+ a(4X^2-1)\big(3\lambda^3h+\lambda^4(1-2\alpha)X\big).
+\]
+Subtract and sum over $h$ to get the conic and another factor $p$.
+
+\sub{Distinct parameters}
+For $a\ne b$ the conic is smooth. Homogenize the phase to degree four by multiplying the homogenized cubic by the homogenizing variable. The four points $X,Y=\pm1/2$ are simple zeros since $(1-2\alpha)^2\ne(1-2\beta)^2$. There are at most six affine zeros. On the projective conic the character sums vanish at infinity because the new quartic does. Hence (2), summing only affine rays and omitting the origin, gives
+\[
+ |\langle m_\alpha,m_\beta\rangle_*|\le(6+3\cdot6)/p\le26/p .
+\]
+\partpage{06 \quad / \quad CURVATURE}{Combining the second derivatives}
+For the diagonal $a=b$ take $\beta=\alpha$. The conic is $X=\pm Y$. Bounding the two lines by $p(p-1)$ each before division by $p^2$ gives $\norm{m_\alpha}_*^2\le2$. For $\alpha\ne1/2$ the second line has a cubic phase proportional to $X(4X^2-1)$. Its quartic homogenization has four simple roots. As in Section 5, three affine zeros and $3\cdot2$ from characters give
+\[
+ \norm{m_\alpha}_*^2\le1+10/p.
+\]
+The intersection subtracted has phase zero. Between different rows the parameters $a$ are distinct because $a$ determines the pair $\{\alpha,1-\alpha\}$, hence the triple class.
+
+\sub{Two useful estimates}
+For $k$ nonisotropic rows any one mixed pair costs at most $\sqrt{2p+26k}$ away from the origin, by the Gram row sums and $\norm{f_z}_2=\sqrt p$. For ordinary rows, the three choices of denominator give distinct $a$ within a row. Equality would give a nonidentity projective permutation symmetry of the triple, possible only in the repeated or isotropic class. Each choice occurs three times in the nine marks, once per cyclic shift. None has $\alpha=1/2$.
+
+Thus for $k$ ordinary rows the $3k$ masks together have Gram norm at most $1+78k/p$. Adding the three groups with multiplicity three costs at most $3\sqrt{3(p+78k)}$. At the origin the nine mixed terms contribute nine per row. Centering subtracts $3p(3+12u^2)/(p+2)$, $u=\Rea(w^\dagger z)$, leaving modulus at most $18/(p+2)+36u^2$.
+
+\callout{For $k$ ordinary rows and $w^\dagger z=0$, the quadratic coefficient has norm at most $\sqrt p\, A(x)$, where $x=k/p\le1/150$ and
+\[
+ A(x)=6\sqrt{1+50x}+\sqrt{27(1+78x)}+0.002 .\tag{3}
+\]
+Indeed $18\sqrt{x}/(p+2)<0.002$.}
+
+\sub{All rows and unrestricted directions}
+In the isotropic row every pair of marks leaves an untouched $f_w$. Off the origin the other two factors have Euclidean norms $\sqrt p$, so the cost per pair is at most $2\sqrt p$. At the origin, combining centering costs at most two per pair. For all rows the norm of the quadratic coefficient divided by $\sqrt p$ is therefore at most
+\[
+ Q_0=\sqrt{\left(6\sqrt{1+50/6}+9\sqrt{2+26/6}
+      +\frac{36+18/(p+2)}{\sqrt6}\right)^2+(30+30/\sqrt p)^2}<63.664.
+\]
+
+{\small\textbf{Numerical check.} At $p=31,37,43,61,73,97$ a direct expansion of the Weyl factors agreed with the pure and mixed decomposition for a unit test vector to within $1.1\cdot10^{-14}$.}
+
+\partpage{06A \quad / \quad PERTURBATION}{Curvature on the full ball}
+For $M_y(a,b)=y_{a+b}y_{a-b}$ one has $\fr{M_y}=\norm y^2$. In midpoint and half-difference coordinates $D_{(a,b)}^{\otimes 2}$ acts as $D_{(a,2b)}\otimes I$. Weyl orthogonality on the first factor gives
+\[
+ \sum_u|f_{z,y}(u)|^4=p\fr{M_y M_z^\dagger}^2 .
+\]
+Up to diagonal phases $M_w$ is $p^{-1}e(-12ca^2 b^2)$. Selecting Fourier rows and columns by squares repeats each at most twice. Thus $\norm{M_w}_{\op}\le2/\sqrt p$ and $\norm{f_{w,z}}_4\le\sqrt2$ for unit $z$, also with arguments reversed. The entries of $M_wM_w^\dagger$ have modulus $1/p$ when $a^2=a'^2$, and $p^{-3/2}$ otherwise by the quadratic Gauss sum. Counting $2p-1$ pairs of the first type gives $\sum|f_w|^4=3-3/p+1/p^2$, hence $\norm{f_w}_{4,*}\le2^{1/4}$ off the origin.
+
+\sub{Proof of Theorem 1}
+Write $\delta=\norm{y-w}$. In the four remaining slots of each of the fifteen marked pairs replace at least one $w$ by $y-w$. The change in the quadratic coefficient has norm bounded by
+\[
+ \sqrt n\big[(60\delta+90\delta^2)(2\sqrt p+3)
+                    +(60\delta^3+15\delta^4)(p+3)\big]. \tag{4}
+\]
+Indeed the coefficients are $15\binom4j$. When two or more copies of $w$ remain, an untouched Weyl factor gives $2\sqrt p$ off the origin and at most two at zero with centering. Otherwise two different factors contain $w$. Use the fourth norms above with H\"older exponents $4,4,2$ and allow three for centering. With fewer copies use $\infty,2,2$ and the same centering bound.
+
+After substituting $\delta=t/\sqrt p$ and dividing (4) by $\sqrt p$, all terms are decreasing in $p$, since $n/p=(1+5/p)/6$. Evaluation at $1213$ gives
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+$t$ & change divided by $\sqrt p$ & twice total bound & $H_t$\\
+\midrule
+1    & $<54.122$ & $<235.572$ & 236\\
+0.50 & $<26.243$ & $<179.814$ & 181\\
+0.33 & $<17.164$ & $<161.656$ & 163\\
+\bottomrule
+\end{tabular}
+\end{center}
+Doubling converts the coefficient to a Hessian. The same bound holds on two different unit inputs by real polarization and the parallelogram identity. This proves Theorem 1. \qed
+
+\partpage{07 \quad / \quad FIRST DERIVATIVES}{The average Gram matrix}
+For a pool of $m$ ordinary rows let $J_c$ be their real derivative at $w_c$ restricted to $w_c^{\perp_{\C}}$. Write $G_c=J_cJ_c^\top/36$, $\bar G=\Av_{c\ne0} G_c$. We prove
+\[
+ 0.994\le\bar G_{vv}\le1,\qquad
+ |\bar G_{vv'}|\le 2.18/\sqrt p\quad(v\ne v').\tag{5}
+\]
+Under quartic-power scaling of $c$ the coordinates are permuted, and negating $c$ conjugates the state. Both preserve every row by Section 2. Thus the average is over $d=[\F^\times:\langle-1,(\F^\times)^4\rangle]$ equal classes. By cyclicity $d=1,2,4$ for residues $7$ or $19$, $13$, and $1$ modulo 24, respectively.
+
+\sub{Differentiating the phase}
+Let $\mathcal H$ denote the sum-zero plane. Write
+\[
+ B_v(q)=\sum_{u\in\mathcal H,\ V C(u)=q}e(v\cdot u/6).
+\]
+For $t\ne0$ set $d_t(j)=w_j e(tj)$. The $d_t,\ii d_t$ form a real orthonormal basis of the restricted space. In the coordinates of Section 2 put $u=(a-6q',a+6q',-2a)$, using $q'$ for its midpoint parameter. Then
+\[
+ P_v=-3h V C(u)/2,\qquad
+ 6(A_1-h)=(v_3,v_2,v_1)\cdot u .
+\]
+Differentiating one input slot along $d_t$ inserts $e(t A_i)$. Summing over $h$ imposes $VC(u)=2t/(3c)$. Scale $u$ by $t$ and permute its entries. Each input slot contributes $B_v(2t^4/(3c))/p$. Output slots give the conjugate, and centering has zero derivative. Thus the two gradient entries are $6/p$ times the real and negative imaginary parts of that sum $B_v$ [4].
+
+\sub{The two point counts}
+Averaging in $c$ for fixed $t$ and using $B_v(-q)=\overline{B_v(q)}$ gives
+\[
+ p^2\bar G_{vv'}=\sum_{q\ne0}B_v(q)\overline{B_{v'}(q)}
+   =1+p\#D-\#X-4 . \tag{6}
+\]
+Here $X$ is the surface $V C(u)=V'C(u')$ in $\PP(\mathcal H\oplus\mathcal H)$ and $D$ is its section $v\cdot u=v'\cdot u'$. Counts are over $\F$. Including $q=0$ gives the cone sum of a linear character, equal to $1+p\#D-\#X$ by rays. Each $B_v(0)=-2$ since the three zero lines have nonconstant phase and share the origin.
+
+{\small\textbf{Numerical check.} For the eleven primes listed in the next section through $127$, direct matrix products and the cubic sum (1) agreed to within $1.5\cdot10^{-13}$ in absolute error on ordinary rows.}
+
+\partpage{07A \quad / \quad THE POINT COUNTS}{A surface and its plane sections}
+Take a primitive cube root $\omega$ in $\F$. The substitution
+\[
+ u=(x+y,\omega x+\omega^2 y,\omega^2 x+\omega y)
+\]
+is invertible onto $\mathcal H$ and gives $C(u)=x^3+y^3$. For a cubic character $\chi$, extended by zero, the number of solutions of $VC(u)=q\ne0$ is
+\[
+ p-2+\bar\chi(q/V)J+\chi(q/V)\bar J,\qquad
+ J=\sum_t\chi(t)\chi(1-t),\qquad |J|=\sqrt p .
+\]
+Indeed expand the two cube-root multiplicities $1+\chi+\bar\chi$ and use $J(\chi,\bar\chi)=-1$. At zero the count is $3p-2$. Multiply the fiber counts for $V,V'$ and sum in $q$. By character orthogonality,
+\[
+ 1+(p-1)\#X=(3p-2)^2+(p-1)\big[(p-2)^2+\tau p\big],
+\]
+where $\tau=\chi(V'/V)+\bar\chi(V'/V)$ equals $2$ or $-1$. Hence $\#X=p^2+(5+\tau)p+1$.
+
+\sub{The section}
+On $D$ use the common linear coordinate $b=v\cdot u=v'\cdot u'$. In $u=(x,y,-x-y)$ one has $b=(s+2)x+(1+2s)y$. For $b=1$ the roots in $x$ of $VC(u)$ are
+\[
+ 0,\quad 1/(s+2),\quad 1/(1-s).
+\]
+The ordinary hypotheses exclude vanishing denominators and repeated roots. The ratio of the last root to the second is $t=(s+2)/(1-s)$. Interchanging the first two or last two entries of $v$ sends $t$ to $1-t$ or $1/t$, respectively. As in Section 4, for distinct classes $D$ is geometrically integral. Thus $|\#D-p-1|\le2\sqrt p$ by Hasse's bound, or by normalization for a singular cubic.
+
+For equal rows $D$ splits as a line and a smooth conic, since $t^2-t+1=3U/(1-s)^2\ne0$. Their intersection consists of the two distinct derivative roots, either both rational or neither, so $\#D=2p+2$ or $2p$. In (6) the diagonal entries are therefore $1-5/p-4/p^2$ or $1-7/p-4/p^2$. Off the diagonal the modulus is at most
+\[
+ 2/\sqrt p+6/p+4/p^2\le2.18/\sqrt p .
+\]
+This proves (5) throughout the claimed range. \qed\par
+{\small\textbf{Numerical check.} For $p=31,37,43,61,67,73,79,97,103,109,127,193,277,331,409,433,577$, direct differentiation of the Weyl formula and counting the cubic fibers in (6) gave averaged Gram entries agreeing to within $4\cdot10^{-15}$. The checks test the identities. The inequalities for $p\ge1213$ follow analytically.}
+
+\partpage{08 \quad / \quad ROW SELECTION}{A well-conditioned set of equations}
+Use the following parameters, with $d$ as in Section 7.
+\begin{center}
+\begin{tabular}{crrrrr}
+\toprule
+$d$ & $h$ & $b$ & lower bound on $q$ & lower bound on $\lambda$ & $6\sqrt\lambda$ exceeds\\
+\midrule
+1&25&4&0.17129&0.6337&4.776\\
+2&34&7&0.09372&0.4967&4.228\\
+4&50&11&0.05458&0.4023&3.805\\
+\bottomrule
+\end{tabular}
+\end{center}
+Assume $m\ge h$ and set $k=\lfloor m/h\rfloor$. Since traces of products of positive semidefinite matrices are nonnegative, (5) implies
+\[
+ \Av_c\tr G_c^2\le d\tr\bar G^2\le mD,\quad D=d(1+2.18^2/6).
+\]
+By Cauchy--Schwarz on the eigenvalues across all phases, with $\gamma=\tr\bar G/m\ge0.994$, some $G=G_c$ satisfies
+\[
+ \frac1m\tr G(G+bI)^{-1}\ge\frac{\gamma^2}{D+b\gamma}
+ \ge q:=\frac{0.994^2}{D+0.994b}.
+\]
+Indeed apply the inequality to $\sqrt{t/(t+b)}$ and $\sqrt{t(t+b)}$ for each eigenvalue $t$.
+
+\sub{Deleting rows and columns}
+Here is the barrier argument for principal submatrices, in the spirit of [5]. Start with $M=G$, $\ell=-b$ and $\phi=\tr(M-\ell I)^{-1}\le m(1-q)/b$. At size greater than one move the barrier up by $\eta=1/\phi$, strictly less than the distance to the smallest eigenvalue. Put $B=(M-\ell I)^{-1}$, $A=(M-(\ell+\eta)I)^{-1}$.
+
+Deleting index $j$ from $M$ decreases the shifted inverse trace by $(A^2)_{jj}/A_{jj}$ by the Schur complement formula. Some index therefore decreases it by at least
+\[
+ \frac{\tr A^2}{\tr A}\ge\frac{\tr AB}{\tr B}=\tr A-\tr B.
+\]
+For the inequality, in a common eigenbasis the ratio $a_i/b_i=1+\eta a_i$ increases with $a_i$, so reweighting by this ratio increases the mean. The equality uses $A-B=\eta AB$. Update $\ell$ and recompute $\phi$ after deletion. The inverse trace never increases.
+
+After $m-k$ steps the smallest eigenvalue exceeds
+$\lambda=b(q-1/h)/(1-q)$, since each increment is at least $b/(m(1-q))$. If $m<h$, choose one row and a phase with its diagonal at least $0.994$ by (5). This also meets the table.
+
+\partpage{09 \quad / \quad SIMULTANEOUS ZEROS}{Forcing the selected resultant}
+Use the selected rows and phase and write $J$ for the restricted derivative. Its least row singular value $\sigma$ exceeds the last column of Section 8. If $d=1$ and $k\le\sqrt p/5$ ordinary rows are prescribed instead, $G_c=\bar G$ and the row sum bound gives
+\[
+ \lambda_{\min}(G_c)\ge0.994-2.18/5=0.558,
+ \qquad \sigma\ge6\sqrt{0.558}>4.48 .
+\]
+In either case $x=k/p\le1/(6h)$, using $p\ge1213$ also for one row.
+
+\sub{The Taylor coefficients}
+On $w^{\perp_\C}$ the symmetric multilinear coefficients of orders $3,4,5,6$ in each row have norms bounded by
+\[
+ 32\sqrt p,\qquad 4p,\qquad 6p,\qquad 2p.
+\]
+Indeed expand the three factors $f_w+\ell_z+f_z$ with $\ell_z=f_{w,z}+f_{z,w}$. For unit inputs $\norm{\ell_z}_2=\sqrt{2p}$ by orthogonality, $\norm{\ell_z}_4\le L=2\sqrt2$ and $\norm{f_w}_{4,*}\le K=2^{1/4}$. H\"older on $\ell^3$ and $f_z\ell f_w$ gives $(\sqrt2L^2+6LK)\sqrt p<32\sqrt p$. Order four costs at most $3p+3L^2\sqrt p+6$ by the terms $f_z^2 f_w,\ell^2 f_z$ and centering combined with zero. The last two orders follow from $\norm{\ell_z}_\infty\le2$ and $\norm{f_z}_2=\sqrt p$. These bounds persist under symmetrization since polarizing $f_z$ gives $(f_{z,z'}+f_{z',z})/2$ with the same norm bounds. The norm powers polarize by inner products.
+
+\sub{Contraction}
+Use $J^\dagger=J^\top(JJ^\top)^{-1}$ and the map $z\mapsto z-J^\dagger F_{\rm sel}(w+z)$ on the row space in the ball of radius $\rho/\sqrt p$, $\rho=0.14$. Multiplying the image-to-radius bound and the derivative bound by $\sigma$ gives respectively
+\[
+ \begin{aligned}
+ L_0&=4\sqrt x/\rho+A(x)\rho+
+ \sqrt x(32\rho^2+4\rho^3+6\rho^4/34+2\rho^5/1213),\\
+ L_1&=2A(x)\rho+
+ \sqrt x(96\rho^2+16\rho^3+30\rho^4/34+12\rho^5/1213).
+ \end{aligned}
+\]
+This uses (3), polarization and $J^\dagger J=I$ on the row space. At $x=1/(6h)$ the pairs are bounded above by $(4.253,3.892)$, $(3.839,3.721)$ and $(3.411,3.560)$ in table order. Both are below $\sigma$ in every case. The fixed point gives a nonzero solution with invertible derivative on that row space, since $J^\dagger DF_{\rm sel}$ differs from the identity by norm less than one there. Section 1 proves Theorem 2. \qed
+
+\partpage{10 \quad / \quad THE FULL SIGN}{A sharper sufficient inequality}
+Here all $n$ rows are used. Set $D(x)=DF(x)$, $G(x)=D(x)D(x)^\top$, $\mu=p^{-2}$ and $B(x)=(G(x)+\mu I)^{-1}$. As in [1, Section 12], take three unnormalized corrections from $x_0=w_c$,
+\[
+ x_{j+1}=x_j-D(x_j)^\top B(x_j)F(x_j),\qquad j=0,1,2 .
+\]
+At $y=x_3$ put $f=F(y)$, $B=B(y)$, $G=G(y)$, $\delta=\norm{y-w_c}$ and $\alpha=f^\top Bf$.
+
+\callout{\textbf{Theorem 3.} A sufficient condition for the full negative resultant is that some $c\ne0$ satisfies
+\[
+ S'_c=\tfrac54p\delta^2+40p\alpha+
+   \big(4p^{-4}+944^4 p^2\alpha^2\big)\tr(B^2)<1 . \tag{7}
+\]
+In particular, it suffices in a single class to prove all three bounds
+\[
+ \sqrt p\,\delta\le0.6,\qquad \tr(B^2)\le p,\qquad
+ \alpha\le\frac1{4\,000\,000\,p^{3/2}} . \tag{8}
+\]}
+
+\textbf{Proof.} From $\norm B^2\le\tr(B^2)$ and (7) we have $\mu\norm B<1/2$, $G\succ B^{-1}/2$. Hence $\sigma^2=\lambda_{\min}(G)>1/(2\norm B)$ and $E^2=f^\top G^{-1}f\le 2\alpha$. Cauchy--Schwarz gives
+\[
+ p(\delta+2E)^2\le\tfrac54p\delta^2+20pE^2<1 .
+\]
+Also $944^2p\alpha\norm B<1$, giving $2\cdot236\sqrt p\, E<\sigma$.
+
+If $E=0$ the solution is already regular. Otherwise take radius $2E$ in the row space of $D=D(y)$. By Theorem 1 the map $u\mapsto u-D^\top G^{-1}F(y+u)$ has derivative norm at most $2\cdot236\sqrt p\, E/\sigma<1$. Its image norm is at most $E+236\sqrt p\,\norm u^2/(2\sigma)<2E$. As in Section 9 this yields a regular nonzero zero and the sign. Under (8),
+\[
+ S'_c\le0.45+\frac{40}{4\,000\,000\sqrt p}
+         +\frac4{p^3}+\frac{944^4}{(4\,000\,000)^2}<0.500 .
+\]
+This proves the theorem. \qed
+
+\sub{The improvement}
+The term $268^4 p^3\alpha^2$ in the earlier test [1] is now $944^4 p^2\alpha^2$. The ratio is $(944/268)^4/p<0.128$ for $p\ge1213$ and decreases with $p$.
+
+{\small\textbf{Numerical check.} At $p=1213$ the two classes $c=1,2$ give $S'_c\approx0.126136$ and $0.125133$ respectively after three corrections. Their average after applying the function in Section 11 is approximately $0.613057$. These are floating-point diagnostics. The separate integer certificates for this prime are in [1].}
+
+\partpage{11 \quad / \quad THE REMAINING OBSTRUCTION}{Why the full sign is still open}
+The quartic state starts with exactly the same positive error in every row. Theorem 1 controls how fast the derivative changes. Theorem 2 guarantees enough independent directions to correct a selected fraction of the rows. Neither estimate controls the cost of correcting the entire error vector at once.
+
+\sub{Why the averaging step loses information}
+Even when $d=1$, bounds of type (5) alone cannot rule out an exceptional small eigenvalue in the direction of the error. For example let $m=(p-7)/6$ and consider
+\[
+ L=I_m-\frac1m\one\one^\top.
+\]
+Its diagonal is at least $0.994$ and its off-diagonal entries satisfy (5) for $p\ge1213$. Yet $L\one=0$. We use this matrix solely to test what follows from (5). It illustrates exactly what entrywise control leaves undecided. When $d>1$, a good average can also conceal singularities of individual matrices.
+
+\sub{One specific target}
+For a phase class let $s=S'_c$ from (7). The sign follows if
+\[
+ \frac1{p-1}\sum_{c\ne0}\frac{1-S'_c}{(1+S'_c)^3}>0 .
+\]
+Indeed a positive average forces some $S'_c<1$. A single class satisfying (8) suffices even for this stronger inequality, since $(1-s)/(1+s)^3$ is at least $4/27$ on $[0,1/2]$ and at least $-1/27$ everywhere on $[0,\infty)$. The $d\le4$ classes are equally large. The average is rational by the cyclotomic calculation of [1, Section 12A] with the new coefficient. Its positivity for all primes in this note remains unproved.
+
+\sub{References}
+{\small
+[1] FatManLean project, \emph{Forcing a negative Clifford design resultant}, especially Sections 1, 3--8 and 12, and Appendices A--C. Earlier research note.
+
+[2] FatManLean project, \emph{Real solutions and the Clifford design resultant}, Sections 1--4. Earlier research note.
+
+[3] M. Perret, \href{https://www.math.univ-toulouse.fr/~perret/Fichiers/MCSandNLGC-Udine1991.pdf}{\emph{Multiplicative character sums and non linear geometric codes}}, Section I.2, Theorem 2. Character sums on Kummer covers.
+
+[4] FatManLean project, \emph{A cubic curve controls the quartic Clifford derivative}, Section 1. Earlier research note.
+
+[5] M. Ravichandran, \href{https://arxiv.org/abs/1609.04187}{\emph{Principal submatrices, restricted invertibility and a quantitative Gauss--Lucas theorem}}, arXiv:1609.04187. Background on principal submatrix selection.
+}
+\end{document}

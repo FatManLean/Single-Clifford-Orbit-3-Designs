@@ -1,0 +1,6 @@
+Captured separately by Bash time for the run in generate.log
+python -B ../engine/generate.py 4327
+
+real    0m6.914s
+user    0m25.258s
+sys     0m1.286s

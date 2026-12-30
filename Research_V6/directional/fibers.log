@@ -1,0 +1,7 @@
+p 7 rows 2 max error 9.445602922239417e-16 max sqrt(p)|K| off resonance 1.6035674514745466
+p 13 rows 3 max error 3.634906456423685e-15 max sqrt(p)|K| off resonance 1.9160251471689222
+p 19 rows 4 max error 1.1396042185280278e-15 max sqrt(p)|K| off resonance 1.9312165182497438
+p 31 rows 6 max error 1.672671770813044e-15 max sqrt(p)|K| off resonance 2.5068364221751795
+p 37 rows 7 max error 9.679391256635232e-16 max sqrt(p)|K| off resonance 2.372704868251041
+p 73 rows 13 max error 1.794247086787197e-15 max sqrt(p)|K| off resonance 2.8117763830888176
+p 97 rows 17 max error 2.7305700507878663e-15 max sqrt(p)|K| off resonance 3.3275210083166153

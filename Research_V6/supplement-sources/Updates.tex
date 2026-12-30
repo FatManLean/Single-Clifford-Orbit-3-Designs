@@ -1,0 +1,369 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,top=.97in,bottom=.94in,headheight=16pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F49}
+\definecolor{jade}{HTML}{00665E}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,allcolors=jade,hypertexnames=false,pdftitle={Single Clifford orbit 3-designs | Research supplement},pdfauthor={Research note for the FatManLean project}}
+\pagestyle{empty}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{jade} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
+\fancyhead[R]{\small\sffamily\color{ink} One qudit \quad $\cdot$ \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{ink}Clifford orbit 3-designs \quad / \quad Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{jade}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus .5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\partpage}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}{\small\color{jade}\sffamily\bfseries #1}\par\vspace{1pt}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{jade}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\HH}{H_{\rm Haar}}
+\newcommand{\ep}{e_p}
+\newcommand{\Av}{\mathop{\rm Av}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ud}{\mathrm d}
+\newcommand{\qed}{\hfill$\square$}
+\raggedbottom
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\epsilon}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\av}{\overline G}
+\newcommand{\ar}{\mathcal A}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rs}{\mathcal R}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\repo}{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs}
+\newcommand{\rev}{406cf9de3b4dda8fbf235d716c3a24fe0d9804e3}
+\newcommand{\fs}{Full_Support_1303_2503}
+\newcommand{\git}[2]{\href{\repo/blob/\rev/#1}{#2}}
+\newcommand{\note}[1]{{\color{jade}\sffamily\bfseries #1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\linespread{1.085}\begin{document}
+\pdfbookmark[1]{What changes on main}{front}
+{\small\sffamily\bfseries\color{jade} RESEARCH SUPPLEMENT \quad / \quad \href{\repo/tree/\rev}{MAIN AT 406cf9d}\par}
+\vspace{8pt}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont\color{ink}Single Clifford orbit 3-designs\par}
+\vspace{4pt}
+{\sffamily\Large\color{ink}A certificate at 4297 and results beyond the repository\par}
+\vspace{8pt}
+Can the orbit of one pure state under the Clifford group reproduce the Haar third moment in every prime dimension? The repository answers this for one infinite family and a finite range of other primes. This supplement adds a checked construction at the next prime and collects the mathematical work from the project discussion that goes beyond that snapshot.
+
+\callout{\textbf{The change in coverage.} At $p=4297$ a quartic phase with $c=5$ and three corrections lead to a regular, full-support design fiducial. Including this proof gives \textbf{588 distinct primes} from 5 through 4297. The next prime is \textbf{4327}. Its numerical evidence and averaged spectral check leave the exact design question open in this record.}
+\sub{What the reader can use}
+\begin{center}\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
+\toprule
+Result & Evidence & PDF pages\\\midrule
+Coverage and the certificate & Integer proof and local bounds & 2--3, 13--21\\
+Rank and improved residuals & Analytic, with finite tests & 4, 22--43\\
+Two regularized corrections & Sufficient condition, four cases & 5, 44--55\\
+Five-character construction & Six solutions, two obstructions & 6--7\\
+Fourier and Newton estimates & Corrected identities and diagnostics & 8--9\\
+Trace moments and resultants & Limits of the proposed arguments & 10--11\\
+Earlier work and verification & Source guide and replay files & 11--12\\
+\bottomrule
+\end{tabular*}\end{center}
+\sub{Status of the universal claim}
+The certificate controls the residual and the derivative at the \emph{same} corrected state. A uniform comparison of these quantities for a suitable phase at every remaining prime is still missing. Several proposed shortcuts fail, for reasons made explicit below.
+\vfill
+{\small\color{ink}Research directed by FatManLean. This comparison, analysis and compilation were prepared with ChatGPT (OpenAI). The attached notes retain their individual credits. Independent mathematical review is pending. The repository has not been modified.}
+\partpage{01\quad / \quad REPOSITORY COMPARISON}{What changes in the prime count}
+The baseline is the \href{\repo/tree/\rev}{pinned GitHub tree}. Its \git{README.md}{project README} gives 317 primes with computer-assisted certificates. The \git{\fs/README.md}{full-support README} and its \git{\fs/SHA256SUMS}{checksum manifest} put the end of that series at \texttt{cert\_4273.json}. The 4297 calculation below is a separate enclosure proof with its own verifier.
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{.98\linewidth}{@{}l@{\extracolsep{\fill}}rr@{}}
+\toprule
+Distinct primes counted from 5 & GitHub & With this supplement\\\midrule
+Previously certified groups & $53+55+22$ & $53+55+22$\\
+Full-support series in the repository & 187 & 187\\
+Additional prime from Appendix A & 0 & 1\\\midrule
+Primes with computer-assisted proofs & 317 & 318\\
+Other primes covered by the cubic theorem & 270 & 270\\\midrule
+\textbf{Total within the indicated range} & \textbf{587} & \textbf{588}\\
+Upper endpoint of the count & 4296 & 4297\\\bottomrule
+\end{tabular*}
+\end{center}
+\sub{Why the arithmetic matters}
+From 5 through 4297 there are 290 primes congruent to 1 modulo 3 and 298 congruent to 2. Of the latter, 28 already have certificates. The other $298-28=270$ contribute to the total through the analytic construction. A sieve and independent trial division agree on all these prime counts. There is no prime strictly between 4297 and 4327.
+
+An earlier project note also treated 4297. The count compares the available proof to the repository and includes that prime once. The four examples in Appendix D, the rank computations and the character tests do not further increase the count.
+\sub{Already in the repository}
+The cubic construction, its real variant, the corrected $3.024$ estimate, the original rank and partial sign arguments, and the affine Newton reduction are the starting point. The project already records larger numerical searches. This supplement keeps those searches separate from rigorous coverage. The comparison concerns the one-qudit project only.
+
+\sub{The next prime}
+At $4327$, $c=1$, Appendix B reports $d_y\simeq.28321$, $p^{3/2}\norm{F(y)}\simeq.000543$ and $\sqrt p\,\smin(A)\simeq202.03$. These are floating-point values for the third iterate. The separate exact check at 4327 concerns the rational spectral matrix. It does not enclose the third iterate or its final differential.
+\vfill
+{\small\color{ink}Baseline sources include \git{PhaseDesigns.tex}{\emph{PhaseDesigns.tex}}, \git{\fs/toward_every_prime/reduction/Reduction-Note.tex}{\emph{Reduction-Note.tex}} and the two manifests. The comparison uses the repository's stated count for the earlier certificates.}
+\partpage{02\quad / \quad THE NEW FINITE CASE}{A full-support zero at 4297}
+For $p=6r+1$ there are $n=r+1$ distinct line equations. Write $F$ for the homogeneous sextics of Appendix A, page 2. For $w_j=p^{-1/2}e^{-2\pi i cj^4/p}$ let $W=w^{\perp_{\C}}$ be a real vector space and set $J=DF(w)|_W$. At $w$ every equation has the same error $\delta=4(p-1)/(p(p+2))$.
+\[
+ y_0=w,\qquad y_{i+1}=y_i-J^+F(y_i)\quad(0\le i<3),\quad y=y_3 .
+\]
+All three steps use the original derivative. At the final point define
+\[
+ A=DF(y)|_W,\quad S=pAA^\top,\quad g=p^{3/2}F(y),\quad d_y=\sqrt p\,\norm{y-w}.
+\]
+\callout{\textbf{Certified at $p=4297$, $c=5$.} The enclosure gives $d_y<.433$, $\norm{F(y)}<2.5\cdot10^{-7}$, $\norm g<.071$ and $\smin(A)>1$. In particular
+\[
+ S-512gg^\top\succ4294 I_{717}.
+\]
+There is a regular zero $x\in w+W$ with $\norm{x-y}\le5\cdot10^{-7}$.}
+The last step uses an independently bounded Hessian of 950000. On the indicated ball the fixed-point map on $\operatorname{ran} A^\top$ has Lipschitz constant at most $.475$ and center displacement below half the radius. Thus the zero is an exact consequence of inequalities, even though the stored centers have finite precision.
+
+\sub{Two consequences of the enclosure}
+Each coordinate satisfies
+\[
+ |x_j|\ \ge\ p^{-1/2}-\norm{y-w}-\norm{x-y}
+ \ >\ .567/\sqrt{4297}-5\cdot10^{-7}>0.
+\]
+Normalization preserves full support and the homogeneous equations. The orbit criterion in P1 now gives the equally weighted design. Regularity also permits the transverse crossing of \git{PhaseDesigns.tex}{Appendix C1} and hence a negative resultant on some real 717-plane.
+\sub{What would extend the proof}
+With $p\ge4297$, $d_y\le.498$ and $\norm g\le1$, it suffices that every real $a$ obey
+\[
+ a^\top Sa\ \ge\ 296\norm a\,|a^\top g|.
+\]
+The refined bound in Appendix B lowers 296 to 256. Appendix A proves the criterion, including an equivalent test with a free scalar. These inequalities remain conditional for general primes. The older matrix bounds in the notes are sufficient alternatives. For example, Appendix B uses $S\succ64I+1024gg^\top$, while Appendix A explains how $S\succeq32I+512gg^\top$ suffices with the refined curvature estimate.
+\partpage{03\quad / \quad RANK AND ESTIMATES}{What the character calculation gains}
+Set $G_c=J_cJ_c^\top/36$, $\av=\operatorname{avg}_{c\ne0} G_c$. For a representative $v=(1,s,-1-s)$ set $U=1+s+s^2$, $V=-s(1+s)$ and $T=U^3/V^2$. There are $r$ nonzero labels, including the repeated label $27/4$. The isotropic row has $U=0$.
+\sub{A rank theorem for every split prime}
+Write $C(u)=\#\{x:x(x-1)^2=u\}-1$ for $u\ne0$. The decisive identity over $\F$ holds for $r<k\le2r$ and $T\ne0$,
+\[
+ \frac{1}{3r}\sum_{u\in(\F^\times)^2}u^{-k}C(u/T)=\binom{3k}{k}T^{-k}.
+\]
+Since $3k<p$, row scaling gives an invertible Vandermonde block for any $r$ distinct labels. Appendix B handles the isotropic row separately and proves $\av\succ0$. It also replaces the earlier spectral hypothesis by one on a rational matrix $\ar$ that includes the repeated label. For $p\ge4297$,
+\[
+ \lambda_{\min}(\ar)\ge .22\quad\Longrightarrow\quad\lambda_{\min}(\av)>.013.
+\]
+The hypothesis has integer checks at $1303,2539,4297,4327,4339,4357,4441,7759,9973$. Only the primes at least 4297 enter that implication. There is no uniform $.22$ bound here.
+\sub{An unconditional improvement}
+For $p\ge1213$ the estimate $\norm{\av}<2.551$ and the new Taylor bounds improve the upper bound on the fraction of the residual left after one explicit step.
+\begin{center}\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{.93\linewidth}{@{}l@{\extracolsep{\fill}}rrr@{}}
+\toprule
+$p\bmod24$ & $7,19$ & $13$ & $1$\\\midrule
+Repository, Theorem B & .958 & .970 & .981\\
+Appendix B, Theorem 3 & .927 & .954 & .971\\\bottomrule
+\end{tabular*}
+\end{center}
+\sub{Moving just one coordinate}
+At any quartic phase, multiply any chosen entry by a unit complex number $u$. Appendix C proves full horizontal rank except at most $4r+6$ angles. Both $u=\exp(\pm2\pi i/p^m)$ work for $m\ge3$. Some coordinate and sign also improve the residual for sufficiently large $m$.
+
+For unaltered phases a stronger test settles 621 of 623 inconclusive cases among 5,137 primes $p\equiv1\pmod{24}$ below 500,000. It leaves 256441 and 271729 undecided. Together with Appendix R this proves full starting rank for every split prime below 256441.
+\partpage{04\quad / \quad A SECOND CONSTRUCTION}{What two regularized steps can prove}
+Appendix D uses the full real derivative $D=DF(x)$ and recomputes it after the first step. With $G=DD^\top$, each of the two updates is
+\[
+ x\longmapsto x-D^\top(G+p^{-2}I)^{-1}F(x).
+\]
+At the second iterate $y$ let $K=(G(y)+36I/p)^{-1}$, $d_y=\sqrt p\norm{y-w}$ and $f=F(y)$. The two shifts have different purposes. Define
+\[
+ A_c=\tr(K^2)/p,\quad B_c=p^4(1+d_y^2)f^\top Kf,\quad
+ T_c=(5832 A_c+175 B_c/3)/p .
+\]
+For $p\ge1201$, $T_c<1$ implies a regular zero within $1/p$ of $y$. It suffices to have $A_c\le.1$ and $B_c\le10$. The four integer examples are $1303,1321,1381,1459$.
+
+Taking one $c$ in each phase class gives a rational polynomial $\prod_c(X+T_c-1)$ of degree at most four. A negative coefficient is equivalent to at least one passing phase. The coefficients still depend on matrices of growing dimension.
+
+\sub{Why searching for an exact finite-step identity fails}
+\textbf{Observation.} Starting at the quartic phase, no finite number of these particular regularized updates produces an exact zero in exact arithmetic.
+
+\textit{Proof.} Put $\zeta=\exp(2\pi i/p)$, $z=\sqrt p\,x$, $P(z)=p^{-3}F(z)$, and let $U$ have columns $2\partial P_v/\partial\bar z$. The line-count formula makes $P$ a polynomial in $z,\bar z$ over $\Z[1/p,1/(p+2)]$. Work in $\Z[\zeta]$ with all elements invertible modulo 2 inverted. This ring is stable under conjugation, has nonzero quotient modulo 2, and contains the indicated coefficients since $p$ is odd.
+
+For integral $z$ in this ring, $U$ is divisible by 2. Thus $G=p\Rea(U^\dagger U)$ is divisible by 2 even after the division by 2 in the real part. The matrix $G+p^{-2}I$ reduces to the identity and is invertible in the ring. Appendix D, page 5, gives
+\[
+ z_{\rm next}=z-pU(G+p^{-2}I)^{-1}P(z).
+\]
+Initially $P(z_0)=\delta\one$. If $z\equiv z_0\bmod 2\delta$, polynomial evaluation gives $P(z)\equiv\delta\one\bmod 2\delta$. The update preserves this congruence for $z$. Induction gives $P_v(z)/\delta\equiv1\bmod 2$ for every finite iterate.\qed
+
+This leaves convergence and certification of a nearby zero possible. The argument uses the regularization and does not apply to the frozen pseudoinverse of Appendix A.
+\sub{A distinction about symmetry}
+Multiplying the index by a fourth root of unity preserves a quartic phase. This gives a subgroup of order $\gcd(4,p-1)$, generally with many cosets. It does not put an iterate in a fixed space of five or six multiplicative characters.
+\partpage{05\quad / \quad RESTRICTED FIDUCIALS}{The five-character question}
+The proposed space is spanned by the indicator of zero, the trivial multiplicative character, the quadratic character and the two cubic characters. Extend multiplicative characters by zero at the origin. With $g_0$ any primitive root modulo $p$, the entire space is
+\[
+ z(0)=t,\qquad z(g_0^j)=a_{j\bmod3}+(-1)^j b .
+\]
+The three $a_i$ allow arbitrary values on cubic classes. The same alternating term $b$ is used in all three. This is a different constraint from constancy on cosets of the \emph{subgroup of order six}, where the number of free classes grows with $p$.
+
+\begin{center}\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+\toprule
+Primes & What is certified & Method\\\midrule
+7, 13, 19 & Real solution in the space & Rational contraction\\
+31, 37, 43 & Complex solution in the space & Rational contraction\\
+271, 313 & No solution even over $\C$ in the space & Polynomial identity\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\sub{Exact equations for all eight tests}
+For each representative $v=(1,s,-1-s)$ put
+\[
+ R_s(z)=\sum_{\substack{A,B\in\F^3,\ B-A\in\F v\\v\cdot(A+B)=0}}
+  \prod_{i=1}^3 z(A_i)\overline{z(B_i)},\qquad
+ N=|t|^2+\tfrac{p-1}{3}\sum_i|a_i|^2+(p-1)|b|^2.
+\]
+The norm is $N=\norm z^2$. The design equations are $(p+2)R_s-3N^3=0$. To impose normalization, the positive certificates solve $N-1=0$ and $(p+2)R_s-3=0$.
+\sub{How the positive cases are proved}
+Fix the global phase to take $t$ real. The file \texttt{character\_span.py} records integer centers of denominator $10^{28}$ and the active real coordinates for each prime. Keeping the others fixed gives a square differential. Denote this system by $H$ and the exact inverse at a center $q$ by $L$.
+
+On the sup-norm box of radius $\rho=10^{-14}$ every amplitude has modulus at most one. A unit sup-norm perturbation changes any amplitude by at most four. A sextic has 30 ordered second markings and each $R_s$ has $p^3$ terms. Hence $480(p+2)p^3$ bounds the second derivative, including the smaller norm equation. The replay proves
+\[
+ \norm{LH(q)}_\infty\le\rho/4,\qquad
+ \norm L_\infty\,480(p+2)p^3\rho<1/2 .
+\]
+The map $u\mapsto u-LH(u)$ therefore contracts the box into itself.
+\partpage{06\quad / \quad EXACT EXCLUSIONS}{Why the same formula fails at 271 and 313}
+For each of these two primes the verifier supplies integers $w_s$ and $D>0$. Expanding in the five variables and their conjugates gives the exact identity
+\[
+ \sum_s w_s\big((p+2)R_s-3N^3\big)
+  =D\left(\sum_{0\le i<j\le2}|a_i-a_j|^2+9|b|^2\right)^3 .
+\]
+The file constructs a histogram of the ordered triples by discrete-log class. It combines the weighted histograms and compares every coefficient on both sides with integers. This also checks coefficients absent from one side. Thus a common zero in this space must have $b=0$ and $a_0=a_1=a_2=a$.
+
+\sub{Eliminating the two remaining amplitudes}
+Normalize so $|t|^2+(p-1)|a|^2=1$. For a primitive cube root $\omega\in\F$ the isotropic representative is $(1,\omega,\omega^2)$. Its orthogonal complement is spanned by that vector and $(1,1,1)$. The line equation therefore has the form
+\[
+ R_*=\sum_{h\in\F}
+ \left|\sum_{\ell\in\F}z(h+\ell)z(h+\omega\ell)z(h+\omega^2\ell)\right|^2 .
+\]
+For $h=0$ the inner sum is $t^3+(p-1)a^3$. For $h\ne0$ exactly three distinct choices of $\ell$ include a zero, giving $(p-3)a^3+3ta^2$.
+
+If $|t|\ge2/3$, then $(p-1)|a|^3\le1/\sqrt{p-1}<1/16$. Keeping the term at zero yields
+\[
+ R_*\ge\big((2/3)^3-1/16\big)^2>3/(p+2).
+\]
+If $|t|<2/3$, then $|a|>2/(3\sqrt{p-1})$. For $p\ge271$ we have
+$\frac23(1-2/(p-1))-2/\sqrt{p-1}>1/2$, so $(p-3)|a|-2>\sqrt{p-1}/2$. The other $p-1$ terms give
+\[
+ R_*\ge(p-1)|a|^4\big((p-3)|a|-2\big)^2>4/81>3/(p+2).
+\]
+Both contradict the isotropic equation.\qed
+\callout{\textbf{Scope.} The exclusions apply to this fixed five-dimensional complex space. The repository already provides unrestricted design certificates at both primes. The successful small cases cannot justify the proposed formula for all primes.}
+\partpage{07\quad / \quad CHECKING THE PROPOSALS}{The terms missing from paired Parseval}
+These checks concern proposed arguments in the discussion. The repository count factorization already centers the rows correctly. With $C,T,U,V$ as on page 4, put
+\[
+ M_v(z)=\#\{t:1+(t^3-Ut)/V=z\},\qquad
+ D_v(z)=M_v(z)-\frac{1}{p-1}\sum_{a\ne0}M_v(a)\quad(z\ne0).
+\]
+Here $D$ contains the $r$ nonisotropic rows. For real $y$ on their labels write $y_R$ for the coefficient at $27/4$, $\eta$ for the quadratic character and
+\[
+ \alpha_\chi=\frac1{\sqrt{p-1}}\sum_T y_T\bar\chi(T),\qquad
+ \lambda_\chi=\sum_{u\ne0}C(u)\bar\chi(u).
+\]
+The correct identity, with each unordered pair taken once, is
+\begin{align*}
+ \frac{\norm{D^\top y}^2}{p}
+ &=\frac1p\sum_{\{\chi,\chi\eta\}}
+   |\lambda_\chi\alpha_\chi+\lambda_{\chi\eta}\alpha_{\chi\eta}|^2\\
+ &\quad+\frac1p\left|\sum_T(1+\eta(T))y_T\right|^2
+ -\frac1{p-1}\left|2\sum_T y_T-y_R\right|^2 .
+\end{align*}
+For $z\ne1$ substitute $(z-1)^2/T$ into $C$ and count each nonzero square twice. Projection onto the squares pairs $\chi$ with $\chi\eta$. The isolated column $z=1$ supplies the second term. The sum over all $z$ of each $M_v(z)-1$ is zero. Deleting $z=0$ and centering therefore remove the last term, by $M_v(0)=3-\one_{v=R}$.
+
+\sub{Why unit phases cannot replace the multipliers}
+The moduli $|\lambda_\chi|$ are 1 for orders $1,2,3$ and $\sqrt p$ otherwise. For the constant unit vector $y_T=1/\sqrt r$, the trivial coefficient is $1/\sqrt6$. The quadratic coefficient is $O(1/p)$ and the cubic and sextic coefficients are $O(p^{-1/2})$ by Appendix B, page 5. Replacing every $\lambda_\chi/\sqrt p$ by its phase adds $1/6+O(1/p)$ to the paired sum. Dropping the last two terms then adds $-1/6+2/3+O(1/p)$.
+\callout{\textbf{Independent numerical comparison at 4297.} Direct centering and the full identity both give $0.999318198$ to nine places. The phases alone give $1.665624696$. The discrepancy tends to $2/3$, so it cannot be hidden in a uniform $O(1/p)$ remainder.}
+\sub{Two residue checks}
+The class $p\equiv1\pmod{24}$ does not force either of two proposed simplifications. At $97$, $2^{24}\equiv-1$, so 2 is not a fourth power. At $73$, $(-1)^9=-1$, so $-1$ is not an eighth power. These are immediate cyclic-group tests.
+\partpage{08\quad / \quad CHECKING THE PROPOSALS}{What the inverse does to the isotropic row}
+Let $J=J_c$ have full row rank, and place the isotropic row last. Partition the normalized Gram matrix as
+\[
+ G_c=JJ^\top/36=\begin{pmatrix}B&b\\ b^\top&g_*\end{pmatrix}.
+\]
+Then $\norm{J^+h}^2=h^\top G_c^{-1}h/36$ for every coefficient vector $h$. For the last coordinate vector the effective divisor is
+\[
+ \boxed{\quad \norm{J^+e_*}^{-1}=6\sqrt{g_*-b^\top B^{-1}b}.\quad}
+\]
+Block elimination gives this Schur complement. The row length $6\sqrt{g_*}$ alone is correct only when $b=0$. A general Hessian output also has cross terms.
+
+\sub{All four phase classes at 4297}
+The table uses floating-point Fourier evaluation of the quartic derivative and compares its average with the integer count formula. Write $\eta_0=\norm{J^+F(w_c)}$.
+\begin{center}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular*}{\linewidth}{@{}r@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+$c$ & $\smin(J)$ & $\norm{J^\top e_*}$ & $\norm{J^+e_*}^{-1}$ & $\sqrt p\,\eta_0$\\\midrule
+1 & 1.090899 & 8.379677 & 4.803402 & .439842\\
+5 & 1.085910 & 8.429368 & 4.715944 & .431381\\
+11 & 1.081059 & 8.704211 & 5.169040 & .449490\\
+25 & 1.096825 & 8.412037 & 4.847325 & .432121\\\bottomrule
+\end{tabular*}
+\end{center}
+The averaged value $6\sqrt{\lambda_{\min}(\av)}$ is about $3.043972$. Using it for one phase would overstate the least singular value in all four cases. The two computations of $\av$ agree entrywise to within $2\cdot10^{-14}$ in this run.
+
+\sub{The missing Newton estimate}
+For $\mathcal W=\operatorname{ran}J^\top$, the fixed-inverse contraction on the radius-$2\eta_0$ ball needs control of $J^+D^2F$ there on $\mathcal W$. A uniform bilinear bound $\omega$ with $2\eta_0\omega<1$ suffices. A center-only diagnostic cannot supply that supremum. In particular, raw numerical curvature around 66 is not evidence for a $66\sqrt p$ spike.
+
+Even if $\eta_0=O(p^{-1/2})$ and $\omega=O(\sqrt p)$, multiplication yields only $O(1)$. At $c=5$ the scaled radius $2\sqrt p\,\eta_0$ is about $.863$. Equation (4) of the repository covers $.062$ and bounds a remainder there. The corrected-state proof in Appendix A avoids this mismatch.
+\partpage{09\quad / \quad AN EXACT COUNTEREXAMPLE}{Four moments cannot force a gap}
+At $p=4297$ define $m_k=\tr((\av-I)^k)$. Reconstructing $\av$ from the integer counts in Section 02 and using $Z=p^2(\av-I)$ gives the following exact values. The attached script computes $\tr Z^3$ and $\tr Z^4$ by inner products with $Z^2$.
+{\small\begin{align*}
+ m_1&=-7165/18464209,\\
+ m_2&=41072198970586101/340927013995681,\\
+ m_3&=9278610710811804235283/6294947640162179081329,\\
+ m_4&=4524072387727787792228465297405/116231228872011268453086653761.
+\end{align*}}
+\sub{A singular matrix with exactly the same data}
+Construct the spectrum of a shifted matrix $H-I$ by taking $-1,1$, three zeros, and 178 copies of each of four numbers. There are $717$ eigenvalues. The four numbers must have power sums $q_k=(m_k-1-(-1)^k)/178$ for $k=1,\ldots,4$. Set
+\[
+ c_0=1,\qquad c_j=-j^{-1}\sum_{k=1}^j c_{j-k}q_k,\qquad
+ Q(X)=\sum_{j=0}^4 c_jX^{4-j}.
+\]
+By Newton's identities the roots have precisely the required power sums. Evaluating with fractions gives signs $+,-,+,-,+$ at $-.58,-.35,0,.35,.58$ respectively. There are four real roots in the four disjoint intervals. Thus $H\succeq0$ has a zero eigenvalue and exactly the four specified shifted moments.
+
+\sub{The null vector can be spread out}
+Give the isotropic coordinate eigenvalue 2. On the other 716 coordinates use the real Fourier basis. Give the alternating unit vector eigenvalue zero, the constant and one sine-cosine pair eigenvalue 1, and 89 frequency pairs to each shifted root $1+\xi$. The kernel has squared $\ell^1$ norm 716 on a unit vector. Every entry of $H-\operatorname{diag}(1,\ldots,1,2)$ has magnitude at most $.58+1/716<38.18/\sqrt{4297}$. This meets the broad individual-phase entry bound for $d=4$.
+
+Replacing $-1$ by $-1+\epsilon$ and adjusting the power sums preserves the strict sign changes for sufficiently small $\epsilon>0$. Positive definite examples can therefore have arbitrarily small gap. This construction matches four moments and coarse bounds. It does not assert that $H$ is a Clifford Gram matrix or satisfies the stronger count identities.
+\callout{\textbf{What this rules out.} Even exact knowledge of the first four moments together with this delocalization test cannot supply a positive lower bound at 4297. A proof using the arithmetic structure of the label set could still succeed.}
+\partpage{10\quad / \quad SIGN AND CONTINUATION}{Which signs actually matter}
+\sub{A plane containing a zero has zero resultant}
+If $x=At\ne0$ solves $F(x)=0$, then $\operatorname{Res}_t F(At)=0$ on that plane. Homogeneity also gives $DF(x)x=6F(x)=0$, so the square restricted Jacobian has zero determinant. A regular zero in the ambient space instead allows a \emph{nearby} plane with negative resultant, by the crossing argument in C1.
+
+For a generic plane with no intersections at infinity for the first $n-1$ rows, the Poisson product gives the parity of real intersections where the last row is \emph{negative}. Nonreal conjugate pairs have positive product. Merely counting all real intersections misses the sign. Replacing the first $n-1$ rows by differences with the last one makes $w_c$ an intersection, but the last value there is $+\delta$. It contributes no negative factor. A deformation from a positive reference still needs an odd number of sign-changing crossings.
+
+\sub{What earlier calculations do establish}
+\textbf{Degree and Incidence.} At 19 the oriented degree on the four-dimensional real sixth-root invariant space is $-12$. Every complex vector outside it admits an adjustment in that space giving a design after normalization. An asymmetric determinant test works at $7,13,19$. For each of 95 split primes through 1201, some fixed real $p\times n$ matrix $A$ works for every prescribed nonzero imaginary part $y$, in the sense that some $At+iy$ normalizes to a design. The incidence note proves optimality of $n$ real directions and reducedness of the complexified intersections for $p\ge37$.
+
+\textbf{Sign and Cancellation.} The full negative sign was certified at 1213. A separate selection theorem for $p\ge1213$ finds $\max(1,\lfloor m/h\rfloor)$ rows from any pool of $m\ge1$ ordinary rows with a regular common zero within $.14/\sqrt p$ of some phase and a negative resultant for that subsystem. Here $h=25,34,50$ respectively for $p\bmod24=7$ or $19$, $13$, and $1$. This allows selection from a large pool. Appendix A7 of the repository treats prescribed small sets.
+
+\sub{Why the phase average still leaves a choice}
+Even the exact positive matrix $B=\av$ alone cannot guarantee one good phase. Take $U$ with columns the two normalized indicators of disjoint sets of size $\lfloor n/2\rfloor$. Put $X=U(U^\top B^{-1}U)^{-1/2}$. Then $B^{-1/2}X$ has orthonormal columns. The pair
+\[
+ B\ \pm\ (1-\epsilon)X\,\operatorname{diag}(1,-1)X^\top
+\]
+has mean $B$ and both matrices approach singularity as $\epsilon\downarrow0$. Each entry changes by at most $\norm B/\lfloor n/2\rfloor$. Additional structure of the actual phases is essential.
+\partpage{11\quad / \quad SUPPORTING WORK}{Earlier results and verification files}
+\sub{Additional results preserved in the source archive}
+\textbf{Prime phases and quartic correction.} For split primes $p\ge19$, changing only the zero coordinate of a cubic phase cannot work, even with a complex change. The quartic orbit moment is $(1-4/p^2)H+(4/p^2)S$, with $H$ Haar and $S$ the stabilizer moment. Earlier proofs give real fiducials through 523 and continuous families of maximal orbits of size $p^3(p^2-1)$ in the ranges proved there. At 577 a fixed-inverse map fails to preserve its proposed ball, while normalized adaptive Newton iteration from the quartic phase converges. This does not rule out a finite number of fixed steps.
+
+\textbf{Continuation and curvature.} There are 41 certified regular paths, including 1033. A singular point at 7 still permits descent, and at 13 a singular family reaches the target. At a positive minimum of the squared error, write $A$ for the fixed residual combination of tangent Hessians and $P$ for projection onto the derivative row space. With $\beta=\norm{PA}_{\rm F}^2/\tr(A^2)$ and $\kappa=(2p-2)\tr(A^4)/\tr(A^2)^2$ the notes give
+\[
+ \kappa>12(2\sqrt3-3),\qquad
+ 0<\beta\le1/4\ \Longrightarrow\ \kappa>12(1/\beta-3+3\beta).
+\]
+At 73 a positive restricted minimum has 65 negative full-space directions. Sixfold full-support examples cover the 25 split primes through 257 and six additional primes from 1039 to 1093. The cancellation note bounds the full Hessian by $236,181,163$ times $\sqrt p$ on balls of radii $1,.5,.33$ divided by $\sqrt p$, respectively.
+
+\textbf{Source versions.} The notes cite the \href{https://doi.org/10.5281/zenodo.25695472}{project archive on Zenodo} as version 1.0.0. This supplement compares against the GitHub commit on page 1. The two references identify different records.
+\sub{How to check the evidence}
+Open the PDF's attachments panel and save \texttt{Single-Clifford-Sources.zip}. Extract it, then open \texttt{README.txt}. The four notes below retain their original page numbers, references and notation. Each note's replay archive is inside the single attachment.
+
+{\small\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{}ll@{\extracolsep{\fill}}r@{}}
+\toprule
+Appendix & Proof note & PDF pages\\\midrule
+A & Three quartic corrections and the certificate at 4297 & 13--21\\
+B & Six characters and the quartic Clifford equations & 22--35\\
+C & Rank near the quartic Clifford phase & 36--43\\
+D & Two corrections and a trace test & 44--55\\\bottomrule
+\end{tabular*}\par}
+{\small The independent comparison, all eight character checks and the 4297 replay have their own logs. Historical notes retain earlier coverage statements and credits. In particular, the cubic construction traces to the Claude-assisted extension. The latest counts are on page 2.}
+\end{document}

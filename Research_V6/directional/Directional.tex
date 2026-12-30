@@ -1,0 +1,175 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,top=.97in,bottom=.94in,headheight=16pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F49}
+\definecolor{jade}{HTML}{00665E}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,allcolors=jade,hypertexnames=false,pdftitle={Single Clifford orbit 3-designs | Directional corrections},pdfauthor={Research note for the FatManLean project}}
+\pagestyle{empty}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{jade} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
+\fancyhead[R]{\small\sffamily\color{ink} One qudit \quad $\cdot$ \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{ink}Clifford orbit 3-designs \quad / \quad Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{jade}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus .5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\partpage}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}{\small\color{jade}\sffamily\bfseries #1}\par\vspace{1pt}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{jade}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\operatorname{Re}}
+\begin{document}
+\pagestyle{fancy}
+\partpage{01 \quad / \quad THE PROBLEM}{Directional corrections at a quartic phase}
+\textbf{Research addendum to the 55-page supplement.} FatManLean project. Analysis and checks by ChatGPT under human direction. Statements below are draft arguments for review. The universal estimate remains open.
+
+Let $p=6r+1$ be prime, $e(t)=\exp(2\pi i t/p)$ and $w_j=e(-cj^4)/\sqrt p$ for $c\ne0$. Take one row for each $v=(1,s,-1-s)$ up to permutation and scaling, with no zero entries. There are $n=(p+5)/6$ rows. Put $V=v_1v_2v_3$, $d_i=v_{i+1}-v_{i+2}$ cyclically. As in Appendix C2 of \emph{PhaseDesigns}, write
+\[
+ A=h\mathbf1+qd-av/2,\qquad B=h\mathbf1+qd+av/2,\quad
+ F_v(x)=p\!\sum_{h,q,a\in\F}\prod_i x_{A_i}\bar x_{B_i}
+ -\frac{3p}{p+2}\norm{x}^6 .
+\]
+At $w$ the product has phase $e(hP)$, $P=3cVa(a-6q)(a+6q)$, by expanding fourth powers. Thus $F_v(w)=\delta=4(p-1)/(p(p+2))$.
+
+\sub{Which Newton step is being studied?}
+On $W=w^{\perp_{\mathbb C}}$ regarded as a real space put $J=DF(w)|_W$. Start with $y_0=w$, then take $H_k=-J^+F(y_k)$ and $y_{k+1}=y_k+H_k$. The same $J$ is used three times. If $J$ has full row rank and $u=y_k-w$, $H=H_k$, the exact Taylor coefficients $Q_j$ at $w$ satisfy
+\[
+ F(y_{k+1})=\sum_{j=2}^6[Q_j(u+H)-Q_j(u)] .
+\]
+Without full row rank add $(I-JJ^+)F(y_k)$. The quadratic difference is the symmetric polarization $Q_2[2u+H,H]$.
+
+\callout{\textbf{Target.} Prove $\sqrt p\,\norm{F(y_{k+1})}\le2\norm{F(y_k)}$ for $k=0,1,2$ at one phase per remaining prime. This would give $p^{3/2}\norm{F(y_3)}\le13.096/\sqrt p$ from $\sqrt p\norm{F(w)}\le1.637$ for $p>5011$. Supplement p. 32 also requires the displacement and the final singular-value tests.}
+
+\sub{Results in this note}
+Pages 2--3 control all degrees on the three lines $P=0$, including the centering term. Pages 4--6 classify the nonoscillating frequency pairs on $P\ne0$ and bound the other quadratic kernels. Page 7 reports diagnostics. No new prime certificate is claimed.
+\partpage{02 \quad / \quad THE THREE LINES}{Exact cancellation of the constant phase}
+Write $F=D+N$ with $D$ the part from $P=0$ minus the entire centering term. Use normalized averages over $\F$, $g_j=p|x_j|^2$, $m=\E g=\norm{x}^2$, and $b_t=\E_j g_j e(-tj)$ for $t\ne0$, $b_0=0$.
+\sub{Proposition 1}
+For every $x$ and every row, including the isotropic one,
+\[
+ \boxed{D_v(x)=\frac{6m^3}{p+2}-\frac2p\E g^3+
+ 3\sum_{t\ne0} b_t b_{st}b_{-(1+s)t}.}
+\]
+\textbf{Proof.} On $a=0$ the triples coincide. For $a=6q$, $d_i-3v_i=2(v_{i+1}-v_i)$ and $d_i+3v_i=2(v_i-v_{i+2})$. The two triples are permutations of $h\mathbf1-2qd$ up to cyclic ordering (the differences here are entries of $-d$). For $a=-6q$ their roles reverse. After rescaling $q$, each line therefore contributes $\E_{h,q}\prod_i g_{h+qd_i}$. All three lines meet at $a=q=0$, so subtract $2\E g^3/p$.
+
+The $d_i$ are distinct since each difference is $\pm3v_j$. Fourier expansion leaves frequencies orthogonal to both $\mathbf1$ and $d$, hence multiples of $v$. The zero frequency gives $m^3$ per line. Subtracting the centering term gives the formula. $\square$
+
+\sub{An exact quadratic coefficient}
+For $x=w(1+\xi)$ coordinatewise, $\E\xi=0$, one has $m=1+\E|\xi|^2$. The last term of Proposition 1 starts in degree three. Expanding the first two terms shows that $DD(w)|_W=0$ and every row has the same quadratic coefficient
+\[
+ Q_{2,D}(w\xi)=3\delta\,\E|\xi|^2-\frac{24}{p}\E(\R\xi)^2 .
+\]
+In particular, for any horizontal $z,H$, polarization gives
+\[
+ \norm{Q_{2,D}[z,H]}\le
+ \sqrt n\,(24/p-3\delta)\norm z\norm H .
+\]
+This is a statement about the three lines. On $P\ne0$, linear terms survive and give the full horizontal derivative.
+\partpage{03 \quad / \quad A UNIFORM ESTIMATE}{Bounding all degrees on the three lines}
+\textbf{Proposition 2.} Suppose $p\ge5011$, $x\in w+W$ and $\sqrt p\norm{x-w}\le1/2$. Then $\norm{DD(x)|_W}\le55/p$. If additionally $\max_j |x_j/w_j-1|\le1/20$, the constant can be reduced to $20.25$.
+
+\sub{Proof of the scalar part}
+Put $x=w\sigma$, $H=w\eta$ with $\E\eta=0$, $\E|\eta|^2=1$. Let $a$ be $3/2$ or $21/20$, respectively, so $|\sigma_j|\le a$ and $\norm{\sigma-1}_{L^2}\le1/(2\sqrt p)$ in normalized measure. For $C=6m^3/(p+2)-2\E g^3/p$, put $B=3pm^2/(p+2)$. Since $1\le m\le1+1/(4p)$, $2.998<B<3.001$. Direct differentiation gives
+\[
+ DC[H]=\frac{12}p\R\E\bar\eta\big[(B-|\sigma|^4)\sigma-(B-1)\big].
+\]
+For $|z|=r\le a$, the squared modulus of the bracket divided by $|z-1|^2$ is fractional linear in $\cos(\arg z)$. Its maximum is at an endpoint, allowing limits. At $z=r$ the absolute ratio is $|B-\sum_{i=0}^4r^i|$, at $z=-r$ it is $|B-(r^5+1)/(r+1)|$. The latter quotient inside the absolute value lies between zero and $\sum_{i=0}^4a^i$. Thus $L=\sum_{i=0}^4a^i-2.998$ bounds both (for the smaller $a$, use $(r^5+1)/(r+1)\ge1/(1+a)$ and $\sum r^i\ge1$). The scalar part costs $6L\sqrt{n/p}/p$ across rows.
+
+\sub{The trilinear part}
+Parseval gives $\norm b_2\le(a+1)/(2\sqrt p)$ by subtracting 1 from $g$, and $\norm{Db[H]}_2\le2a$. For sequences vanishing at zero,
+\[
+ \sum_{s\ne0,-1}\left|\sum_{t\ne0} f_t j_{st} k_{-(1+s)t}\right|^2
+ \le\norm f_2^2\norm j_2^2\norm k_2^2.
+\]
+Apply Cauchy--Schwarz in $t$, then use injectivity of $(s,t)\mapsto(st,-(1+s)t)$. The differentiated triple is invariant under row equivalences. Every class occurs at least twice, so its norm over representatives is at most $9\norm b_2^2\norm{Db[H]}_2/\sqrt2$. Using $\sqrt{n/p}<.409$ gives the two stated bounds. Integrate on a segment whose endpoints satisfy the hypotheses to bound its finite difference. $\square$
+\partpage{04 \quad / \quad THE OSCILLATORY PART}{A cubic curve for each frequency pair}
+Let $x=w(1+\xi)$ and $U_t=\E_j\xi_j e(-tj)$ with $U_0=0$. List the six offsets in the order of the three inputs and three outputs:
+\[
+ L_i=qd_i-av_i/2,\quad L_{i+3}=qd_i+av_i/2\qquad(1\le i\le3).
+\]
+Use $U^{(i)}_t=U_t$ for an input, $\overline{U_{-t}}$ for an output. For $k\ne0$ define $C_k=\{(a,q): P(a,q)=-k\}$ and $N_k=|C_k|$, with row and phase understood.
+\sub{Proposition 3}
+The quadratic coefficient of $N$ is exactly
+\[
+ Q_{2,N,v}(w\xi)=\sum_{i<j}\sum_{t+b\ne0}U^{(i)}_t U^{(j)}_b K_{ij}(t,b),\qquad
+ K_{ij}(t,b)=\frac1p\sum_{C_{t+b}}e(tL_i+bL_j).
+\]
+Indeed two marks in the product give the factors above. Summation in $h$ imposes $P+t+b=0$ and supplies $p$ against the original $p^{-2}$. Set $K=0$ for $t+b=0$ throughout.
+\callout{For $t+b\ne0$ there are two cases. If $tL_i+bL_j=0$ identically, then $K=N_{t+b}/p$. Otherwise $|K|\le6/\sqrt p$. The first case is called resonant below.}
+\sub{Proof of the bounds}
+The projective closure $3cVa(a-6q)(a+6q)=-kz^3$ is smooth. Off infinity the $z$ derivative is nonzero, and at infinity the binary cubic has three distinct simple roots. It is a genus-one curve with three rational points at infinity. Hasse's bound yields $|N_k-(p-2)|\le2\sqrt p$.
+
+A nonzero linear form divided by $z$ has a simple pole at two or three of those points. At a common zero of numerator and denominator it is regular since $z$ vanishes simply. Simple poles rule out an Artin--Schreier difference over the algebraic closure. The additive character bound [1] is $2l\sqrt p$ for $l$ simple poles in genus one. Omitting any regular points at infinity costs at most $3-l$. Thus $2l\sqrt p+3-l\le6\sqrt p$. Division by $p$ proves the claim. $\square$
+
+{\small [1] J. M. Doumen, \emph{Some applications of coding theory in cryptography}, TU Eindhoven (2003), Prop. 5.4.4, p. 55. \href{https://doi.org/10.6100/IR564744}{DOI 10.6100/IR564744}.}
+\partpage{05 \quad / \quad EXCEPTIONAL FREQUENCIES}{Only two rows carry resonances}
+\textbf{Proposition 4.} Let $p\equiv1\pmod3$ and $\omega$ be a primitive cube root in $\F$. Use representatives $v_R=(1,1,-2)$ and $v_I=(1,\omega,\omega^2)$. All resonances with nonzero slot frequencies lie in these two rows.
+
+\sub{Classification by determinants}
+Within either side the determinant is proportional to $v_i d_j-v_j d_i=\pm\sum_i v_i^2$ for distinct slots. It vanishes precisely for the isotropic row. There $d$ is proportional to $v$, so the three input offsets are scalar multiples $1,\omega,\omega^2$ of a common form, and likewise for the outputs. Orient each unordered pair so $v_i/v_j=\omega$. Then $b=-\omega t$.
+
+Across sides, the determinant for equal indices is proportional to $v_i d_i$, which vanishes just when the other two entries agree. For unequal indices it is proportional to $v_i d_j+v_j d_i=\pm2(v_i-v_j)v_k$ with $k$ the third index. Exactly three pairs occur for $v_R$, two interchanging the equal entries and one using the third index twice. The offsets are opposite, so $b=t$. This exhausts the fifteen pairs. $\square$
+
+\sub{Exact evaluation for the Newton directions}
+The corrections are even. Reversing all coordinates preserves $F$, fixes $w$ and preserves $W$, so the minimum-norm inverse always returns an even vector. Thus $U_{-t}=U_t$. With $R$ denoting the resonant quadratic part, $N_{-k}=N_k$ by negation, giving
+\[
+ R_R(w\xi)=\frac3p\sum_{t\ne0}N^{R}_{2t}|U_t|^2,\qquad
+ R_I(w\xi)=\frac6p\R\sum_{t\ne0}N^{I}_{(1-\omega)t} U_t U_{-\omega t}.
+\]
+Here superscripts specify the row used for counting. In particular $R_R$ is positive for nonzero even horizontal input, so cancellation cannot hold term by term for every pair. Up to an error at most $3(2/\sqrt p+2/p)\norm{w\xi}^2$, it is $3\norm{w\xi}^2$.
+\callout{For even horizontal $z,H$, Parseval and Cauchy--Schwarz give $\norm{R[z,H]}\le\sqrt{45}(1-2/p+2/\sqrt p)\norm z\norm H$. In a Newton difference take $z=2u+H$. The signed formulas retain more information than this upper bound.}
+\partpage{06 \quad / \quad AGGREGATION}{A second moment and the unresolved sum}
+\sub{Proposition 5. A kernel bound without character estimates}
+For each row and each pair of distinct slots,
+\[
+ \sum_{t,b}|K_{ij}(t,b)|^2\le 3(p-1)(p-2)/p.
+\]
+Fix $k\ne0$. Group $C_k$ by $r=L_i-L_j$ and put $M_r=\sum_{C_k,\ L_i-L_j=r} e(kL_j)$. Then
+\[
+ \sum_t |K_{ij}(t,k-t)|^2=p^{-1}\sum_r|M_r|^2\le3N_k/p .
+\]
+Indeed the difference is a nonzero linear form. Within one side this follows from distinct $d_i$, across sides from distinct $d_i$ or $v_i\ne0$ for equal indices. A line meets the smooth cubic in at most three points. Parseval proves the display, and $\sum_{k\ne0}N_k=(p-1)(p-2)$ by excluding the three lines. $\square$
+
+\sub{A precise distinction between diagonal energy and cancellation}
+Write $z=w\xi$, $H=w\eta$ and use the slot coefficients $U$ and $T$ of $\xi$ and $\eta$. For each nonresonant index $\alpha=(i,j,t,b)$ in row $v$ put
+\[
+ a_{v\alpha}=K_{ij}(t,b)(U^{(i)}_t T^{(j)}_b+T^{(i)}_t U^{(j)}_b)/2.
+\]
+Proposition 3 and Parseval give, with no frequency flatness hypothesis,
+\[
+ E=\sum_{v,\alpha}|a_{v\alpha}|^2\le\frac{540n}{p}\norm z^2\norm H^2 .
+\]
+This follows by convexity of the squared modulus and summing both products for each of fifteen slot pairs. The full squared norm is
+\[
+ E+2\R\sum_v\sum_{\alpha<\beta}a_{v\alpha}\overline{a_{v\beta}}.
+\]
+The cross terms are signed. No independence of the coefficients is available, since the directions depend on the same phase as the kernels.
+\callout{\textbf{Remaining step.} Bound this correlated sum in the actual three directions, retaining the two resonant rows and the higher-degree differences. The coefficient estimate alone does not prove the proposed $1.8$ quadratic budget or the factor $2$ for the total residual.}
+\partpage{07 \quad / \quad NUMERICAL CHECKS}{What the three steps show}
+All entries below are floating-point diagnostics with $c=1$. For step $k$, multiply the new residual and each difference by $\sqrt p/\norm{F(y_k)}$. The columns give its total norm, the norm of the full quadratic difference, and the two signed resonant contributions from page 5. The latter are components of the quadratic term, not quantities to add to it.
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{}l@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$p$&Step&Total&Quadratic&Repeated&Isotropic\\\midrule
+4441 & 1 & 1.068332 & 1.068094 & 0.398561 & -0.021324 \\
+4441 & 2 & 1.573386 & 1.572879 & 0.053052 & -0.009350 \\
+4441 & 3 & 1.588122 & 1.587264 & -0.002763 & -0.048039 \\
+5011 & 1 & 0.243218 & 0.243236 & 0.144875 & 0.000197 \\
+5011 & 2 & 0.298659 & 0.298625 & 0.068558 & -0.010107 \\
+5011 & 3 & 0.284754 & 0.284720 & 0.001353 & 0.003237 \\
+5113 & 1 & 1.049907 & 1.050249 & 0.385046 & 0.060017 \\
+5113 & 2 & 1.512810 & 1.513034 & 0.012854 & 0.026881 \\
+5113 & 3 & 1.527553 & 1.528327 & -0.073862 & 0.032573 \\
+\bottomrule\end{tabular*}
+\end{center}
+For example the repeated resonance at the first step for 5113 is about $0.38505$. The entire repeated row is about $0.38270$. At step three the resonance is negative and the whole row positive. Treating these terms as independent errors loses their signs.
+
+\sub{Checks and limitations}
+The file \texttt{check.py} compares the three-line formula with direct sums at 7, 13, 19, 31, 37, 73 and 97. The separate \texttt{fibers.py} expands all fifteen slot pairs at the same primes, using $c=2$ and random even horizontal perturbations. It checks the classification, kernel bounds, quadratic sum and resonances over 52 rows. The largest absolute discrepancy in the latter run was below $4\cdot10^{-15}$. Agreement at finite precision is a diagnostic only.
+
+The large-prime checks evaluate $F$ by Weyl correlations. Quadratic terms are extracted by even polynomial interpolation at multipliers $1,2,3$ with the constant term known. The resonance calculation counts $C_k$ by writing $q=ar$ and classifying $-3cV(1-36r^2)$ modulo cubes. The two programs do not certify rounding error. The small differences between components must not be read as exact intervals.
+
+\callout{\textbf{Coverage unchanged.} The archive's 40 new certificates end at 5011. The run at 5113 is a numerical probe only. The earlier 55-page supplement is preserved verbatim. See the accompanying README for reproduction instructions.}
+\end{document}

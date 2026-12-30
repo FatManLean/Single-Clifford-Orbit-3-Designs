@@ -1,0 +1,21 @@
+{
+  "p": 4591,
+  "phase": 1,
+  "sha256": "fab0b724bc358e513d0fe0529e166e8d43fcc7b3b1962657b52fe7afa0068a84",
+  "generation_s": 11.6149,
+  "verification_s": 196.4269,
+  "verifier": "fast",
+  "check": {
+    "elapsed": 196.3491,
+    "p": 4591,
+    "PASS": true,
+    "margin": 0.4891190557347658,
+    "motion": 9.861791473199345e-15,
+    "defect": 4.494165672403427e-12,
+    "variation": 0.01088094426074004,
+    "radius": 3.9486613058690174e-14,
+    "equations": 766,
+    "full_support": true,
+    "moduli": 7
+  }
+}

@@ -1,0 +1,262 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,top=.97in,bottom=.94in,headheight=16pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F49}
+\definecolor{jade}{HTML}{00665E}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,allcolors=jade,hypertexnames=false,pdftitle={A cubic curve controls the quartic Clifford derivative},pdfauthor={FatManLean project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{jade} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
+\fancyhead[R]{\small\sffamily\color{ink} One qudit \quad $\cdot$ \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{ink}The quartic derivative \quad / \quad Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{jade}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus .5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\partpage}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}{\small\color{jade}\sffamily\bfseries #1}\par\vspace{1pt}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{jade}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\HH}{H_{\rm Haar}}
+\newcommand{\ep}{e_p}
+\newcommand{\Av}{\mathop{\rm Av}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ud}{\mathrm d}
+\newcommand{\qed}{\hfill$\square$}
+\raggedbottom
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\epsilon}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\pp}{\mathbb P}
+\newcommand{\K}{\mathcal K}
+\newcommand{\HHH}{\mathcal H}
+\newcommand{\bv}{\boldsymbol v}
+\newcommand{\zz}{\mathbb Z}
+\newcommand{\al}{\alpha}
+\newcommand{\ta}{\tau}
+\begin{document}
+\pdfbookmark[1]{Main result}{start}
+{\sffamily\bfseries\color{jade}CLIFFORD ORBITS \quad / \quad LOCAL EXISTENCE}\par
+{\sffamily\fontsize{23}{26}\selectfont\bfseries\color{ink}A cubic curve controls the\\quartic Clifford derivative\par}
+{\large\sffamily\color{jade}An analytic rank theorem in three residue classes\par}
+{\small FatManLean directed the project. ChatGPT developed these arguments, calculations and draft. Independent mathematical review is pending.}
+
+\sub{Where the opportunity lies}
+The quartic phase has exactly the same error in every third-moment test. This is stronger than a small error in norm. It suggests following the set on which all tests agree until their common value reaches the Haar target. The first issue is whether the common value can move at all. We prove it can for three infinite classes of the remaining primes, with a further test for the fourth.
+
+\callout{\textbf{Theorem A.} Let $p$ be prime, $p\equiv1\pmod3$, and let $w_x=p^{-1/2}\exp(-2\pi i x^4/p)$. On the unit sphere, the real differential at $w$ of the $n=(p+5)/6$ distinct line tests in Section 1 has rank $n$ if
+\[
+ p\equiv7,\ 13,\ \text{or }19\pmod{24}.
+\]
+The same conclusion holds for $p\equiv1\pmod{24}$ under the explicit test of Section 5. The rank calculation applies even with coordinates constrained to depend only on $x^4$.}
+
+\sub{What this proves for actual states}
+For every prime satisfying the rank conclusion, an open interval about $4/p^2$ consists of coefficients $\al$ for which one pure state's Clifford orbit has third moment
+\[
+ (1-\al)H+\al S .
+\]
+Here $H$ is the Haar third moment and $S$ is the stabilizer third moment. In particular, a single orbit can strictly improve on the quartic error with all line tests still equal. This follows by the submersion theorem, as detailed in Section 7.
+
+\sub{What still separates this from a universal proof}
+The desired coefficient is zero. Rank at the starting point supplies no explicit size for the interval. Section 7 identifies an obstruction that must occur if continuation fails to reach zero. The exact-design certificates in [1--3] cover every prime through 1031. The separate rank checks in this note cover all 151 primes congruent to one modulo three through 2048, including 1033. The latter checks alone do not certify new exact designs.
+
+\partpage{01 \quad / \quad THE DERIVATIVE}{From three copies to one cubic curve}
+Fix $p=6r+1$ prime. All phase arguments lie in $\F$ and $\ep(t)=\exp(2\pi i t/p)$. Let $\HHH$ be the plane $u_1+u_2+u_3=0$ in $\F^3$, and write $C(u)=u_1u_2u_3$. Use one $v=(1,s,-1-s)$ per class under permutation and nonzero scaling, with $s\ne0,-1$. Put $V=C(v)$. The line tests of [1, Section 1] are
+\[
+ R_v(z)=\sum_{\substack{B-A=av\ \mathrm{for\ some}\ a\in\F\\v\cdot(A+B)=0}}
+ \prod_{j=1}^3 z_{A_j}\bar z_{B_j},\qquad A,B\in\F^3 .
+\]
+For unit $z$, the exact design condition is $R_v(z)=3/(p+2)$ for each class. There are $n=r+1$ classes by counting the fixed points of the six permutations. Our map has entries $pR_v$. A row rescaling does not affect rank.
+
+\sub{Differentiate in character directions}
+For $t\ne0$ let $d_t(x)=w_x\ep(tx)$. Both $d_t$ and $i d_t$ are tangent to the sphere by orthogonality. First differentiate only the three unconjugated slots, in the direction $d_t$. Write the pairs uniquely as
+\[
+ A=h\one+b(v_2-v_3,v_3-v_1,v_1-v_2)-av/2,\qquad B=A+av .
+\]
+Indeed the two midpoint vectors form a basis of $v^\perp$. Put $u=(a-6b,a+6b,-2a)$. The map $(a,b)\mapsto u$ is bijective onto $\HHH$. Expansion gives
+\[
+ \sum_i(B_i^4-A_i^4)=-\tfrac32 h V C(u),\qquad
+ 6(A_1-h)=(v_3,v_2,v_1)\cdot u .
+\]
+The other input slots give permutations as well. Summation over $h$ forces $C(u)=2t/(3V)$. Rescale $u$ by $t$ and permute its coordinates. The unconjugated derivative of $pR_v$ is $3B_v(t^4)/p$ where
+\[
+ \boxed{\displaystyle B_v(q)=
+ \sum_{\substack{u\in\HHH\\C(u)=2q/(3V)}}\ep(v\cdot u/6).}
+\]
+The ordinary real derivatives are $6\Rea B_v(t^4)/p$ and $-6\operatorname{Im}B_v(t^4)/p$. Conjugation sends $q$ to $-q$ by negating $u$. Thus it suffices to show that $B$ has full row rank over $\C$ with columns $q$ in the subgroup $E=\{\pm t^4:t\ne0\}$. At $w$ the gradients are fixed by all dilations with fourth power one. Averaging the tangent directions over those dilations leaves the derivatives unchanged.
+
+\partpage{02 \quad / \quad CYCLOTOMIC REDUCTION}{Extracting rows of polynomial values}
+Put $\zeta=\ep(1)$, $\pi=\zeta-1$. We use the ring $\zz[\zeta]$ localized at the ideal $(\pi)$, with residue field $\F$. The identity $p=\prod_{j=1}^{p-1}(1-\zeta^j)$ makes $p$ a unit times $\pi^{p-1}$. Put $\ta=\sum_{j=1}^{p-2}(-1)^{j+1}\pi^j/j$. This is $\pi$ times a unit. Reduction modulo $p$ therefore permits the truncated expansion
+\[
+ \zeta^a=\sum_{d=0}^{p-2} a^d\ta^d/d!\pmod{\ta^{p-1}} .
+\]
+Indeed the cyclotomic relation modulo $p$ is $(X-1)^{p-1}=0$, and the formal logarithm and exponential invert through degree $p-2$. All the denominators used here are units.
+
+\textbf{Lifting rule.} We may take linear combinations of columns, divide a column by its known power of $\ta$, then take leading residues. If the resulting residues span $\F^n$, the original columns have rank $n$ over $\C$. A determinant nonzero in the residue field is already nonzero in the fraction field. We only divide after showing the requisite lower coefficients vanish.
+
+\sub{Projective moments}
+Let $m=2r=(p-1)/3$. For $0\le l<m$ and $k=0,1,2$ define
+\[
+ S_{l,k}(v)=\sum_{\substack{[u]\in\pp(\HHH)\\C(u)\ne0}}
+ \frac{(v\cdot u)^{3l}}{C(u)^{l+km}},\qquad
+ W_{l,k}(v)=\frac{(2/3)^{l+km}}{6^{3l}(3l)!}\,
+ \frac{S_{l,k}(v)}{V^{l+km}} .
+\]
+Scaling a representative changes no summand. For a given projective direction the radial coordinate $x$ satisfies $x^3=2q/(3VC(u))$. Summing $x^d$ over the roots gives zero unless $d=3l$, when the result is $a^l(1+a^m+a^{2m})$ for $a=2q/(3VC(u))$. This proves
+\[
+ B_v(q)\equiv\sum_{l=0}^{m-1}\ta^{3l}\sum_{k=0}^2 q^{l+km}W_{l,k}(v)
+ \pmod{\ta^{6r}} .
+\]
+For $h=|E|$, take the column combination $h^{-1}\sum_{q\in E}q^{-e}B(q)$ using any integer lifts of the coefficients. It retains just $l+km\equiv e\pmod h$ to the displayed precision.
+
+\textbf{A cancellation.} $S_{l,2}=0$ for all $l<m$. Replace $C^{-l-2m}$ by $C^{m-l}$. The resulting polynomial vanishes on the omitted directions and has degree $p-1$ in two plane coordinates. Summing over the plane gives zero, since no monomial has both exponents positive multiples of $p-1$. Divide by $p-1$ for the projective sum.
+
+\partpage{03 \quad / \quad INVARIANTS}{One coordinate separates the tests}
+Write $U=(v_1^2+v_2^2+v_3^2)/2$, $T=U^3/V^2$ and $\eta=V^{-m}$. These depend on the projective permutation class in the case of $T,\eta$. Distinct classes have different $T$. Indeed the coordinates are the three roots of $X^3-UX-V$. If $U,U'\ne0$ and $T=T'$, the scalar $(V'/V)/(U'/U)$ has square $U'/U$ and cube $V'/V$. When $U=0$, the triple is proportional to the three cube roots of unity. Also $\eta^3=1$, and $\eta$ is nonconstant since $-s(1+s)$ takes $(p-1)/2$ nonzero values, more than the size of a cube class.
+
+By symmetry and homogeneity $S_{l,k}$ is a linear combination of $U^{3j}V^{l-2j}$ for $0\le j\le\lfloor l/2\rfloor$. One may apply the symmetric polynomial theorem before restricting to the plane. Consequently
+\[
+ W_{l,0}=P_l(T),\qquad W_{l,1}=\eta Q_l(T),
+ \qquad \deg P_l,\deg Q_l\le\lfloor l/2\rfloor .
+\]
+Here and below the coefficients lie in $\F$.
+
+\sub{Leading terms in pairs}
+Take $l=2j$ with $0\le j<r$ and $k\in\{0,1\}$. Put $f=p-1-l-km$ and take $q$ from $p-1-3j$ and $(p-1)/2-3j$, omitting indices outside $[0,f]$. Define
+\[
+ A_{l,k}=\sum_q(-1)^q\binom f q,\qquad
+ D_{l,k}=\frac{\sum_q q(-1)^q\binom f q}{f(3l+1)(3l+2)} .
+\]
+The coefficients of $T^j$ in the pair $P_l,P_{l+1}$ for $k=0$, or $Q_l,Q_{l+1}$ for $k=1$, are proportional to $(A_{l,k},D_{l,k}/54)$ with nonzero proportionality factor. Section 4 proves the formula.
+
+For $k=1$ only the second index occurs, so $A_{l,1}\ne0$. For $k=0$ both occur. If the sum of the two nonzero terms vanishes, the weighted sum cannot vanish since the indices differ by $3r\ne0$ in $\F$. We conclude that the $P$ pairs supply a polynomial of each degree $0,\ldots,r-1$, and the $Q_{2j}$ alone do likewise.
+
+\callout{\textbf{Why pairs matter.} An individual leading coefficient can vanish. Using the adjacent odd moment restores the missing degree. This avoids assuming a generic rank or extrapolating a numerical pattern.}
+
+\partpage{04 \quad / \quad THE ANALYTIC PROOF}{Three residue classes}
+\sub{Calculating the leading terms}
+Substitute $v=(1+z,-1+z,-2z)$. Then $U=1+3z^2$ and $V=2z(1-z^2)$. The leading coefficient in $S_{2j,k}$ is its value at $z=0$. In $S_{2j+1,k}$ it is half the coefficient of $z$. Represent $u$ by $(1,t,-1-t)$ for $t\ne0,-1$. With $y=(1-t)/(1+t)$ one has
+\[
+ v\cdot u=(1+t)(y+3z),\qquad
+ \frac{(1+t)^3}{C(u)}=\frac{-4}{1-y^2}.
+\]
+Here $y$ runs over $\F\setminus\{1,-1\}$. Hence with $l=2j$, the even value and odd linear coefficient, respectively, are
+\[
+ (-4)^{l+km}\sum_y y^{3l}(1-y^2)^f,\qquad
+ 9(l+1)(-4)^{l+1+km}\sum_y y^{3l+2}(1-y^2)^{f-1}.
+\]
+Both exponents of $1-y^2$ are positive, so extend the sums to $\F$. Only positive multiples of $p-1$ survive the power sum, each with value $-1$. In the even case the surviving binomial indices are the two candidates of Section 3. In the odd case they shift to $q-1$ and $\binom{f-1}{q-1}=(q/f)\binom f q$. The even sum without its prefactor is $-A_{l,k}$, and the odd sum is $(3l+1)(3l+2)D_{l,k}$. Taking half the linear coefficient and restoring the factor in $W$ gives the stated ratio, since
+\[
+ \frac{9(l+1)\cdot4}{2}\frac{2/3}{6^3(3l+3)}=\frac1{54}.
+\]
+
+\sub{Proof of Theorem A when $p\not\equiv1\pmod{24}$}
+For $p\equiv7,19\pmod{24}$ one has $h=6r$. For $p\equiv13\pmod{24}$ one has $h=3r$. In either case, extraction at exponent $e=l$ for $0\le l<2r$ gives $P_l$ as the coefficient at order $3l$, with no earlier nonzero term. Indeed the $k=2$ terms vanish, and a $k=1$ term in that column with $h=3r$ would have index $l+r$ if present. At $e=2r+l$ for $0\le l<r$ one similarly obtains $\eta Q_l$.
+
+The $P_l$ yield all polynomials of degree less than $r$. The single column $\eta Q_0$ completes their span. Otherwise $\eta=\sum_{j<r}c_j T^j$ on all classes. Substitution of $U=1+s+s^2$, $V=-s(1+s)$ would give
+\[
+ 1=\sum_{j<r}c_j U^{3j} V^{2r-2j}
+\]
+at $p-2$ values of $s$. The degree is at most $6r-2<p-2$, so the identity would hold also at $s=0$, where its right side vanishes. This contradiction and the lifting rule prove the assertion. \qed
+\partpage{05 \quad / \quad THE FOURTH CLASS}{When the fourth powers overlap}
+Now $p=12a+1$ with $a$ even, $r=2a$ and $h=3a$. Write $L_{l,k}=(A_{l,k},D_{l,k})$ for the pairs of Section 3, using even $l$. The following is a sufficient condition.
+
+\callout{\textbf{Paired test.} For every even $l$ with $0\le l<3a$, require
+\[
+ \det\begin{pmatrix}L_{l,0}\\ L_{l',1}\end{pmatrix}\ne0\quad\text{in }\F,\qquad
+ l'=\begin{cases} l+2a& l<a,\\ l-a&l\ge a .\end{cases}
+\]
+In this notation each $L$ is a row of two field elements.}
+
+\sub{What the column combinations give}
+Take the column at exponent $e$ from Section 2. For $0\le u<a$, use $e=u$ and divide by $\ta^{3u}$. For $0\le v<2a$, use $e=a+v$ and divide by $\ta^{3v}$. The resulting expansions, with $\lambda=\ta^{3a}$, are respectively
+\[
+ P_u+\lambda^2\eta Q_{u+2a}+O(\lambda^3),\qquad
+ \eta Q_v+\lambda P_{a+v}+O(\lambda^2).
+\]
+Indeed $km$ shifts the exponent by $ka$ modulo $3a$, and $k=2$ vanishes. All required coefficients occur before order $p-1=12a$ in the original expansion.
+
+In the first family, pair $u=2j,2j+1$. Their polynomials in the first term have degree at most $j$, and those in the second term have degree at most $a+j$ after removing $\eta$. The two leading coefficient pairs are independent by the test and the common factor $1/54$ in Section 3. Thus linear combinations can prescribe both the first polynomial of degree below $a/2$ and the coefficients in degrees $a,\ldots,3a/2-1$ of the second polynomial. Solve in descending order of $j$ using the invertible two-by-two matrices.
+
+For the second family the same argument prescribes the first polynomial, after removing $\eta$, of degree below $a$, and the coefficients in degrees $a/2,\ldots,3a/2-1$ of the second. In either family one can set the first polynomial identically zero, lift the coefficients to integers and divide by the displayed power of $\lambda$. The lower-degree terms of the second polynomial are already supplied by the other family's first terms.
+
+Hence the residue span includes $T^j$ and $\eta T^j$ for every $0\le j<3a/2$. This proof uses only vanishing modulo $p$ below the indicated orders. Higher terms need no bound.
+
+\partpage{06 \quad / \quad INTERPOLATION}{Completing the finite criterion}
+Let $N=2a+1$ and denote the $N$ distinct values of $T$ by $t_i$ with corresponding $\eta_i$. Put $L(X)=\prod_i(X-t_i)$. Suppose a vector $(c_i)$ annihilates every residue from the end of Section 5. Interpolate polynomials of degree less than $N$ by
+\[
+ A(t_i)=c_iL'(t_i),\qquad B(t_i)=c_i\eta_i L'(t_i).
+\]
+The identity $A(X)/L(X)=\sum_i c_i/(X-t_i)$ and the first $3a/2$ vanishing moments show that $\deg A\le a/2$ by expansion at infinity. The same holds for $B$. Since $\eta_i^3=1$, the polynomial $B^3-A^3$ has $N$ roots and degree at most $3a/2<N$. It vanishes identically.
+
+If $A\ne0$, then $B=\xi A$ for a fixed cube root of unity $\xi$ in $\F$. The support of $(c_i)$ can therefore occur only where $\eta_i=\xi$. At most $8a$ original ratios $s$ have this value, because $V$ must belong to one cube class of size $4a$, and $V=-s(1+s)$ is quadratic. The permutation orbits have size six except for one of size three (repeated coordinates) and one of size two ($U=0$). Hence at most $(8a+7)/6$ classes can have the prescribed value. The other $N-(8a+7)/6>a/2$ points force $A=0$ after all. Thus all $c_i$ vanish, proving Theorem A under the paired test. \qed
+
+\sub{Three exceptions to the sufficient test}
+Among the 31 primes $p\equiv1\pmod{24}$ through 2048, the test passes for 28, including 1033. For the other three the table gives the failing $j=l/2$ and a direct rank certificate.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$p$ & $j$ & auxiliary prime $\ell$ & root $g$ & rank\\
+\midrule
+409 & 49 & 1637 & 16 & 69\\
+601 & 47 & 3607 & 64 & 101\\
+1873 & 198 & 11239 & 64 & 313\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each case $g$ has order $p$ in $\mathbb F_\ell^\times$. Substituting $\zeta\mapsto g$ defines a ring homomorphism from $\zz[\zeta]$. Row reduction of the resulting matrix of Section 1 gives rank $n$, so a maximal minor is nonzero already in characteristic zero. The script \texttt{curves.py} verifies the primes, orders, failed indices and ranks. These exceptions preclude promoting the sufficient test itself to a universal assertion.
+
+\partpage{07 \quad / \quad CONTINUATION}{A precise obstruction to reaching Haar}
+On the unit sphere of the subspace fixed by fourth-root dilations put
+\[
+ F_v(z)=pR_v(z)-\frac{3p}{p+2},\quad
+ \delta=\frac{4(p-1)}{p(p+2)},\quad \one=(1,\ldots,1)\in\R^n.
+\]
+By [1, Theorem 3], $F(w)=\delta\one$. At any point where $F(z)=c\one$ the orbit has third moment $(1-\al)H+\al S$ with $\al=(p+2)c/[p(p-1)]$, by the line test for equality of orbit mixtures. Thus it suffices to move along one line in the space of tests.
+
+\sub{A consequence of full rank}
+With $J_z$ the derivative on the real tangent space, define
+\[
+ \dot z=-J_z^T(J_zJ_z^T)^{-1}\one,\qquad z(0)=w .
+\]
+At full row rank this field is smooth and tangent. The chain rule gives $F(z(t))=(\delta-t)\one$ on the interval of existence. This proves the local claim on page one, for positive and negative times. The required time is exactly $\delta$. A lower bound on the least singular value along this particular path through that time suffices. A uniform estimate on all states in a ball is unnecessary. Indeed the sphere is compact, and a full-rank limit point permits continuing the smooth flow.
+
+\sub{An even weaker sufficient condition}
+Let $D$ be the connected component containing $w$ in the compact set of symmetric unit vectors satisfying $F_1=\cdots=F_n$. If Theorem A applies and $D$ contains no solution, the common value is everywhere positive on $D$. It has a minimum $c_*$ with
+\[
+ 0<c_*<\delta .
+\]
+At any minimizing point $z_*$ the differential cannot have full row rank. Otherwise the same local flow would lower the common value within $D$. Thus a counterexample to this route must have a positive singular point satisfying
+\[
+ F(z_*)=c_*\one,\qquad J_{z_*}^T y=0,\qquad \norm y=1 .
+\]
+A singular point elsewhere does not suffice. Excluding such points on this component, or constructing a path around them that reaches zero, would close the gap for the primes in the theorem.
+
+\textbf{Limit of the reduction.} Reduction modulo a prime detects whether a determinant vanishes. It gives no useful real lower bound on its size here. The proof supplies a local family and a specific continuation problem. It does not prove that the flow reaches the target for every prime.
+
+\partpage{08 \quad / \quad VERIFICATION}{How to check the argument}
+\sub{What is analytic}
+The three residue classes of Theorem A require no numerical input or computer search. The proof uses character orthogonality, a truncated cyclotomic expansion and polynomial interpolation over the prime field. The fourth class has an explicit sufficient test and finite checks. All claims refer to the cyclic single-qudit Clifford group and state moments.
+
+\sub{What was recomputed}
+From the extracted archive, run \texttt{python3 -B rank/curves.py} with Python 3.10 or newer and NumPy. It checks the leading-pair identities used for rank in all 151 split primes through 2048, tests all primes in the fourth class there, and recomputes the three direct ranks of Section 6. For the direct ranks the program groups the nonzero values of $C(u)$ into three cube classes. It enumerates each representative curve by slope and obtains the others by radial scaling.
+
+The command \texttt{python3 -B rank/crosscheck.py} makes two further checks. It computes the original Weyl derivatives along every nonzero character direction at each of 15 split primes through 139 and compares them with Section 1. The largest absolute difference after conversion to curve sums was below $5\cdot10^{-14}$ in the reference run. It also evaluates the even and odd coefficients directly on the projective line in 19 primes, including 409 and 601, and compares with the integer binomial sums modulo $p$. These checks help detect sign, scaling and indexing errors.
+
+\sub{The earlier results}
+[1] FatManLean project, \emph{Cubic and quartic phases for Clifford orbit 3-designs}, included in \texttt{prior/}. Section 1 derives the line criterion. Theorem 1 gives the single orbit for $p\equiv2\pmod3$, and Theorem 3 gives the quartic third moment.
+
+[2] FatManLean project, \emph{Can the quartic state always be corrected?}, included in \texttt{prior/}. The failure of one fixed-inverse test at 577 motivates following a changing differential.
+
+[3] FatManLean project, \emph{Prime dimensions, finite phases and two Newton steps}, included in the main folder. Theorem 4 gives the 31 further convergent cases, and Theorem 5 gives the orbit-size result in 82 dimensions.
+
+[4] H. Zhu, C. Mao and C. Yi, \emph{Third moments of qudit Clifford orbits and 3-designs based on magic orbits}, \href{https://doi.org/10.1007/s00220-026-05583-8}{DOI 10.1007/s00220-026-05583-8}. See also \href{https://arxiv.org/abs/2410.13575v1}{arXiv:2410.13575v1}, Proposition 6.
+
+\callout{The supplementary calculations support this draft. They are not independent peer review. No claim of publication priority is made for the rank argument.}
+\end{document}

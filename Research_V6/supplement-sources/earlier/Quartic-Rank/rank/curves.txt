@@ -1,0 +1,4 @@
+direct 409 [49] 1637 16 69
+direct 601 [47] 3607 64 101
+direct 1873 [198] 11239 64 313
+PASS 151 split primes through 2048, 28 by the paired test in class 1

@@ -1,0 +1,10 @@
+rational constants passed
+all columns checked for 50 split primes through 600
+1039 174 scaled R-column error 0.517125081
+1291 216 scaled R-column error 0.484149482
+2011 336 scaled R-column error 0.524857522
+3019 504 scaled R-column error 0.506040521
+5023 838 scaled R-column error 0.489170409
+5059 844 scaled R-column error 0.501953942
+5077 847 scaled R-column error 0.505190282
+5113 853 scaled R-column error 0.501793685

@@ -1,0 +1,9 @@
+Cubic 5 1 3000 PASS
+Cubic 7 3 16464 PASS
+Corrected quartic center 7 1 16464 PASS
+Cubic 11 1 159720 PASS
+Cubic 13 3 369096 PASS
+Corrected quartic center 13 1 369096 PASS
+Cubic 17 1 1414944 PASS
+Cubic 19 3 2469240 PASS
+Corrected quartic center 19 1 2469240 PASS

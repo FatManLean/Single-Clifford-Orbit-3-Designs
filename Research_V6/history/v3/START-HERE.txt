@@ -1,0 +1,13 @@
+Single Clifford orbit designs | Cumulative research archive v3
+
+1. Open phase-mean/Phase-Averages.pdf for the new nine-page note.
+   The precise obstruction and numerical results are on pages 8 and 9.
+2. directional/Directional.pdf is the earlier seven-page addendum.
+3. Single-Clifford-Supplement.pdf is the original 55-page supplement.
+4. Certificate-4327.pdf, cert_4327.json and Clifford-Fast-4327.zip
+   are unchanged. extension/ holds 40 more certificates through 5011
+   with timing and replay logs. STATUS.txt describes that batch.
+
+No all-primes proof or certificate for 5113 is asserted. Both analytical
+updates are research drafts pending independent review.
+Run sha256sum -c SHA256SUMS from this directory to verify the archive.

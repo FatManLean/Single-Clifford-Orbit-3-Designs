@@ -1,0 +1,3 @@
+PASS seven malformed or unsupported input rejections
+PASS ten signed matrix products against arbitrary-precision Python
+PASS both convolution branches, boundary and interior checks for 14 lengths

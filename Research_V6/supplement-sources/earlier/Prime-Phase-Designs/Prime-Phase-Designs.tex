@@ -1,0 +1,326 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,top=.97in,bottom=.94in,headheight=16pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F49}
+\definecolor{jade}{HTML}{00665E}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,allcolors=jade,hypertexnames=false,pdftitle={Cubic and quartic phases for Clifford orbit 3-designs},pdfauthor={FatManLean project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{jade} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
+\fancyhead[R]{\small\sffamily\color{ink} One qudit \quad $\cdot$ \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{ink}Cubic and quartic phases \quad / \quad Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{jade}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus .5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\partpage}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}{\small\color{jade}\sffamily\bfseries #1}\par\vspace{1pt}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{jade}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\HH}{H_{\rm Haar}}
+\newcommand{\ep}{e_p}
+\newcommand{\Av}{\mathop{\rm Av}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ud}{\mathrm d}
+\newcommand{\qed}{\hfill$\square$}
+\raggedbottom
+\begin{document}
+\pdfbookmark[1]{Main results}{start}
+{\sffamily\bfseries\color{jade}FINITE FIELDS \quad / \quad THIRD MOMENTS}\par
+{\sffamily\fontsize{24}{27}\selectfont\bfseries\color{ink}Cubic and quartic phases for\\Clifford orbit 3-designs\par}
+{\large\sffamily\color{jade}An exact single orbit for an infinite class of primes\par}
+{\small FatManLean directed the research. ChatGPT developed the proofs, programs and draft. Section 7 uses a search program developed with Claude. Wolfram Language checked several algebraic identities.}
+\sub{Question and answer}
+Can a single fixed pure state, acted on by a uniformly chosen Clifford operation, reproduce the third moment of a Haar-random state? For any prime $p\ge5$ write $\ep(t)=\exp(2\pi i t/p)$ on $\F$. For $c\ne 0$ and $q\ge0$, consider
+\[
+ z_{c,q}(x)=\frac{\ep(-cx^3)+i\sqrt q\,\one_{x=0}}{\sqrt{p+q}},
+ \qquad x\in\F.
+\]
+\callout{\textbf{Theorem 1.} Let $q$ be the unique positive root of
+\[
+ (p-1)q^3-6(p-1)q^2+18pq-p^2(p-4)=0.
+\]
+For $p\equiv2\pmod3$, every $z_{c,q}$ generates a single exact Clifford orbit projective 3-design. For $p\equiv1\pmod3$, the equal mixture of three orbit measures, one for each coset of the cubes in $\F^\times$, is exact.}
+For one qudit the first conclusion replaces the two weighted orbits in [2, \S X.C] by one. In the second case, the balanced construction of [2, \S XI.E] uses up to four orbits. Here three equal orbit weights suffice. The single-orbit question for all primes remains open in this work.
+
+\sub{What else follows}
+\textbf{An obstruction.} For every $p\equiv1\pmod3$ with $p\ge19$, changing the amplitude at zero alone in a cubic phase cannot yield one exact orbit, even with an arbitrary complex amplitude.
+
+\textbf{A different starting point.} For every $p\ge5$, the quartic phase has a third moment equal to the Haar moment with an explicit admixture of weight $4/p^2$ of the stabilizer moment. This identity gives a quantitative route to the unresolved primes.
+
+\textbf{Exact finite coverage.} Theorem 1, the small cases and integer certificates give single-orbit existence with a real fiducial for all 99 primes through 523. For the 46 primes $p\equiv1\pmod3$ in this range, an exact solution lies within $3/(5\sqrt p)$ of the quartic phase.
+ 
+\textbf{Orbit size.} For every prime $p\ge5$ covered by either result there are continuously many inequivalent designs of the largest possible orbit size, $p^3(p^2-1)$. The explicit state in Theorem 1 already has this size for $p\equiv2\pmod3$.
+
+\partpage{01 \quad / \quad ORBIT CRITERION}{Reducing the third moment to line sums}
+Let $G$ be the projective Clifford group of the cyclic Weyl system in prime dimension $p\ge5$. Write $M(z)=\Av_{U\in G}(Uzz^\dagger U^\dagger)^{\otimes3}$ for a unit vector $z$. The target is $\HH=\Pi_{\rm sym}/\binom{p+2}{3}$, the normalized projector onto the symmetric cube. Orbit averaging gives equal weights on distinct rays.
+
+All divisions in phase exponents are in $\F$. For $u=(a,b)$ set $D_u=\ep(ab/2)X^a Z^b$, where $X\ket j=\ket{j+1}$, $Z\ket j=\ep(j)\ket j$. Put $f(u)=z^\dagger D_u z$ and $g(u,v)=f(u)f(v)f(-u-v)$. For $s\in\F\setminus\{0,-1\}$ write $v_s=(1,s,-1-s)$. Define
+\begin{equation}
+ R_s(z)=\sum_{\substack{A,B\in\F^3,\ B-A=a v_s\text{ for some }a\\ v_s\cdot(A+B)=0}}
+ z_{A_1}z_{A_2}z_{A_3}\overline{z_{B_1}z_{B_2}z_{B_3}} .
+\end{equation}
+\textbf{Criterion [2,3].} The condition $M(z)=\HH$ is equivalent to $R_s(z)=3/(p+2)$ for every $s$. The same tests determine equality between any two mixtures of orbit moments.
+
+\sub{Proof and normalizations}
+Define $L(\alpha,\beta,\gamma)=\sum_{u\in\F^2} f(\alpha u)f(\beta u)f(\gamma u)$ for nonzero coefficient triples of sum zero. Summing the clock coordinate gives $L(v_s)=pR_s$. A zero coefficient gives $L=p$ by Weyl orthogonality. For three nonzero coefficients, the Haar expectation of $L$ is $1+2(p^2-1)/[(p+1)(p+2)]=3p/(p+2)$. In the six-permutation formula for the Haar moment only the two three-cycles survive for a nonzero label, each giving trace $p$.
+
+Displacement invariance leaves only $D_u\otimes D_v\otimes D_{-u-v}$. The remaining Clifford action permutes these by $\mathrm{SL}_2(\F)$, since it preserves the alternating form and every such relabeling preserves the Weyl multiplication and adjoint laws, hence is unitarily implemented. Character phases cancel. Orbit sums span the invariants. The zero pair and dependent pairs are covered by $L$ and normalization. Independent ordered pairs form one orbit per nonzero value of $[u,v]=bc-ah$ for $v=(c,h)$.
+
+For $r=1/2+t$ and $\ell=1-r$ the remaining tests follow by Fourier inversion using
+\[
+ \sum_{u,v}\ep(t[u,v])g(u,v)=pL(r,\ell,-1).
+\]
+Indeed expanding $f(a,b)=\sum_i z_i\bar z_{i+a}\ep(b(i+a/2))$, the two clock sums force $i=k-a-rc$ and $j=k-c-\ell a$. Exchange the first two conjugated factors. Their shifts and the third shift become $(r,\ell,-1)Q$ with $Q=a+c$, and $ri+\ell j-k+(r^2+\ell^2+1)Q/2=0$. Conversely $a=j-i+\ell Q$ and $c=Q-a$ recover the original indices. The clock factors are $p^2$ versus $p$. Fourier inversion now gives every alternating-product sum. Equality on this invariant basis gives equality of moments, since their difference is invariant. \qed
+
+\partpage{02 \quad / \quad THE CUBIC PHASE}{A count independent of the ratio}
+Fix $v=v_s$, $V=v_1v_2v_3\ne0$ and $w=(v_2-v_3,v_3-v_1,v_1-v_2)$. In (1) use
+\[
+ A=h\one+bw-av/2,\qquad B=h\one+bw+av/2,
+ \qquad (h,b,a)\in\F^3.
+\]
+Here $\one=(1,1,1)$. The two vectors $\one,w$ form a basis of $v^\perp$, even when $v\cdot v=0$. Indeed $w$ is nonzero, has sum zero and is perpendicular to $v$. Thus each allowed pair occurs exactly once. Write $\Delta_k=\sum_j(B_j^k-A_j^k)$. Expansion gives
+\begin{equation}
+ \Delta_1=\Delta_2=0,\qquad
+ \Delta_3=\frac{3V}{4}a(a-6b)(a+6b),\qquad
+ \Delta_4=4h\Delta_3 .
+\end{equation}
+For the cubic use $\sum v_j^3=3V$ and $\sum v_jw_j^2=-9V$. The last identity also follows from Newton's identities, since the triples share the first two elementary symmetric functions and have sum $3h$.
+\sub{Averaging the cubic coefficient}
+Let $\Av_c$ denote uniform averaging over $c\in\F^\times$. For $d\in\F$,
+\[
+ \Av_c\ep(cd)=\frac{p\,\one_{d=0}-1}{p-1}.
+\]
+The union of the three lines in (2) contains $3p-2$ points. Hence $\Av_c\sum_{a,b}\ep(c\Delta_3)=2p$. With the free variable $h$ the sum becomes $2p^2$.
+\sub{What a change at zero does}
+For $z_{c,q}$ the unnormalized summand is $\ep(c\Delta_3)$ times
+\[
+ \prod_{j=1}^3(1+i\sqrt q\,\one_{A_j=0})
+ \prod_{j=1}^3(1-i\sqrt q\,\one_{B_j=0}).
+\]
+After averaging the exponential, the weight is real and symmetric in $A,B$. Thus all odd total degrees in $\sqrt q$ cancel. For degree two we need only the following counts.
+
+\textbf{One zero on each side.} Each of the nine pairs of constraints $A_i=B_j=0$ cuts out a line of $p$ points. The equations are independent since $v_i+v_j\ne0$. The remaining two entries on either side have equal sums and equal sums of squares, hence the same multiset. Thus $\Delta_3=0$ throughout.
+
+\textbf{Two zeros on the same side.} Each such constraint pair also cuts out a line, since $w_i-w_j=\pm3v_k\ne0$ for distinct indices. Only the origin has $\Delta_3=0$ on this line. In fact the first three power sums would then force both triples to have the same multiset. A permutation of a triple with two zeros fixes at least one zero position, so $a=0$. The remaining entry vanishes by $v\cdot A=0$. The averaged sum on this line is therefore zero.
+
+\partpage{03 \quad / \quad EXACT CONSTRUCTION}{From the average to one orbit}
+\textbf{At least four zeros.} The constraints include zeros on both sides and at least two on one side. The two arguments on the preceding page force the origin. At the origin the whole product is $(1+q)^3$, so the terms of degrees four and six in $\sqrt q$ contribute $3q^2+q^3$. Combining all degrees proves the exact identity
+\begin{equation}
+ \Av_c R_s(z_{c,q})=\frac{2p^2+9pq+3q^2+q^3}{(p+q)^3}.
+\end{equation}
+In particular this calculation does not discard the isotropic ratios $s^2+s+1=0$. At those ratios, setting all three inputs to zero can leave a whole line. The term of degree three cancels because the shift of the zero amplitude is purely imaginary.
+
+\sub{The unique positive parameter}
+Clearing denominators against $3/(p+2)$ gives the polynomial $P_p(q)$ in Theorem 1. We have $P_p(0)=-p^2(p-4)<0$ and
+\[
+ P'_p(q)=3(p-1)(q-2)^2+6(p+2)>0.
+\]
+Since $P_p(q)\to+\infty$, the positive root exists and is unique. This describes the required parameter exactly without rounding a phase or solving a system numerically.
+
+\sub{Why only the cubic coset matters}
+The basis permutation $x\mapsto r x$ for $r\in\F^\times$ is Clifford. It sends $z_{c,q}$ to $z_{c/r^3,q}$. Thus the average in (3) is an equal mixture over the cosets of $(\F^\times)^3$. There is one coset if $p\equiv2\pmod3$ and three if $p\equiv1\pmod3$. Applying Section 1 proves Theorem 1. \qed
+
+\sub{A real fiducial for the one-coset primes}
+In this case $v\cdot v=2(s^2+s+1)\ne0$, since a root would have order three. Replace $i\sqrt q$ by a real $u\ge0$ and normalize by $\sqrt{p+2u+u^2}$. A single zero constraint fixes $h$, contributing $2p$ before its factor $u$. Any three marked zeros now force the origin, including three on the same side since $v\cdot v\ne0$. The same counts give the common value
+\[
+ \frac{2p^2+12pu+9pu^2+20u^3+15u^4+6u^5+u^6}{(p+2u+u^2)^3}.
+\]
+This starts at $2/p<3/(p+2)$ and tends to 1. Choose a positive solution by continuity. The vector obeys $z(-x)=\overline{z(x)}$, so its discrete Fourier transform is real. The Fourier transform is Clifford, preserving the orbit.
+
+\partpage{04 \quad / \quad LIMIT OF THE CONSTRUCTION}{Why a single cubic spike fails in the split case}
+\textbf{Theorem 2.} Let $p\equiv1\pmod3$ and $p\ge19$. No normalized vector proportional to $\ep(-cx^3)+u\one_{x=0}$, with $c\in\F^\times$ and arbitrary $u\in\C$, generates a single orbit 3-design. This exclusion concerns only the stated family.
+
+\sub{Three independent cubic classes}
+Let $\chi$ be a character of order three on $\F^\times$, extended by zero, and $g=\sum_t\chi(t)\ep(t)$. We use $|g|=\sqrt p$, $\chi(-1)=1$ and $J=\sum_t\chi(t)\chi(1-t)=g^3/p$. Indeed, expanding $|g|^2$ by the ratio of the two indices gives $p$ by character orthogonality. Grouping the expansion of $g^2$ by the sum of its indices gives $J\bar g$, since the zero-sum terms cancel. In particular $|J|=\sqrt p$ and $J$ is not real. A real element of $\mathbb Z[\exp(2\pi i/3)]$ is an integer.
+
+Restrict to $v\cdot v\ne0$. As $s$ varies, $V=-s(1+s)$ realizes all three values of $\chi(V)$. Before omitting the two isotropic ratios each class occurs at least $(p-2-2\sqrt p)/3$ times, by the character indicator and $\sum_s\chi(-s(1+s))=J$. This lower bound exceeds two at $p=19$ and increases thereafter.
+
+\sub{Keeping the cubic coefficient fixed}
+Write $G(d)=\sum_x\ep(dx^3)$ and $T(d)=\sum_{x,y}\ep(dxy(x+y))$. For $d\ne0$,
+\[
+ G(d)=\bar\chi(d)g+\chi(d)\bar g,\qquad
+ T(d)=2p+\chi(d)g^2+\bar\chi(d)\bar g^2 .
+\]
+The first identity counts cube roots. For the second, take $x=0$ separately and set $y=tx$ for $x\ne0$. The slopes $0,-1$ give $p-1$ each. The other slopes give $G(dt(1+t))-1$ each. Summing and using $J=g^3/p$ gives the displayed expression.
+
+Put $D=p+u+\bar u+|u|^2$ and $C(u)=|1+u|^6-1-6\Rea u-6\Rea(u^2)-9|u|^2$. The expansion of Section 2 now gives
+\begin{align}
+ D^3 R_s={}& (p+6\Rea u)\,T(3cV/8)+9p|u|^2 \nonumber\\
+ &+6\Rea(u^2)\,G(3cV^2)+C(u). \tag{4}
+\end{align}
+Here $x=a-6b$, $y=a+6b$ in (2). If two inputs vanish and $k$ is the remaining index, the midpoint constraint gives $A_k=-a(v\cdot v)/(2v_k)$. Thus $\Delta_3=3a^3V^2/v_k^3$ by the difference of the triple products. The sum is $G(3cV^2)$, also for two output zeros by reversal. All terms with at least three marked slots are confined to the origin and give $C(u)$.
+
+\partpage{05 \quad / \quad A SECOND PHASE}{An obstruction and a uniform approximation}
+\textbf{Completing Theorem 2.} By (4), constancy of $R_s$ requires the coefficient of $\chi(V)$ to vanish:
+\[
+ (p+6\Rea u)\chi(3c)g^2 +6\Rea(u^2)\bar\chi(3c)g=0.
+\]
+The ratio of the two complex factors is $\bar\chi(3c)g$, whose cube is $pJ$ and hence nonreal. The two real coefficients must vanish separately. This forces $u=(-1\pm i)p/6$. Substituting either possibility gives
+\[
+ (p+2)D^3 R_s-3D^3
+   =\frac{p^3(p-1)}{5832}\big(p^3-18p^2+1080\big)>0.
+\]
+Thus neither possibility meets the target. \qed
+
+\sub{A quartic phase treats both classes alike}
+Let $w_c(x)=p^{-1/2}\ep(-cx^4)$ with $c\ne0$, and let $M_{\rm stab}=M(\ket0)$.
+\callout{\textbf{Theorem 3.} For every prime $p\ge5$,
+\[
+ M(w_c)=\left(1-\frac4{p^2}\right)\HH+\frac4{p^2}M_{\rm stab}.
+\]
+In particular the trace distance from the Haar third moment is at most $4/p^2$.}
+
+\textbf{Proof.} By (2), summing $\ep(c\Delta_4)$ over $h$ gives zero unless $\Delta_3=0$, and $p$ otherwise. The same three lines in the $(a,b)$ plane give $R_s(w_c)=(3p-2)/p^2$ for every $s$. Since $R_s(\ket0)=1$,
+\[
+ \frac{3p-2}{p^2}-\frac3{p+2}
+   =\frac{4(p-1)}{p^2(p+2)}
+   =\frac4{p^2}\left(1-\frac3{p+2}\right).
+\]
+The criterion for mixtures identifies the full moment. The trace distance bound follows by homogeneity of the trace norm and the unit upper bound for the trace distance of density matrices. \qed
+
+\sub{Why the gap matters}
+The quartic construction misses every nontrivial test by the same strictly positive amount. Its distance from the target is controlled even at isotropic ratios. Removing the admixture requires a new pure state. Subtracting the stabilizer moment algebraically would introduce a negative weight and does not provide such a state.
+
+\partpage{06 \quad / \quad OPEN PROBLEM}{A quantitative target for the remaining primes}
+Choose one $s$ per orbit of the projective coefficient triples $[1:s:-1-s]$ under permutation. The tests are unchanged by scaling or permuting the coefficients. There are $n=\lfloor p/6\rfloor+1$ tests. The identity fixes $p-2$ ratios, each of the three transpositions fixes one, and each three-cycle fixes the roots of $s^2+s+1=0$. Apply Burnside's lemma.
+
+Work on $\C^p$ viewed as $\R^{2p}$ with Euclidean norms. For arbitrary $z$ use (1) without normalization. Set
+\[
+ F(z)_s=pR_s(z)-\frac{3p}{p+2}\|z\|_2^6,\qquad
+ \epsilon_p=\|F(w_1)\|_2=\frac{4(p-1)\sqrt n}{p(p+2)}.
+\]
+This gives a deterministic start with residual of order $p^{-1/2}$.
+\sub{A sufficient estimate, still unproved in general}
+Suppose $DF(w_1)$ has a real right inverse $B$, and
+\[
+ 2\epsilon_p\|B\|<1,\qquad
+ \sup_{\|y\|\le2\epsilon_p}
+ \big\|[DF(w_1+By)-DF(w_1)]B\big\|\le\tfrac12 .
+\]
+Then there is an exact single orbit. Indeed $y\mapsto y-F(w_1+By)$ has derivative of norm at most $1/2$ and moves zero by $\epsilon_p$. It contracts the closed ball of radius $2\epsilon_p$ into itself. At its fixed point $w_1+By\ne0$ by the first inequality. Normalizing gives the required state. One sufficient curvature estimate for the second inequality is
+\[
+ \sup_{\|y\|\le2\epsilon_p,\ \|u\|,\|v\|\le1}
+ \|D^2F(w_1+By)[Bu,Bv]\|\le 1/(4\epsilon_p).
+\]
+The curvature condition implies the derivative bound by integration. General bounds obtained by summing absolute values of all sextic terms are too large for this argument.
+
+\sub{An experiment to test this direction}
+Starting at $w_1$, \texttt{continuation.py} solves a minimum-norm linearized system and renormalizes at each step. For the 46 primes $7\le p\le523$ with $p\equiv1\pmod3$ it found numerical full row rank at every start and a residual below $10^{-11}$ within five updates in every case. At $p=523$ the final displacement was about $0.01231$ and the residual about $1.0\cdot10^{-14}$.
+ 
+This experiment uses floating-point arithmetic and recomputes the right inverse at each step. It does not establish the fixed-inverse inequalities above. Section 8 verifies nearby solutions, including the one at 523, by a separate integer computation.
+
+\partpage{07 \quad / \quad EXACT FINITE EXTENSION}{Real solutions in 21 additional dimensions}
+\textbf{Computer-assisted result.} For each of the following primes, a full-support real fiducial generates one exact projective 3-design orbit.
+\[
+ \begin{array}{rrrrrrr}
+ 271&277&283&307&313&331&337\\
+ 349&367&373&379&397&409&421\\
+ 433&439&457&463&487&499&523 .
+ \end{array}
+\]
+These are all primes congruent to one modulo three from 258 through 523. The real centers were located with the solver developed with Claude in the earlier project [3]. Verification needs only the data included here.
+
+\sub{The contraction certificate}
+The file \texttt{extension/centers.json} supplies integer $x$, $D=2^{57}$ and $m=n+1$ active indices in each dimension. Start at $z_0=x/D$ and vary only those coordinates, writing $y$ for them. Set $\rho=10^{-12}$. The square system is
+\[
+ E_s=(p+2)R_s-3,\qquad E_*=\|z\|_2^2-1.
+\]
+Let $J$ be its Jacobian in the selected coordinates at $y_0$. Integer arithmetic computes $D^6 E(y_0)$ and $D^5J$ and chooses a square preconditioner $C$ of denominator $10^{32}$. In the maximum vector norm and induced matrix norm the two tests are
+\[
+ \|CE(y_0)\|_\infty <\rho/4,\qquad
+ \|I-CJ\|_\infty+\|C\|_\infty H\rho <1/2,\qquad H=60m(p+2).
+\]
+The reported upper bounds, rounded upwards and maximized over all 21 cases, are $4728\cdot10^{-18}$ and $74992\cdot10^{-9}$, respectively. Each center has every coordinate of modulus greater than $\rho$.
+
+\sub{Why the bound holds}
+Throughout the closed box $\|y-y_0\|_\infty\le\rho$, we have $\|z\|_2\le\sqrt{1.01}+\sqrt m\rho<1.02$. For $f_{a,b}(u)=a^\dagger D_u b$ the maximum absolute value is at most $\|a\|_2\|b\|_2$ and the sum of squares of moduli is $p\|a\|_2^2\|b\|_2^2$. The latter follows by Weyl orthogonality. In the six-slot form of $R_s=L(v_s)/p$, bound one factor by its maximum and use Cauchy--Schwarz on the other two. All three coefficients are nonzero, so each permutes the Weyl labels. The bound is the product of six Euclidean norms.
+
+Two derivatives select 30 ordered pairs of positions. Each active direction of maximum norm one has Euclidean norm at most $\sqrt m$, and $\|z\|_2^4<2$. This gives $H$ above, including the norm row which needs $2m$. Integration bounds derivative variation by $H\rho$. Thus $y\mapsto y-CE(y)$ contracts the box into itself. The defect implies $CJ$ is invertible, hence so is $C$. A fixed point is a zero, proving the claim. \qed
+
+\partpage{08 \quad / \quad NEAR THE QUARTIC PHASE}{A symmetric solution in all 46 tested cases}
+\callout{\textbf{Theorem 4 (computer-assisted).} For every prime $7\le p\le523$ with $p\equiv1\pmod3$, there is a unit vector $z$ with all coordinates nonzero such that
+\[
+ M(z)=\HH,\qquad z_x=z_y\ \text{if }x^4=y^4,\qquad
+ \|z-w_1\|_2<\frac{3}{5\sqrt p}.
+\]
+The real Jacobian of the moment equations and the norm equation has full row rank there, even on the indicated subspace.}
+
+\sub{Why keep this symmetry?}
+Write $K=\{r\in\F^\times:r^4=1\}$. The starting vector $w_1$ is fixed by $K$ acting by dilations. The equations are invariant, so their gradients at any vector fixed by $K$ belong to that same subspace. The minimum-norm Newton step therefore preserves the symmetry. A complex coordinate for each distinct fourth power gives $h=1+(p-1)/|K|$ complex variables.
+
+\textbf{A restriction on phase changes.} At $p\equiv1\pmod{24}$ the phase-only derivative at $w_1$ cannot be surjective. Choose $r$ of order eight, so $r^4=-1$. The map $z_x\mapsto\bar z_{rx}$ fixes $w_1$ and preserves (1), which is real by reversal. On real phase increments it acts by $\theta_x\mapsto-\theta_{rx}$. The derivative factors through the average of these eight actions. The invariant increments vanish at zero and alternate along each nonzero orbit. Their dimension is $(p-1)/8<n$. The construction allows both amplitudes and phases to vary.
+
+\sub{Exact verification}
+Apply the contraction argument of Section 7 with $2h$ real coordinates, ordered by increasing fourth powers, real parts first. Each variable occurs at most four times. A box direction of maximum norm one now has Euclidean norm at most $2\sqrt m$. Thus $H=240m(p+2)$ suffices, with the same radius and norm bound. The integer checker bounds motion by $187422\cdot10^{-18}$ and the contraction factor by $233104\cdot10^{-9}$ across all 46 centers in \texttt{quartic/centers.json}. In each coordinate orbit some real or imaginary component has modulus greater than $\rho$. The derivative bound also makes the selected minor invertible throughout the box.
+
+The last column of \texttt{quartic/results.txt} bounds the distance in units of $10^{-8}$. For example, at $p=523$ the two contraction bounds are $3167\cdot10^{-18}$ and $194823\cdot10^{-9}$, and the solution has distance at most $0.01231408$. Sections 10 and 11 explain the verification and rounding. \qed
+
+\partpage{09 \quad / \quad DISTINCT ORBITS}{Which solutions have the largest orbits?}
+The projective Clifford group has $p^2|\mathrm{SL}_2(\F)|=p^3(p^2-1)$ elements. Indeed its kernel on labels consists of the displacements, since every character of the labels comes from the alternating pairing with a displacement and the Weyl operators span the full matrix algebra. Here we show that this maximal orbit size is attained by continuously many designs for every covered prime $p\ge5$.
+
+\sub{The explicit cubic branch, for primes congruent to two}
+Fix $c\ne0$. Write $u$ for the change at zero, and $D(u)=p+2\Rea u+|u|^2$. For any complex $u$ the tests agree with one another. To see this, repeat Section 2 averaging over $c$. One marked zero gives $2p$, two give the counts on page 3, and three or more force the origin. Every contribution is independent of $s$, and all $c$ give the same tests by dilation.
+
+At $u=i\sqrt q$ the equation for the common test is regular in $\operatorname{Im}u$ by $P'_p(q)>0$. The implicit function theorem gives a real arc of solutions. Since $P_p(p)=p^2((p-4)^2+12)>0$, we have $q<p$. Shrink the arc so $|u|<\sqrt p$ and $|1+u|>1$ throughout.
+
+Suppose a Clifford carries one such ray to another, from $u$ to $u^\prime$. Pass to its inverse if necessary so that $D(u)\ge D(u^\prime)$. If it does not preserve the computational basis, its rows, up to phases, have the form $p^{-1/2}\ep(bx^2+dx)$ for fixed $b$ and all $d\in\F$. Indeed the rows are adjoints of the eigenvectors of a common nonvertical Weyl generator, obtained by iterating its nonzero shift. For $d=-b^2/(3c)$ the substitution $x=y+b/(3c)$ leaves a constant minus $cy^3$. The pure cubic sum vanishes by bijectivity of cubing. That output entry has modulus $|u|/\sqrt{pD(u)}<1/\sqrt{D(u)}$, below the smallest possible output entry.
+
+A basis-preserving Clifford permutes the labels affinely and multiplies by a quadratic phase up to a constant, by conjugating $Z$ and $X$. It must fix zero, the unique largest coordinate. On nonzero labels, matching phases forces the dilation to have cube one and the phase to be constant. Indeed the difference polynomial of degree at most three is constant at $p-1>3$ points. Thus the dilation is the identity and both changes $u$ agree. The entire arc has trivial projective stabilizer and distinct orbits.
+
+\sub{Perturbing the certified symmetric points}
+At the points of Theorem 4, the implicit function theorem gives a real manifold of dimension $2p-m$ before taking rays. For a nonidentity projective Clifford $U$, $|\operatorname{tr}U|^2\le p$ by taking the trace of conjugation in the Weyl basis. A nonidentity label action fixes at most $p$ labels, and a nontrivial displacement is traceless. Every eigenspace has real dimension at most $p+\sqrt p<2p-m$. No open patch lies in the finite union of these eigenspaces. A smaller open patch has trivial stabilizers, giving continuously many orbits even after quotienting by phase and the finite group. \qed
+
+\partpage{10 \quad / \quad VERIFICATION}{Coverage and reproducibility}
+\sub{How the cases fit together}
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Primes through 523 & Count & Basis for existence\\
+\midrule
+$2,3$ & 2 & Small cases below\\
+$p\equiv2\pmod3$, $p\ge5$ & 51 & Theorem 1, no upper limit\\
+$p\equiv1\pmod3$, $p\le523$ & 46 & Theorem 4, integer certificates\\
+\midrule
+Total & 99 & One orbit in each dimension\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $p=2$ the six Pauli eigenstates form one Clifford orbit. Their Bloch vectors are the six signed axes, matching the uniform sphere through degree three by sign symmetry and second moments. At $p=3$, following Gross, Nezami and Walter [1], take $(\cos\theta,-\sin\theta,0)$. In (1) the sole ratio is $s=1$ and both triples must be constant on that support, giving $(\cos^3\theta-\sin^3\theta)^2$. This attains $3/5$ on $[0,\pi/4]$ [1,2]. The criterion of Section 1 works there too.
+
+\textbf{Real fiducials throughout the table.} For primes congruent to two use the real variant of Section 3. For primes congruent to one there is a second route independent of the symmetric complex certificates. The 25 cases through 257 are covered by the real sparse certificates of [3], reproduced in \texttt{previous/}. Section 7 supplies the remaining 21. The two routes count the same dimensions.
+
+\sub{How to reproduce the arithmetic}
+In the companion archive run \texttt{python3 -B test\_identities.py} with NumPy. It enumerates (1) directly in 155 ratio classes for primes from 5 to 83 and checks integer phase histograms. These tests supplement the symbolic proof. The separate script \texttt{continuation.py} reproduces Section 6.
+
+In \texttt{extension/}, run \texttt{python3 -B check.py} with Python 3.10 or later, or use the optional GMP implementation described in the README. For shift $a$ and slot coefficient $v_j$ place $x_i x_{i+av_j}$ at residue $v_j(2i+av_j)$. The midpoint condition selects the zero coefficient of the cyclic convolution of the three arrays. Differentiating one slot at a time gives the selected Jacobian. For a pair convolution add $D^2$ to every entry before packing, then subtract $D^2(\sum A+\sum B+pD^2)$ from every output coefficient. Since $|x_i|<D$, a radix greater than $4pD^4$ prevents carries. The verifier checks the final inequalities directly.
+
+The \texttt{quartic/} program uses the same calculation with $x_i\bar x_{i+av_j}$, now for complex integer coordinates. It packs real, imaginary and summed parts with offset $2^{118}$ and radix $2^{256}>4p(2^{118})^2$. Three convolutions give the complex product. Group shifts by $K$ since changing the shift by a factor in $K$ merely relabels (1) on this subspace. Sum both endpoint derivatives into each shared variable. Euler's identity recovers each degree-six value from its full gradient.
+
+\partpage{11 \quad / \quad AUDIT NOTES}{Distance bounds and independent checks}
+\sub{Rounding the distance to the quartic phase}
+The checker compares $x/D$ with a rational approximation to $w_1$. Reduce the residue of each fourth power to its signed representative $r$. Put $t=-6.28318530718\,r/p$. The error in the angle is below $10^{-12}$ by the usual bounds on $\pi$. For an elementary check use $\pi/4=4\arctan(1/5)-\arctan(1/239)$ and the first twelve terms of each alternating series.
+
+Evaluate the degree-28 Taylor polynomial of $e^{it}$ by descending Horner steps $a\leftarrow 1+ita/k$, starting with $a=1$ at $k=28$. Round both components down to multiples of $1/S$ after each step, with $S=10^{15}$. The Taylor error is below $3.15^{29}/29!$. The accumulated rounding error is at most $\sqrt2 e^{3.15}/S$ by summing the propagated step errors. Multiply by $\lfloor S/\sqrt p\rfloor/S$ using integer square roots. The resulting complex coordinate error is less than $2\cdot10^{-12}$.
+
+The computed distance between rational vectors is bounded upwards in units of $10^{-8}$ by integer squaring and square roots. The additional error is at most $2\sqrt p\cdot10^{-12}+2\sqrt m\,\rho<10^{-8}$, so one extra unit suffices. The program checks the squared inequality for the distance in Theorem 4.
+
+\sub{Two ways to evaluate the moments}
+The exact contraction proofs use cyclic convolution. As a separate implementation check, for each prime choose an auxiliary prime $\ell$ with $p\mid(\ell-1)$, and also $4\mid(\ell-1)$ in the complex case. Evaluate the original Weyl sums and one directional derivative modulo $\ell$ using elements of orders $p$ and $4$ as needed. This calculation uses every shift, with no reduction by dilation symmetry. It agreed on all 1,370 real and 1,883 complex sextics. These congruences check for implementation errors. The proof uses the integer inequalities.
+
+As a small numerical check independent of the line criterion, \texttt{orbit\_test.py} enumerates all projective Cliffords at $5,7,11,13,17,19$. For input weights $\lambda_i$ it evaluates
+\[
+ \sum_{i,j}\lambda_i\lambda_j\,\Av_{U\in G}|\langle z_i,Uz_j\rangle|^6.
+\]
+This is the squared Hilbert--Schmidt norm of the averaged third moment. For Theorem 1 and the applicable corrected quartic centers it agrees with $1/\binom{p+2}{3}$ to relative error below $10^{-10}$. This check is supplementary.
+
+\sub{References}
+{\small
+[1] D. Gross, S. Nezami and M. Walter, \emph{Schur--Weyl Duality for the Clifford Group with Applications: Property Testing, a Robust Hudson Theorem, and de Finetti Representations}, Commun. Math. Phys. \textbf{385}, 1325--1393 (2021), \href{https://doi.org/10.1007/s00220-021-04118-7}{DOI 10.1007/s00220-021-04118-7}, \S6, Eq.~(6.4).\par
+[2] H. Zhu, C. Mao and C. Yi, \emph{Third moments of qudit Clifford orbits and 3-designs based on magic orbits}, Commun. Math. Phys. \textbf{407}, article 242 (2026), \href{https://doi.org/10.1007/s00220-026-05583-8}{DOI 10.1007/s00220-026-05583-8}. See \href{https://arxiv.org/abs/2410.13575v1}{arXiv:2410.13575v1}, Proposition 6, Lemma 23, \S\S X.C and XI.E.\par
+[3] FatManLean, \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/tree/be94faa9bbb1348565289c967c9135f7405657ff}{\emph{One Clifford orbit in 53 prime dimensions}}, research draft and verification package, commit \texttt{be94faa}. The finite extension uses the dense verification method of its supplement.}
+\end{document}
