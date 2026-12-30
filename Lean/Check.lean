@@ -47,3 +47,10 @@ import CliffordOrbit
 #print axioms CliffordOrbit.paperMap_add_Jp_h0
 #print axioms CliffordOrbit.norm_sq_h0
 #print axioms CliffordOrbit.sqrt_mul_norm_h0
+#print axioms CliffordOrbit.Tinv_of_reflTransGen
+#print axioms CliffordOrbit.card_fiber_le
+#print axioms CliffordOrbit.rows_repeated
+#print axioms CliffordOrbit.hlin_h0
+#print axioms CliffordOrbit.exists_fiducial_h0
+#print axioms CliffordOrbit.constants_h0_paper
+#print axioms CliffordOrbit.constants_h0_T13

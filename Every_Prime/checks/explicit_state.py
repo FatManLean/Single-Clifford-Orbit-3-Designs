@@ -1,11 +1,12 @@
 """Explicit state of lift/Explicit-Correction.pdf (update 6) at c = 1: displacement, linear error, nonlinear remainder
 N_lambda and total residual, for lambda = 1 and 4/5.  Separate code from lift/: the Gram column comes from integer point
 counts, the vector from its Fourier formula, and the residual from line_tests.py.  Floating point, not a proof.
-usage: python3 -B explicit_state.py 5011 5023 ...   (primes 7 or 19 mod 24)"""
+usage: python3 -B explicit_state.py 5011 5023 ...   (primes 7 or 19 mod 24)
+       python3 -B explicit_state.py --lam 0 5011 5023 ...   (other lambdas, comma-separated; 0 is h_0)"""
 import sys
 import numpy as np
 from line_tests import classes, isp, tests
-def run(p):
+def run(p,lams=(1.,.8)):
     assert p%24 in (7,19);S=classes(p);n=len(S);m=p-1;dl=4*m/(p*(p+2));t=np.arange(p,dtype=np.int64)
     def M(s):
         s=int(s);U=(1+s+s*s)%p;Vi=pow(-s*(1+s)%p,-1,p);return np.bincount((1+((t*t%p*t-U*t)%p)*Vi)%p,minlength=p)
@@ -27,10 +28,12 @@ def run(p):
     B=np.fft.ifft(A*np.fft.fft(MR[E[(-np.arange(m))%m]].astype(float)))+(2-p)/m
     q=w*np.fft.ifft(np.r_[0,(6/p)*np.conj(B[lg[tk]])])*p
     out=[p,p%24]
-    for lam in (1.,.8):
+    for lam in lams:
         h=h0-lam*dl/(72*g)*q;y=w+h;V=tests(y,S);F=V-3*p/(p+2)*np.vdot(y,y).real**3
         L=dl/2*((np.arange(n)==0)-lam*col/g);s=np.sqrt(p)/(dl*np.sqrt(n))
         out+=[lam,'d %.5f'%(np.linalg.norm(h)*p**.5),'lin %.5f'%(np.linalg.norm(L)*s),'N %.5f'%(np.linalg.norm(F-L)*s),'tot %.5f'%(np.linalg.norm(F)*s)]
     print(*out,flush=True)
 if __name__ == '__main__':
-    for p in map(int, sys.argv[1:]): run(p)
+    a=sys.argv[1:];lams=(1.,.8)
+    if a and a[0]=='--lam': lams=tuple(map(float,a[1].split(',')));a=a[2:]
+    for p in map(int, a): run(p,lams)
