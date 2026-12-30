@@ -67,3 +67,11 @@ import CliffordOrbit
 #print axioms CliffordOrbit.card_line_level_le
 #print axioms CliffordOrbit.parseval_full
 #print axioms CliffordOrbit.frob_level
+#print axioms CliffordOrbit.sum_cone
+#print axioms CliffordOrbit.sum_MkerZ_diag
+#print axioms CliffordOrbit.SkerZ_neg
+#print axioms CliffordOrbit.Sker'Z_neg
+#print axioms CliffordOrbit.secondLine_wc_split
+#print axioms CliffordOrbit.frob_MkerN
+#print axioms CliffordOrbit.frob_SkerN
+#print axioms CliffordOrbit.frob_Sker'N

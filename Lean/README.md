@@ -160,6 +160,15 @@ The proof sums over the free coordinate $h$ of each admissible pair, as for the 
 - `parseval_full`: Parseval for the additive characters.
 - `frob_level`: every kernel above, restricted to $\kappa \ne 0$, has Frobenius norm$^2$ at most $3p$, provided its line condition holds. This bounds the diagonal of the Gram matrix across rows. Numerically the diagonal is at most $1.9p$.
 
+**Curvature, stage 3: the cone and the diagonal Gram bound** ([`HessSplit.lean`](CliffordOrbit/HessSplit.lean)). Each kernel splits into its part on the cone $\kappa = 0$, which is the three lines $a = 0, \pm 6q$, and its part off the cone.
+- `sum_cone`: a sum over the cone is the sum over the three lines, minus twice the vertex.
+- `sum_MkerZ_diag`: on the cone the nine mixed kernels add up to exactly $(9 - 18/p)I$.
+- `SkerZ_neg`, `Sker'Z_neg`: each pure kernel on the cone is $-2/p$ on the antidiagonal.
+- `secondLine_wc_split`: row $v$ of the Hessian at $w_c$ is the off-cone forms, minus $\tfrac{24}{p}\operatorname{Re}\sum_t\alpha_t\alpha_{-t}$, minus $\tfrac{72}{p(p+2)}\lVert a\rVert^2$. The identity part $18 - 36/p$ cancels the centering term $18p/(p+2)$ up to $O(p^{-2})$.
+- `frob_MkerN`, `frob_SkerN`, `frob_Sker'N`: off the cone, every one of the fifteen kernels has Frobenius norm$^2$ at most $3p$. The line conditions hold because the entries of $d$ are distinct and no entry of $v$ vanishes.
+
+The remaining step for the degree-two bound is the off-diagonal Gram entries between different rows. By `cone_sum` each one is a point count on a cubic threefold, which is $O(1)$ once two different classes are shown never to give the same cubic.
+
 **Curvature, counting tools** ([`Cone.lean`](CliffordOrbit/Cone.lean)). These are the pieces that turn Gram entries into point counts.
 - `re_sum_fourth`: identity (3) of the transfer note. For $p \equiv 3 \pmod 4$, $\operatorname{Re}\sum_{\lambda \ne 0} e(D\lambda^4) = p[D = 0] - 1$.
 - `cone_sum`: for a set $V$ closed under nonzero scalings and a phase $\varphi$ homogeneous of degree 4, $(p-1)\operatorname{Re}\sum_{x \in V} e(\varphi(x)) = p\,\#\{x \in V : \varphi(x) = 0\} - \#V$.

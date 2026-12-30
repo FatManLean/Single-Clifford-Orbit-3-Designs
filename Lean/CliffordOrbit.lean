@@ -23,3 +23,4 @@ import CliffordOrbit.Curvature
 import CliffordOrbit.Cone
 import CliffordOrbit.HessKernel
 import CliffordOrbit.LineCubic
+import CliffordOrbit.HessSplit
