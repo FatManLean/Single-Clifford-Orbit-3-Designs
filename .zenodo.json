@@ -1,0 +1,21 @@
+{
+  "title": "Exact projective 3-designs from a single Clifford orbit",
+  "upload_type": "software",
+  "version": "v1.1.0",
+  "description": "<p>Exact projective 3-designs from a single Clifford orbit in prime dimensions. Proved by exact computer-checked certificates and an analytic construction for every prime from 5 through 5022, and for all larger primes p &equiv; 2 (mod 3). First open case: 5023. Independent mathematical review is pending.</p><p>New in version 1.1.0: 42 more certified primes (4297 through 5011), a faster generator and exact verifier, a new Part III of the phase manuscript (PhaseDesigns.pdf), and a paper on the open cases (Every_Prime/Every-Prime.pdf).</p><p>Licenses differ by file. See LICENSE in the archive. Software: MIT. Research data listed there: CC BY 4.0. Manuscripts and notes: no reuse license is granted.</p>",
+  "creators": [
+    {
+      "name": "FatManLean"
+    }
+  ],
+  "access_right": "open",
+  "license": "other-closed",
+  "language": "eng",
+  "keywords": [
+    "Clifford group",
+    "projective designs",
+    "3-designs",
+    "quantum information",
+    "computer-assisted proof"
+  ]
+}

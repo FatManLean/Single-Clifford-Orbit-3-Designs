@@ -1,5 +1,7 @@
 # Exact projective 3-designs from a single Clifford orbit
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25695471.svg)](https://doi.org/10.5281/zenodo.25695471)
+
 **One Clifford orbit suffices for every prime from 5 through 5022 and for every larger prime $p \equiv 2 \pmod 3$.** In each such dimension, start with a suitable pure state of one qudit and give each distinct ray in its Clifford orbit equal weight. The ensemble has exactly the same third moment as a Haar-random pure state.
 
 [Infinite family and proof](PhaseDesigns.pdf) · [Original certificate method](Prime-Orbits.pdf) · [55 additional certificates](witnesses_ext.json) · [22 more from 1009](witnesses_ext2_part1.json) · [229 exact certificates from 1303](Full_Support_1303_2503/README.md) · [The open cases](Every_Prime/README.md) · [Run the checks](#replay-the-sparse-certificates)
@@ -12,7 +14,7 @@
 - [PhaseDesigns](PhaseDesigns.pdf) has a new Part III. It proves that the averaged derivative has full rank at every prime $p \equiv 1 \pmod 3$, and it lowers the error left after one explicit step from .958, .970, .981 to .927, .954, .971.
 - A new paper, [Toward every prime](Every_Prime/Every-Prime.pdf), collects the tests that would settle the open cases and says which parts are proved.
 
-Version 1.0.0 (27 December 2026, every prime through 4296) is archived on Zenodo: [10.5281/zenodo.25695472](https://doi.org/10.5281/zenodo.25695472).
+**Cite this work:** FatManLean (2026), *Exact projective 3-designs from a single Clifford orbit*, Zenodo, [doi.org/10.5281/zenodo.25695471](https://doi.org/10.5281/zenodo.25695471). This DOI always leads to the newest archived version. Version 1.0.0 (27 December 2026, every prime through 4296) has its own DOI, [10.5281/zenodo.25695472](https://doi.org/10.5281/zenodo.25695472). Licenses differ by file; see [LICENSE](LICENSE).
 
 ## Which primes are covered?
 
