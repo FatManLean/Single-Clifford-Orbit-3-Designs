@@ -1,8 +1,8 @@
 {
   "title": "Exact projective 3-designs from a single Clifford orbit",
   "upload_type": "software",
-  "version": "v1.2.0",
-  "description": "<p>Exact projective 3-designs from a single Clifford orbit in prime dimensions. Proved by exact computer-checked certificates and an analytic construction for every prime from 5 through 5022, and for all larger primes p &equiv; 2 (mod 3). First open case: 5023. Independent mathematical review is pending.</p><p>New since version 1.0.0: 42 more certified primes (4297 through 5011), a faster generator and exact verifier, a new Part III of the phase manuscript (PhaseDesigns.pdf), and a paper on the open cases (Every_Prime/Every-Prime.pdf).</p><p>Version 1.2.0 adds Parts K, L and M of Every-Prime.pdf: exact formulas for the Gram matrix behind the remaining core inequality, a proposed bulk spectral law and six-column transfer (awaiting specialist review), a degree argument with eleven exact second proofs, and the first Lean 4 proof of the project. Everything, including the papers, notes, data and code: CC BY 4.0.</p>",
+  "version": "v1.3.0",
+  "description": "<p>Exact projective 3-designs from a single Clifford orbit in prime dimensions. Proved by exact computer-checked certificates and an analytic construction for every prime from 5 through 5022, and for all larger primes p &equiv; 2 (mod 3). First open case: 5023. Independent mathematical review is pending.</p><p>New since version 1.0.0: 42 more certified primes (4297 through 5011), a faster generator and exact verifier, a new Part III of the phase manuscript (PhaseDesigns.pdf), and a paper on the open cases (Every_Prime/Every-Prime.pdf).</p><p>Version 1.2.0 adds Parts K, L and M of Every-Prime.pdf: exact formulas for the Gram matrix behind the remaining core inequality, a proposed bulk spectral law and six-column transfer (awaiting specialist review), a degree argument with eleven exact second proofs, and the first Lean 4 proof of the project.</p><p>Version 1.3.0 adds a Lean 4 proof, checked with Mathlib (folder Lean), that for every prime p &ge; 5 with p &equiv; 2 (mod 3) one explicit unit vector passes every line test of Theorem 1 of PhaseDesigns.pdf, with p a variable. It uses only Lean&rsquo;s standard axioms. The criterion of Zhu et al. that turns the line tests into the 3-design property is cited, not formalized. Everything, including the papers, notes, data and code: CC BY 4.0.</p>",
   "creators": [
     {
       "name": "FatManLean"
@@ -16,6 +16,8 @@
     "projective designs",
     "3-designs",
     "quantum information",
-    "computer-assisted proof"
+    "computer-assisted proof",
+    "Lean 4",
+    "formal verification"
   ]
 }
