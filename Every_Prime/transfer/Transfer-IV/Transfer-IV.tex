@@ -1,0 +1,255 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,top=.96in,bottom=.92in,headheight=16pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{142B46}
+\definecolor{jade}{HTML}{00645E}
+\definecolor{mist}{HTML}{E8F5F1}
+\hypersetup{colorlinks=true,allcolors=jade,pdftitle={Single Clifford orbit 3-designs | An elementary two-moment transfer for all quartic phases},pdfauthor={Research note for FatManLean}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{jade} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
+\fancyhead[R]{\small\sffamily\color{ink} Transfer IV \quad $\cdot$ \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{ink}Single Clifford orbit 3-designs \quad / \quad Apache 2.0}
+\fancyfoot[R]{\small\sffamily\bfseries\color{jade}V\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\pg}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}{\small\color{jade}\sffamily\bfseries #1}\par{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\color{jade}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\operatorname{Re}}
+\newcommand{\pr}{\textbf{\color{jade}Proved.} }
+\newcommand{\co}{\textbf{\color{ink}Conditional.} }
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\G}{\Gamma}
+\newcommand{\ep}{\mathrm e}
+\linespread{1.07}
+\begin{document}
+
+\pg{01 \quad / \quad THE NEW TEST}{A two-moment test for every quartic phase}
+\textbf{Research question.} Can the transfer tolerate the small singular values found in Transfer III? A fixed lower bound of $.16$ on the starting normalized Gram fails at every phase of $5113$. The following test concerns a single corrected center and makes no assumption about rank at the starting phase.
+
+\pr \textbf{Theorem 1.} Let $p\ge5023$ be prime, $p\equiv1\bmod3$, $q=\sqrt p$, $n=(p+5)/6$. Fix \emph{any} $c\ne0$ and take $w_j=p^{-1/2}e_p(-cj^4)$, $W=w^{\perp_{\mathbb C}}$. For any $y$ with $q\norm{y-w}\le .47$, use
+\[
+ b=F(y),\quad A=DF(y)|_W,\quad G=AA^\top,\quad
+ \lambda=64/p,\quad K=(G+\lambda I)^{-1}.
+\]
+Here $F=\texttt{paperMap}$, $w=\texttt{wc}$, and $A$ uses real Euclidean coordinates as in $\Phi_p$. In particular $G$ here has \emph{no} divisor $36$. It is evaluated at $y$, unlike \texttt{Gcount}.
+
+\callout{The following two inequalities suffice for a regular zero of $F$ within $1/(14p)$ of $y$:
+\[
+ \boxed{\quad \lambda^2\tr(K^2)\le\tfrac14,\qquad
+                 p^2 b^\top Kb\le\tfrac1{1600}.\quad} \tag{1}
+\]
+The zero normalizes to an exact fiducial by the project's orbit criterion. The second test keeps the direction of the residual. Both tests refer to the same phase and center.}
+\sub{What changes}
+The curvature argument on V2--V4 is elementary in all four residue classes. It averages a positive quadratic form in \emph{row weights} before any state correction is inserted. On V5 this gives a two-moment test with a residual budget of order $p^{-2}$ for $b^\top Kb$, compared with order $p^{-3}$ in Part C. The displacement restriction here is stronger. The shift and the derivative space also change. V6 compares these tests on common inputs.
+
+\co A proof that one center per prime meets these hypotheses is still needed. The finite calculation on V7--V10 treats the difficult example $5113$. It does not extend the contiguous coverage of earlier certificates. This note contains mathematical arguments and computation, with no new Lean theorem.
+
+\pg{02 \quad / \quad CURVATURE}{Averaging before the direction is chosen}
+\pr \textbf{Theorem 2.} For $q\norm{x-w}\le .49$ the Hessian restricted to $W\times W$ has operator norm at most $H_dq$, where
+\[
+\begin{array}{c|ccc}
+ p\bmod24 & 7,19 & 13 &1\\ \hline
+ d=[\mathbb F_p^\times:\{\pm1\}(\mathbb F_p^\times)^4]&1&2&4\\
+ H_d&83&95&113
+\end{array}
+\]
+These constants apply separately at each phase. We use the marked-slot identities in the archived \textit{Transfer} T5 and T8--T11. Here is the change that removes the restriction on $p\bmod4$.
+
+Let $P_{j,c}$ denote the degree-$j$ Taylor coefficient of $F$ at $w_c$, so $P_{2,c}=D^2F(w_c)/2$. For a fixed real row vector $a$ consider a family of arrays $L_{v,c}$ and
+\[
+ D_c(a)=\big\|\sum_v a_v L_{v,c}\big\|_{\rm F}^2 .
+\]
+If changing $c$ to $cb^4$ permutes the array entries simultaneously for all $v$, and changing sign conjugates or permutes them, then
+\[
+ D_c(a)\le d\,\operatorname{avg}_{c'\ne0}D_{c'}(a).
+ \tag{2}
+\]
+Indeed the $d$ cosets have equal size, and every term is nonnegative. The multiplier on the final norm is $\sqrt d$. In the average, each free dilation parameter $l$ obeys
+\[
+ \operatorname{avg}_{c'\ne0}\sum_{l\ne0}e_p(c'l^4D)=p[D=0]-1
+\]
+by additive orthogonality for each $l$. This is the only phase-sum input required for the matrix estimates on V3--V4.
+
+\sub{Why moving corrections are allowed}
+The inequality is simultaneous in $a$ and holds for each fixed $c$. After obtaining it we pair the array at that phase with the chosen direction. No phase average of a direction depending on $c$ has been interchanged with a norm. In particular the argument does not assume that the average of positive definite matrices gives a lower bound for one of them.
+
+\pg{03 \quad / \quad PURE TERMS}{The two marks on the same side}
+\pr For $v=(1,s,-1-s)$ put $U=1+s+s^2$. Fix two input marks for $U\ne0$. In coordinates $z'_i=z_i e_p(ci^4)$ the contraction has matrix
+\[
+ L_{s,c}(i,j)=p^{-1}\sum_y e_p(c(2i+j+y)R_s(y,j-i)),
+\]
+\[
+ R_s(y,b)=-\frac{4s(s+1)}{U^3}(b+sy)(y-(s+1)b)((s+1)y-sb).
+\]
+These are T8's reflection identities. Dilation of all indices and sign reversal give the symmetries of (2). Subtract $(3-2/p)\mathbf1\mathbf1^\top/p$, the common component along that unit matrix, without changing the contraction since $\sum z'_i=0$.
+
+Before subtraction, sum $2i+j$ in the Frobenius product. The equation left is $R_s(y,b)=R_t(y',b)$. If $N$ counts its projective points and $Z$ those with $(y-y')R_s(y,b)=0$, the averaged product is $(1+pZ-N)/p$ by V2. For distinct classes the three roots $-1/s,s+1,s/(s+1)$ at $b=1$ are disjoint from the other class's roots, since a root determines the triple up to scaling and permutation. There are nine root pairs, at most three extra diagonal points and no further zeros at infinity. Thus $9\le Z\le12$, $N\le3p+3$, and the centered off-diagonal modulus is at most $3+13/p<3.01$.
+
+For equal classes the diagonal line $y=y'$ contributes $p$ after division by $p$. The residual conic has six unequal root pairs and at most two additional diagonal zeros from the cubic derivative. At infinity the leading coefficient is nonzero and the derivative along the diagonal there is nonzero. Dropping overlaps of phase zero gives diagonal at most $p+9$. The averaged Gram on $(p-1)/6$ rows therefore has norm at most $p(1+9/p+3.01/6)$.
+
+For the isotropic row use $A=l\mathbf1+av$, $B=l\mathbf1+bv$ with $v=(1,\omega,\omega^2)$. Two marks determine $l,a$. At $l=0$ the permutation term has norm one. Else the squared Frobenius cost is $p^{-1}\sum_{l\ne0}|\sum_b e_p(12clb^3)|^2=2(p-1)$, counting equal cubes. Combining in quadrature and allowing all six mark choices proves a pure contribution at most
+\[
+ q\,C_d,\qquad C_d=6\sqrt{d(1+9/p+3.01/6)+(\sqrt2+1/70)^2}.
+\]
+
+
+\pg{04 \quad / \quad MIXED TERMS}{A uniform bound on the entire ball}
+\pr Set $f_x(l,b)=\sum_j x_{j-l/2}\bar x_{j+l/2} e_p(bj)$. With one mark on each side T9 gives masks
+$m_{\alpha,c}(u)=f_w(\alpha u)f_w((1-\alpha)u)$ paired with $f_z$. Off zero subtract $2f_w/p$ from each mask. This projects away $f_w$ by T9, leaving a total scalar $-36/[p(p+2)]$ per row after origin and centering. Dilation sends $f_{w_{cb^4}}(l,t)$ to $f_{w_c}(bl,t/b)$ by substitution. Negation of $c$ reverses frequency and conjugates. Thus (2) applies to the aggregated projected masks.
+
+For $a=\alpha(1-\alpha)$ and $b=\beta(1-\beta)$, T10 gives a raw averaged inner product $(pZ-N)/p^2$. Here $N$ counts
+$a(4X^2-1)=b(4Y^2-1)$ and $Z$ counts phase zeros as on T10, now by V2. For $a\ne b$, $N=p-\eta(ab)$ by completing a quadratic and $Z=4$ or $6$ by intersecting with $(1-2\alpha)X=(1-2\beta)Y$. Subtracting $4(p-1)/p^2$ leaves modulus at most $b_0=1.001/p$. For equal masks the lines $X=\pm Y$ give projected diagonal at most one except at $\alpha=1/2$, where two suffices.
+
+Row weights are $(3,3,3)$, $(3,6)$ and $(9)$ respectively for ordinary, repeated and isotropic rows, with weight three on the half mask. Different classes have disjoint masks. Diagonal bounds are $27+54b_0,54+36b_0,81$, with off-diagonal $81b_0$. Weight both exceptional rows by $20$ and others by one. The largest absolute weighted row sum divided by its row weight is below $82$. Pairing with $\norm{f_z}_2=q$ gives mixed cost below $q(\sqrt{82d}+.00001)$.
+
+\sub{From diagonal coefficients to two independent directions}
+Real polarization costs no factor by the parallelogram law. For $x=\alpha w+u$, $u\in W$, we have $|\alpha|\le1+.49/70$ and $q\norm u\le.49$. Rotate out the phase of $\alpha$ by global invariance. The degree-$j$ contributions to the Hessian have factor $|\alpha|^{6-j}$. With $t=1/2$ and the phase-independent T11 bounds $31.5q,31q,6p,2p$ for orders three to six, the norm divided by $q$ is bounded by
+\[
+ (1+.49/70)^4\left[2(C_d+\sqrt{82d}+.00001)
+ +.409\left(189t+\frac{372t^2+120t^3}{70}+\frac{60t^4}{4900}\right)\right].
+\]
+The three comparisons in Theorem 2 follow by rational arithmetic.
+
+\pg{05 \quad / \quad TRANSFER}{From two moments to an exact zero}
+\pr More generally, allow any $\lambda>0$ and put $\alpha=b^\top Kb$, $\tau=\lambda\norm K_{\rm op}$. Suppose $\tau\le u<1$ and
+\[
+ 4H_d^2p\,\alpha u <\lambda(1-u)^2,\qquad
+ 2q\sqrt{\alpha/(1-u)}\le.02 . \tag{3}
+\]
+Then a regular zero exists within $2\sqrt{\alpha/(1-u)}$ of $y$. For $b=0$ the conclusion follows immediately from $\tau<1$. Otherwise, since $G=K^{-1}-\lambda I$, 
+\[
+ G\succeq(1-u)K^{-1}\succeq\lambda(1-u)I/u,\quad
+ \norm{A^+b}^2=b^\top G^{-1}b\le\alpha/(1-u).
+\]
+Use $0<u<1$, as $K$ is positive definite. On the radius $r=2\sqrt{\alpha/(1-u)}$ ball of $\operatorname{range}A^\top\subset W$ consider
+$z\mapsto z-A^+F(y+z)$. It has derivative zero at zero. Theorem 2 gives a Lipschitz constant at most $H_dqr\sqrt{u/(\lambda(1-u))}<1$. Integration along the radius bounds image norms by $r/2+H_dq\norm{A^+}r^2/2<r$. The fixed point is a zero since $AA^+=I$. Its derivative still has full row rank by the same perturbation bound. Its norm is at least $1-.49/q$.
+
+\sub{The advertised constants}
+The first test in (1) gives $\tau\le1/2$. Take $u=1/2$. The scalar margin is strict since
+\[
+ \frac{8\cdot113^2}{1600\cdot64}=\frac{12769}{12800}<1,\qquad
+ r\le\frac{\sqrt2}{20p}<\frac1{14p},\qquad qr<.02 .
+\]
+This proves Theorem 1. Applying the test does not require computing the smallest singular value. The spectral consequence of (1) is only $\sigma_{\min}(A)\ge8/q$.
+
+\sub{Quantifiers}
+\co A deterministic candidate is obtained by two frozen corrections $x_0=w$, $x_{i+1}=x_i-J^+F(x_i)$ with $J=DF(w)|_W$. The Moore--Penrose inverse exists even when rank drops. A dyadic approximation is also admissible. The theorem tests the center itself. It does not assume the iteration converges, or that exact and rounded iterates coincide.
+
+\pg{06 \quad / \quad ASYMPTOTIC TARGET}{How much cancellation would suffice?}
+\pr Put $K_t=(G+tI)^{-1}$. The shifted trace is a sufficient upper bound, and need not be forced below a fixed threshold by itself. For any integer $m\ge1$ one may use
+\[
+ u_m=\lambda(\tr K_\lambda^m)^{1/m}
+\]
+in (3) when $u_m<1$. This follows by comparing the largest nonnegative eigenvalue with the sum of powers. It captures a trade between the spectral tail and the direction of the residual.
+
+\callout{\textbf{Conditional asymptotic criterion.} Along one choice of $c,y$ per prime with the displacement cap on V1, take $\lambda=64/p$. If for some fixed $m\ge2$
+\[
+ \tr K_\lambda^m=O(p),\qquad b^\top K_\lambda b=o(p^{-1-1/m}),
+\]
+then these centers imply existence for all sufficiently large primes in the family.}
+Indeed $u_m=O(p^{1/m-1})=o(1)$ and $p^2\alpha u_m=o(1)$, giving (3) and the radius condition. For $m=2$ the directional target is $o(p^{-3/2})$. This argument gives no explicit cutoff without constants. The hypotheses, including the trace estimate, are open.
+
+\sub{Comparison on identical input data}
+\pr For the \emph{same} $G,b$ the resolvents at $36/p$ and $64/p$ differ by at most a factor $16/9$ in positive order, checked on each eigenvalue. Part C uses $B=p^4(1+d_y^2)b^\top K_{36/p}b$ and requires $175 B/3<p$ even if its other cost is zero. This forces $b^\top K_{36/p}b<3/(175p^3)$. Test (1) instead allows $1/(1600p^2)$ at shift $64/p$ when the trace condition holds. The gain comes from replacing a curvature bound proportional to $p$ with one proportional to $\sqrt p$.
+
+\textbf{Qualification.} Part C actually uses the full derivative. Restricting to $W$ decreases the Gram and can increase the resolvent. Its steps are also different. The scalar comparison is not an implication between the two tests on different Grams. The analytical problem is now to bound the shifted trace and signed residual at one and the same corrected state.
+
+
+\pg{07 \quad / \quad THE HARD EXAMPLE}{Building and checking a center at 5113}
+\textbf{Numerical only.} We formed two corrections with the starting derivative, using the cubed Gauss multipliers of T6 for $J$ and Weyl lines for the residual. The rows below report $q\norm{x_1-w}$, $q\norm{F(x_1)}$ and $q\norm{x_2-x_1}$ from \texttt{proposals.log}, rounded for display.
+\begin{center}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{rrrrr}\toprule
+$p$ & $c$ & First move & Residual & Second move\\\midrule
+5113 &23&.44178&.02334&.00688\\
+5113 &1&.45832&.02397&.00712\\
+5113 &5&.43427&.02126&.00629\\
+5113 &11&.42424&.02133&.00619\\
+5077 &1&.31992&.00858&.00177\\
+5023 &1&.28132&.00538&.00100\\\bottomrule
+\end{tabular}\end{center}
+The smallest second move in the four trials at $5113$ occurred at $c=11$. We retained that second center as dyadic data. Only the center matters for verification. The comparison primes and other phases are diagnostic runs.
+
+\sub{Exact coordinate reduction}
+\pr Write $z$ for the supplied center, with entries given as pairs of integers divided by $2^{55}$ in increasing order of the distinct residues $j^4\bmod p$. The action $j\mapsto rj$ for $r^4=1$ fixes $z$ and preserves every row of $F$ by reindexing. Thus the full real gradient is fixed as well. The shared-coordinate derivative divided by the square root of the orbit size gives its Euclidean coordinates. Sizes are one and four. No singular direction in the row Gram is lost.
+
+For a representative $(1,s,t)$ put $L_s=\sum_u f_z(u)f_z(su)f_z(tu)$. With $v=(1,s,t)$ let
+\[
+ M_s(u)=\sum_{i=1}^3\prod_{j\ne i}f_z((v_j/v_i)u).
+\]
+Then $\sum_u f_z(u)M_s(u)=3L_s$. Pair reversal and a change of variables in each mark give the complex real gradient
+\[
+ (\nabla L_s)_i=2\sum_a z_{i+a}
+ \overline{\sum_b M_s(a,b)e_p(b(i+a/2))}.
+\]
+Here $f_z$ and $M_s$ are real by evenness. The substitution $f_z(ra,b)=f_z(a,rb)$ lets us compute one shift per orbit and aggregate the gradient with its orbit weight.
+
+\pg{08 \quad / \quad VALIDATION}{The fixed-point channel for the value}
+\pr \textbf{Error bounds for the supplied center.} The evaluator uses $D=2^{60}$ and signed integers with 128-bit products. Each component of $z$ is exactly representable both at this scale and in binary64 by the coordinate bound $3/128$ in \texttt{driver.py}. Write $N=\norm z^2$ here. The checker requires $.999<N<1.001$.
+
+\sub{Roots of unity}
+At scale $2^{128}$, evaluate $2\pi=32\arctan(1/5)-8\arctan(1/239)$ by 36 alternating terms. The tails cost less than one unit, and all divisions together cost at most $40\cdot36$ units. Reduce the angle to modulus at most four using signed indices. The angle error is at most $1501$ units. Horner evaluation of $\exp(it)$ through degree 70 costs at most $2\cdot70\cdot3^4$ further units by propagation of local errors through the factorial denominators. The Taylor remainder is bounded by $4^{71}/71!<2^{-128}$. Final rounding gives component error below $1/D$ and complex error below $2/D$.
+
+\sub{Integer sums}
+Use $[\,]$ for rounding to this grid. Round the paired product $z_{j-a/2}\bar z_{j+a/2}$, pair opposite midpoints and compute the real Fourier sum with a single final rounding. Since the absolute sum of exact paired products is at most $N$, the pointwise Weyl error is below $(p+5)/D<\epsilon=5\cdot10^{-15}$. Both exact and rounded arrays have Euclidean norm below $72$ by Parseval, and maximum modulus below $1.01$.
+
+The rounded mask is a sum of three products rounded once. Its norm is below $219$ and its error below $6\epsilon\cdot72+p/D<3\cdot10^{-12}$. Accumulate the rounded mask times the rounded Weyl value with one rounding per label. After dividing by three, the error per $L_s$ is below
+\[
+ 3\epsilon\,72^2+(72p+p^2+32)/(3D)<10^{-10}.
+\]
+Indeed telescope each triple using two Euclidean norms and one maximum error. The extra terms cover mask rounding, product rounding and the final output scale $2^{55}$. The largest intermediate products summed at scale $D^2$ are below $4D^2$ by the paired absolute sum and mask bounds. Accumulation after rounding is below $4p^2D$. The 64-bit output range for $3L_s$ is justified on V9. Subtracting $3pN^3/(p+2)$ exactly and rounding at scale $10^{17}$ leaves vector error below $5\cdot10^{-9}$.
+
+\pg{09 \quad / \quad VALIDATION}{The derivative channel and its error}
+\pr \textbf{Under the stated arithmetic model.} Use IEEE binary64, round to nearest, without reassociation, reduced precision or contraction of products and additions. Put $u=2^{-53}$. The program uses a chirp convolution of length $M=16384$, from $bj=(b^2+j^2-(b-j)^2)/2$ in the field. Its kernel on lags $1-p,\dots,p-1$ has norm below $102$ and absolute sum $10225$. No root is supplied by a trigonometric library.
+
+Each tabulated unit root has error below $3u$ after conversion and a complex product costs at most $6u$ times the input moduli by the real component formulas. A radix-two butterfly after division by its norm $\sqrt2$ has error at most $16u$ in operator scale, by adding the product, twiddle and sum errors. The same estimate holds when the twiddle follows the difference. Thus either 14-stage transform has error below $3\cdot10^{-14}$ times its norm and input norm. Including an endpoint chirp gives $e=3.2\cdot10^{-14}$. These are normwise bounds on computed values, without assuming rounding is linear. Underflow may be bounded additively by $10^{-300}$ per real operation, negligible even through $10^{15}$ operations and amplification $10^{30}$. The transforms and subsequent sums stay below $10^{25}$ by absolute summation.
+
+The kernel spectrum error before normalization is below $128\cdot102e<5\cdot10^{-10}$. The two transform norms cancel the division by $M$. Hence the convolution with endpoint chirps, including conversion of mask entries, costs per unit of mask norm at most
+\[
+ (1+e)^2(1+10u)(10225+5\cdot10^{-10})-10225<1.5\cdot10^{-9}.
+\]
+Over all shifts, with orbit multiplicities, add $q$ times the mask error from V8. The resulting Fourier array error is below $3.3\cdot10^{-7}$ and its norm below $15800$.
+
+Contract against $z$ by Cauchy--Schwarz in each physical coordinate. Orbit compression is orthogonal after normalization, and replacing summands by absolute values obeys the same estimate. Each shared entry sums at most $20452$ terms, so summation costs below $2.3\cdot10^{-12}$ relatively to the absolute sum. Multiplication and scaling cost below $20u$. Including output rounding to $2^{-40}$, the error per gradient row is below
+\[
+ 2(1.01)\big[3.3\cdot10^{-7}+15800(2.3\cdot10^{-12}+20u)\big]+51/2^{41}<2\cdot10^{-6}.
+\]
+The checker requires raw shared row norm below $60$. Euler's identity then gives $|3L_s|=\tfrac12|\langle\nabla L_s,z\rangle|<32$, safely within the output range $256$.
+
+
+\pg{10 \quad / \quad FINITE RESULT}{Certifying the two inequalities}
+\pr \textbf{Finite computation under V9's arithmetic model.} In this section $p=5113$, $c=11$, $y=z$. Compare the stored coordinates with the roots on V8 times $\lfloor D/\sqrt p\rfloor/D$. Their error as a vector is below $4q/D$. The integer comparison gives $q\norm{z-w}<.44$ including this error. Subtract the gradient of the norm term, $18pN^2 z/(p+2)$ in physical coordinates, with the orbit weights for shared coordinates. Round that subtraction at $2^{-40}$, divide by the square roots of the weights and round to $2^{-20}$, obtaining $Z$. For the full derivative $D_z$ in the reduced Euclidean coordinates,
+\[
+ \norm{Z-D_z}_{\rm op}\le\norm{Z-D_z}_{\rm F}
+ <30[2\cdot10^{-6}+51(2^{-41}+2^{-21})]<.001.
+\]
+The integer checker proves $1.1I\prec ZZ^\top\prec361 I$ via triangular factors whose residuals have strictly positive diagonal dominance margins. Binary64 Gram products split integers in base $1024$ and require the inner dimension times both digit bounds to be below $2^{53}$. Thus ordinary products and all partial sums are exact. Eigenvalues printed by the program are diagnostic only.
+
+\sub{Removing the two vertical directions}
+The checker gives $\norm b<10^{-4}$. Since $D_z z=6b$, $D_z(iz)=0$ and $\norm{D_z}<19.001$, both $\norm{D_z w}$ and $\norm{D_z(iw)}$ are below $.12$. Thus for each unit row vector $a$,
+\[
+ a^\top Ga\ge(\norm{Z^\top a}-.001)^2-2(.12)^2
+ >\max\{1,\ .95^2\norm{Z^\top a}^2\}.
+\]
+In particular $\lambda^2\tr(K^2)\le853(64/5113)^2<1/4$.
+
+\sub{Keeping the residual direction}
+For any trial dual $v$ and value approximation $\tilde b$ from V8,
+\[
+ \sqrt{b^\top Kb}\le
+ \frac{\norm{Z^\top v}+\norm{\tilde b-ZZ^\top v}+5\cdot10^{-9}}{.95}.
+\]
+Indeed apply $(ZZ^\top)^{-1/2}$ and use the last comparison. The integer checks give $p$ times this upper bound below $1/40$. This proves (1) at the stored center, independent of how the proposal was generated. The accompanying logs record the bounds and checks.
+
+\sub{Why the direction matters at this center}
+\pr The verified bounds are $\lambda^2\tr(K^2)<.134$ and $p\sqrt{b^\top Kb}<.00918$. In contrast $p\norm b>.02925$ by the reverse triangle inequality. A trial integer vector gives Rayleigh quotient below $1.08^2$ for $ZZ^\top$, checked by integer multiplication. Restriction cannot increase the Gram, so $\lambda_{\min}(G)+\lambda<1.081^2+64/5113<1.10^2$. Thus
+\[
+ \frac{p\norm b}{\sqrt{\lambda_{\min}(G)+\lambda}}>\frac{.02925}{1.10}>\frac1{40}.
+\]
+Even using the true smallest eigenvalue, the worst-direction replacement fails this particular test. This does not rule out other choices of constants or other norm-based tests.
+\end{document}

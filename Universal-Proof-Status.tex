@@ -1,0 +1,320 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\done}{\textcolor{ForestGreen}{\textbf{proved in Lean}}}
+\newcommand{\open}{\textcolor{BrickRed}{\textbf{open}}}
+\newcommand{\form}{\textcolor{Bittersweet}{\textbf{formalization only}}}
+\newcommand{\py}{\textcolor{RoyalBlue}{\textbf{Python, exact}}}
+\renewcommand{\arraystretch}{1.25}
+
+\title{\textbf{Toward a Lean proof for every prime}\\[4pt]
+\large Final status of the universal theorem, and what is still needed}
+\author{Single-Clifford-Orbit-3-Designs \quad\textperiodcentered\quad FatManLean}
+\date{30 December 2026 \quad\textperiodcentered\quad final repository state (Lean code as of commit \texttt{673b0c4})}
+
+\begin{document}
+\maketitle
+
+\section*{Summary}
+
+\textbf{Project status.} Work on this repository stopped on 30 December 2026. This report records where the universal proof stands and what a successor would need. Astra's research notes Transfer I, III, IV and V are archived in \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/tree/main/Every_Prime/transfer}{\texttt{Every\_Prime/transfer}}. Section~\ref{sec:tv} summarizes the newest one, Transfer V.
+
+\textbf{The goal.} A Lean 4 theorem, with the prime $p$ as a variable, stating that for \emph{every} prime $p$ there is a unit vector $z\in\mathbb C^p$ all of whose line tests equal $3/(p+2)$. By the criterion of Zhu et al., which the project cites and has not formalized, this says that the Clifford orbit of $z$ is an exact complex projective 3-design. In Lean the statement is already written down: it is Astra's \lean{AllLines}.
+
+\textbf{Where we are.}
+\begin{itemize}
+\item $p=2,3$: \done{} (Astra's \lean{binary}, \lean{ternary}).
+\item $p\equiv2\pmod3$, every $p\ge5$: \done{} (\lean{exists\_fiducial}, one explicit vector, $p$ a variable).
+\item $p\equiv1\pmod3$, $7\le p\le5022$: all 331 such primes are proved by integer certificates checked by exact Python verifiers. (The project has 359 certificates in all. The other 28 are for primes $p\equiv2\pmod3$ from 5 through 257, which Lean already covers.) \textbf{Not in Lean.} Lean already has the theorem that turns a certificate into an exact fiducial. What is missing is checking each certificate's inequalities inside Lean.
+\item $p\equiv7,19\pmod{24}$, $p$ large: a \textbf{conditional} Lean theorem, \lean{exists\_fiducial\_h0}. Most of its inputs are now proved in Lean. On 30 December the curvature bound was proved at the centre $w_c$ ($\lVert D^2F(w_c)\rVert\le131\sqrt p$ on the horizontal space, with no Weil bound). Three hypotheses are \textbf{open mathematics}: the core spectral bound (Theorem 3's tests), $N_0\le\nu$ and $R\le r^4$. A fourth, curvature on the whole ball, is formalization work only. Transfer V (Section~\ref{sec:tv}) gives a sharper, paper-level version of this theorem, starting at $p=5023$, with two open inequalities. It is not in Lean.
+\item $p\equiv1,13\pmod{24}$, $p$ large: \textbf{no conditional theorem yet}. Here the single-phase Gram matrix is too small for the transfer test used in the other two classes, and the route is open mathematics.
+\item The \textbf{gap}: primes $p\equiv1\pmod3$ from 5023 up to the threshold where the analytic theorem starts. Neither certificates nor the theorem cover them yet. With the Lean constants the threshold is near $p\approx50{,}000$, which leaves about 2{,}200 primes. For $p\equiv7,19\pmod{24}$, Transfer V's directional argument would remove the gap entirely, if its two inequalities and Transfer IV's curvature constant $83$ are established.
+\end{itemize}
+
+\textbf{Bottom line.} Formalization alone cannot finish the universal proof. New mathematics is needed for three inequalities on the $7,19\pmod{24}$ route and for the whole $1,13\pmod{24}$ route. Separately, there is formalization work that needs no new ideas: curvature on the ball, the existence of the paper's row choice, certificate checking in Lean, sharper constants, and the Zhu criterion. I can't give a date for a complete Lean proof, because it depends on the open problems in Section~\ref{sec:open}.
+
+\section{The target statement}
+
+\textbf{Line tests.} For $s\in\F\setminus\{0,-1\}$ put $v_s=(1,s,-1-s)$. The line test of $z:\F\to\mathbb C$ is
+\[
+R_s(z)=\sum_{\substack{A,B\in\F^3\\ B-A\in\F v_s,\ v_s\cdot(A+B)=0}} z_{A_1}z_{A_2}z_{A_3}\,\overline{z_{B_1}z_{B_2}z_{B_3}} .
+\]
+In Lean this is \lean{lineTest s z}, written out as a finite sum.
+
+\textbf{The universal statement} (Astra's \lean{Fast.lean} and \lean{AllPrimes.lean}):
+\begin{verbatim}
+def Good (p : ℕ) [Fact p.Prime] : Prop :=
+  ∃ z : ZMod p → ℂ, ∑ i, Complex.normSq (z i) = 1 ∧
+    ∀ s : ZMod p, s ≠ 0 → s ≠ -1 → lineTest s z = 3 / ((p : ℂ) + 2)
+
+def AllLines : Prop := ∀ (p : ℕ) [Fact p.Prime], Good p
+\end{verbatim}
+\lean{all\_primes\_of\_certificates} already proves that \lean{AllLines} follows from a certificate (a \lean{Witness}) at every prime $p\equiv1\pmod3$, $p\ge5$. It handles $p=2,3$ and the class $p\equiv2\pmod3$ by itself. So the universal theorem is exactly the statement that \lean{Good p} holds for every prime $p\equiv1\pmod3$.
+
+\textbf{From line tests to 3-designs.} By Zhu, Mao and Yi, the line tests of $z$ equal $3/(p+2)$ exactly when the Clifford orbit of $z$ is a projective 3-design. This criterion is cited and not formalized. The plan is to formalize it after the universal theorem.
+
+\section{Coverage by residue class and size}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.9cm}X@{}}
+\toprule
+Primes & Status & How, and what is missing\\
+\midrule
+$p=2,3$ & \done & \lean{binary}, \lean{ternary} (Astra).\\
+$p\equiv2\pmod3$, $p\ge5$ & \done & \lean{exists\_fiducial} (TwoModThree.lean): the cubic-phase vector with a root $u$ of a degree-6 polynomial. Uses only the standard axioms.\\
+$p\equiv1\pmod3$, $7\le p\le5022$ & \py & 331 primes, each with a certificate (sparse, extension or full-support). Lean has the certificate-to-zero theorem (\lean{exists\_fiducial\_of\_certificate}, Astra's \lean{from\_witness}). Checking the certificates' inequalities inside Lean is not done.\\
+$p\equiv1\pmod3$, $5023\le p<P_0$ & \open & The gap. $P_0$ is the threshold of the analytic theorem (Section~\ref{sec:threshold}): about 50{,}000 with the Lean constants and about 11{,}900 with Astra's sharper curvature constant. Each gap prime needs either a certificate or a lower $P_0$. For $p\equiv7,19\pmod{24}$ Transfer V would lower $P_0$ to 5023 (Section~\ref{sec:tv}).\\
+$p\equiv7,19\pmod{24}$, $p\ge P_0$ & conditional & \lean{exists\_fiducial\_h0}. Open: the core spectral bound, $N_0\le\nu$, $R\le r^4$. Formalization only: curvature on the ball and the existence of the paper's row choice. On paper, Transfer V lowers the start to $5023$ with two open inequalities (Section~\ref{sec:tv}).\\
+$p\equiv1,13\pmod{24}$, $p\ge P_0$ & \open & No conditional theorem. The fixed spectral threshold fails at single phases (at $p=5113$, every phase has $\lambda_{\min}(G_c)\le.035$, against the required $.16$). A different transfer, a correction formula for these classes and uniform estimates are all needed.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[every node/.style={font=\small}, box/.style={draw,rounded corners,align=center,inner sep=4pt,text width=3.2cm}]
+\node[box,fill=MidnightBlue!10,text width=3.4cm] (all) at (0,1.9) {\textbf{AllLines}\\every prime $p$};
+\node[box,fill=ForestGreen!15] (a) at (-6,0) {$p=2,3$ and\\ $p\equiv2\ (3)$\\ \textbf{done}};
+\node[box,fill=RoyalBlue!12] (b) at (-2,0) {$p\equiv1\ (3)$, $p<P_0$\\ certificates\\ \textbf{not in Lean}};
+\node[box,fill=Bittersweet!15] (c) at (2,0) {$7,19\ (24)$, $p\ge P_0$\\ conditional theorem\\ \textbf{3 open + 2 formal}};
+\node[box,fill=BrickRed!12] (d) at (6,0) {$1,13\ (24)$, $p\ge P_0$\\ no theorem yet\\ \textbf{open}};
+\draw[-{Latex}] (a.north) -- (all); \draw[-{Latex}] (b.north) -- (all); \draw[-{Latex}] (c.north) -- (all); \draw[-{Latex}] (d.north) -- (all);
+\end{tikzpicture}}
+\end{center}
+
+\section{What is proved in Lean}
+
+All of this is in \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/tree/main/Lean}{\texttt{Lean/}} of the repository: 35 files and about 9{,}400 lines, on Lean 4.24.0 and Mathlib v4.24.0. \lean{Check.lean} prints the axioms of 89 headline theorems. Every one depends only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. A fresh clone of \texttt{673b0c4} was built and checked on 30 December.
+
+\subsection{Complete results}
+\begin{itemize}
+\item \textbf{$p\equiv2\pmod3$} (\lean{TwoModThree.lean}, 1012 lines). One explicit unit vector passes every line test, for every such prime $p\ge5$.
+\item \textbf{Local existence for every prime} (\lean{Existence.lean}, \lean{Certificate.lean}). This is a Newton--Kantorovich argument. Suppose that at a state $y$ the derivative has a right inverse $B$, the derivative is Lipschitz on a ball, and the residual is small. Then a fiducial exists. This is the logical core of both the analytic route and the certificate route.
+\item \textbf{Part K, Theorem 3} (\lean{TransferTest.lean}). The six-column transfer test certifies $G\succ bI$ from small matrices, for real matrices of any size.
+\end{itemize}
+
+\subsection{The conditional theorem for $p\equiv7,19\pmod{24}$}
+These are the paper's own objects, in Lean, with $p$ a variable.
+\begin{itemize}
+\item \textbf{The map} (\lean{Paper.lean}, \lean{Rows.lean}). Page I2's map $F_v(x)=\sum_u\prod_i f_x(v_iu)-\frac{3p}{p+2}\lVert x\rVert^6$ equals $p$ times the line-test residual (\lean{paperMap\_eq}). One row per class suffices, because line tests are invariant under the six symmetries of $v$ (\lean{lineTest\_of\_reflTransGen}).
+\item \textbf{The quartic state} (\lean{Quartic.lean}). For $w_c(j)=e(-cj^4)/\sqrt p$ we get $R_s(w_c)=(3p-2)/p^2$ and $F(w_c)=\delta\mathbf1$, where $\delta=4(p-1)/(p(p+2))$. Also $\sqrt p\,\lVert F(w_c)\rVert\le1.637$.
+\item \textbf{The derivative} (\lean{Derivative.lean}, \lean{Horizontal.lean}). In the orthonormal basis $d_t,\ i\,d_t$ of the horizontal space, $DF(w_c)$ is the explicit matrix $J$, with entries $6\operatorname{Re}(\text{amp}\cdot B_v(2t^4/(3c)))/p$.
+\item \textbf{The Gram matrix} (\lean{Gram.lean}, \lean{Counts.lean}, \lean{GramIdentity.lean}, \lean{Blocks.lean}). For $p\equiv3\pmod4$ we have $JJ^\top=36\bar G$. The Gram identity, proved with Gauss sums and Mathlib's Dirichlet characters, expresses $\bar G$ through cubic point counts. Theorem 3's tests are stated directly on the blocks of this count matrix.
+\item \textbf{The correction $h_0$} (\lean{Kernel.lean}, \lean{HZero.lean}). The kernel $K(t)$ with its Fourier inversion and Parseval identities. The paper's explicit $h_0$ satisfies $F(w_c)+Jh_0=(\delta/2)a$, which is zero off the repeated row, and $\sqrt p\,\lVert h_0\rVert<1/3$.
+\item \textbf{Theorem 1 at $h_0$, with no curve estimate} (\lean{LinearH0.lean}). Counting rows proves $\sqrt p\,\lVert F(w_c)+Jh_0\rVert\le1.225\,\lVert F(w_c)\rVert$. The paper's bound $.52$ at $h_{4/5}$ uses Deligne's theorem, which Mathlib cannot express. $h_0$ avoids it at the price of a larger prime threshold.
+\item \textbf{Page I7 with free constants} (\lean{I7General.lean}, \lean{Corollary.lean}). The contraction argument and the K6 corollary ($\sigma_{\min}(A)\ge2$ from $JJ^\top=36G$, $G\succeq b'I$ and $R\le r^4$), with every constant a parameter.
+\end{itemize}
+
+\subsection{The curvature bound at the centre}
+\begin{itemize}
+\item \lean{Curvature.lean}. By polarization, the Hessian norm is the largest second derivative along a line (\lean{norm\_le\_of\_diag}). That second derivative is computed explicitly (\lean{fderiv2\_redResidual\_apply}).
+\item \lean{Cone.lean}. For $p\equiv3\pmod4$, $\operatorname{Re}\sum_{\lambda\ne0}e(D\lambda^4)=p[D=0]-1$. A cone identity turns exponential sums with quartic phase into point counts. The file also has Gram and Frobenius tools.
+\item \lean{HessKernel.lean}. At $w_c$, the Hessian is a sum of 15 explicit kernels (9 mixed, 3 pure, 3 conjugate pure).
+\item \lean{LineCubic.lean}, \lean{HessSplit.lean}. On the cone $\kappa=0$ the kernels are exact: the identity part $18-36/p$ cancels the centring term to $-72/(p(p+2))$. Off the cone, every kernel has Frobenius norm$^2\le3p$.
+\item \lean{GramOff.lean}. Between two different rows, every Gram entry has $|\operatorname{Re}\Gamma|\le3p/(p-1)$, for all 15 types. The key non-degeneracy is algebraic. For each type, a coefficient of the relevant binary cubic factors into pieces that vanish only when the two rows lie in the same class, or when a row is repeated or isotropic. The factorizations were found with sympy and are checked by Lean.
+\item \lean{HessBound.lean}. Rows lie in pairwise distinct classes, and at most two rows are exceptional. Assembling gives \lean{norm\_hess\_wc\_le}: for every prime $p\equiv3\pmod4$ with $p\ge27$ and the paper's rows,
+\[
+\bigl\lVert D^2_{\text{hor}}F(w_c)\bigr\rVert\le131\sqrt p .
+\]
+\end{itemize}
+
+\section{The conditional theorem and its remaining hypotheses}
+
+\lean{exists\_fiducial\_h0} concludes \lean{Good p} for a prime $p\ge4900$ with $p\equiv3\pmod4$. It needs a phase $c\ne0$, the paper's rows (\lean{hcover} and $6n\le p+5$), constants $b',s,r,\nu,H,t,q_0$ with
+\[
+s^2\le36b',\quad Ht<s-r,\quad t+\tfrac13<q_0\le\sqrt p,\quad (1.225+\nu)\cdot1.637\le q_0\bigl((s-r)t-Ht^2/2\bigr),
+\]
+and the following hypotheses at $y_0=w_c+h_0$.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}X>{\raggedright\arraybackslash}p{3.1cm}@{}}
+\toprule
+Hypothesis & Meaning & Status\\
+\midrule
+$\|w\|=1$, $\|\Phi\|\le1$, $\sqrt p\|F(w)\|\le1.637$ & state, basis, residual & \done\\
+displacement & $\sqrt p\,\|h_0\|<1/3$ & \done\\
+linear error & $\le1.225\,\|F(w_c)\|/\sqrt p$ at $h_0$ & \done\\
+derivative, Gram & $A=J+\Delta$; $JJ^\top=36\bar G$, $\bar G$ from counts & \done\\
+\lean{hcover}, $6n\le p+5$ & one row per class & \form\\
+\lean{hHess} & $\|D^2F\|\le H\sqrt p$ on the ball of radius $t/\sqrt p$ about $y_0$ & centre \done; ball \form\\
+\lean{hL}, \lean{hD}, \lean{hS}, \lean{hH}, \lean{hHK} & Theorem 3's tests on the count matrix, which give $\bar G\succ b'I$ & \open\\
+\lean{hN} & $\sqrt p\,\|F(y_0)-F(w_c)-Jh_0\|\le\nu\|F(w_c)\|$ & \open\\
+\lean{hR} & $R=\sum_{u,v}\bigl(\sum_j\Delta_{uj}\Delta_{vj}\bigr)^2\le r^4$, $\Delta=DF(y_0)-J$ & \open\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Transfer V: the repeated row}\label{sec:tv}
+
+Astra's Transfer V (30 December 2026, \texttt{Every\_Prime/transfer/Transfer-V}) is a paper-level argument, not a Lean proof. It changes the $7,19\pmod{24}$ route in one place. At $h_0$ the linear error $F(w_c)+Jh_0=(\delta/2)e$ lies on a single output row, the repeated class $(1,1,-2)$ with unit vector $e$. Transfer V asks the derivative to be correspondingly stronger in that one direction, and bounds the image of the contraction ball direction by direction.
+
+\textbf{Theorem D1 (conditional).} Let $p\ge5023$, $p\equiv7,19\pmod{24}$, $q=\sqrt p$, $t=.022$, one row per class, $y=w_c+\Phi_ph_0$, $A=DF(y)\Phi_p$, $\Delta=A-J$, $G=JJ^\top/36$ and $m=F(y)-F(w_c)-Jh_0$. Assume the horizontal Hessian bound $83q$ on the ball of radius $t/q$ about $y$. If
+\begin{align*}
+\text{(1)}\quad & G\succeq .16\,I+.09\,ee^\top,\\
+\text{(2)}\quad & \Delta\Delta^\top+\tfrac{p}{t^2}\,mm^\top\preceq .32\,I,
+\end{align*}
+then an exact fiducial exists within $t/q$ of $y$.
+
+\textbf{Why it matters.} The theorem starts at $5023$, with no gap, for these two classes. Inequality (2) follows from the existing targets $R\le16/625$ and $N_0\le.38$, because $.16+(.38\cdot1.637/(70.87\cdot.022))^2=.3192<.32$. Inequality (1) is the old spectral target $G\succeq.16I$ with an extra $.09$ on the repeated row. Its Part K test changes only by $D\mapsto D-\operatorname{diag}(.09,0)$.
+
+\textbf{What was checked here.}
+\begin{itemize}
+\item The proof on page D2: every constant was rechecked in exact rational arithmetic, including the factorization $5.76+3.24x^2-(1.713+1.287x)^2=(1-x)(2.825631-1.583631x)$ and strictness at $x=1$ with the unrounded slope $401065/311828$. The contraction argument (pseudo-inverse, image bound, Lipschitz bound $83t<\sigma_{\min}(A)$) was read line by line and is correct given (1), (2) and the curvature bound.
+\item The finite checks: \texttt{check.py} was rerun. It reproduces \texttt{check.log} byte for byte: (1) and the modified Part K test pass at all 24 primes $p\equiv7,19\pmod{24}$ in $[5011,5779]$.
+\item Independently, the Gram matrix built by \texttt{check.py} agrees with the repository's own formula in \texttt{explicit\_state.py} to $3\cdot10^{-15}$, and a floating-point eigenvalue computation gives $\lambda_{\min}(G-.09ee^\top)\approx.256$, $.246$, $.256$ at $p=5023$, $5419$, $5779$.
+\end{itemize}
+
+\textbf{What is still open.} Inequalities (1) and (2) for all large $p$; the curvature constant $83$ (Transfer IV, not reviewed or formalized; Lean has $131\sqrt p$ at the centre only); and a Lean version of D1, which would need a directional variant of the I7 contraction theorem. The classes $p\equiv1,13\pmod{24}$ are not affected: Transfer III shows that even $G\succeq.16I$ fails at every phase for $p=5077$ and $5113$.
+
+\section{Remaining work that needs no new mathematics}
+
+\subsection{F1. Curvature on the whole ball (next step)}
+The hypothesis \lean{hHess} asks for the Hessian at every point $x$ with $\|x-y_0\|\le t/\sqrt p$. Since $\sqrt p\|h_0\|<1/3$, all these points satisfy $\sqrt p\|x-w_c\|\le1/3+t<.37$. $F$ is a polynomial of degree 6, so
+\[
+D^2F(w_c+e)=D^2F(w_c)+D^3F(w_c)[e]+\tfrac12D^4F(w_c)[e,e]+\tfrac16D^5F(w_c)[e^3]+\tfrac1{24}D^6F(w_c)[e^4]
+\]
+exactly, with no remainder. The Lean proof bounds the first term. What remains is to bound the derivative tensors of orders 3 to 6 at $w_c$, in the horizontal directions, applied to $e$ with $\sqrt p\|e\|<.37$. The transfer note's T11 states bounds $31.5q$, $31q$, $6p$ and $2p$ for orders 3 to 6, in that note's normalization. Transfer IV combines them into about $39\sqrt p$ on its ball $\sqrt p\|x-w\|\le.49$. I have not yet checked these bounds or their scaling term by term. That check is the first part of F1.
+
+This is elementary. It needs Cauchy--Schwarz and Hölder for the Weyl coefficients $f_x$, and $\|f_x\|_2=\sqrt p\,\|x\|^2$. The size is comparable to one of the curvature stages. Afterwards the curvature constant is roughly $H\approx131+39\approx170$.
+
+\subsection{F2. The paper's row choice}
+The theorem assumes a map \lean{rowOf} that hits every class (\lean{hcover}) and uses at most $(p+5)/6$ rows. Such a map exists. The classes are the orbits of the six symmetries $s\mapsto1/s,\,-1-s,\dots$. Generic classes have size 6, the repeated class has size 3 and the isotropic class has size 2, so there are exactly $(p+5)/6$ classes when $p\equiv1\pmod6$. This is not yet proved in Lean. It is a small task.
+
+\subsection{F3. Sharper constants}
+The constant $131$ is crude, because each of the 15 kernel types is bounded separately, with the triangle inequality. Transfer IV, Theorem 2, reports about $41\sqrt p$ for the same degree-two part, from exact diagonal counts and one Gram matrix over all mixed masks. Numerically the Hessian norm at $w_c$ is about $58$ at $p=67$ and $103$, that is, below $8\sqrt p$. A smaller $H$ lowers the threshold $P_0$ (Section~\ref{sec:threshold}).
+
+\subsection{F4. Certificates inside Lean}
+The certificates for the 331 primes $p\equiv1\pmod3$, $p\le5022$, are checked in exact integer arithmetic by Python verifiers. Lean has their analytic meaning (Astra's \lean{Witness}, with \lean{from\_witness}). The certificate data, roughly $p$ complex coordinates and dense matrices with about $p/6$ rows, would have to be checked inside Lean. There are three options:
+\begin{itemize}
+\item Kernel-checked arithmetic, through \lean{decide} or \lean{norm\_num} on integer matrices. This is fully trusted but very likely infeasible at $p$ in the thousands.
+\item \lean{native\_decide}. This is feasible, but it adds the axiom \lean{Lean.ofReduceBool}, which trusts the compiler, so the proof would no longer use only the standard axioms.
+\item A smaller certificate format. A certificate designed so that a kernel-checkable proof is affordable, for example one with a sparse support, as the extension certificates for $p<1300$ already have. Whether this scales to $p$ near 5000 is untested.
+\end{itemize}
+This choice of trust model is yours. It affects what the final theorem can claim.
+
+\subsection{F5. The Zhu--Mao--Yi criterion}
+It converts line tests into the 3-design property, through the representation theory of the Clifford group and the frame-potential (Welch bound) characterization. This is a substantial formalization, independent of everything above, and planned for after the universal proof.
+
+\subsection{F6. The $p\equiv1\pmod4$ versions}
+The Lean Gram identity $JJ^\top=36\bar G$ and the Lean curvature proof use $p\equiv3\pmod4$, through $\operatorname{Re}\sum_\lambda e(D\lambda^4)=p[D=0]-1$. For $p\equiv1\pmod4$, Transfer IV's phase-averaging inequality $D_c(a)\le d\,\operatorname{avg}_{c'}D_{c'}(a)$, with $d=2$ or $4$, would extend the curvature bound at the cost of a factor $\sqrt d$. This is formalization once the $1,13\pmod{24}$ route exists.
+
+\section{Open mathematical problems}\label{sec:open}
+
+\subsection{O1. The core spectral bound (the central problem)}
+\textbf{Statement.} For every prime $p\equiv7,19\pmod{24}$ beyond some point, the count matrix $\bar G$ satisfies $\bar G\succeq b'I$ with $b'=.16$. Equivalently, Theorem 3's tests hold: the core inequality $\lambda_{\min}(L)\ge a=.22$ together with the six-column matrix test.
+
+\textbf{Evidence.} The tests pass in exact integer arithmetic at all 24 primes of these classes from 5011 to 5779.
+
+\textbf{Partial results.}
+\begin{itemize}
+\item Transfer III, S1--S4: $.13k<\operatorname{tr}((L-I)^2)<.197k$, fewer than $.227n$ eigenvalues at or below $.16$, and every sparse direction is controlled. A Stepanov-type elementary bound $|\sum\eta(f)|<2.85\sqrt p$ for cubic character sums is also given. The least eigenvalue is not controlled uniformly.
+\item Part L proposes a proof that the bulk spectrum follows a free law, and that the six-column test holds for $p\ge4\cdot10^{14}$. It has not been checked by a specialist, and its threshold is far beyond any certificate range.
+\end{itemize}
+
+\textbf{Why it is hard.} A uniform lower bound on the smallest eigenvalue of an arithmetic Gram matrix needs control of every direction, not only of averages or traces. The known methods give the second moment, which bounds the number of small eigenvalues but not whether one exists.
+
+\subsection{O2. The nonlinear remainder $N_0\le\nu$}
+\textbf{Statement.} $\sqrt p\,\|F(w_c+h_0)-F(w_c)-Jh_0\|\le\nu\,\|F(w_c)\|$ with $\nu=.38$.
+
+\textbf{Evidence.} In floating point, $N_0\le.353$ at all 24 primes from 5011 to 5779, within $.0005$ of the paper's $N_{4/5}$.
+
+\textbf{Partial results.} Transfer III, S5--S7, rewrites these remainders as exact rational quantities, with the moving correction handled through Galois symmetry. Uniform upper bounds are open.
+
+\subsection{O3. The derivative change $R\le r^4$}
+\textbf{Statement.} $R=\sum_{u,v}\bigl(\sum_j\Delta_{uj}\Delta_{vj}\bigr)^2\le16/625$ for $\Delta=DF(w_c+h_0)-DF(w_c)$ restricted to the horizontal space. This is a Schatten-4 bound, $\|\Delta\|_{S_4}\le.4$.
+
+\textbf{Evidence.} About $.0156$ at $p=5023$, measured at the paper's $h_{4/5}$, and decreasing roughly like $3p^{-1/4}$ in the $S_4$ form. \textbf{Not yet computed at $h_0$.} That is a cheap numerical check worth doing next, since the Lean theorem now uses $h_0$.
+
+\textbf{Status.} Open uniformly.
+
+\subsection{O4. The classes $p\equiv1,13\pmod{24}$}
+For $p\equiv1\pmod4$ the Gram matrix at a single phase is not the average $\bar G$.
+\begin{itemize}
+\item \textbf{The K6 corollary fails.} Transfer III certifies upper bounds $\lambda_{\min}(G_c)<.035$ at every phase of $p=5113$ and $<.158$ at $5077$. The fixed threshold $.16$ therefore fails, and the K6 corollary cannot be used.
+\item \textbf{A replacement exists only at one prime.} Transfer IV proposes a two-moment test with regularization $\lambda=64/p$: $\lambda^2\operatorname{tr}K^2\le1/4$ and $p^2b^\top Kb\le1/1600$. It certifies this at one corrected centre for $p=5113$ under a stated floating-point model. Uniform estimates for the trace and the residual are open.
+\item \textbf{No explicit correction yet.} There is no analogue of $h_0$ with proved distance and linear error for these classes yet. Transfer III, S5, gives the symmetry rules a moving correction must obey.
+\end{itemize}
+This route needs its own theory, comparable in size to Parts I and K together.
+
+\subsection{O5. The gap primes}\label{sec:threshold}
+With $s=2.4$ (from $b'=.16$), $r=.4$ (from $R\le16/625$), $\nu=.38$ and $\ell=1.225$, the best choice of $t$ in the constraint of Section 4 gives $q_0\ge1.3137\,H$, so $P_0\approx(1.3137H)^2$:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Curvature constant $H$ & $q_0$ & $P_0$ & \shortstack[r]{primes $p\equiv1\ (3)$\\ in $[5023,P_0)$} & \shortstack[r]{of which\\ $7,19\ (24)$}\\
+\midrule
+69.4 (transfer note T8--T12, unreviewed) & 91.2 & 8{,}310 & 191 & 91\\
+83 (Transfer IV, claimed) & 109.0 & 11{,}890 & 375 & 191\\
+95 (paper, Weil bounds) & 124.8 & 15{,}571 & 569 & 287\\
+$\approx170$ (Lean's 131 plus the ball terms) & 223.3 & 49{,}861 & 2{,}219 & 1{,}117\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To close the gap with no new certificates, $P_0\le5023$ would need $H\le54$ with $\ell=1.225$. With the paper's $\ell=.52$ at $h_{4/5}$, which needs Deligne's theorem or the transfer note's elementary replacement, $H\le96$ would suffice. That is why the paper's range starts at 5011. So there are two levers: better constants (F3, and formalizing the $h_{4/5}$ step), and more certificates. The certificate engine reached 5011 on 29 December.
+
+\section{Recommended order, if the work resumes}
+\begin{enumerate}
+\item \textbf{Transfer V}: target its inequalities (1) and (2) directly. They replace O1--O3 for $p\equiv7,19\pmod{24}$ and would close those classes from 5023 on, given curvature $83$.
+\item \textbf{F1}: curvature on the ball. This finishes \lean{hHess} in Lean for $p\equiv7,19\pmod{24}$.
+\item \textbf{F2}: the row choice. After this the conditional theorem has exactly three hypotheses, all open mathematics.
+\item \textbf{Numerics at $h_0$}: compute $R$ and $N_0$ at $y_0=w_c+h_0$ over a range of primes, to confirm the constants $r=.4$, $\nu=.38$ are realistic at $h_0$.
+\item \textbf{Research (O1--O3)}: the core spectral bound first. Without it nothing else on this route closes. These are good tasks for Astra, kept separate from the formalization above to avoid overlap.
+\item \textbf{F3}: lower $H$, and therefore $P_0$, by bounding the kernel types jointly.
+\item \textbf{F4}: decide the certificate trust model, then formalize certificate checking.
+\item \textbf{O4}: the $1,13\pmod{24}$ route.
+\item \textbf{F5}: the Zhu criterion, last, as planned.
+\end{enumerate}
+
+\section{How to check}
+From the repository root:
+\begin{verbatim}
+cd Lean
+lake build                 # builds all 35 files
+lake env lean Check.lean   # prints the axioms of 89 headline theorems
+\end{verbatim}
+Transfer V's finite checks: \texttt{cd Every\_Prime/transfer/Transfer-V \&\& python3 -B check.py}.
+Every listed theorem should depend only on \lean{[propext, Classical.choice, Quot.sound]}. The record of the last run is \lean{Lean/check.log}. The project README and \lean{Lean/README.md} describe every theorem named here.
+
+\appendix
+\section{Lean files by topic}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}p{4.6cm}Xr@{}}
+\toprule
+Topic & Files & Lines\\
+\midrule
+$p\equiv2\pmod3$ & TwoModThree & 1012\\
+Local existence, certificates & Existence, Certificate & 351\\
+Theorem 3 (transfer test) & TransferTest & 367\\
+Map, rows, corollary, assembly & Paper, Rows, Corollary, Conditional, I7General, Blocks & 1091\\
+Quartic state, derivative & Quartic, Derivative, Horizontal & 1126\\
+Gram matrix and identity & Gram, Counts, GramIdentity & 870\\
+Correction $h_0$, Theorem 1 at $h_0$ & Kernel, HZero, LinearH0 & 766\\
+Curvature & Curvature, Cone, HessKernel, LineCubic, HessSplit, GramOff, HessBound & 3316\\
+Astra's Transfer v2 files & AllPrimes, Box, Fast, Formula, Generated, Scaled, Seed, Small, Three & ---\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

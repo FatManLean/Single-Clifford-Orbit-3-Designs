@@ -1,0 +1,284 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,top=.96in,bottom=.92in,headheight=16pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{142B46}
+\definecolor{jade}{HTML}{00645E}
+\definecolor{mist}{HTML}{E8F5F1}
+\hypersetup{colorlinks=true,allcolors=jade,pdftitle={Single Clifford orbit 3-designs | Spectral estimates and exact ray sums},pdfauthor={Research note for FatManLean}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{jade} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
+\fancyhead[R]{\small\sffamily\color{ink} Transfer III \quad $\cdot$ \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{ink}Single Clifford orbit 3-designs \quad / \quad Apache 2.0}
+\fancyfoot[R]{\small\sffamily\bfseries\color{jade}S\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\pg}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}{\small\color{jade}\sffamily\bfseries #1}\par{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\color{jade}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\operatorname{Re}}
+\newcommand{\pr}{\textbf{\color{jade}Proved.} }
+\newcommand{\co}{\textbf{\color{ink}Conditional.} }
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\G}{\Gamma}
+\newcommand{\ep}{\mathrm e}
+\linespread{1.07}
+\begin{document}
+\pg{TASK 1 \quad / \quad SPECTRUM}{How much of the spectrum is controlled?}
+Take $p=6m+1\ge5023$ prime, $q=\sqrt p$, $n=m+1$, $k=m-1$. Use the real Euclidean convention of the \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/tree/main/Lean}{Lean project}. Write $F=\texttt{paperMap}$, $w_c=\texttt{wc}$, $\Phi=\Phi_p$, $J_c=\texttt{Jp}$, and $G=\texttt{Gcount}$. The project identifies $G$ with the average of $G_c=J_cJ_c^\top/36$. In Tasks 1 and 2 take $p\equiv7,19\bmod24$, so $G_c=G$.
+
+\callout{\textbf{Proved here, subject to independent review.} For the ordinary core $L$ and the full count matrix,
+\[
+ .13 k < \tr((L-I)^2)<.197 k,\qquad
+ \#\{\lambda_i(G)\le .16\}<.227 n .
+\]
+Every unit vector with $\norm{x}_1^2\le .27\sqrt p$ satisfies $x^\top Gx>.16$. An explicit positive lower bound for the whole spectrum appears on S4. It tends to zero.}
+
+\sub{Where the proof stops}
+\co The missing estimate is a positive constant independent of $p$ for the least eigenvalue. S4 gives a sufficient growing-degree trace test which explicitly detects even one outlier. The second moment above cannot establish that test. Task 2 reduces both nonlinear quantities to rational forms, with their signs intact. Task 3 gives a separate bound for individual phases and finite tests. The three results do not prove universal existence.
+
+\sub{Notation and inputs}
+Write $\eta$ for the quadratic character on $\G=\F^\times$, $\chi$ for a cubic character, both extended by zero. For $v=(1,s,-1-s)$, set $U=1+s+s^2$, $V=-s(1+s)$, $T=U^3/V^2$. The ordinary set $\mathcal S$ excludes $T_R=27/4$ and $T_I=0$. The $k$ remaining labels are distinct. Write
+\[
+ g(x)=\#\{t:t(t-1)^2=x\}-1,\qquad C_{u,T}=g(u/T),
+ \qquad W=C^\top\operatorname{diag}(\eta) C/p
+\]
+on all of $\G$. Then $L=I+W_{\mathcal S,\mathcal S}$ by Part K. For unit $x$ supported on $\mathcal S$, T17 gives
+$x^\top Lx=(1-1/p)\norm{P_4x}^2+2\norm{P_+Cx}^2/p$.
+Here $P_4$ selects the four characters of orders $1,2,3$ and $P_+$ samples the squares. We estimate the compression by counting pairs of labels at each ratio.
+
+\pg{TASK 1 \quad / \quad ELEMENTARY COUNT}{An auxiliary polynomial for cubic counts}
+\pr For a squarefree cubic $f$ over $\F$,
+\[
+ \left|\sum_{x\in\F}\eta(f(x))\right|<2.85q .
+\]
+We give the polynomial argument in full so no external curve bound is needed.
+
+Work in $\F[X,Y]/(Y^2-f(X))$. Give $X,Y$ weights $2,3$. A reduced polynomial has form $a(X)+Yb(X)$, with weight $\max(2\deg a,3+2\deg b)$. This is exactly the degree of $a^2-fb^2$ for nonzero pairs, since the two degrees have opposite parity. The latter polynomial is multiplicative under multiplication of reduced expressions, so weights add. The space of weight at most $A\ge1$ has dimension $A$, one monomial for every weight from $0$ through $A$ except $1$.
+
+Let $h=\lfloor q\rfloor$, $B=h+2$, $A=\lfloor 3h(h+1)/4\rfloor+1<p$. With $u,v$ ranging over the two monomial bases of weights at most $A,B$, form
+\[
+ P=\sum_{u,v} a_{uv}u v^p,\qquad
+ D=2Y\partial_X+ f'(X)\partial_Y .
+\]
+The $AB$ products have distinct weights since $A<p$. The derivation preserves the relation, raises weight by at most one, and kills $p$th powers. Impose the identities $\sum a_{uv}(D^j u)v=0$ for $0\le j<h$. They require at most
+\[
+ h(A+B)+h(h-1)/2<AB
+\]
+linear equations since $2A>3h(h+1)/2$. Thus a nonzero $P$ exists. Its derivatives through order $h-1$ vanish at every rational point by $v^p=v$ there.
+
+For $x$ with $f(x)=y^2\ne0$, substitute $X=x+t$ and solve $Y^2=f(x+t)$ recursively modulo $t^h$ with constant term $y$. Each step divides by $2y$. Along this substitution $D$ acts as $2Y\,d/dt$ to the available precision. A first nonzero coefficient of degree $j<h$ would give nonzero $j$th derivative since $(2y)^j j!\ne0$. Thus both substitutions $y,-y$ vanish through order $h-1$. Their product is divisible by $t^{2h}$ in the norm polynomial, using lifts to precision $2h$.
+
+Hence the number of affine points is at most $(A+pB)/h+3$, counting up to three branch points separately. Subtract $p$ and use $q/h<1+1/h$, $h\ge70$. The result is below $2.85q$. Applying the same argument to a nonsquare times $f$ gives the opposite inequality.
+
+\pg{TASK 1 \quad / \quad COMPRESSION}{Counting labels with a prescribed ratio}
+\pr Write $d(x)=\eta(x(4-27x))$, $a(x)=(1+d(x)+2g(x))/6$. At $x\ne4/27$ the cubic defining $g$ has $0,1,3$ roots. Its discriminant is $x(4-27x)$, whose sign is the parity of Frobenius on the roots by the Vandermonde product. Thus $a$ indicates three roots. At $4/27$ it is $1/2$. Consequently $1_{\mathcal S}(1/x)=a(x)-[27x=4]/2$ by the ordinary label criterion in \textit{PhaseDesigns} III.4.
+
+Fix $r\ne1$ in $\G$ and put $N_r=|\mathcal S\cap r\mathcal S|$. Then
+\[
+ \left|36N_r-p\right|\le 11.4q+70 . \tag{1}
+\]
+Indeed $\sum g=\sum d=-1$, the second by the elementary quadratic count and $\eta(-27)=1$. The correlation of $d(x),d(rx)$ has modulus at most two, by cancelling $x^2$ and restoring zero. For $g$ the correlation is
+$-1-\eta(r)-2\R\chi(r)$ by the four deficient Fourier modes of T7. For the mixed sum substitute $x=t(t-1)^2$:
+\[
+ \sum_{x\in\G}g(x)d(rx)=
+ \sum_{X\in\F}\eta\big(r(4X^3-27r(X-1)^2)\big)
+ -\eta(-27r^2)-\eta(r)+1.
+\]
+Here $X=1/t$ and the two omitted labels are $0,1$. The cubic is squarefree since a repeated root would require $X=3,r=1$. S2 bounds this by $2.85q+3$ in modulus. The reversed sum uses $1/r$. Because $\eta(-27)=1$, each mixed sum has modulus at most $2.85q+1$. In the product of the two $6a$ factors, the constant and single sums total $p-7$. The two half-weights cost at most $36$ upon deletion. The total error is therefore at most $7+2+16+4(2.85q+1)+36=11.4q+65$, proving (1).
+
+\sub{Compression energy}
+Set $\kappa(r)=p^{-1}\sum_x\eta(x)g(x)g(rx)$ on $\G$. Then $W_{T,T'}=\eta(T)\kappa(T/T')$. By T7, $C/q$ is unitary off four modes and contractive everywhere. At least $p-1-8$ dimensions retain norm under $W$ by excluding the four modes and their quadratic partners. All columns have the same norm, so $1-8/(p-1)\le\sum_r\kappa(r)^2\le1$. The diagonal satisfies $p\kappa(1)=-2-\eta(3)$ by K4. Thus
+$\tr((L-I)^2)=k\kappa(1)^2+\sum_{r\ne1}N_r\kappa(r)^2$.
+Substituting (1) gives S1, with exact comparisons in \texttt{constants.py}.
+
+
+\pg{TASK 1 \quad / \quad CONSEQUENCES}{The spectral tail and the last eigenvalue}
+\pr The mean eigenvalue of $L$ differs from one by at most $3/p$. If fraction $f$ lies at or below $.16$, their separation from the mean is at least $.84-3/p$. The remaining eigenvalues compensate their sum. Cauchy--Schwarz gives variance at least $f(.84-3/p)^2/(1-f)$. The variance is below $.197$. The ordinary block correction has rank at most four, and restoring the two rows costs at most two more eigenvalues by interlacing. Thus fewer than $.227n$ eigenvalues of $G$ lie at or below $.16$.
+
+\pr For distinct nonisotropic labels $p|\kappa(r)|\le 2.85q+2$. Indeed the affine count $w^3-w=rz^3-z$ has three points with $z=0$. Otherwise set $X=w/z$, giving $(X^3-r)z^2=X-1$. Delete $X=1$ and the cube roots of $r$. Comparing with K4 yields
+\[
+ p\kappa(r)=\sum_X\eta((X-1)(X^3-r))-\eta(r).
+\]
+Put $u=1/(X-1)$ and restore $u=0$ at cost one. The remaining cubic $(1+u)^3-ru^3$ is squarefree. S2 applies. Off the diagonal the count formula adds at most $2+2+4+4/p$. For the isotropic row the two Jacobi sums of orders three and six have magnitudes $1,q$ as in I6, costing at most $2(1+q)+4+4/p$. Thus $|G_{ij}|<3/q$ off diagonal. The self-counts in I4 give diagonal at least $1-8/p$ and $\tr G\le n+1$. This proves the sparse bound in S1 by summing absolute values.
+
+\sub{An explicit bound for every direction}
+\pr Let $Z$ be the matrix with rows $M_v-1$ including zero, $e=\mathbf1$, $a$ the repeated indicator. By the given count formula
+\[
+ pG=ZZ^\top-(4+4/p)ee^\top+2(ea^\top+ae^\top).
+\]
+Every entry of $ZZ^\top$ is even by pairing $z,2-z$ and using the even value at one. Therefore $\det(pG/2)$ lies in $p^{-1}\mathbb Z$ by rank-one expansion. It is positive by \textit{PhaseDesigns} III.3. The other $n-1$ eigenvalues have product at most $(1+2/(n-1))^{n-1}<9$ by the binomial series. Hence
+\[
+ \lambda_{\min}(G)>\frac{2^n}{9p^{n+1}}.
+\]
+\co A stronger sufficient test is $\tr (T_j((8I-5G)/7)^2)\le2n$, with $T_j$ Chebyshev and $j=2\lceil\log_2(8n)\rceil$. A single eigenvalue $\le.16$ gives argument $\ge36/35$ and square $>(5/4)^{2j}/4\ge2n$. Proving this growing-degree estimate is open.
+
+\pg{TASK 2 \quad / \quad MOVING CORRECTION}{One marked slot and one rational vector}
+\pr Work at $c=1$ with $y=w+h_{4/5}$. Put $\zeta=\exp(2\pi i/p)$, $\sigma_b(\zeta)=\zeta^b$, and $\alpha_i=h_i/w_i$. All relative coefficients are in $\mathbb Q(\zeta)$. For transparency, the input from T3 is
+\[
+ \alpha_i=\sum_{u\ne0} z_u\zeta^{ui},\qquad
+ z_u=-\frac{\delta(p-1)}{12p}\overline{K(2t_u)}
+      -\frac{\delta}{15gp}\overline{B_R(t_u)},\qquad t_u=\frac{2u^4}{3c},
+\]
+where $g=G_{RR}$, $\delta=4(p-1)/(p(p+2))$. Here $B_v(t)$ sums $\zeta^{v\cdot x/6}$ over $\sum x_i=0,\ V\prod x_i=t$; $K(t)=p^{-1}\sum_{xyz=t}\zeta^{(x+y+z)/6}+1/(p(p-1))$.
+The key is to transform the correction along with the quartic phase. Scaling all three variables gives $\sigma_a K(t)=K(a^3t)$ and likewise for $B_v$. Reindexing $u'=au$ gives
+\[
+ \sigma_a\alpha_{c,i}=\alpha_{ac,i},\qquad
+ \alpha_{cb^4,i}=\alpha_{c,bi},\qquad
+ \alpha_i=\sigma_{i^4}\alpha_1\quad(i\ne0).
+\]
+In particular the recalculated correction is allowed to move. Zero is fixed by square automorphisms, but can have an imaginary component.
+
+\sub{A physical-coordinate derivative}
+Let $T$ be a real formal parameter. Use the I2 pairs $A,B$ and put $P=\sum(B_j^4-A_j^4)$, $Z=(\alpha_{A_j},\bar\alpha_{B_j})_{j=1}^3$ in input-then-output order. Define $d_{v,i}(T)$ by $DF_v(w+Th)[w u]=\R\sum_i d_{v,i}(T)u_i$. With $a_0=3p/(p+2)$ and $l=\norm h^2$, direct differentiation gives
+\begin{align*}
+d_{v,i}(T)={}&\frac{2}{p^2}\sum_{A,B}\zeta^P
+  \sum_{j=1}^3[A_j=i]\prod_{a\ne j}(1+T Z_a)\\
+ &-\frac{6a_0}{p}(1+lT^2)^2(1+T\bar\alpha_i).
+\end{align*}
+Pair reversal accounts for the factor two. Multiplying both triples by $b$ now gives $d_{v,b}=\sigma_{b^4}d_{v,1}$ for $b\ne0$, and fixes $d_{v,0}$ under that automorphism. Subtract $d_{v,0}$ at every slot since $\sum u_i=0$ on the horizontal space. Only the difference $d_{v,1}-d_{v,0}$ must be computed.
+
+\pg{TASK 2 \quad / \quad EXACT CANCELLATION}{The two subtractions in the fourth moment}
+\pr For $j=1,\ldots,6$ write $a_{v,j}=[T^{j-1}](d_{v,1}-d_{v,0})=\sum_{t=1}^{p-1}x_{v,j,t}\zeta^t$ in the rational basis. Let $e=\mathbf1$, $d_t=\eta(t)$, and
+\[
+ \mathcal B(x,x')=p^2 x^\top x'-(p+1)(e^\top x)(e^\top x')-p(d^\top x)(d^\top x').
+ \tag{2}
+\]
+This is the Euclidean Gram of the corresponding derivative rows after horizontal restriction. Indeed the physical norm is $p^{-1}\sum |u_i|^2$ when squared. Before removing the mean, the real Gram is $p\Tr(a\bar a')$ because fourth powers hit the squares twice and $-1$ is nonsquare. Orthogonality gives $\Tr(a\bar a')=p x^\top x'-(e^\top x)(e^\top x')$. The mean subtraction costs $\R(S\bar S')$ with
+\[
+ S=\sum_{i\ne0}\sigma_{i^4}a=-e^\top x+\tau d^\top x,\qquad
+ \tau=\sum_{u\ne0}\eta(u)\zeta^u,\quad\bar\tau=-\tau,\quad|\tau|^2=p.
+\]
+This proves (2). Dropping the imaginary mean would omit the last subtraction. The eigenvalues of the metric are $1,p,p^2$ on $e,d$ and their common orthogonal complement respectively.
+
+\sub{Exact tests, including the moving phase}
+Put $f_j=[T^j]F(w+Th)$, $S_0=q/\norm{F(w)}$. The chain rule applied to the derivative on S5 gives
+\[
+ f_{j,v}=\Tr(a_{v,j}\alpha_1)/j,\qquad
+ N_{4/5}^2=S_0^2\sum_v\left(\sum_{j=2}^6 f_{j,v}\right)^2,\quad
+ R=\sum_{v,u}\mathcal B(X_v,X_u)^2,\quad X_v=\sum_{j=2}^6 x_{v,j}.
+\]
+Every expression is rational. Dilation and conjugation give identical real tests at every $c$ in these two residue classes. For T17 Option 2 replace $X$ by $\sum_{j=1}^3x_j$ to obtain $B_3B_3^\top$, and use $b_3=\delta e+\sum_{j=1}^3f_j$.
+
+\co These identities preserve cancellation across derivative orders and remove the angular sums. The required uniform upper bounds on the remaining rational vectors are open. In particular the two subtractions cannot control the full $p^2$ eigenspace without additional information on the marked counts.
+
+
+\pg{TASK 2 \quad / \quad QUANTITATIVE TARGET}{How to check the signed quantities}
+\pr \texttt{rays.py} works in $\mathbb Z[X]/(X^p-1)$ after clearing denominators. At evaluation $X=\zeta$ a constant list vanishes. If $u$ is a coefficient list, its trace is $pu_0-\sum u_i$, and subtracting $u_0$ from the other entries gives the basis used on S6. With common denominator $D$ for $\alpha$, the derivative row in degree $j-1$ has denominator $p^2(p+2)D^{j-1}$. To multiply lists the program packs signed digits at a radix larger than twice the largest possible absolute convolution coefficient. It then extracts balanced digits and folds modulo $X^p-1$.
+
+Only the inputs with one specified slot equal to $0$ or $1$ are needed. For each slot fix the displacement and one more input. The remaining input is determined by the midpoint constraint because its coefficient is nonzero. This costs $6p^2$ marked pairs per row before polynomial arithmetic. The output checks the entire degree-one Gram against \texttt{Gcount} and the first displacement against the repeated column.
+
+\sub{Finite checks of (2)}
+\pr The entries below are floors in units of $10^{-8}$. They are tests of the identities outside the theorem range. No inference to large primes is used.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$p$ & $S_0\norm{f_2}$ & $S_0\norm{f_3}$ & $S_0\norm{b_3}$ & $N_{4/5}$ & $R$\\\midrule
+7 & 29278282 & 2086906 & 82424539 & 28119784 & 573681435\\
+19 & 38354450 & 2333275 & 63008049 & 36185235 & 1447192338\\
+31 & 61051037 & 2838475 & 82951580 & 59094031 & 1735448423\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Numerical only.} The earlier complex evaluation in Transfer v1, \texttt{sample.log}, agrees to its displayed precision on the quadratic, cubic, signed and fourth-moment quantities. Its rounding is independent of this exact calculation.
+
+\sub{Using free constants}
+\co With a direct lower bound $\sigma_{\min}(A)\ge2$ on the corrected derivative, a combined residual $S_0\norm{F(y)}\le1.218$ suffices for $H=69.4$, $t=.0284$, $q_0=70$ by the contraction arithmetic. This requires a combined residual lemma in place of the separate hypotheses of \texttt{exists\_fiducial\_blocks\_gen}. For the latter, when $p\ge7225$, a compatible tuple is $b'=.16,s=2.4,r=.42,\ell=1.04,\nu=.425,q_0=85$ with the same $H,t$. Its positive scalar margin is $64157/25000000$. This checks only the arithmetic. The spectral and nonlinear tests still have to be proved.
+
+\pg{TASK 3 \quad / \quad INDIVIDUAL PHASES}{An arithmetic bound for a single phase}
+\pr Let $p\equiv13,1\bmod24$, with $d=2,4$ respectively. For $E_c=(2/(3c))\G^4$, let $Z_c$ have columns $B_v(t)$ indexed by $t\in E_c$. Then
+\[
+ H_c=p^2G_c/2=Z_c Z_c^\dagger+\bar Z_c Z_c^\top .
+\]
+Its entries are integer polynomials in $\zeta$. Scaling by $\sigma_a$ sends $t$ to $a^3t$, and cubing permutes the fourth-power cosets. Negation conjugates the columns. Consequently all determinants have the same zero status and their product over the $d$ classes is a rational algebraic integer. Indeed every conjugation permutes the factors, and reducing any integer polynomial modulo $1+X+\cdots+X^{p-1}$ shows that an invariant element has integer value.
+
+\callout{\textbf{Proved given full rank.} Put $L_0=6\sum_{i=0}^{n-1}\lfloor i/2\rfloor$. If one phase has full row rank, some phase satisfies
+\[
+ \lambda_{\min}(G_c)\ \ge\
+ \left(\frac{2}{p^2}\right)^n
+ p^{\lceil 2dL_0/(p-1)\rceil/d}
+ \left(\frac{n-1}{n+1}\right)^{n-1}. \tag{3}
+\]
+For $13\bmod24$ the premise follows from the project's Appendix R. For $1\bmod24$ the premise remains conditional outside established rank cases. The estimate decays with $p$.}
+
+\sub{Why the power of $p$ occurs}
+Write $\pi=\zeta-1$. The identity $p=\prod_{j=1}^{p-1}(1-\zeta^j)$ shows $p$ is a unit times $\pi^{p-1}$ locally at $\pi$. The quotient by $\pi$ is $\F$. Appendix R1--R2 expands each column through degree $p-2$ in $\tau=\log(1+\pi)$ truncated there. We recall the needed rank estimate on S9. Each maximal minor of $[Z_c,\bar Z_c]$ is divisible by $\pi^{L_0}$, so the Gram determinant by Cauchy--Binet is divisible by $\pi^{2L_0}$. The product of all $d$ determinants is therefore an integer divisible by $p^{\lceil 2dL_0/(p-1)\rceil}$.
+
+For each phase the product of its largest $n-1$ eigenvalues is bounded by $(\tr G_c/(n-1))^{n-1}$. Multiply these bounds over the phases and use $\operatorname{avg}_c \tr G_c=\tr G\le n+1$. Taking a geometric mean gives (3). This uses the product of determinants, without choosing the phase of largest trace.
+
+\pg{TASK 3 \quad / \quad DIVISIBILITY}{A minor bound and an exact phase test}
+\pr In the truncated logarithmic expansion a degree $j$ term of $B_v(t)$ uses $\sum (v\cdot u)^j$ on the cubic fiber. The action $u\mapsto\omega u$ of the cube roots kills degrees not divisible by three modulo $p$. For $j=3l$, set $M=(p-1)/3$. Summing the radial coordinate over the solutions of $x^3=t/(V\prod u_i)$ gives
+\[
+ \left(\frac{t}{V\prod u_i}\right)^l
+ \sum_{b=0}^2\left(\frac{t}{V\prod u_i}\right)^{bM}.
+\]
+Here $u$ is a projective direction on the sum-zero plane with nonzero product. For $b=2$ replace $(\prod u_i)^{-l-2M}$ by $(\prod u_i)^{M-l}$. After multiplying by $(v\cdot u)^{3l}$ this is a homogeneous polynomial of degree $p-1$ vanishing on omitted directions. Its sum over the plane is zero modulo $p$ since two positive multiples of $p-1$ cannot fit. This also kills the projective sum.
+
+The other two terms are symmetric homogeneous polynomials in $v$ of degree $3l$, divided by $V^{l+bM}$. Symmetry follows by permuting the projective directions. The elementary symmetric functions on the plane are $0,-U,V$, so their evaluations lie in
+\[
+ \operatorname{span}\{T^i,\ V^{-M}T^i:0\le i\le\lfloor l/2\rfloor\}.
+\]
+The factor $6^{-3l}/(3l)!$ does not affect the span. Lift these nested spaces by extending a basis at each degree and lifting the same basis vectors to integral columns. The coefficient of each power of $\tau$ is then the indicated linear combination up to a multiple of $p$. All errors have order at least $p-1$. Thus, in local basis coordinates, row $i$ counted from zero starts at order at least $6\lfloor i/2\rfloor$. The largest such threshold is below $p-1$. Multiplication in the determinant proves S8 even when some new directions fail to occur.
+
+\sub{A weaker unconditional statement for the four classes}
+\pr Even without the rank premise, the same proof with $n$ replaced in the minor size by $j$ applies to the sum of principal $j$-minors. For any $2\le j\le\operatorname{rank}G_c$ the $j$th largest eigenvalue at some phase is at least
+\[
+ \frac{(2/p^2)^j\,p^{\lceil 2dL_j/(p-1)\rceil/d}}{\binom nj}
+ \left(\frac{j-1}{n+1}\right)^{j-1},\qquad
+ L_j=6\sum_{i=0}^{j-1}\lfloor i/2\rfloor .
+\]
+Indeed each elementary symmetric sum is at most $\binom nj$ times the largest $j$-fold product. Theorem C of \textit{PhaseDesigns} supplies a rank floor. This does not control any remaining null directions.
+
+
+\pg{TASK 3 \quad / \quad FINITE CHECKS}{Certifying a phase without rounding its spectrum}
+\pr The algorithm in \texttt{phase.py} uses exact integer enclosures and a proposed factorization. It is specialized to the listed finite interval. In T6 notation
+\[
+ B_v(t)=b_v/(p-1)+\sum_{z\ne0}M_v(z)K(tz).
+\]
+The uncentered triple sum in $K$ is needed at only three arguments, one per cube class. For each one, histogram $(x+y+z)/6$ subject to the given product. Scale this histogram by all nonzero multipliers to get the other arguments. Subtract $p$ from every bin, which changes no nontrivial Fourier value. The program checks the absolute sum before accumulating products in signed 64-bit integers.
+
+\sub{Error budget for the entries}
+Use $D=2^{100}$ and the Machin formula $\pi=16\arctan(1/5)-4\arctan(1/239)$, verified by the tangent addition law and quadrant. Taking 28 terms with integer truncation costs less than $600/D$ by the alternating series. The angle error is below $1201/D$. For the exponential through term 59, the Taylor error on $[0,7]$ is at most $7^{60}/60!<1/D$. Each fixed-point division contributes at most $1/D$ before propagation. Propagation to all subsequent terms costs at most $\sum 7^j/j!<3^7$ per division. After flooring to 44 fractional bits each real component is within $2/2^{44}$.
+
+The histogram has absolute sum below $2p^2$. After division by $p$ and flooring at 32 bits the component error is less than $7/2^{32}$. Add the exact rational correction for $1/(p(p-1))$ and the trivial mode, floored once at 32 bits. Since $\sum_{z\ne0}M_v(z)\le p$, the final error after flooring at 12 bits is less than $2/2^{12}$.
+
+\sub{Certifying the matrix inequality}
+Use one column per pair $\{t,-t\}$ in $E_c\cup(-E_c)$, with multiplicity $m_0=(p-1)/\#\text{pairs}$. Stack real and imaginary columns multiplied by $\sqrt{m_0}/p$ so that the real matrix has Gram $G_c$. The Frobenius norm of the perturbation is bounded by
+\[
+ \frac{2\sqrt{2n(p-1)}}{2^{12}p}<.001.
+\]
+For the rounded Gram $G'$ take $A=\lfloor2^{40}G'\rfloor$ entrywise. Given any proposed integer lower triangular factor $L'$, compute $J'=A-L'L'^\top$. The least diagonal dominance margin of $J'$ minus $n$ is $b$. Flooring costs at most $n$ in operator norm, so $2^{40}G'\succeq bI$. The singular-value triangle inequality proves the reported bound.
+
+\pg{TASK 3 \quad / \quad RESULTS}{What the individual phases achieve}
+\pr \textbf{Finite computation.} The table covers all primes in $[5023,5550]$ with residues $1,13$ modulo $24$. Each entry bounds $\lambda_{\min}(G_c)$ from below in millionths. The first bound holds for every phase, the second for the specified $c$. Multiply by $36$ for $\texttt{Jp}\,\texttt{Jp}^\top$. The choice of $c$ maximizes the certified lower bound among those tested.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.21}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$p$ & $p\bmod24$ & Classes & All phases & $c$ & Selected phase \\\midrule
+5077 & 13 & 2 & 148996 & 1 & 152881\\
+5101 & 13 & 2 & 146689 & 2 & 154449\\
+5113 & 1 & 4 & 29241 & 23 & 30276\\
+5197 & 13 & 2 & 149769 & 2 & 151321\\
+5209 & 1 & 4 & 28224 & 11 & 30276\\
+5233 & 1 & 4 & 27225 & 1 & 30276\\
+5281 & 1 & 4 & 28224 & 2 & 29241\\
+5413 & 13 & 2 & 150544 & 1 & 150544\\
+5437 & 13 & 2 & 147456 & 2 & 148225\\
+5449 & 1 & 4 & 28224 & 2 & 29241\\
+5521 & 1 & 4 & 29241 & 2 & 31329\\
+\bottomrule\end{tabular}
+\end{center}
+With $b$ as on S10 put $a=\lfloor 1000\sqrt{b/2^{40}}\rfloor$. Each reported integer is $(a-1)^2$. In \texttt{phase.py} all acceptance dot products use bounded integers. When using binary64 matrix multiplication, the inner length times the two entry bounds is below $2^{53}$, splitting into digits if needed. This assumes conventional IEEE binary64 products and accumulation without reduced precision. Floating-point eigensolvers and Cholesky only propose candidates.
+
+\sub{Checking the upper side}
+\pr In \texttt{upper.py} round a proposed least eigenvector times $10^6$ to a nonzero integer vector $v$. Put $u=(v^\top A v/\norm v^2+n)/2^{40}$. By the same two errors, $\lambda_{\min}(G_c)<(\lfloor1000\sqrt u\rfloor+2)^2/10^6$. Taking the maximum over all phases gives $.157609$ at $5077$ and $.034225$ at $5113$. Thus neither prime admits the starting threshold $.16$.
+
+\co At $5113$, a transfer using $s^2\le36\lambda_{\min}(G_c)$ and $H=69.4$ would need $\ell+\nu<.391$, even with $r=0$. Indeed $s\le1.11$, $q_0<72$ and $st-Ht^2/2\le s^2/(2H)$. This limits that transfer only.
+
+\textbf{Numerical only.} \texttt{compare.py} uses multiplicative Fourier transforms and the cubed Gauss multipliers from T6. All 34 numerical minima exceed the tabulated lower bounds. The largest entrywise discrepancy between the phase average and the count formula is below $10^{-12}$. No numerical eigenvalue is used for acceptance.
+
+\textbf{Scope.} S1--S11 are mathematical arguments and reproducible computations for review. No new Lean theorem or universal existence claim is made. T references point to the archived \textit{Transfer} note. I, K and Appendix R references point to the project's \textit{Toward every prime} and \textit{PhaseDesigns} materials.
+\end{document}

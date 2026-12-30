@@ -1,0 +1,116 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,top=.96in,bottom=.92in,headheight=16pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{142B46}
+\definecolor{jade}{HTML}{00645E}
+\definecolor{mist}{HTML}{E8F5F1}
+\hypersetup{colorlinks=true,allcolors=jade,pdftitle={Single Clifford orbit 3-designs | Directional control of the repeated row},pdfauthor={Research note for FatManLean}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{jade} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
+\fancyhead[R]{\small\sffamily\color{ink} Transfer V \quad $\cdot$ \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{ink}Single Clifford orbit 3-designs \quad / \quad Apache 2.0}
+\fancyfoot[R]{\small\sffamily\bfseries\color{jade}D\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\pg}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}{\small\color{jade}\sffamily\bfseries #1}\par{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\color{jade}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\operatorname{Re}}
+\newcommand{\pr}{\textbf{\color{jade}Proved.} }
+\newcommand{\co}{\textbf{\color{ink}Conditional.} }
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\G}{\Gamma}
+\newcommand{\ep}{\mathrm e}
+\linespread{1.07}
+\begin{document}
+\pg{01 \quad / \quad DECISION}{Keep the direction of the linear error}
+\textbf{Recommendation.} For primes $p\equiv7,19\bmod24$, keep the correction $h_0$ in the status report. Its exact linear error is supported on one output row. Use the strength of the derivative in that row when bounding the image of the contraction ball. This changes one entry of the existing block test. It also gives a common target for the nonlinear and derivative estimates.
+
+\pr \textbf{Conditional transfer theorem.} Take a prime $p\ge5023$ in those two classes, $q=\sqrt p$, the real horizontal coordinates $\Phi_p$ at $w_c$, and one row per class with $n=(p+5)/6$. Use $F=\texttt{paperMap}$, $J=\texttt{Jp}$ and $G=\texttt{Gcount}=JJ^\top/36$. Let $e$ be the unit coordinate of the repeated class $(1,1,-2)$. Put
+\[
+ y=w_c+\Phi_p h_0,\quad A=D F(y)\Phi_p,\quad
+ \Delta=A-J,\quad m=F(y)-F(w_c)-Jh_0,\quad t=.022.
+\]
+Use the project inputs $q\norm{h_0}<1/3$, $F(w_c)=\delta\mathbf1$, $F(w_c)+Jh_0=(\delta/2)e$ and $q\norm{F(w_c)}\le1.637$, with $\delta=4(p-1)/(p(p+2))$. Assume the horizontal Hessian bound $83q$ on the radius-$t/q$ ball at $y$. Transfer IV, V2--V4, gives this paper bound since $1/3+t<.49$.
+
+\callout{It suffices that both matrix inequalities hold at this same phase:
+\begin{align}
+ G&\succeq .16I+.09ee^\top,\\
+ \Delta\Delta^\top+\frac{p}{t^2}mm^\top&\preceq .32 I .
+\end{align}
+Then a regular zero exists within $t/q$ of $y$. Its normalization gives the required line tests. The proof of this implication is on D2.}
+
+\textbf{Scope.} The inequalities are open uniformly. We verify (1) in a finite sample. There is no claim of a new prime certificate or a new Lean proof. Equations (1)--(2) use unscaled $F$ in the project's \texttt{paperMap} convention, so the factor $p$ in the line-test residual is included.
+
+\pg{02 \quad / \quad PROOF}{A contraction with a directional image bound}
+\pr For a unit output vector $a$, write $x=|a^\top e|$. Equation (1) gives
+\[
+ \norm{J^\top a}\ge\sqrt{5.76+3.24x^2}.
+\]
+By (2), $\norm{\Delta^\top a}+(q/t)|a^\top m|\le\sqrt{2\cdot.32}=.8$. Also $\norm{\Delta}_{\rm op}\le\sqrt{.32}$. Hence $\sigma_{\min}(A)\ge2.4-\sqrt{.32}>1.834>83t=1.826$.
+
+The linear term satisfies $q\delta/2\le1.225\norm{F(w_c)}$ because $p/(4n)<1.5<1.225^2$. Therefore for $B=1.225\cdot1.637/(70.87t)<1.287$ and $q>70.87$ we have
+\[
+ \frac qt |a^\top F(y)|+\frac{83t}{2}+\norm{\Delta^\top a}
+ \le 1.713+Bx<\sqrt{5.76+3.24x^2}.
+\]
+Indeed, for $0\le x\le1$ the squared comparison with the rounded-up slope factors as
+\[
+ 5.76+3.24x^2-(1.713+1.287x)^2
+ =(1-x)(2.825631-1.583631 x)\ge0 .
+\]
+At $x=1$ the unrounded slope makes the inequality strict.
+Consequently $(q/t)|a^\top F(y)|+83t/2<\norm{A^\top a}$ for every unit $a$. In particular $A$ has full row rank.
+
+\sub{Why the ball maps into itself}
+Let $r=t/q$, $f(z)=F(y+\Phi_p z)$ and $E(z)=f(z)-f(0)-Az$. Then $\norm{E(z)}\le83qr^2/2$ for $\norm z\le r$. Work on $\operatorname{range} A^\top$ and put $T(z)=-A^+(f(0)+E(z))$. For any output $v$,
+\[
+ \norm{A^+v}=\sup_{a\ne0}\frac{|a^\top v|}{\norm{A^\top a}},
+\]
+since $AA^+=I$ and $A^+v$ belongs to that range. The preceding strict inequality gives $\norm{T(z)}<r$. A fixed point solves $f(z)=0$. The derivative of $T$ on the ball has norm at most $83t/\sigma_{\min}(A)<1$. Hence the contraction has a fixed point. There $Df$ still has full row rank since its change from $A$ is at most $83t$. The state has component one along $w_c$ and can be normalized. This proves D1.
+
+\pg{03 \quad / \quad TARGETS}{Two estimates to attack}
+\pr \textbf{How the existing hypotheses imply (2).} Let $R=\tr((\Delta\Delta^\top)^2)$ and $N_0=q\norm m/\norm{F(w_c)}$. If $R\le16/625$ and $N_0\le.38$, then
+\[
+ \left\|\Delta\Delta^\top+\frac p{t^2}mm^\top\right\|_{\rm op}
+ \le .4^2+\left(\frac{.38\cdot1.637}{70.87\cdot.022}\right)^2
+ <.32 .
+\]
+The direct test is weaker. For example a rank-one derivative change of norm $.5$ with zero remainder would pass (2) and fail the fourth-moment test. Condition (2) is a bound on the squared operator norm of the augmented derivative change $[\Delta,\,(q/t)m]$. It permits compensation between the two terms across row directions.
+
+\sub{How to test the repeated row}
+\pr In Part K write the exceptional block in order repeated, isotropic. Testing (1) via the same sufficient Schur argument requires precisely the replacement
+\[
+ D\longmapsto D-\begin{pmatrix}.09&0\\0&0\end{pmatrix}.
+\]
+All ordinary moments and the cross block stay fixed. Equivalently the final Schur calculation uses $D-\operatorname{diag}(.25,.16)$. The scalar spectral threshold on the ordinary block remains $.16$ and the sufficient core bound remains $.22$. The six-column test is sufficient, not logically necessary. A direct proof of (1) would also suffice.
+
+\sub{Next research decision}
+\co Target (1) by controlling the square samples of the ordinary count matrix as on T17 and the modified exceptional Schur complement. The numerical range in D4 is encouraging but leaves the least eigenvalue outside that range open. For (2), the marked-slot identity on Transfer III S5--S6 specializes to $h_0$ by deleting the $B_R$ term in its formula for the correction. Use the resulting augmented Gram directly. The proof of covariance and the two mean subtractions remain unchanged.
+
+\textbf{Remaining classes.} For $p\equiv1,13\bmod24$, use the corrected-center test of Transfer IV V1 at one phase. The single-phase starting Gram need not be \texttt{Gcount}. Even the weaker bound $.16I$ fails at every phase for $5077$ and $5113$ by Transfer III S11. A proof of (1) in the two classes on D1 alone cannot settle those other classes.
+
+\pg{04 \quad / \quad REPRODUCTION}{What was checked}
+\pr \textbf{Finite spectral checks.} For every prime $p\equiv7,19\bmod24$ in $[5011,5779]$ the direct comparison (1) and the modified Part K test pass. The run at $5011$ is extra. The implication D1 starts at $5023$. The accompanying \texttt{check.log} lists all 24 results. No nonlinear estimates were certified in this run.
+
+Form $Z_{v,j}=M_v(j)-1$ for $j\in\mathbb F_p$ by the cubic counts on T6, including zero. The two tests start with the integer array
+\[
+ p^2G=pZZ^\top-4(p+1)\mathbf1\mathbf1^\top+
+ 2p(e\mathbf1^\top+\mathbf1 e^\top).
+\]
+For a symmetric rational matrix $A/d$ to be proved positive definite, propose a triangular factor $L$ at scale $2^{20}$ using Cholesky after subtracting $.004I$. Test the integer matrix $2^{40}A-dLL^\top$ for strict positive diagonal dominance, with positive diagonal. The logged margin is the minimum diagonal minus the absolute off-diagonal row sum, divided by $2^{40}d$ and floored in millionths. Large integer dots split in base $1024$. Each dot evaluated in binary64 has length times the two entry bounds below $2^{53}$, assuming ordinary exact integer products and partial sums in IEEE binary64. The remaining comparisons use integer or rational arithmetic.
+
+For Part K reconstruct $L_{\rm core}$ by subtracting T7's rank-four correction from the ordinary block. Verify $L_{\rm core}\succ .22 I$ by the same integer method. Take $W=[U_0,p^2 B]$, $Q=W$ and $M_j=W^\top L_{\rm core}^j W$, $j=0,1,2$. Use $a=.22,\ b=.16$, and
+\[
+ S=M_2-(a+b)M_1+abM_0,\quad T=M_1-aM_0,\quad
+ H=(M_0-T^\top S^{-1}T)/(a-b).
+\]
+Check $D'=D-\operatorname{diag}(.25,.16)$, $S$, $H$ and $H^{-1}+\operatorname{diag}(C_0,-p^{-4}(D')^{-1})$ for positivity by rational elimination.
+
+\textbf{Sources and review status.} The user's \textit{Universal Proof Status} report, sections 3--7, describes project revision \texttt{673b0c4}. The \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/tree/main/Lean}{Lean project} supplies the definitions. T references are to the archived \textit{Transfer} note. The joint inequalities and directional proof here are new research arguments for review. No Lean build of this result is claimed.
+\end{document}

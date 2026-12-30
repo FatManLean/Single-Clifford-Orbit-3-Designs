@@ -14,6 +14,8 @@ For $p\equiv7,19\pmod{24}$, Part I gives a formula for a corrected state $y=w+h_
 
 Condition 1 passes in exact arithmetic at all 24 primes of these classes from 5011 through 5779. Condition 3 holds numerically at the same 24 primes. Condition 2 holds numerically at 4051 and 5023, not yet at 3019 or below (0.402 at 3019), and falls like $3p^{-1/4}$ ([log](checks/s4_scan.log)). None is proved for every $p$. The core inequality is the hard one.
 
+Astra's [Transfer V](transfer/Transfer-V/README.md) sharpens this route on paper. At the explicit correction $h_0$ the linear error lies on the repeated row alone, so a contraction that bounds the image direction by direction needs only (1) $G\succeq .16I+.09ee^\top$ and (2) $\Delta\Delta^\top+(p/t^2)mm^\top\preceq .32I$, and it starts at $p=5023$. Condition (2) follows from the analogues of conditions 2 and 3 at $h_0$, namely $R\le16/625$ and $N_0\le.38$. Condition (1) passes in exact arithmetic at the same 24 primes. This and the earlier transfer notes are in [transfer](transfer/README.md).
+
 Part L proposes a proof that the six-column test holds for every $p\ge4\cdot10^{14}$, and shows that above that bound the core inequality with $a=0.08$ plus four derivative estimates would suffice, with no separate condition 3. Part M gives a different way to finish: solve all but two equations, then use two odd directions and a degree argument.
 
 ## Contents

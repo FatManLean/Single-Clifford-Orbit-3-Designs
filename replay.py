@@ -20,6 +20,8 @@ def check_inventory():
         'Prime-Orbits.tex',
         'README.md',
         'SUBMISSION.md',
+        'Universal-Proof-Status.pdf',
+        'Universal-Proof-Status.tex',
         'audit.py',
         'audit.txt',
         'midpoint.py',

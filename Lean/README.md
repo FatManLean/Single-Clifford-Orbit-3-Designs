@@ -9,6 +9,8 @@ This folder is a Lean 4 project with Mathlib. It holds four results so far:
 
 The first, second and fourth have the prime $p$ as a variable. The third is a statement about real matrices of any size.
 
+Work on this project stopped on 30 December 2026. What a Lean proof for every prime would still need (curvature on the whole ball, the row choice, certificate checking inside Lean, three open inequalities, the classes $p \equiv 1, 13 \pmod{24}$, and the Zhu criterion) is set out in the [final status report](../Universal-Proof-Status.pdf). Astra's [Transfer V](../Every_Prime/transfer/Transfer-V/README.md) gives a sharper, directional version of the conditional theorem on paper; it is not formalized here.
+
 ## The theorem
 
 [`CliffordOrbit/TwoModThree.lean`](CliffordOrbit/TwoModThree.lean), theorem `CliffordOrbit.exists_fiducial`:

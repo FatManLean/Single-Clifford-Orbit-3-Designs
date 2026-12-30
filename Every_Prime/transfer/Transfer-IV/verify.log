@@ -1,0 +1,9 @@
+scaled distance < 0.44
+residual upper 5.734300203974916e-06 scaled by p 0.029319476942923743
+numerical eigenvalue endpoints [  1.15593685 116.82802375]
+quantized Gram between 1.1 and 361
+p*norm(b)>0.02925, sqrt(min eig(G_true)+lambda)<1.10
+norm-only replacement exceeds 1/40
+primal 1.700375905861865e-06 defect 5.0000000039759355e-09 p*sqrt(alpha) upper 0.009178512638623204
+trace upper 0.1336464396713294 B upper 8.424509425736591e-05
+PASS 5113 phase 11

@@ -1,0 +1,395 @@
+% SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,top=.97in,bottom=.94in,headheight=16pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F49}
+\definecolor{jade}{HTML}{00665E}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,allcolors=jade,hypertexnames=false,pdftitle={Single Clifford orbit 3-designs | Transfer tests and an elementary Hessian bound},pdfauthor={Research note for the FatManLean project}}
+\pagestyle{empty}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{jade} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
+\fancyhead[R]{\small\sffamily\color{ink} One qudit \quad $\cdot$ \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{ink}Clifford orbit 3-designs \quad / \quad Apache 2.0}
+\fancyfoot[R]{\small\sffamily\bfseries\color{jade}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus .5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\partpage}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec\thepage}{\small\color{jade}\sffamily\bfseries #1}\par\vspace{1pt}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{jade}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\operatorname{Re}}
+\newcommand{\sig}{\sigma_{\min}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\rms}{\operatorname{rms}}
+\newcommand{\abs}[1]{\left|#1\right|}
+
+\newcommand{\pg}[2]{\partpage{TRANSFER \quad / \quad #1}{#2}}
+\newcommand{\pv}{\textbf{\color{jade}Proved.} }
+\newcommand{\co}{\textbf{\color{ink}Conditional.} }
+\newcommand{\nuu}{\textbf{Numerical only.} }
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\G}{\Gamma}
+\newcommand{\qq}{\sqrt p}
+\newcommand{\ep}{\mathrm e}
+\renewcommand{\thepage}{T\arabic{page}}
+\linespread{1.07}
+\begin{document}
+\pagestyle{fancy}
+\pg{01 \quad / \quad FINDINGS}{An elementary route to the local theorem}
+Research note for the Single-Clifford-Orbit-3-Designs project. Except for the design criterion take $p\ge5011$ prime, $p\equiv7,19\pmod{24}$, any $c\ne0$. Norms are Euclidean, complex spaces are real for differentiation, and one row per class is used. This is a proof draft for independent review.
+
+\callout{\textbf{Proved in this note.} On the horizontal ball of radius $.0287/\qq$ about $y=w+h_{4/5}$ the Hessian is bounded by $69.4\qq$. The proof uses finite sums and elementary inequalities. The improvement over $95\qq$ makes it possible to dispense with the Deligne estimate in the existence argument.}
+\sub{What follows for the repository}
+\co If (a), (b), (c) hold, the conclusion of the conditional theorem follows using elementary estimates and a finite integer check. No monodromy or elliptic-curve bound is needed on this route. We retain the original $.9$ residual and right-inverse $1/2$ targets on T2. A separate version on T13 changes the residual allowance for large primes and rechecks contraction. The original uniform $.52$ linear estimate has not been proved here by elementary means.
+
+\pv The real part of the sum of a quartic phase along a punctured ray takes just two values. This removes the character error in both quadratic Grams. Cyclically permuting the output triple also gives the fourth-order bound without a cubic exponential-sum estimate.
+
+\pv The exceptional two-by-two block satisfies $D\succ .969 I$. Under the starting Gram bound, the improved contraction permits the simultaneous relaxations $N_{4/5}\le .425$ and $R\le .42^4$ (T17).
+\sub{What remains open}
+\co The key new sufficient tests are a signed residual through degree three and a derivative through degree two in the displacement. Neither has been bounded uniformly here. The expansion gives explicit bounds on every order, but the separate bounds are too large to prove (b) or (c). There is no all-primes conclusion.
+
+\sub{Review map}
+T2--T4 address the open tests. T5--T7 derive the finite-field formulas. T8--T13 treat the Hessian and linear estimate. T14--T15 prove the design criterion. T16 lists checks and scope. T17 proves the exceptional block estimate and relaxes the tests. Proof status refers to mathematical arguments or identified finite computations. No new Lean theorem is claimed.
+
+\pg{02 \quad / \quad PRIORITY 1}{Two lower-degree tests at the same state}
+Let $F=$ \texttt{paperMap}, $J=DF(w)\Phi$, $A=DF(y)\Phi$, and $h$ denote the physical horizontal displacement. Use $q=\qq$, $n=(p+5)/6$, $\delta=4(p-1)/(p(p+2))$, $S=q/(\delta\sqrt n)$. Write $P_j$ for the symmetric Taylor coefficient of degree $j$ at $w$, including $1/j!$. Define
+\[
+ f_j=P_j[h^j],\quad E_j=jP_j[h^{j-1},\Phi\,\cdot\,],\quad
+ B_3=J+E_2+E_3,\qquad b_3=\sum_{j=0}^3 f_j .
+\]
+Here $h^j$ inside a multilinear map denotes $j$ separate arguments. In particular $f_0=F(w)$ and $f_1=J\Phi^{-1}h$.
+\callout{\textbf{Conditional replacement for (a)--(c) and the linear estimate.} It suffices to establish, at the same $c$,
+\[
+ B_3 B_3^\top\succeq (2.03)^2 I,\qquad S\norm{b_3}\le .798. \tag{1}
+\]
+These inequalities are open. They keep the signs of the cross terms and need neither the starting Gram gap nor the full fourth moment. T17 gives looser thresholds using the stronger Hessian estimate.}
+
+\pv T4 gives $S\norm{F(y)-b_3}<.102$ and $\norm{A-B_3}_{\rm op}<.0291$. Thus $S\norm{F(y)}<.9$ and the least row singular value is greater than $2$. The Moore--Penrose right inverse has norm at most $1/2$. On the ball in $\operatorname{ran} A^\top$ the map $z\mapsto z-A^+F(y+\Phi z)$ has derivative norm at most $Ht/2$ if $\norm{D^2}\le Hq$ and $\norm z\le t/q$. Integrating this derivative radially gives the sufficient self-map inequality
+\[
+ q\norm{F(y)}\le 2t-Ht^2/2 .
+\]
+With $H=95$, $t=.021$ the Lipschitz bound is $.9975$ and $1.637\cdot.9/70<.0210525$. The component along $w$ stays one. A fixed point gives an exact normalized solution.
+
+\nuu The project's K6 probe at $5023$ reports $S\norm{F(y)}\simeq.65462$ and $\sigma_{\min}(A)\simeq3.03768$. Using the tail bounds suggests (1) has room at this prime. This comparison is not a uniform argument.
+
+\pg{03 \quad / \quad CHARACTER SUMS}{An exact expansion of the fourth moment}
+\pv Fix $v=(1,s,-1-s)$ and write $U=1+s+s^2$, $V=-s(1+s)$. Use the triples on T5. Let $\ep(t)=\exp(2\pi i t/p)$ and $P=\sum_i(B_i^4-A_i^4)$. Put $\alpha_j=h_j/w_j=\sum_{k\ne0}z_k\ep(kj)$ with
+\[
+ z_k=-\frac{\delta(p-1)}{12p}\overline{K(2t_k)}
+     -\frac{\delta}{15gp}\overline{B_R(t_k)},\quad
+ t_k=2k^4/(3c),\quad g=1-3/p-4/p^2.
+\]
+The two functions on T6 are explicit sums of additive characters. Set $l=\sum|z_k|^2$ and $Z=(\alpha_{A_1},\ldots,\alpha_{A_3},\bar\alpha_{B_1},\ldots,\bar\alpha_{B_3})$. Let $e_j$ denote elementary symmetric functions and $Z_{-i}$ omit slot $i$. With $a_0=3p/(p+2)$,
+\begin{align*}
+ f_{j,v}&=p^{-2}\sum_{A,B}\ep(cP)e_j(Z)
+       -a_0[T^j](1+lT^2)^3,\\
+ d_{j,vk}&=2p^{-2}\sum_{A,B}\ep(cP)\sum_{i=1}^3\ep(kA_i)e_{j-1}(Z_{-i})
+      -6a_0\bar z_k[T^{j-1}]T(1+lT^2)^2 .
+\end{align*}
+The first formula expands six factors. In the second, mark an unbarred slot. Exchanging $A,B$ gives the conjugate contribution. Thus $E_j=(\R d_j,-\operatorname{Im}d_j)$, including $E_1=J$. This gives a finite character expansion without derivative approximations.
+\[
+ C_{ij}(u,v)=\R\sum_{k\ne0}d_{i,uk}\overline{d_{j,vk}},\qquad
+ R=\sum_{i,j,k,l'=2}^6\sum_{u,v} C_{ij}(u,v) C_{kl'}(u,v). \tag{2}
+\]
+For $B_j^*\ge\norm{E_j}_{S_4}$ each inner sum in (2) has modulus at most $B_i^* B_j^* B_k^* B_{l'}^*$. Indeed $C_{ij}=E_iE_j^\top$, and Cauchy--Schwarz on $E_i^\top E_i,E_j^\top E_j$ bounds its Frobenius norm by $B_i^* B_j^*$. This covers each of 625 ordered terms, with explicit constants on T4. Most of the loss is in taking absolute values before summing the low orders.
+
+\pg{04 \quad / \quad REMAINDERS}{Explicit bounds and the remaining loss}
+\pv Write $r=\norm h<1/(3q)$ by T7. T8--T11 give $\norm{P_2}\le20.38q$ as a vector-valued bilinear map, and row bounds $c_j=(31.5q,31q,6p,2p)$ for $j=3,4,5,6$. Thus for $j\ge3$,
+\[
+ S\norm{f_j}\le(q/\delta)c_j r^j,\qquad
+ \norm{E_j}_{S_4}\le\norm{E_j}_{\rm F}\le\sqrt n\, j c_j r^{j-1}.
+\]
+For $j=2$ use the operator estimate and rank $\le n$. With $a=(p+2)/(4(p-1))<.25015$ the following are upper bounds.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}ccc@{}}\toprule
+$j$ & $S\norm{f_j}$ & $B_j^*$ in (2) \\ \midrule
+2 & $20.38/(9\delta\sqrt n)$ & $40.76 n^{1/4}/3$ \\
+3 & $31.5a q/27$ & $94.5(.409)/9$ \\
+4 & $31a/81$ & $124(.409)/(27q)$ \\
+5 & $6a/243$ & $30(.409)/(81q)$ \\
+6 & $2a/(729q)$ & $12(.409)/(243p)$ \\ \bottomrule
+\end{tabular}
+\end{center}
+In particular the cubic alone costs at most $.292q$. The quadratic bound also grows like $\sqrt p$ after scaling. This is precisely where a worst-direction estimate loses the needed cancellation. Summing orders four to six gives the two tails on T2. For orders five and six combined the residual and derivative tails are below $.0062$ and $.0022$, respectively.
+
+\sub{Two other sufficient comparisons}
+\co For (c) it suffices to show $\norm{E_2+E_3}_{S_4}\le.37$ by the Schatten triangle inequality. Alternatively, if (a) gives $\sigma_{\min}(J)>2.4$, it suffices for I7 to bound
+\[
+ \operatorname{sym}((E_2+E_3)J^+)\succeq-.15I .
+\]
+Indeed $B_3J^+$ has least singular value at least $.85$ by its numerical range. Thus $B_3$ has a right inverse of norm at most $1/(2.4\cdot.85)$, and the derivative tail costs less than $.0291$. This test ignores harmless skew and positive motion. No uniform proof of it is claimed.
+
+
+\pg{05 \quad / \quad FINITE IDENTITIES}{The quartic value and every derivative entry}
+\pv The repository's \texttt{paperRow\_eq} gives
+\[
+ F_v(x)=p\sum_{A,B}\prod_i x_{A_i}\bar x_{B_i}-a_0\norm x^6,\quad
+ B-A=av,\quad v\cdot(A+B)=0 .
+\]
+Set $d=(v_2-v_3,v_3-v_1,v_1-v_2)$, and parametrize uniquely by
+\[
+ A=h'\mathbf1+bd-av/2,\qquad B=h'\mathbf1+bd+av/2.
+\]
+Indeed the midpoint belongs to $v^\perp$, and $\mathbf1,d$ are independent there because $\sum d_i=0$, $d\ne0$, $p>3$. This includes the isotropic case. Direct binomial expansion yields, with $u=(a-6b,a+6b,-2a)$,
+\[
+ P=3h'Va(a-6b)(a+6b)=-3h'V u_1u_2u_3/2 .
+\]
+For example expand $(x+t)^4-(x-t)^4=8x^3t+8xt^3$ with $x=h'+bd_i$ and $t=av_i/2$, then substitute $v_3=-v_1-v_2$.
+
+For $w_j=p^{-1/2}\ep(-cj^4)$ summing $h'$ gives $p$ exactly on the three lines $a=0,\ a=\pm6b$, zero elsewhere. The lines have $3p-2$ points in union. The six factors and prefactor give $p^{-2}$, so
+\[
+ F_v(w)=(3p-2)/p-3p/(p+2)=\delta .
+\]
+The $p-2$ parameters have class sizes six except the repeated class $R$ of size three and the isotropic class $I$ of size two. A transposition fixes a repeated triple, and a projective three-cycle forces $(1,\omega,\omega^2)$ up to order. Thus $n=(p+5)/6$, $q\norm{F(w)}=4(p-1)\sqrt{n/p}/(p+2)<1.637$.
+
+\sub{Horizontal coordinates}
+Take the columns of $\Phi$ to be $d_k(j)=w_j\ep(kj)$ followed by $i d_k(j)$ for $k\ne0$. Orthogonality of additive characters makes this a real orthonormal basis of $W=w^{\perp_{\mathbb C}}$. Define
+\[
+ B_v(t)=\sum_{\sum u_i=0,\ V\prod u_i=t}\ep(v\cdot u/6).
+\]
+Then $J_{v,k}=6\R B_v(t_k)/p$ and $J_{v,ik}=-6\operatorname{Im} B_v(t_k)/p$. Indeed $6(A_1-h')=(v_3,v_2,v_1)\cdot u$. A mark $\ep(kA_1)$ forces $V\prod u_i=2k/(3c)$ on summing $h'$. Scale $u$ by $k$, permute its entries, and count three equal marks and their conjugates. Centering has zero horizontal derivative.
+
+\pg{06 \quad / \quad GRAM IDENTITIES}{An exact count matrix for the given phase}
+\pv Let $m=p-1$, $\G=\F^\times$, $a_v=[v=R]$, $b_v=2-pa_v$ and
+\[
+ M_v(z)=\#\{t:1+(t^3-Ut)/V=z\},\quad
+ D_v(z)=M_v(z)-(p-3+a_v)/m\quad(z\in\G).
+\]
+The cubic factors as $\prod_i(1+t/v_i)$ after adding the constant and dividing as displayed. Hence $M_v(0)=M_v(2)=3-a_v$. Write $\gamma_\psi=\sum_{x\in\G}\psi(x)\ep(x/6)$ and
+\[
+ K(t)=\frac1p\sum_{xyz=t}\ep((x+y+z)/6)+\frac1{pm},\qquad t\ne0.
+\]
+For the transform $\widehat f(\psi)=\sum_{t\ne0}\psi(t)f(t)$ the trivial coefficient of $K$ is zero. The others are $\gamma_\psi^3/p$. Squaring the Gauss modulus and substituting $x=uy$ gives $p$ for a nontrivial character, since the inner additive sum is $m$ at $u=1$ and $-1$ elsewhere.
+
+Insert $p^{-1}\sum_r\ep(r\sum u_i/6)$ for the plane in $B_v$. For $\psi\ne1$ change each nonzero variable by the factor $r+v_i$. A zero factor gives zero by character orthogonality. Therefore
+\[
+ \widehat B_v(\psi)=\frac{\gamma_\psi^3}{p}\sum_{z\ne0}\bar\psi(z)M_v(z),
+ \qquad B_v(t)=b_v/m+\sum_{z\ne0}M_v(z)K(tz).
+\]
+The trivial coefficient is $-B_v(0)=b_v$ since the full plane sums to zero and the three zero-product lines have $a_v$ constant phases and a twice-overcounted origin.
+
+Negating $u$ conjugates $B_v$. Fourth powers cover the squares twice and $-1$ is nonsquare. Thus the sum of real parts of $B_v(t_k)\bar B_u(t_k)$ over $k$ equals the full group sum. Multiplicative Parseval gives
+\[
+ G=JJ^\top/36,\qquad pG=DD^\top+bb^\top/(pm).
+\]
+Equivalently, for $r_v=M_v-1$, $l_v=2-a_v$,
+\[
+ pG_{uv}=\sum_{z\in\F}r_u(z)r_v(z)-p l_u l_v/m+b_u b_v/(pm).
+\]
+The last subtraction removes zero and the mean. This also gives all entries of the exceptional blocks $B,D$ of K5, with no use of curve estimates.
+
+\pg{07 \quad / \quad FACTORIZATION}{Ordinary block, singular label and correction}
+\pv Set $T=U^3/V^2$, $T_R=27/4$, $g_0(u)=\#\{x:x(x-1)^2=u\}-1$. For $U\ne0$, $z\ne1$, substituting $x=t^2/U$ gives $r_v(z)=g_0((z-1)^2/T)$, with inverse $t=V(z-1)/(U(x-1))$. At $z=1$, $r_v=1+\eta(T)$ for the quadratic character $\eta$. Ordinary labels satisfy $g_0(1/T)=2$. Conversely take $U=V=T$, split the cubic at $z=2$, and rescale one root to one. Equal nonzero labels give equivalent triples by scaling with the ratio of $V/U$.
+
+On all nonzero labels let $C_{u,T}=g_0(u/T)$, $E=\operatorname{diag}(\eta)$, and $\mathcal V=C^\top EC/p$. The Mellin coefficient of $g_0$ is $-1$ at the trivial character and $J(\psi,\psi^2)$ otherwise. Its squared modulus is $p$ except at orders $1,2,3$, where it is one. To see this, group a product of two Gauss sums by the sum of their arguments. For nontrivial product character the zero fiber vanishes, and scaling other fibers gives the Jacobi quotient. For inverse characters use $x/(1-x)$, and for order two delete $x=1$. Thus $\norm C\le q$. For $e=\mathbf1,d=\eta,a=2\R\chi,b'=2\operatorname{Im}\chi/\sqrt3$ with $\chi$ cubic,
+\[
+ C^\top C=pI-ee^\top-dd^\top-aa^\top/2-3b'b'^\top/2 .
+\]
+Counting preimages of the square in $z-1$ gives the $r$-Gram as $C^\top C+p\mathcal V+(e+d)(e+d)^\top$. T6 now gives the ordinary block $L+U_0 C_0 U_0^\top$ with $L=I+\mathcal V|_S$ (principal restriction), $U_0=[e,d,a,b']$ and
+\[
+ pU_0 C_0 U_0^\top=ed^\top+de^\top-(4+4/p)ee^\top-aa^\top/2-3b'b'^\top/2 .
+\]
+
+Thus the only nonzero entries of $C_0$ are $C_{11}=-(4+4/p)/p$, $C_{12}=C_{21}=1/p$, $C_{33}=-1/(2p)$ and $C_{44}=-3/(2p)$. The set $S$ here consists of the ordinary labels.
+\sub{Displacement}
+For $R$ the self-collision factors into $x=y$ and $x^2+xy+y^2=3$. The conic has $p-1$ points by splitting $-3$ and two intersections. Thus T6 gives $G_{RR}=g$. Parseval gives $\sum_t K(tu)\overline{K(2t)}=p([u=2]-1/m)$ on $\G$. Consequently the first term on T3 gives $Jh_0=-\delta\mathbf1+\delta e_R/2$ in basis coordinates, with $\norm{h_0}^2=\delta^2m(p-2)/(144p)$. Subtracting $\lambda\delta J^\top e_R/(72g)$ with $\lambda=4/5$ gives
+\[
+ p\norm h^2=\frac{m^2}{9p(p+2)^2}\left(\frac{m(p-2)}p+\frac{2\lambda+\lambda^2}{g}\right)<1/9
+\]
+since $g>.999$ and the bracket is below $p+2$.
+
+
+\pg{08 \quad / \quad HESSIAN}{Pure quadratic terms without curve bounds}
+\pv For any $D\in\F$ we have the crucial real identity
+\[
+ \R\sum_{\lambda\ne0}\ep(D\lambda^4)=p[D=0]-1 . \tag{3}
+\]
+Fourth powers hit one of each pair $\{\pm x\}$ twice. Only the real part is asserted. We bound real linear combinations of quadratic rows, so it is exactly the real Gram that is needed.
+
+Mark two unbarred slots with a horizontal unit vector $z$, say the first two. For $U\ne0$ the relation gives $B=A-(v\cdot A)v/U$. Write $A=(i,j,k)$, $b=j-i$, $y'=k-i$, $T'=2i+j$. Put $z'_i=z_i\ep(ci^4)$. The marked term is $(z')^\top K_s z'$ where
+\[
+ K_s(i,j)=p^{-1}\sum_{y'}\ep(c(T'+y')R_s(y',b)),\quad
+ R_s(y',b)=\frac{-4s(s+1)}{U^3}(b+sy')(y'-(s+1)b)((s+1)y'-sb).
+\]
+This follows by substituting the reflection in $P$ on T5. The other slot choices permute the triple. The change to $(T',b)$ has determinant three up to sign. Summing $T'$ in the Frobenius product gives $p^{-1}\sum\ep(c(y'-y'')R_s)$ over $R_s(y',b)=R_t(y'',b)$. For $N$ projective points on this cubic and $Z$ phase zeros there, its real part is $(1+pZ-N)/p$ by (3).
+
+At $b=1$ the three roots are $-1/s,s+1,s/(s+1)$, distinct for $U\ne0$. Distinct classes have disjoint sets since each root specifies a ratio of two entries. Thus $9\le Z\le12$ by counting the nine root pairs and at most three extra diagonal points. At infinity no root vanishes and there are at most three points. The affine count is at most $3p$ by fixing one coordinate. Remove the common unit matrix direction $\mathbf1\mathbf1^\top/p$ with coefficient $3-2/p$ by T5. This leaves the marked term unchanged since $\sum z'_i=0$. The real off-diagonal Gram entries now have modulus at most $3+13/p<3.01$.
+
+For equal rows split off the line $y'=y''$, contributing $p$ to the affine cone sum after division. The residual quadratic has six unequal root pairs and at most two more zeros on the diagonal (the cubic derivative is nonzero as a polynomial). At infinity there are no phase zeros on this quadratic. The overlap has phase zero. Hence the diagonal is at most $p+9$.
+
+\pg{09 \quad / \quad HESSIAN}{Isotropic terms and the mixed masks}
+\pv On the $(p-1)/6$ nonisotropic rows take real dual coefficients of norm one. The squared Frobenius norm of their matrix sum is controlled by the real Gram row sums on T8. Pair with $z'\otimes z'$ and include the conjugate and three choices of marked pair. This gives at most $6q\sqrt{1+9/p+3.01/6}$.
+
+For $v=(1,\omega,\omega^2)$, $A=l\mathbf1+av$, $B=l\mathbf1+bv$ independently at the same $l$. The phase is $12cl(b^3-a^3)$. The two marked labels determine $l,a$. The $l=0$ matrix is a weighted permutation of norm one. For the other entries the squared Frobenius norm is
+\[
+ p^{-1}\sum_{l\ne0}\left|\sum_b\ep(12clb^3)\right|^2=2(p-1)
+\]
+by counting $3p-2$ equal cubes before deleting $l=0$. Thus all pure terms combined cost at most $6q\sqrt{1+9/p+3.01/6+(\sqrt2+1/70)^2}$.
+
+\sub{Permuting one triple}
+A cyclic permutation $S$ of the outputs alone preserves the class. On the sum-zero plane the reflection $O_v$ satisfies $O_v S=S^{-1} O_v$ since $S+S^{-1}=-I$ there and the skew part changes sign under reflection. Both fix the constant line. Hence $SO_v=S^{-1}O_v S=O_{S^{-1}v}$. For $I$ the separate parametrization above proves the same freedom. This works for separately labeled input vectors.
+
+Write $f_x(a,b)=\sum_j x_{j-a/2}\bar x_{j+a/2}\ep(bj)$. A mixed mark can now be aligned, yielding $\sum_u f_z(u)m_\alpha(u)$, where $m_\alpha(u)=f_w(\alpha u)f_w((1-\alpha)u)$ and $\alpha=-v_j/v_i$, $j\ne i$. Each denominator occurs three times. The masks are real since $w$ is even.
+
+Off the origin subtract $2f_w/p$ from every mask. Indeed $\langle m_\alpha,f_w\rangle_*=2-2/p$ by T5 and $\norm{f_w}_*^2=p-1$. Thus the mask Gram loses $4(p-1)/p^2$ in every entry. Orthogonality gives $\langle f_z,f_w\rangle_*=-1$, so adding back the nine corrections, origin and centering leaves
+\[
+ 9-18/p-9p/(p+2)=-36/[p(p+2)].
+\]
+
+\pg{10 \quad / \quad HESSIAN}{Exact mixed Gram and its row weights}
+\pv Let $a=\alpha(1-\alpha)$, $b=\beta(1-\beta)$. In $m_\alpha$ at label $(l,\mu)$, $l\ne0$, take midpoint variables $d_1,d_2$ with weighted mean $H=\alpha d_1+(1-\alpha)d_2$ and difference $lX$. The quartic difference in the phase before multiplying by $c$ is
+\[
+ 4lH^3+l^3H+a(4X^2-1)(3l^3H+l^4(1-2\alpha)X).
+\]
+At $l=0$ the off-origin mask is zero. For the second mask use $Y,\beta$. Summing $\mu$ identifies the means and summing $H$ imposes $a(4X^2-1)=b(4Y^2-1)$. The remaining phase is $cl^4 a(4X^2-1)((1-2\alpha)X-(1-2\beta)Y)$. The normalization is $p^{-2}$ after those two sums. Since the product sum is real, (3) gives exactly $(pZ-N)/p^2$ for the raw Gram, with affine counts.
+
+For $a\ne b$ the conic has $N=p-\eta(ab)$ by counting $Y$ for each $X$ and using $\sum_x\eta(x^2-d)=-1$ for $d\ne0$ (factor a difference of squares). Its phase zeros are the four half-sign choices and at most two on the extra line. The line meets the conic in zero or two points by central symmetry, with no origin. Thus after projection the modulus is at most $(1+5/p)/p\le1.001/p$. For equal masks choose $\beta=\alpha$. The two lines $X=\pm Y$ give $N=2p-1$. For $\alpha\ne1/2$, $Z=p+2$ and the projected diagonal is at most one. Otherwise the raw diagonal is below two.
+
+Different rows use disjoint $a$ since the unordered pair $\{\alpha,1-\alpha\}$ determines the triple class. Ordinary rows have three distinct denominators up to this pairing (equality gives a nontrivial projective symmetry). Their weights are $3,3,3$. The repeated row has weights $3,6$, with $3$ at the exceptional half. The isotropic row has weight $9$ at one non-half mask.
+
+The aggregated Gram therefore has diagonal at most $27+54b_0$ on ordinary rows, $54+36b_0$ on $R$ and $81$ on $I$, with off-diagonal at most $81b_0$, $b_0=1.001/p$. Use weights $20$ for $R,I$ and one otherwise. Dividing each absolute weighted row sum by its weight gives at most $82$ by the rational checks. Hence the mixed cost is at most $q\sqrt{82}$ plus the T9 constant per row. Adding T9 yields $\norm{P_2[z,z]}<20.38q$.
+
+\pg{11 \quad / \quad HIGHER ORDERS}{Separating the two unmarked factors}
+\pv Write $f_{x,y}$ for the Weyl coefficient with $x$ in the first slot and $\bar y$ in the second. For unit inputs its sup norm is at most one and $\ell^2$ norm is $q$ by additive orthogonality. On two copies use midpoint and half-difference coordinates, $M_x(a,b)=x_{a+b}x_{a-b}$. Squaring $f_{x,y}$ gives the Weyl coefficients of $M_xM_y^\dagger$ on the first coordinate with doubled frequency. Parseval gives
+\[
+ \sum_u|f_{x,y}(u)|^4=p\norm{M_xM_y^\dagger}_{\rm F}^2,\quad \norm{M_x}_{\rm F}=1.
+\]
+Up to diagonal phases $M_w(a,b)=p^{-1}\ep(-12ca^2b^2)$. Each square index is used at most twice, so Fourier orthogonality gives $\norm{M_w}_{\rm op}\le2/q$ and $\norm{f_{w,z}}_4,\norm{f_{z,w}}_4\le\sqrt2$. The entries of $M_wM_w^\dagger$ have modulus $1/p$ when $a^2=a'^2$ and $p^{-3/2}$ otherwise, by squaring the elementary quadratic Gauss sum and factoring the difference of squares. There are $2p-1$ equal-square pairs. Hence $\sum|f_w|^4=3-3/p+1/p^2$.
+
+For $L_z=f_{w,z}+f_{z,w}$, $\norm{L_z}_2=\sqrt{2p}$ by horizontality, $\norm{L_z}_4\le2\sqrt2$, and $L_z(0)=0$. Expand $f_w+L_z+f_z$ in the three factors, with degrees $0,1,2$. In degree three use Hölder with exponents $2,4,4$ for $L^3$ and the six $f_z L f_w$ terms. The cost divided by $q$ is at most
+\[
+ 8\sqrt2+6(2\sqrt2)2^{1/4}<31.5<32 .
+\]
+In degree four mark four of the six slots. If the two unmarked slots are opposite and aligned, rotate the outputs by T9 to separate them. If they are already distinct no rotation is needed. Every one of the fifteen terms now has two cross coefficients and one coefficient with two marked inputs. Hölder gives $2q$ per term. Centering costs $9p/(p+2)$, hence the bound $31q$.
+
+In degree five use $2,2,\infty$ for the six terms with one unmarked slot. Degree six costs at most $p$ before centering. This gives $6p,2p$ respectively. These bounds hold after polarization: replace each marked pair by the average of its two orders, then average over allocations of unit inputs. Inner products polarize the norm powers. For T10 use $(P_2[x+y,x+y]-P_2[x-y,x-y])/4$ and the parallelogram law.
+
+
+\pg{12 \quad / \quad ANALYSIS AND COUNTS}{From coefficients to the Hessian}
+\pv Let $x=y+\Phi z$ with $\norm z\le .0287/q$. Put $u=q\norm{x-w}<1/3+.0287<.363$. Each degree $j$ contributes $j(j-1)P_j[(x-w)^{j-2},\Phi v,\Phi v']$ for two independent unit vectors. Using the vector bound in degree two and summing squared row bounds in higher degrees gives
+\[
+ \frac{\norm{D^2(F\circ(y+\Phi\,\cdot\,))(z)}_{\rm op}}{q}
+ \le 40.76+\sqrt{n/p}
+ \left(189u+\frac{372u^2}q+\frac{120u^3}q+\frac{60u^4}p\right)<69.4.
+\]
+Here $\sqrt{n/p}<.409$, $q>70$. This is the bilinear operator norm into the full real row space. In particular it proves the requested $95q$ bound on the original ball.
+
+\sub{The K4 kernel by counting}
+\pv Put $\kappa(r)=p^{-1}\sum_{x\in\G}\eta(x)g_0(x)g_0(rx)$. Changing variables gives $\mathcal V_{T,T'}=\eta(T)\kappa(T/T')$. Count $w'^3-w'=rz^3-z$ by their common value $h'$. Off zero the two counts minus one are $g_0(h'^2),g_0(rh'^2)$ via $x=w'^2,rz^2$ respectively. At zero their product after subtracting one is $2(1+\eta(r))$. Hence the affine count minus $p$ equals
+\[
+ 2(1+\eta(r))+p[r=1]-1-\eta(r)-2\R\chi(r)+p\kappa(r)
+\]
+by T7. Adding $1+2\R\chi(r)$ points at infinity and defining the trace as $p+1$ minus this projective count gives $p\kappa(r)=-t_r-1-\eta(r)$ for $r\ne1$. At $r=1$ the conic $w'^2+w'z+z^2=1$ and diagonal meet in $1+\eta(3)$ points, so the affine count is $2p-2-\eta(3)$ and $p\kappa(1)=-2-\eta(3)$.
+
+\sub{The I4 family}
+\pv For distinct classes set $\nu_{uv}=\#\{r:r^3=V_u/V_v\}$ and $t_{uv}=p+1-\nu_{uv}-\sum_z M_u(z)M_v(z)$. The last sum counts equal cubic values, and $\nu$ counts infinity. T6 gives $pG_{uR}=-t_{uR}-\nu_{uR}-1-4/p$ for $u\ne R$. Over all admissible parameters outside the repeated orbit,
+\[
+ \sum_s t_{sR}^2=6\sum_{u\ne R}t_{uR}^2-4t_{IR}^2 .
+\]
+This exact finite formula does not by itself give cancellation.
+
+\pg{13 \quad / \quad LINEAR ERROR}{Removing the trace estimate from existence}
+\pv Write $\beta=\norm{G_{\ne R,R}}/g$. By T7 the exact scaled linear residual satisfies
+\[
+ \ell^2=S^2\norm{F(w)+J\Phi^{-1}h}^2=\frac p{100n}(1+16\beta^2).
+\]
+Thus $.52$ needs $\beta^2\le(27.04 n/p-1)/16$. Here is a weaker, elementary bound sufficient with T12.
+
+For ordinary $u$ with label $T$, apply T7 with the repeated label in the second column. Since the centering now subtracts $2+4/p$,
+\[
+ pG_{uR}=p\mathcal V_{T,T_R}+\eta(T)+\eta(T_R)-2\R\chi(T/T_R)-2-4/p .
+\]
+The ordinary column norm is at most $1+6.001/(\sqrt6 q)$ since $\norm{\mathcal V}\le1$. For $I$, $V_I=1$ and cube counting gives
+\[
+ pG_{IR}=2\R\sum_x\chi((x^3-3x)/(-2))-2-4/p .
+\]
+Indeed $r_I(z)=2\R\chi(z-1)$, extending characters by zero. Set $u=x^2$, use $\chi(x)=\bar\chi(u)$ and count $1+\eta(u)$ roots. Scaling $u=3v$ gives unit multiples of $J(\bar\chi,\chi)$ and $J(\eta\bar\chi,\chi)$, of magnitudes $1,q$ by T7. Thus
+\[
+ \beta\le\frac{1+6.001/(\sqrt6 q)+2/q+4.001/p}{.999},\qquad \ell<1.08 .
+\]
+\co Given (a)--(c), K6 gives $\sig(A)\ge2$. For $q\ge85$ we have $S\norm{F(y)}\le1.46$. With $t=.0287$ and $H=69.4$, $Ht/2=.99589$ and
+\[
+ 1.637(1.46)/85<.028817957=2t-Ht^2/2 .
+\]
+For $5011\le p<7225$ the exact computation on T16 gives $\ell<.52$ and T2 applies. The enlarged ball requires a different specialization of the contraction lemma in Lean. This bypasses the need for the original linear hypothesis. It does not prove it uniformly.
+
+\co Alternatively, Hasse alone in T12 for the distinct $u,R$ cubics gives $\beta\le(2+4.001/q)/(.999\sqrt6)$ and $\ell<.86$. Indeed infinity is smooth, an affine singularity forces $3X^2=U_u$, $3Y^2=U_R$ and equal labels, and the origin is rational. Now $1.637(1.24)/70.78<.028817957$ throughout. This optional route omits the finite check.
+
+
+\pg{14 \quad / \quad DESIGN CRITERION}{A finite definition of a projective 3-design}
+\pv In this section $p$ is any odd prime, including three. Write $\rho=zz^\dagger$ for a unit vector $z$, and $G$ for the projective Clifford group. Let
+\[
+ M=|G|^{-1}\sum_{U\in G}(U\rho U^\dagger)^{\otimes3},\quad
+ H=\Pi_{\rm sym}/d,\quad d=\binom{p+2}3,\quad
+ \Pi_{\rm sym}=\tfrac16\sum_{\pi\in S_3}P_\pi .
+\]
+The permutation average is a self-adjoint idempotent onto symmetric tensors. Normalized sums of distinct basis words with each given multiplicity vector form an orthonormal basis there, counted by $d$. The averaging definition is $M=H$ since distinct rays have equal stabilizer size. To identify $H$ with a uniform unit-sphere average, observe that any unitarily invariant moment commutes with diagonal phases, hence is diagonal in this multiplicity basis. Rotating coordinates $i,j$ through angle $\theta$ and differentiating at zero connects multiplicities $m$ and $m-e_i+e_j$ by a nonzero entry of modulus $\sqrt{m_i(m_j+1)}$ when $m_i>0$, by changing one letter in each word. Commutation equates their diagonal entries. They are all connected and the trace is one.
+
+Since $M$ is supported on the same subspace with trace one, expansion of its squared Hilbert--Schmidt distance gives
+\[
+ \norm{M-H}_{\rm HS}^2=\tr(M^2)-1/d
+ =\frac1{|G|}\sum_{U\in G}|\langle z,Uz\rangle|^6-\frac6{p(p+1)(p+2)} .
+\]
+Each relative group element occurs $|G|$ times in the double sum. Thus vanishing is equivalent to a finite scalar test.
+
+The factor $p$ in the denominator is essential for this group average. A sum over the $p^2$ displacement labels, with the origin included, has a different normalization.
+\sub{Exactly what Clifford theory is needed}
+Let $X|j\rangle=|j+1\rangle$, $Z|j\rangle=\ep(j)|j\rangle$, $D_{a,b}=\ep(ab/2)X^a Z^b$. For $u=(a,b),v=(c,h)$ put $[u,v]=bc-ah$. Direct multiplication gives $D_uD_v=\ep([u,v]/2)D_{u+v}$ and $D_u^\dagger=D_{-u}$. Only the identity has nonzero trace, so these matrices form an orthogonal basis.
+
+The unitary normalizer of the projective displacements acts additively on labels, hence linearly, and preserves the commutator, hence lies over $\mathrm{SL}_2(\F)$. Every label-fixing action multiplies $D_u$ by a character, realized by conjugation by a displacement by nondegeneracy of the bracket. The remaining commuting matrix is scalar by the basis property. This proves finiteness modulo phases.
+
+\pg{15 \quad / \quad DESIGN CRITERION}{Why the line tests suffice}
+\pv The Fourier matrix $p^{-1/2}(\ep(ij))_{ij}$ induces $(a,b)\mapsto(-b,a)$, and diagonal $\ep(tj^2/2)$ induces $(a,b)\mapsto(a,b+ta)$, by substitution. Conjugating gives upper shears as well. These generate all determinant-one matrices by row elimination. Explicitly, writing $U,L$ for upper and lower shears, $U(d)L(-1/d)U(d)$ has off-diagonal entries $d,-1/d$ and zero diagonal. Multiplying by the Fourier label rotation gives $\operatorname{diag}(d,1/d)$. These computations supply all the representation theory.
+
+For $f(u)=z^\dagger D_u z$, write $g(u,v)=f(u)f(v)f(-u-v)$. In an invariant moment, displacement conjugation kills all triple traces except those whose labels sum to zero. On surviving triples the phases of any normalizer cancel by the multiplication law. Therefore matching $M$ and $H$ is equivalent to matching sums of $g$ with the corresponding Haar traces on every label orbit. Indeed averaging replaces coefficients by orbit means, and tensor products of Weyl matrices form a basis.
+
+The origin has value one. A dependent nonzero pair is specified up to the group by its projective ratio since the group is transitive on nonzero vectors. For a nonzero triple $(r,l,m)$ of sum zero let $L(r,l,m)=\sum_u f(ru)f(lu)f(mu)$. This includes the origin once. With a zero coefficient $L=p$ by Parseval. Otherwise summing the clock gives $L=pR_{l/r}$ by the two constraints on T5, valid without the parametrization. For Haar at $u\ne0$ only two three-cycles survive in the permutation trace. Each gives $p$ since all three labels are parallel and sum to zero. Thus the target is $1+(p^2-1)2p/(6d)=3p/(p+2)$.
+
+Independent pairs are classified by their nonzero bracket since the unique basis change has determinant one. For $r=1/2+t$, $l=1-r$ we claim
+\[
+ \sum_{u,v}\ep(t[u,v])g(u,v)=pL(r,l,-1).
+\]
+Expand $f(a,b)=\sum_i z_i\bar z_{i+a}\ep(b(i+a/2))$. Summing both clocks forces $i=k-a-rc,\ j=k-c-la$. Swap the two first barred indices. Their shifts and the last shift are now $(r,l,-1)Q$, $Q=a+c$. The remaining relation is $ri+lj-k+(r^2+l^2+1)Q/2=0$. Conversely recover $a=j-i+lQ,\ c=Q-a$. This bijection leaves factors $p^2$ versus $p$. The identity is linear in the moment and holds also after Haar averaging. Fourier inversion recovers every bracket sum. Hence the line tests $R_s=3/(p+2)$ are necessary and sufficient.
+
+
+\pg{16 \quad / \quad REPRODUCTION}{What to check and what remains open}
+\sub{Exact finite computations}
+\pv \texttt{column.py} enumerates primes by trial division, then classes by all six ratios. For each row it computes both the cubic histogram and the square substitution (or cube count at $I$). For the column indexed by $R$ it compares two integer expressions for the Gram. Define
+\[
+ d=p^2g,\qquad D=\sum_{u\ne R}(p^2G_{uR})^2.
+\]
+The exact check is $10^4 p(d^2+16D)\le52^2(100n)d^2$. The log gives $D,d$, both trace sums from T12 and the next upper millionth for $\ell$. All 64 relevant primes in $[5011,7225)$ pass. The largest rounded upper bound is $.479563$ at $5563$. Array products use signed 64-bit integers. Cubic evaluation before reduction is below $2(7225)^4$, and centered dot products are below $16(7225)^3$. Larger scalar expressions use Python integers. This verifies only the linear inequality in this finite interval.
+
+\pv \texttt{constants.py} checks scalar bounds by rational arithmetic with upward square-root bounds. \texttt{geometry.py} checks the line, phase, rotation and mask identities at $7,19,31,43$ by modular enumeration. \texttt{criterion.py} checks the T15 clock constraints, inverse and permutation trace at six primes including three. These checks are finite examples. 
+
+\nuu \texttt{sample.py} compares character coefficients, the line expansion and a Weyl evaluation including a directional derivative at two phases for each of five small primes. None is used to certify a large prime.
+
+\sub{Implications for formalization}
+\co With $S\norm{F(y)}\le .9$, even $\sig(A)\ge1.71$ suffices using T12, $t=.024$. Indeed $69.4t/1.71<.975$ and $1.637(.9)/70.78<1.71t-69.4t^2/2=.0210528$. Thus with (a) one could replace (c) by $R\le .69^4$ under this residual bound. This relaxation does not apply automatically to the $1.46$ branch.
+
+\textbf{Scope.} The sources are \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs}{FatManLean's project}, \textit{Toward every prime} I2--I7 and K2--K6, \allowbreak\textit{PhaseDesigns} P1, C4--C6A and III, and \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/tree/main/Lean}{the Lean conditional theorem}. T14--T15 expand the project's proof of the Zhu et al.\ criterion. The formulas use the real coordinates of \texttt{toE} and the $p$ scaling of \texttt{redResidual} in \texttt{paperMap}. This note contains mathematical proofs for review, no new formal verification. New materials are licensed under the \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache License 2.0}.
+
+\pg{17 \quad / \quad PRIORITY 1}{A smaller target for a uniform proof}
+\pv For the K5 exceptional block in the order $R,I$, T6 and the $3p-2$ equal cubes give $D_{11}=g>.999$ and $D_{22}=2-6/p-4/p^2>1.998$. By T13, $|D_{12}|\le2/q+4.001/p<.030$. Hence $D\succ .969 I$, proving the $D$ test of (a).
+
+On the ordinary set $\mathcal S$, extend a real unit vector $x$ by zero to $\G$. Let $P_4$ be orthogonal projection onto the characters of orders $1,2,3$ and $P_+$ restriction to the nonzero squares. T7 gives the exact positive decomposition
+\[
+ x^\top L x=(1-1/p)\norm{P_4x}^2+2\norm{P_+Cx}^2/p .
+\]
+Indeed $E=2P_+^\top P_+-I$ and the four deficient multipliers have squared modulus one. In particular the full transform satisfies $\norm{Cx}^2/p\ge 1-4|\mathcal S|/p>1/3$ by Cauchy--Schwarz on each character. This lower bound alone is lost on restriction. For the K7 choice $.22$, a violating vector must have $(1-1/p)\norm{P_4x}^2<.22$ and $\norm{P_+Cx}^2<.11p$. The missing step is a lower bound on the square samples on this set of vectors. The remaining K5 comparison matrices are also open uniformly.
+
+\sub{Two alternative sufficient tests}
+\co Use $t=.0284$, $\sigma=1.98$, $H=69.4$ in T2 with $\norm{A^+}\le1/\sigma$. Then $Ht/\sigma<.996$ and $\sigma t-Ht^2/2=.028244368$.
+
+\callout{\textbf{Option 1.} Assume $G\succeq .16 I$, $N_{4/5}\le .425$ and $R\le .42^4$. Then $\sig(A)\ge2.4-.42=1.98$ since $\norm{\Delta}_{\rm op}\le R^{1/4}$. For $q\ge85$, sum the two disjoint T13 contributions in squares to obtain
+\[
+ \beta^2\le\frac{(1+6.001/(85\sqrt{6}))^2+(2/85+4.001/85^2)^2}{.999^2},
+\]
+so $\ell<1.04$ and $1.637(1.465)/85<.028244368$. Below $85$ use T16 to get $\ell+.425<.945$, which suffices by the next calculation.}
+
+\co \textbf{Option 2.} At the same phase prove just $\sig(B_3)\ge2.01$ and $S\norm{b_3}\le1.118$. T4 gives $\sig(A)>1.98$ and $S\norm{F(y)}<1.22$. Now $1.637(1.22)/70.78<.028244368$ for the entire range. This option needs neither the finite bridge nor a separate spectral bound at $w$. Both alternatives remain unproved hypotheses.
+\end{document}

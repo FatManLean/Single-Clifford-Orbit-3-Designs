@@ -1,0 +1,7 @@
+7 sum_p2_kappa2 5 p2_core_energy 0 PASS
+13 sum_p2_kappa2 89 p2_core_energy 9 PASS
+19 sum_p2_kappa2 245 p2_core_energy 100 PASS
+31 sum_p2_kappa2 773 p2_core_energy 542 PASS
+43 sum_p2_kappa2 1589 p2_core_energy 1364 PASS
+73 sum_p2_kappa2 4889 p2_core_energy 7675 PASS
+5023 sum_p2_kappa2 25200389 p2_core_energy 3506703474 PASS

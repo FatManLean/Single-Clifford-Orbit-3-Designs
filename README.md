@@ -4,12 +4,15 @@
 
 **One Clifford orbit suffices for every prime from 5 through 5022 and for every larger prime $p \equiv 2 \pmod 3$.** In each such dimension, start with a suitable pure state of one qudit and give each distinct ray in its Clifford orbit equal weight. The ensemble has exactly the same third moment as a Haar-random pure state.
 
-[Infinite family and proof](PhaseDesigns.pdf) · [Lean proof for p ≡ 2 (mod 3)](Lean/README.md) · [Original certificate method](Prime-Orbits.pdf) · [55 additional certificates](witnesses_ext.json) · [22 more from 1009](witnesses_ext2_part1.json) · [229 exact certificates from 1303](Full_Support_1303_2503/README.md) · [The open cases](Every_Prime/README.md) · [Run the checks](#replay-the-sparse-certificates)
+[Infinite family and proof](PhaseDesigns.pdf) · [Lean proof for p ≡ 2 (mod 3)](Lean/README.md) · [Original certificate method](Prime-Orbits.pdf) · [55 additional certificates](witnesses_ext.json) · [22 more from 1009](witnesses_ext2_part1.json) · [229 exact certificates from 1303](Full_Support_1303_2503/README.md) · [The open cases](Every_Prime/README.md) · [Final status](Universal-Proof-Status.pdf) · [Run the checks](#replay-the-sparse-certificates)
+
+**Project status (30 December 2026): work on this repository has stopped.** The [final status report](Universal-Proof-Status.pdf) records what is proved, what is proved in Lean, and exactly what a proof for every prime still needs.
 
 **A complete computer-assisted proof for every prime from 5 through 5022:** 359 integer certificates checked by exact verifiers, and the analytic cubic construction for the 312 primes $p \equiv 2 \pmod 3$ not already certified (see the [table](#which-primes-are-covered)). **Research draft.** Independent mathematical review is pending. Among primes $p \ge 5$, the first case this project leaves open is **5023**. Existence for every prime remains an open goal.
 
 **What changed on 30 December 2026**
 
+- Astra's research notes [Transfer I, III, IV and V](Every_Prime/transfer/README.md) are archived with their scripts and logs, all rerun here. Transfer V gives, on paper, a directional version of the conditional theorem for $p \equiv 7, 19 \pmod{24}$ that starts at $p = 5023$: given its curvature input, existence follows from two inequalities at one explicit state. One passes in exact arithmetic at all 24 primes of these classes from 5011 through 5779; neither is proved for every prime, and the theorem is not in Lean. The [final status report](Universal-Proof-Status.pdf) explains where this fits.
 - A [Lean 4 proof](Lean/README.md), checked with Mathlib, that for every prime $p \ge 5$ with $p \equiv 2 \pmod 3$ one explicit unit vector passes every line test of [Theorem 1](PhaseDesigns.pdf), with $p$ a variable. It uses only Lean's standard axioms. The criterion that turns the line tests into the 3-design property is the published one of Zhu et al., cited and not formalized.
 - The existence step of [Toward every prime](Every_Prime/Every-Prime.pdf), page I7, is also [proved in Lean](Lean/README.md#local-existence-for-every-prime) for every prime: explicit bounds at one state give an exact fiducial. This is the first piece of a conditional theorem for $p \equiv 1 \pmod 3$.
 - [Part K's Theorem 3](Lean/README.md#part-k-theorem-3), the six-column transfer test, is proved in Lean as well.
@@ -199,7 +202,7 @@ pdflatex -halt-on-error PhaseDesigns.tex
 pdflatex -halt-on-error PhaseDesigns.tex
 ```
 
-Use the same two passes for [Prime-Orbits.tex](Prime-Orbits.tex) from the root and [Second-Certificates.tex](Dense_Check/Second-Certificates.tex) from inside `Dense_Check`. Build [Every-Prime.tex](Every_Prime/Every-Prime.tex) the same way from inside `Every_Prime`.
+Use the same two passes for [Prime-Orbits.tex](Prime-Orbits.tex) from the root and [Second-Certificates.tex](Dense_Check/Second-Certificates.tex) from inside `Dense_Check`. Build [Every-Prime.tex](Every_Prime/Every-Prime.tex) the same way from inside `Every_Prime`. [Universal-Proof-Status.tex](Universal-Proof-Status.tex) uses `fontspec`, so build it with `xelatex` (two passes).
 
 ## Research contributions
 
