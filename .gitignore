@@ -1,0 +1,25 @@
+# LaTeX build files (program logs elsewhere are kept)
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+/Dense_Check/Second-Certificates.log
+/Every_Prime/Every-Prime.log
+/Every_Prime/earlier/Cancellation/Cancellation.log
+/Every_Prime/earlier/Continuation/Continuation.log
+/Every_Prime/earlier/Curvature/Curvature.log
+/Every_Prime/earlier/Degree/Degree.log
+/Every_Prime/earlier/Incidence/Incidence.log
+/Every_Prime/earlier/Prime-Phase-Designs/Prime-Phase-Designs.log
+/Every_Prime/earlier/Quartic-Correction/Quartic-Correction.log
+/Every_Prime/earlier/Quartic-Rank/Prime-Designs.log
+/Every_Prime/earlier/Quartic-Rank/Quartic-Rank.log
+/Every_Prime/earlier/Sign/Sign.log
+/Full_Support_1303_2503/Full-Support-Certificates.log
+/Full_Support_1303_2503/toward_every_prime/reduction/Reduction-Note.log
+/PhaseDesigns.log
+/Prime-Orbits.log
