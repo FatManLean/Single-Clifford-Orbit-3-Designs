@@ -165,7 +165,7 @@ Assuming (A) as λ_min ≥ 0.2 and (B) as κ ≤ 2.84√p, Proposition 2 of the 
    - The bottom eigenvector of I + E·K_S looks like a random vector: participation ratio 2.8–3.0 (3 for a Gaussian vector), equal weight on square and non-square labels, no correlation above noise with χ₂, χ₃, χ₆ or log T. The lowest spacings are of order n^(−2/3), as at a random-matrix edge. Checked at p = 2539, 2551, 4111 and 6007.
    - This was a direct attempt to prove the spectral bound behind Conjecture 14 (23 December 2026). It did not succeed. What it shows is that the needed bound is an edge statement for a matrix of elliptic-curve Frobenius traces restricted to a set, with no visible structure at the edge.
 
-25. **Continued in [Research_V6](../../../Research_V6/README.md) (29 December 2026, by ChatGPT, OpenAI).** Section 10 of the note lists what bears on the items above:
+25. **Continued in [PhaseDesigns](../../../PhaseDesigns.pdf), Part III, and [Toward every prime](../../../Every_Prime/README.md) (29 December 2026, by ChatGPT, OpenAI).** Section 10 of the note lists what bears on the items above:
    - the average Ḡ of the class Gram matrices is positive definite for every p ≡ 1 (mod 3), so G itself is invertible for every p ≡ 7, 19 (mod 24);
    - λ_min(A) ≥ 0.22, with the repeated row included, implies λ_min(Ḡ) > 0.013 for p ≥ 4297 with no moment conditions (compare items 10 and 19);
    - several sufficient tests at a corrected state replace the condition at the phase;

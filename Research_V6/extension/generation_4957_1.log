@@ -1,7 +1,0 @@
-{"elapsed": 3.0384, "stage": "closed derivative and single pivoted QR", "p": 4957, "c": 1, "Cn": 133.37393662647625}
-{"elapsed": 4.7183, "iteration": 1, "norm": 0.00012149315795943306, "est_variation": 66934688.56283487, "motion": 4.059658213320068e-05}
-{"elapsed": 5.9456, "iteration": 2, "norm": 8.965094936106894e-07, "est_variation": 513473.54838756955, "motion": 3.1144498907803374e-07}
-{"elapsed": 7.5416, "iteration": 3, "norm": 6.377579056836027e-09, "est_variation": 3914.4216145308765, "motion": 2.3742733711209594e-09}
-{"elapsed": 9.2798, "iteration": 4, "norm": 4.5708047800922184e-11, "est_variation": 32.66296099366328, "motion": 1.9811559883667028e-11}
-{"elapsed": 10.5569, "iteration": 5, "norm": 3.2652192177729384e-13, "est_variation": 0.1824292367508311, "motion": 1.1065156490738071e-13}
-{"elapsed": 10.581, "candidate": "cert_4957.json", "requires_exact_verification": true}

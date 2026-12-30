@@ -1,0 +1,2363 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.94in,top=.97in,bottom=.94in,headheight=16pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{152F49}
+\definecolor{jade}{HTML}{00665E}
+\definecolor{mist}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,allcolors=jade,hypertexnames=false,pdftitle={Toward every prime: single Clifford orbit 3-designs},pdfauthor={Research note for the FatManLean project}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{jade} FATMANLEAN \quad / \quad QUANTUM DESIGNS}
+\fancyhead[R]{\small\sffamily\color{ink} One qudit \quad $\cdot$ \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{ink}Clifford orbit 3-designs \quad / \quad Independent review pending}
+\fancyfoot[R]{\small\sffamily\bfseries\color{jade}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus .5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\partpage}[2]{\clearpage\phantomsection\pdfbookmark[2]{#2}{sec\thepage}{\small\color{jade}\sffamily\bfseries #1}\par\vspace{1pt}{\color{ink}\sffamily\LARGE\bfseries #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{jade}\sffamily\large\bfseries #1}\par\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{9pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt}{#1}}\endgroup\par\smallskip}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\HH}{H_{\rm Haar}}
+\newcommand{\ep}{e_p}
+\newcommand{\Av}{\mathop{\rm Av}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ud}{\mathrm d}
+\newcommand{\qed}{\hfill$\square$}
+\raggedbottom
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\epsilon}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\av}{\overline G}
+\newcommand{\ar}{\mathcal A}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rs}{\mathcal R}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\repo}{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs}
+\newcommand{\rev}{406cf9de3b4dda8fbf235d716c3a24fe0d9804e3}
+\newcommand{\fs}{Full_Support_1303_2503}
+\newcommand{\git}[2]{\href{\repo/blob/\rev/#1}{#2}}
+\newcommand{\note}[1]{{\color{jade}\sffamily\bfseries #1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+
+\begin{document}
+\renewcommand{\thepage}{\roman{page}}
+\pdfbookmark[1]{Where the open cases stand}{front}
+{\small\sffamily\bfseries\color{jade} FATMANLEAN \quad / \quad THE OPEN CASES\par}
+\vspace{8pt}
+{\sffamily\bfseries\fontsize{26}{30}\selectfont\color{ink}Toward every prime\par}
+\vspace{4pt}
+{\sffamily\Large\color{ink}Tests that would settle the remaining dimensions\par}
+\vspace{8pt}
+Can the orbit of one pure state under the Clifford group reproduce the Haar third moment in every prime dimension? The answer is yes for every prime from 5 through 5022 and for every larger prime $p\equiv2\pmod3$. The open cases are the primes $p\equiv1\pmod3$ from \textbf{5023} on. This paper collects what has been proved about them and states exactly what is missing.
+
+\callout{\textbf{Status.} No part of this paper proves the statement for every prime. Parts B, C, D, H and I each reduce it to a few inequalities at one explicit state. Complete sets of them hold at the primes where they were fully tested, but no complete set is proved for all large $p$.}
+
+\sub{What is known at the starting state}
+Take the quartic state $w_c(j)=e(-cj^4)/\sqrt p$. All its line tests miss the target by the same amount. The companion \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/blob/main/PhaseDesigns.pdf}{\emph{PhaseDesigns}} proves that the derivative averaged over $c$ has full rank for every $p\equiv1\pmod3$ and that one explicit step always reduces the error. A proof has to control the derivative at \emph{one} phase and \emph{after} a step.
+
+\sub{The most concrete target}
+For $p\equiv7,19\pmod{24}$ all phases are equivalent. Part I writes down a corrected state $y=w+h_{4/5}$ by a formula, with proved bounds on its distance and linear error. A design exists at $p$ if, at this one state,
+\[
+ \sigma_{\min}(DF(y)|_W)\ \ge\ 2\qquad\text{and}\qquad N_{4/5}\ \le\ .38 .
+\]
+The second condition holds numerically at the first 24 such primes from 5011 to 5779, with values at most $.353$. For $p\equiv1,13\pmod{24}$ one must also choose a phase.
+
+\vfill
+{\small FatManLean directed the project. ChatGPT (OpenAI) wrote Parts A--J. Claude (Anthropic) reviewed and arranged them, added the comparison on page I8, and moved the results that hold for every prime into \emph{PhaseDesigns}. Independent mathematical review is pending.}
+
+\partpage{OVERVIEW}{What each part proves}
+Each part keeps its own section, equation and theorem numbers. Pages are numbered by part, so page D4 is the fourth page of Part D.
+
+{\small\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}l@{\hspace{9pt}}p{.30\linewidth}@{\hspace{9pt}}p{.555\linewidth}@{}}
+\toprule
+Part & Subject & Result and status\\\midrule
+A & Rank near the quartic state & \textbf{Proved.} Changing the angle of one coordinate gives full rank, with a smaller error for some choice. The bound on the inverse is far too weak to use.\\
+B & A test at one corrected state & \textbf{Conditional.} Three inequalities at a single point suffice.\\
+C & Two regularized steps & \textbf{Conditional} for all $p$. \textbf{Certified} at 1303, 1321, 1381 and 1459.\\
+D & Three steps with one derivative & \textbf{Conditional} for all $p$. \textbf{Certified} at 4297.\\
+E & Which directions are dangerous & \textbf{Proved} averages and an exact form on three lines. The bound for one phase is open.\\
+F & Averages over the phase & \textbf{Proved} for fixed inputs. The Newton directions move with the phase, so this does not finish a proof.\\
+G & Signed cross terms & \textbf{Proved} identity and a conditional step bound. Part H replaces that test. The fast transform is still used.\\
+H & Three steps judged together & \textbf{Conditional.} Four bounds suffice at $p\ge5011$. Also a \textbf{proved} average for the cubic terms.\\
+I & A correction given by a formula & \textbf{Proved} distance and linear error for $p\equiv7,19\pmod{24}$. \textbf{Conditional} existence. Also \textbf{proved} column sums of the averaged Gram matrix for all $p\equiv1\pmod3$.\\
+J & Routes that fail & \textbf{Proved} exclusions at 271 and 313 and a counterexample to a moment argument. Summary of earlier drafts.\\
+\bottomrule
+\end{tabular}}
+
+\sub{How the parts depend on each other}
+Part B needs only \emph{PhaseDesigns}. Part D sharpens Part B by weighing each direction separately. Parts E, F and G study the three steps of Part D one at a time. Part H treats their product and drops two of the assumptions of Part G. Part I replaces the first step by a formula, so no matrix inverse appears. Part A and Part C can be read alone.
+
+\sub{A separate route}
+The \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/blob/main/Full_Support_1303_2503/toward_every_prime/reduction/Reduction-Note.pdf}{reduction note} states the conjecture $\eta\,\kappa_{\rm aff}\le1/2$. It would also settle all large primes. Nothing here proves or contradicts it.
+
+%% ===== Part A
+\clearpage\setcounter{page}{1}\setcounter{equation}{0}\renewcommand{\thepage}{A\arabic{page}}
+\phantomsection\pdfbookmark[1]{A. Rank near the quartic phase}{partA}
+\begingroup
+\providecommand{\F}{}\renewcommand{\F}{\mathbb F_p}
+\providecommand{\C}{}\renewcommand{\C}{\mathbb C}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\one}{}\renewcommand{\one}{\mathbf1}
+\providecommand{\ket}{}\renewcommand{\ket}[1]{\lvert #1\rangle}
+\providecommand{\HH}{}\renewcommand{\HH}{H_{\rm Haar}}
+\providecommand{\ep}{}\renewcommand{\ep}{e_p}
+\providecommand{\Av}{}\renewcommand{\Av}{\mathop{\rm Av}}
+\providecommand{\Rea}{}\renewcommand{\Rea}{\operatorname{Re}}
+\providecommand{\ud}{}\renewcommand{\ud}{\mathrm d}
+\providecommand{\qed}{}\renewcommand{\qed}{\hfill$\square$}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\left\|#1\right\|}
+\providecommand{\eps}{}\renewcommand{\eps}{\epsilon}
+\providecommand{\smin}{}\renewcommand{\smin}{\sigma_{\min}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\NN}{}\renewcommand{\NN}{\mathcal N}
+\providecommand{\av}{}\renewcommand{\av}{\overline G}
+\providecommand{\ar}{}\renewcommand{\ar}{\mathcal A}
+\providecommand{\sym}{}\renewcommand{\sym}{\operatorname{sym}}
+\providecommand{\spn}{}\renewcommand{\spn}{\operatorname{span}}
+\providecommand{\rs}{}\renewcommand{\rs}{\mathcal R}
+
+\pdfbookmark[1]{Main results}{bA}
+{\sffamily\bfseries\small\color{jade} PART A \quad / \quad RANK\par}
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont\color{ink}Rank near the quartic Clifford phase\par}
+\vspace{6pt}
+{\sffamily\large\color{ink}One adjustable coordinate and a sharper test at the original phase\par}
+\vspace{5pt}
+For a prime $p=6r+1$, the single-orbit problem asks for a pure state whose Clifford orbit has the Haar third moment. This part proves a full-rank statement at a family of starting points. The existence of a zero for every prime remains open.
+
+\sub{The equations}
+Write $e(b)=\exp(2\pi i b/p)$ on $\F$. Use one triple $v=(1,s,-1-s)$ for each permutation and scaling class with $s\ne0,-1$. Set $U=\sum v_i^2/2$, $V=\prod v_i$, $T=U^3/V^2$. The $n=r+1$ labels $T$ are distinct [1, Appendix R]. One row has $U=0$ and is called isotropic. Set
+\[
+ F_v(x)=p\sum_{B-A\in\F v,\ v\cdot(A+B)=0}
+                  \prod_{i=1}^3x_{A_i}\overline{x_{B_i}}
+                -\frac{3p}{p+2}\norm x^6 ,
+ \qquad J(x)=DF(x)|_{x^{\perp_{\C}}}.
+\]
+The triples in the sum are ordered. The differential and its rank are real. By [1, P1], a unit vector with $F(x)=0$ supplies the required orbit. At $w_j=e(-cj^4)/\sqrt p$ with $c\ne0$, every row has error $\delta=4(p-1)/(p(p+2))$.
+
+\callout{\textbf{Theorem 1.} Fix any $c\ne0$ and any coordinate $k$. Let $x(k,u)$ equal $w$ except at $k$, where its entry is $u w_k$, with $|u|=1$. Then $J(x(k,u))$ has full row rank for all but at most $4r+6$ values of $u$. In particular it has full row rank for
+\[
+ u=\exp(\pm 2\pi i/p^m),\qquad m\ge 3 .
+\]
+For some $k$ and one choice of sign, all sufficiently large $m$ also give $\norm{F(x(k,u))}<\norm{F(w)}$.}
+
+\textbf{Other results.} Section 3 proves a quantitative bound averaged over the changed coordinate and phase. These are rank tests only. The programs are in \texttt{code/rank}. Full rank at the unchanged state $u=1$ is Theorem G of \emph{PhaseDesigns}.
+\vfill
+{\small Prepared for the FatManLean project with ChatGPT (OpenAI). The arguments build on the project's existing equations and cyclotomic expansion. Independent review pending.
+
+[1] \emph{PhaseDesigns}, Part I and Part II, Sections 1--2 and Appendix R. [2] P. E. Frenkel, \href{https://arxiv.org/abs/math/0312398}{\emph{Simple proof of Chebotar\"ev's theorem on roots of unity}}.}
+
+\partpage{PART A \quad / \quad 01 \quad / \quad THE LEADING TERMS}{How one angle separates the equations}
+Write $x=x(k,u)$ and take relative coordinate variations $\dot x_j=x_j d_j$. Then $\sum_j d_j=0$ is the complex horizontal condition. Put
+\[
+ h_{v,t}(u)=\sum_{A,B}N_{k+t}(A)\,
+       u^{N_k(A)-N_k(B)} e\left(c\sum_i(B_i^4-A_i^4)\right),
+\]
+where $N_j(A)$ counts occurrences and the sum uses the relation on page A1. Reversing the triples gives
+\[
+ DF_v(x)[\dot x]=\frac{2}{p^2}\Re\sum_{t\in\F}h_{v,t}(u)d_{k+t}.
+ \tag{1}
+\]
+The norm term has zero horizontal derivative. Complex independence of the rows of $(h_{v,t}-h_{v,0})_{t\ne0}$ implies real row independence of $J$ by varying the real and imaginary parts of $d_{k+t}$ separately.
+
+\sub{Nonisotropic rows}
+The exponents lie in $[-2,2]$. Indeed, three entries of $A$ equal to $k$ force $B=A$ when $U\ne0$. Exponent 2 requires $A=k\one+t e_i$ with $t\ne0$, where $e_i$ is a coordinate vector. The other triple is $B=k\one+t b$, with
+\[
+ b=e_i-(v_i/U)v,\qquad
+ b_i=-v_j v_\ell/U,\qquad b_j=-v_i v_j/U\quad(j\ne i).
+\]
+Here $i,j,\ell$ are distinct in the middle formula. All three entries of $b$ are nonzero. Their sum and sum of squares are both 1, and their product is $-V^2/U^3$. Newton's identities give the differences of the third and fourth power sums of $b$ and $e_i$ as $-3/T$ and $-4/T$. Translating and scaling gives
+\[
+ L_k(t)=t^3(t+3k),\qquad E_v(t)=e(-4cL_k(t)/T).
+\]
+Consequently, writing $[u^d]$ for a Laurent coefficient,
+\[
+ [u^2]h_{v,t}=3E_v(t)\ (t\ne0),\qquad [u^2]h_{v,0}=6\sum_{t\ne0} E_v(t). \tag{2}
+\]
+
+\sub{Isotropic row}
+Take $v=(1,\omega,\omega^2)$ for a primitive cube root $\omega\in\F$. Here $v\cdot A=0$, so a triple with two entries equal to $k$ has all three equal to $k$. The exponents are in $[-3,3]$, with no exponent 2. Exponent 3 comes from $A=k\one$, $B=k\one+a v$, $a\ne0$. Thus
+\[
+ [u^3]h_{*,t}=0\ (t\ne0),\quad [u^3]h_{*,0}=3\sum_{a\ne0} e(12ck a^3)\ne0.\tag{3}
+\]
+The sum has $p-1$ terms, each congruent to 1 modulo $1-e(1)$, in residue characteristic $p$.
+
+\partpage{PART A \quad / \quad 02 \quad / \quad PROOF OF THEOREM 1}{A Fourier minor and a direction of descent}
+Choose $n$ nonzero $t$ with distinct $L_k(t)$. This is possible since each fiber has size at most four and $\lceil6r/4\rceil\ge r+1$. Form the determinant of the corresponding columns $h_{v,t}-h_{v,0}$. Its largest possible exponent is $D=2r+3$. At that exponent every row must contribute its top coefficient.
+
+By (3) the last row of the leading matrix is constant and nonzero. Remove the constant part of each other row using it. By (2) the result, up to nonzero row scalings, is a square submatrix of the prime Fourier matrix with distinct row labels $0,-4c/T$ and distinct column labels $L_k(t)$.
+
+\sub{Why the Fourier minor is nonzero}
+Here is the short alternant argument [2]. For the chosen row labels take distinct integers $0\le b_1<\cdots<b_n<p$. The determinant $\det(X_j^{b_i})$ is divisible in $\mathbb Z[X_1,\ldots,X_n]$ by $\prod_{i<j}(X_j-X_i)$. The quotient at all ones is
+\[
+ \frac{\prod_{i<j}(b_j-b_i)}{\prod_{j=0}^{n-1}j!}\not\equiv0\pmod p .
+\]
+Indeed the lowest alternating term at $X_j=1+Y_j$ uses powers $0,\ldots,n-1$, giving the binomial-coefficient determinant. Substitute $X_j=e(L_k(t_j))$. Reduction modulo $1-e(1)$ shows that the quotient remains nonzero. The Vandermonde factor is nonzero by distinctness.
+
+Multiplying our Laurent determinant by $u^D$ gives a nonzero polynomial over $\mathbb Q(e(1))$ of degree $2D=4r+6$. This proves the exception bound. A primitive $p^m$-th root has relative degree $p^{m-1}>4r+6$ for $m\ge3$, proving the explicit assertion.
+
+\sub{A regular point with strictly smaller residual}
+Write $B_v(q)=\sum_{\sum y_i=0,\,V\prod y_i=q} e(v\cdot y/6)$, $S=\sum_v B_v$. If every phase derivative of $\sum_vF_v$ vanished, [1, Part II, Section 1] would give $\Im S(2t^4/(3c))=0$ for all $t\ne0$. Indeed the odd sine part of the variation $iw_je(tj)$ has zero derivative by parity. Galois conjugation multiplies $q$ by arbitrary cubes, so $S$ is real on $\F^\times$, hence even.
+
+By the character transform of [1, Part II, Section 2], every odd multiplicative Fourier coefficient of $M(z)=\sum_v\#\{t:1+(t^3-Ut)/V=z\}$ then vanishes, since its Gauss multiplier is nonzero. Thus $M$ is even. Also $M(2-z)=M(z)$, forcing $M$ constant by translation by 2. But $M(0)=3n-1$ and its mean is $n$. Hence some phase derivative is nonzero. Since $F(w)=\delta\one$, one sign strictly decreases $\norm F^2$ for all sufficiently small angles.\qed
+
+\partpage{PART A \quad / \quad 03 \quad / \quad A QUANTITATIVE BOUND}{What averaging the angle buys}
+Let $k$ be uniform in $\F$ and $u$ uniform on the unit circle, independently. The starting phase $c$ remains fixed. Write $J_{k,u}=J(x(k,u))$. Use real Euclidean coordinates on each horizontal space.
+
+\callout{\textbf{Theorem 2.} For every $p=6r+1$ prime and every $c\ne0$,
+\[
+ \mathbb E_{k,u}\, J_{k,u}J_{k,u}^{\mathsf T}
+ \succeq \frac{18(p-1)}{p^3} I_n .
+\]
+The same inequality holds if $u$ is uniform on the seven seventh roots of unity.}
+
+\textbf{Proof.} Write a real row combination as $q=(y,b)$, with $b$ the isotropic coefficient. Let $P$ remove the mean over all $p$ coordinates. Since $\norm{\dot x}=\norm d/\sqrt p$, equation (1) gives
+\[
+ \norm{J_{k,u}^{\mathsf T}q}^2=4p^{-3}\norm{P\sum_v q_v h_v(u)}^2.
+\]
+The seven exponents from $-3$ to $3$ are orthogonal for both phase distributions. Keep only exponents 2 and 3. By (3) the latter contributes to the mean squared norm inside the last expression
+\[
+ 9 b^2(1-1/p)\mathbb E_k\left|\sum_{a\ne0} e(12ck a^3)\right|^2
+ =27b^2(p-1)^2/p ,
+\]
+since each $a\ne0$ has three partners with the same cube.
+
+At exponent 2 project further onto vectors vanishing at coordinate zero in the $t$-index and summing to zero on the others. Put $H_k(t)=\sum_{v\ne *}y_v E_v(t)$. The contribution is at least
+\[
+ 9\mathbb E_k\left(\sum_{t\ne0}|H_k(t)|^2
+      -\frac1{p-1}\left|\sum_{t\ne0}H_k(t)\right|^2\right).
+\]
+For fixed $t\ne0$, the frequencies $-12c t^3/T$ in $k$ are distinct. The first sum therefore averages to $(p-1)\norm y^2$. In the double sum over $v,t$ each frequency occurs at most $3r$ times. Within each frequency use Cauchy--Schwarz, then sum by orthogonality. The expected squared modulus is at most $3r(p-1)\norm y^2$. The difference including the factor 9 is at least $9(p-1)\norm y^2/2$. Combining and multiplying by $4p^{-3}$ proves the claim.\qed
+
+\sub{Limitation of the average}
+This bound holds for every fixed row combination. The weakest row combination can vary with $k,u$. The estimate does not give the same lower bound for the smallest eigenvalue at any single point. Theorem 1 gives individual invertibility away from a finite exceptional set, with no control of the inverse norm.
+
+\partpage{PART A \quad / \quad 03A \quad / \quad AN INDIVIDUAL POINT}{A lower bound on a short arc}
+The determinant on page A3 gives an explicit, though small, bound for one actual Jacobian. Keep $D=2r+3$ and put $L=2D$. Let $\sigma$ denote the least row singular value in the real horizontal metric.
+
+\callout{\textbf{Corollary.} There exist $c\ne0$, $k$ and a sign $s\in\{-1,1\}$ such that, for every sufficiently small $\epsilon>0$, some $L\le j\le 2L$ gives a point $x=x(k,\exp(isj\epsilon/(2L)))$ with $\norm{F(x)}<\norm{F(w)}$ and
+\[
+ \sigma(J(x))\ \ge\
+ \frac{2\cdot 3^n p^{n(n-1)/(2(p-1))}}
+ {p^{3/2}\sqrt{n+1}\,(6np^2)^{n-1}}
+ \ L!\left(\frac{\epsilon}{2\pi L}\right)^L .
+\]}
+
+\textbf{Proof.} Choose a coordinate $k$ with nonzero angular derivative of $\sum_v F_v$ at $c=1$, as on page A3. This derivative divided by $i$ is a rational linear combination of $p$-th roots of unity by direct differentiation. Thus it is nonzero for every conjugate choice of $c$. Fix the same $n$ columns for all $c$. Let $a_c$ be the coefficient of $u^D$ in the determinant on page A3. Up to sign, $a_c/3^n$ is the Fourier minor times the sum in (3) without its factor of 3. These are nonzero conjugate algebraic integers.
+
+The Vandermonde factor on page A3 shows that each $a_c/3^n$ is divisible by $(1-e(1))^{n(n-1)/2}$. Taking the field norm shows that the absolute product over $c$ is at least $p^{n(n-1)/2}$. Fix a $c$ with $|a_c|\ge 3^n p^{n(n-1)/(2(p-1))}$ and choose the sign giving descent.
+
+Let $H(u)$ denote the chosen matrix of differences. Interpolate the polynomial $u^D\det H(u)$ at $u_j=\exp(isj\epsilon/(2L))$, $j=L,\ldots,2L$, so all points lie within the descending arc. For $0<\epsilon\le\pi$, the distances between nodes are at least $\epsilon|j-j'|/(\pi L)$. The leading-coefficient formula for Lagrange interpolation gives
+\[
+ |a_c|\le\max_j |\det H(u_j)|\,(\pi L/\epsilon)^L\, 2^L/L! .
+\]
+Each $h_{v,t}$ has modulus at most $3p^2$ by translation symmetry of the $p^3$ pairs. Thus $\norm H\le6np^2$ in operator norm. Divide the determinant bound by $(6np^2)^{n-1}$ to bound the least singular value of $H$. The map sending a row to its $n$ selected differences has norm $\sqrt{n+1}$ and kills constants. Apply (1) as in Section 3 to obtain the displayed inequality.\qed
+
+For fixed small $\epsilon$ the lower bound decreases faster than any inverse power of $p$. Its size prevents it from establishing the needed Newton estimate.
+
+\par\endgroup
+
+%% ===== Part B
+\clearpage\setcounter{page}{1}\setcounter{equation}{0}\renewcommand{\thepage}{B\arabic{page}}
+\phantomsection\pdfbookmark[1]{B. A test at one corrected state}{partB}
+\begingroup
+\providecommand{\F}{}\renewcommand{\F}{\mathbb F_p}
+\providecommand{\C}{}\renewcommand{\C}{\mathbb C}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\one}{}\renewcommand{\one}{\mathbf1}
+\providecommand{\ket}{}\renewcommand{\ket}[1]{\lvert #1\rangle}
+\providecommand{\HH}{}\renewcommand{\HH}{H_{\rm Haar}}
+\providecommand{\ep}{}\renewcommand{\ep}{e_p}
+\providecommand{\Av}{}\renewcommand{\Av}{\mathop{\rm Av}}
+\providecommand{\Rea}{}\renewcommand{\Rea}{\operatorname{Re}}
+\providecommand{\ud}{}\renewcommand{\ud}{\mathrm d}
+\providecommand{\qed}{}\renewcommand{\qed}{\hfill$\square$}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\left\|#1\right\|}
+\providecommand{\eps}{}\renewcommand{\eps}{\epsilon}
+\providecommand{\smin}{}\renewcommand{\smin}{\sigma_{\min}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\NN}{}\renewcommand{\NN}{\mathcal N}
+\providecommand{\av}{}\renewcommand{\av}{\overline G}
+\providecommand{\ar}{}\renewcommand{\ar}{\mathcal A}
+\providecommand{\sym}{}\renewcommand{\sym}{\operatorname{sym}}
+\providecommand{\spn}{}\renewcommand{\spn}{\operatorname{span}}
+\providecommand{\rs}{}\renewcommand{\rs}{\mathcal R}
+\partpage{PART B \quad / \quad 01 \quad / \quad THE REMAINING TARGET}{A test at one corrected state}
+Fix any phase $c$ and put $W=w_c^{\perp_\C}$. For $y\in w_c+W$ let $A_y=DF(y)|_W$. The horizontal space stays fixed at the original phase. For $p=6r+1\ge1213$ define three dimensionless quantities
+\[
+ d_y=\sqrt p\,\norm{y-w_c},\qquad e_y=p^{3/2}\norm{F(y)},\qquad
+ s_y=\sqrt p\,\smin(A_y),
+\]
+where $\smin$ is the least row singular value.
+\callout{\textbf{Theorem 1.} A single phase and a single point satisfying
+\[
+ \boxed{\quad d_y\le .498,\qquad e_y\le 1/4,\qquad s_y>8\quad}
+\]
+suffice for a regular common zero within $1/(16p)$ of $y$. Its normalization gives an exact single-orbit projective 3-design. This test uses no assumption on $\ar$ or on any other phase.}
+
+\sub{Uniform curvature on the larger ball}
+For $\sqrt p\norm{x-w_c}\le t\le1/2$ on this affine space the horizontal Hessian has norm below $128\sqrt p$. To see this, polarize the quadratic bound of \emph{PhaseDesigns}, Part III, Section 8, using the parallelogram identity. Differentiate each higher multilinear term of degree $k$ twice, at cost $k(k-1)$. By the bounds in \emph{PhaseDesigns}, C6A, this gives
+\[
+ \frac{\norm{D^2F(x)|_{W\times W}}}{\sqrt p}
+ \le 2q_d+\sqrt{\frac np}
+ \left(192t+48t^2+\frac{120t^3}{34}+\frac{60t^4}{1213}\right)<128 .
+\]
+The neighborhood of Theorem 1 lies inside this ball since $.498+1/(16\sqrt{1213})<.5$.
+
+\sub{Proof by a fixed inverse}
+Set $B=A_y^\top(A_yA_y^\top)^{-1}$, $R=1/(16p)$ and $\mathcal R=\operatorname{ran}B$. On the closed radius-$R$ ball in $\mathcal R$ use $T(v)=v-BF(y+v)$. Since $BA_y$ is the identity on $\mathcal R$,
+\[
+ \norm{T(0)}\le\frac{e_y}{p s_y}<R/2,\qquad
+ \norm{DT(v)|_{\mathcal R}}\le\frac{128p}{s_y}\norm v\le\frac{8}{s_y}<1.
+\]
+Integrating the derivative on the radial segment gives $\norm{T(v)-T(0)}\le 4R/s_y<R/2$. This factor of two matters. The ball maps strictly into itself and the contraction has a fixed point. Since $A_yB=I$ it gives a zero. The change in derivative is at most $8/\sqrt p$, so the rank stays full. The $w_c$ component remains one.\qed
+
+
+\partpage{PART B \quad / \quad 02 \quad / \quad A FINITE FORMULA}{What a universal proof could establish}
+The same proof gives a direction-sensitive alternative to Theorem 1. If $d_y\le .498$ and
+\[
+ p A_y A_y^\top\succ 64 I+1024p^3 F(y)F(y)^\top, \tag{1}
+\]
+then the same ball works. The identity term gives $s_y>8$. Dropping it and conjugating by $(A_y A_y^\top)^{-1/2}$ gives $\norm{BF(y)}<1/(32p)$. A residual that avoids poorly conditioned directions can meet this test even when $e_y>1/4$. The two criteria are alternatives.
+
+\sub{A specific sequence of three corrections}
+Use the Moore--Penrose inverse of the initial real derivative and define
+\[
+ y_0=w_c,\qquad y_{i+1}=y_i-J_c^\dagger F(y_i),\quad i=0,1,2 .
+\]
+This specifies the trial point $y_3$ even when $J_c$ fails to have full rank. Intermediate normalization is omitted. It would suffice to prove, for at least one phase class at each remaining prime, the displacement bound and either (1) or the two remaining comparisons of Theorem 1 at $y_3$. Only three evaluations of the correction are needed. Convergence of the full frozen iteration is unnecessary.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular*}{.95\linewidth}{@{}rr@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+$p$&$c$&$p\bmod24$&$d_{y_3}$&$e_{y_3}$&$s_{y_3}$\\
+\midrule
+1303&1&7&.28083&.000919&111.37\\
+4297&5&1&.43172&.043007&71.33\\
+4327&1&7&.28321&.000543&202.03\\
+\midrule
+\multicolumn{3}{l}{\textbf{Sufficient comparisons}}&$\le .498$&$\le .25$&$>8$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+These are rounded floating-point diagnostics. The first derivative was computed from the cubic counts and multiplicative Fourier transform of \emph{PhaseDesigns}, Part II. The derivative at $y_3$ was calculated separately by differentiating the Weyl sums. The table gives evidence for testing a fixed number of steps. The exact arithmetic of \emph{PhaseDesigns}, Part III, certifies a different quantity, the spectral inequality of Theorem F of \emph{PhaseDesigns} at particular primes.
+
+\sub{Why the initial rank argument is insufficient}
+Averaging the phase classes allows different classes to supply different directions. For $d>1$ a positive definite mean need not imply any one summand is invertible. Even for $d=1$ a quantitative estimate at $w_c$ still has to survive motion to $y_3$. The test at $y_3$ makes this dependence explicit. It leaves the proof of uniform control open.
+
+
+\partpage{PART B \quad / \quad 03 \quad / \quad THE MISSING ESTIMATES}{From the average back to one orbit}
+There is a way to connect Theorem F of \emph{PhaseDesigns} to the last comparison of Theorem 1. It identifies which directions must survive both phase selection and the move to the corrected state. Define
+\[
+ \rho_c=\min_{q\ne0}\frac{q^\top G_c q}{q^\top\av q},
+ \qquad
+ \beta_y=\min_{q\ne0}
+ \frac{\langle A_y^\top q,J_c^\top q\rangle}{\norm{J_c^\top q}^2}
+ \quad(\rho_c>0).
+\]
+The first quotient is defined for every phase by Theorem E of \emph{PhaseDesigns}. The second only uses the symmetric part of the mixed derivative product. A large skew-symmetric change alone cannot decrease it.
+
+\callout{\textbf{Corollary.} Let $p=6r+1\ge4297$. It suffices to establish
+\[
+ \lambda_{\min}(\ar)\ge .22,\qquad p\rho_c\ge170,\qquad \beta_y\ge .90,
+ \qquad d_y\le .498,\qquad e_y\le .25
+\]
+for some $c$ and $y\in w_c+W$ at each remaining prime. The first three comparisons together replace $s_y>8$.}
+
+Indeed for every real $q$ the second quotient and Cauchy--Schwarz imply
+$\norm{A_y^\top q}\ge .90\norm{J_c^\top q}$. By Theorem F of \emph{PhaseDesigns},
+\[
+ p\norm{A_y^\top q}^2\ge .90^2\,36p\rho_c\,q^\top\av q
+ \ >\ .90^2\,36(170)(.013)\norm q^2\ >\ 64\norm q^2
+\]
+for $q\ne0$. Apply Theorem 1. When $d=1$, $\rho_c=1$ automatically. Thus for those two residue classes no argument about the choice of an individual phase is necessary.\qed
+
+\sub{Two diagnostic comparisons}
+At $p=4297$, $c=5$ the numerical values at $y_3$ are $p\rho_c\approx184.7$ and $\beta_{y_3}\approx .9582$. At $p=4327$, $c=1$ one has $p\rho_c=4327$ analytically and $\beta_{y_3}\approx .9931$ numerically. These convenient thresholds were chosen with the examples in view. They are sufficient conditions and need not be optimal.
+
+\textbf{The precise gap.} With several phase classes, the transfer requirement permits a loss proportional to $p$ in the squared derivative. The unresolved task is to exclude simultaneous losses beyond this scale for every choice of phase, and to control the residual and derivative after correction. Failure of one of these sufficient bounds would leave the direct test of Theorem 1 available.
+
+
+\par\endgroup
+
+%% ===== Part C
+\clearpage\setcounter{page}{1}\setcounter{equation}{0}\renewcommand{\thepage}{C\arabic{page}}
+\phantomsection\pdfbookmark[1]{C. Two regularized steps and a trace test}{partC}
+\begingroup
+\providecommand{\F}{}\renewcommand{\F}{\mathbb F_p}
+\providecommand{\C}{}\renewcommand{\C}{\mathbb C}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\one}{}\renewcommand{\one}{\mathbf1}
+\providecommand{\ket}{}\renewcommand{\ket}[1]{\lvert #1\rangle}
+\providecommand{\HH}{}\renewcommand{\HH}{H_{\rm Haar}}
+\providecommand{\ep}{}\renewcommand{\ep}{e_p}
+\providecommand{\Av}{}\renewcommand{\Av}{\mathop{\rm Av}}
+\providecommand{\Rea}{}\renewcommand{\Rea}{\operatorname{Re}}
+\providecommand{\ud}{}\renewcommand{\ud}{\mathrm d}
+\providecommand{\qed}{}\renewcommand{\qed}{\hfill$\square$}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\left\|#1\right\|}
+\providecommand{\eps}{}\renewcommand{\eps}{\epsilon}
+\providecommand{\smin}{}\renewcommand{\smin}{\sigma_{\min}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\NN}{}\renewcommand{\NN}{\mathcal N}
+\providecommand{\av}{}\renewcommand{\av}{\overline G}
+\providecommand{\ar}{}\renewcommand{\ar}{\mathcal A}
+\providecommand{\sym}{}\renewcommand{\sym}{\operatorname{sym}}
+\providecommand{\spn}{}\renewcommand{\spn}{\operatorname{span}}
+\providecommand{\rs}{}\renewcommand{\rs}{\mathcal R}
+\providecommand{\fr}{}\renewcommand{\fr}[1]{\norm{#1}_{\rm F}}
+\providecommand{\myhead}{}\renewcommand{\myhead}[1]{\par\smallskip{\bfseries\color{ink}#1}\quad}
+\providecommand{\ind}{}\renewcommand{\ind}{\mathbf 1}
+
+\pdfbookmark[1]{Results}{bC}
+{\small\sffamily\bfseries\color{jade}PART C\quad / \quad TWO REGULARIZED STEPS\par}
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Two corrections and a trace test\\for Clifford orbit 3-designs\par}
+\vspace{5pt}
+{\sffamily\large\color{ink}A sufficient inequality for the remaining prime family\par}
+\vspace{6pt}
+The problem is to find one pure state in each prime dimension whose uniformly weighted Clifford orbit has exactly the Haar third moment. We consider the difficult family $p\equiv1\pmod3$. We work with a single state throughout. Averaging different orbits would change the question.
+
+\callout{\textbf{Main result.} Starting with a quartic phase, take two specified regularized Newton corrections. At the resulting state compute two nonnegative numbers $A_c,B_c$ defined on page C2. For a prime $p\equiv1\pmod3$ with $p\ge1201$, a regular exact solution exists if, for even one phase $c$,
+\[
+\boxed{\qquad 5832 A_c+\tfrac{175}{3} B_c < p.\qquad}
+\]
+In particular $A_c\le 1/10$ and $B_c\le10$ suffice. All the formulas are defined even at singular points. The test itself detects whether the final derivative has enough rank.}
+\sub{Four certified applications}
+Each row is an independent existence result for the indicated dimension. The table gives strict upper bounds, rounded outwards, at the exact second iterate with $c=1$. Each row uses the same construction. The last column must be below one.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{.96\linewidth}{@{}rr@{\extracolsep{\fill}}rrr@{}}
+\toprule
+$p$ & $p\bmod24$ & $A_1$ & $B_1$ & $(5832A_1+175B_1/3)/p$\\
+\midrule
+1303&7&.00130&.00038&.00583\\
+1321&1&.00455&.65300&.04890\\
+1381&13&.00073&.00160&.00313\\
+1459&19&.00135&.00060&.00540\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{The open step.} The four examples represent the possible residue classes. Each certificate covers only its stated dimension. The missing result is a uniform upper bound on the combined quantity for one phase per prime. Page C5 gives an exact rational sign formulation. Page C6 describes the analytic estimates that would settle the large primes.
+\vfill
+{\small\color{ink}FatManLean project. Argument, code and draft prepared with ChatGPT (OpenAI) under human direction. Independent review pending. The programs and centers are in \texttt{code/two\_steps}.}
+
+\partpage{PART C \quad / \quad 01 \quad / \quad SETUP}{The two quantities}
+Let $p=6r+1$ be prime, $n=r+1$ and $e(t)=\exp(2\pi i t/p)$. Write $v=(1,s,-1-s)$ with $s\ne0,-1$ in $\F$ and choose one triple per class up to permutation and common scaling. There are $r-1$ ordinary classes of size six, one repeated class of size three and one isotropic class of size two. For $u=(a,b)$ set
+\[
+ f_x(u)=\sum_j x_{j-a/2}\bar x_{j+a/2}e(bj),\quad
+ F_v(x)=\sum_{u\in\F^2}\prod_{i=1}^3 f_x(v_i u)-\frac{3p}{p+2}\norm x^6 .
+\]
+The functions $F_v$ are real homogeneous sextics. The orbit criterion [1, P1] states that a nonzero common zero normalizes to an exact fiducial. The weights on distinct rays of its Clifford orbit are equal. Use the full real derivative $D(x)=DF(x)$ on $\C^p\simeq\R^{2p}$ and $G(x)=D(x)D(x)^\top$.
+
+\sub{Two regularized corrections}
+For $c\ne0$ put $w_j=e(-cj^4)/\sqrt p$ and $x_0=w$. With $\mu=p^{-2}$ take
+\[
+ x_{i+1}=x_i-D(x_i)^\top(G(x_i)+\mu I)^{-1}F(x_i),
+ \qquad i=0,1,\qquad y=x_2.
+\]
+The derivative is recomputed at $x_1$. Neither step includes normalization. Euler's identity $D(x)x=6F(x)$ writes the next point as $(I-P/6)x$, where $P=D^\top(G+\mu I)^{-1}D$ has spectrum in $[0,1]$. Consequently
+\[
+ 25/36\le\norm y\le \norm{x_1}\le1 .
+\]
+\sub{The test uses a different shift}
+Let $d=\sqrt p\norm{y-w}$, $\lambda=36/p$, $K=(G(y)+\lambda I)^{-1}$ and $b=F(y)$. Put
+\[
+ \boxed{\quad A_c=p^{-1}\tr(K^2),\qquad
+ B_c=p^4(1+d^2)b^\top K b.\quad}
+\]
+The first quantity sums squared reciprocal shifted eigenvalues. The second measures the residual in the directions where the derivative can correct it. The shift prevents a zero eigenvalue from making the formulas undefined.
+
+\callout{\textbf{Theorem 1.} For $p\ge1201$, if $T_c=(5832 A_c+175 B_c/3)/p<1$, a regular common zero lies within $1/p$ of $y$. The same conclusion holds for any $y$ with $25/36\le\norm y\le1$ satisfying the test relative to $w$.}
+
+
+\partpage{PART C \quad / \quad 02 \quad / \quad CURVATURE}{A bound along decreasing-norm steps}
+\sub{Why the norm restriction helps}
+For a point $x$ of norm at most one and $\norm{x-y}\le1/p$, let $m=\max_{u\ne0}|f_x(u)|$. The quartic sum at $w$ obeys $|f_w(u)|\le 2/\sqrt p$ away from zero [1, C5]. Indeed the shift-zero frequencies vanish and a nonzero shift gives a complete cubic sum with nonzero leading coefficient, to which the cubic Weil bound applies. Unitarity gives
+\[
+ m\le2/\sqrt p+2\norm{x-w}
+ \le(2+2d)/\sqrt p+2/p .
+\]
+
+\sub{An elementary Hessian estimate}
+Replace one or both copies of $x$ in a Weyl factor by arbitrary vectors. For the resulting paired factor $f_{z,t}$ one has
+\[
+ \norm{f_{z,t}}_2=\sqrt p\norm z\norm t,\qquad
+ \norm{f_{z,t}}_\infty\le\norm z\norm t .
+\]
+The first equality follows by summing over $b$ by Parseval and then over $a$. The second is Cauchy--Schwarz. All nonzero dilations of the label preserve both norms.
+
+Mark two distinct slots of the six in a row with unit directions. At least one of the three factors is untouched. Bound it by $m$ away from zero and the two others by their Euclidean norms. Each marked product therefore costs at most $pm$ off the origin. At the origin it costs at most one, and the homogeneous centering term costs at most three per ordered pair. There are 30 ordered pairs. Hence throughout the indicated intersection of balls,
+\[
+ \begin{aligned}
+ \norm{D^2 F(x)} &\le30\sqrt n\,(pm+4)\\
+ &\le 30p\sqrt{n/p}\,(2+2d+6/\sqrt p)\\
+ &\le p(27+25d)\le H:=p\sqrt{1400(1+d^2)} .
+ \end{aligned}
+\]
+The last two estimates use $p\ge1201$ and $27^2+25^2<1400$.
+
+\sub{A separate bound for the integer proofs}
+Throughout the entire unit ball, use the same two Euclidean norms and the uniform bound one on the remaining factor, now including the origin. This gives
+\[
+ \norm{D^2 F(x)}\le H_0:=30(p+3)\sqrt n .
+\]
+It needs no estimate for a character sum. We also use it to propagate rounding errors. At the four certified primes $H_0<750000$.
+
+
+\partpage{PART C \quad / \quad 03 \quad / \quad CONVERGENCE}{From the trace to an exact state}
+\sub{Proof of Theorem 1}
+Put $\tau=\lambda\fr K$ and $\alpha=b^\top K b$. The test of Section 1 is
+\[
+ T_c=\tfrac92\tau^2+\frac{3 H^2}{2\lambda}\alpha<1 .
+\]
+In particular $0<\tau<1/2$. Since $\lambda K\preceq\tau I$, we have $G(y)\succeq (1-\tau)K^{-1}$. Thus $D(y)$ is surjective, its least row singular value $\sigma$ and its minimum correction length $E$ satisfy
+\[
+ \sigma^2\ge\lambda(1-\tau)/\tau,\qquad
+ E^2:=b^\top G(y)^{-1}b\le\alpha/(1-\tau).
+\]
+For $0<t<1$, the convex function $u^{-1/2}-2+u^{1/2}$ at $u=t^2$ lies above its tangent at $1/9$. This yields
+\[
+ (1-t)^2/t\ge8/3-12t^2 .
+\]
+Consequently $4H^2\alpha/\lambda <(1-\tau)^2/\tau$ and $2HE<\sigma$. Also $\alpha<3/(175p^3)$, so $2E<1/p$.
+
+\sub{Why Newton iteration stays inside the unit ball}
+Starting at $y$, use unregularized minimum-length Newton steps $v=-D^\top G^{-1}F$. As on page C2, a step sends $x$ to $(I-P/6)x$, now with $P$ an orthogonal projection. Every segment decreases the norm. Define $E_i=\norm{v_i}$, $\sigma_i=\sigma_{\min}(D_i)$ and $h_i=HE_i/\sigma_i$. Initially $h_0<1/2$, with the index restarted at $y$.
+
+Taylor's formula and the derivative bound on each segment give
+\[
+ \sigma_{i+1}\ge(1-h_i)\sigma_i,\qquad
+ E_{i+1}\le\frac{H E_i^2}{2\sigma_{i+1}},\qquad
+ h_{i+1}\le\frac{h_i^2}{2(1-h_i)^2}\le h_i .
+\]
+In particular $E_{i+1}\le E_i/2$. Inductively, the next segment stays within total distance $2E<1/p$, so the bound on the previous page always applies. The iterates converge to a zero since the next residual is at most $H E_i^2/2$. Its least row singular value is at least $\sigma-2HE>0$, and its norm is positive by the lower bound on $\norm y$. This proves the claim.\qed
+
+\textbf{Alternative check.} If $y$ has full row rank, the same argument works whenever $4H_0^2 E^2\fr{G(y)^{-1}}<1$ and $2E<\norm y$. In this case the global unit-ball bound suffices.
+
+\partpage{PART C \quad / \quad 04 \quad / \quad PHASE SELECTION}{An exact sign test over the rationals}
+\sub{How many phases are involved?}
+Multiplication of $c$ by a fourth power permutes the input coordinates by dilation. Changing the sign of $c$ conjugates the input. Both operations preserve every test and act by real orthogonal matrices. They commute with the two updates. Thus $T_c$ is constant on cosets of $\langle -1,(\F^\times)^4\rangle$. Its index $m$ is $1,2,4$ for $p\bmod24$ equal to $7$ or $19$, $13$, or $1$, respectively.
+
+\sub{Removing individual phase choices}
+Let $\zeta=e(1)$. All $T_c$ are in the real part of $\mathbb Q(\zeta)$, and the automorphism $\zeta\mapsto\zeta^a$ sends $T_c$ to $T_{ac}$. To see this without a choice of a square root, use $z=\sqrt p\,x$ and the polynomial $P(z)=p^{-3}F(z)$, with rational coefficients in $z,\bar z$. Summation of the clock coordinate in $F$ removes the additive characters [1, P1]. Write $U$ for the matrix of complex columns $2\partial P_v/\partial\bar z$. Then
+\[
+ G=p\Rea(U^\dagger U),\qquad
+ z_{\rm next}=z-p U(G+\mu I)^{-1}P(z),\qquad d^2=\norm{z_2-z_0}^2 .
+\]
+All operations use only field arithmetic and conjugation, which commutes with the automorphisms. Real parts mean $(a+\bar a)/2$. In particular all ranks of $G(y)$ are the same across phase classes, though their eigenvalues can differ.
+
+\callout{\textbf{Proposition 2.} Choose one representative per coset and form
+\[
+ L_p(X)=\prod_{c}(X+T_c-1)\ \in\mathbb Q[X].
+\]
+There exists a phase passing Theorem 1 if and only if at least one coefficient of $L_p$ is strictly negative. Its degree is at most four.}
+The coefficients are fixed under every automorphism, proving rationality. If every $T_c\ge1$, expansion gives only nonnegative coefficients. If some $T_c<1$, the polynomial has a positive real root, impossible with nonnegative coefficients and leading coefficient one.\qed
+
+A negative coefficient therefore suffices for the design. A failed test would concern these two steps and these constants only. The degree bound concerns the number of phase classes. Computing a coefficient still involves matrices growing with $p$.
+
+
+\partpage{PART C \quad / \quad 05 \quad / \quad THE UNIFORM GAP}{Two averages of nonnegative numbers}
+There is a description of the missing estimate without a matrix inverse. Fix a phase. Put $D=D(y)$, $G=DD^\top$ and $Z(t)=\det(G+tI)$. For a row subset $S$ let $D_S$ contain those rows. Give $S$ probability
+\[
+ \mathbb P(S)=\frac{\lambda^{n-|S|}\det(D_SD_S^\top)}{Z(\lambda)} .
+\]
+The principal-minor expansion gives total mass one. The empty determinant is one. Write $L=n-|S|$ and let $P_S$ project orthogonally onto the row space of $D_S$. Singular nonempty subsets have probability zero.
+
+\callout{\textbf{Proposition 3.} The exact test at this phase is
+\[
+ T_c=\frac92\big(\mathbb E L-\operatorname{Var}L\big)
+ +\frac{175}{108}\,p^3(1+d^2)\,\mathbb E\norm{P_S y}^2 .
+\]
+Neither summand is negative. The expectation is over subsets within one phase.}
+
+\textbf{Proof.} Apply $t\partial_t$ once and twice to $\log Z(t)$ at $\lambda$ to obtain the mean and variance of $L$. Their difference is $\lambda^2\tr K^2$. For the other term use $b=Dy/6$. The coefficient of $u$ in
+\[
+ \det(G+\lambda I+u b b^\top)
+\]
+is $Z(\lambda)b^\top K b$. Expanding by principal minors gives the weighted sum of $\norm{P_S y}^2/36$ times $Z(\lambda)$, by the determinant lemma. A singular subset stays singular under this update because $b_S$ is in the range of $D_S$. This proves the formula, including rank-deficient cases.\qed
+
+\sub{How strong an estimate is needed?}
+For each prime, it would suffice to exhibit one phase satisfying both
+\[
+ \mathbb E L-\operatorname{Var}L\le129.6/p,\qquad
+ (1+d^2)\mathbb E\norm{P_S y}^2\le360/p^4 .
+\]
+These are exactly $A_c\le .1$, $B_c\le10$, giving $pT_c\le583.2+1750/3<1201$. More generally, $A_c+B_c=o(p)$ along a choice of phases would settle all sufficiently large primes. No such growth estimate is proved here. The two moments can also be averaged over the phases before applying the sufficient bounds, since $T_c$ is linear in them.
+
+
+\partpage{PART C \quad / \quad 06 \quad / \quad CERTIFICATES}{Enclosing the exact iterates}
+\textbf{Theorem 4.} For the four primes on page C1 the point $y$ defined by the exact updates with $c=1$ satisfies the displayed upper bounds. A regular single-orbit design exists in each dimension.
+
+\sub{Proof structure}
+For a given prime, the files with prefixes \texttt{y} and \texttt{x} encode two auxiliary vectors $a_1,a_2$ respectively. The labels are the increasing fourth powers including zero, with all real parts followed by all imaginary parts, divided by $2^{60}$. Lift a label to every coordinate having that fourth power. The enclosures proved on the next pages are
+\[
+ \norm{x_1-a_1}<10^{-13},\qquad \norm{y-a_2}<2\cdot10^{-9}.
+\]
+The name of a file is independent of the notation for the exact iterates. The integer comparisons then give caps on $U=\fr{G(y)^{-1}}$, $E=\sqrt{b^\top G(y)^{-1}b}$ and $d=\sqrt p\norm{y-w}$.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.88\linewidth}{@{}r@{\extracolsep{\fill}}rrr@{}}
+\toprule
+$p$ & $U$ below & $E$ below & $d$ below\\ \midrule
+1303&1.30&$1.1\cdot10^{-8}$&.283\\
+1321&2.45&$4.21\cdot10^{-7}$&.458\\
+1381&1.00&$2.0\cdot10^{-8}$&.311\\
+1459&1.40&$1.1\cdot10^{-8}$&.284\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Since $0\preceq K\preceq G(y)^{-1}$, the sufficient caps are $A_1\le U^2/p$, $B_1\le p^4(1+d^2)E^2$. The script \texttt{moment.py} substitutes the caps before rounding the table. It also checks $T_1<1/20$. A separate check gives $4[31(p+3)]^2 n E^2 U<2/3$, so these finite existence proofs also follow from the global alternative on page C4.
+
+\sub{A perturbation identity used twice}
+Write $D,f$ for the true derivative and residual and $J,q$ for approximations in isometric coordinates. A proposed dual vector $z$ gives $u=J^\top z$ and $r=q-(JJ^\top+\mu I)z$. With $R=D^\top(DD^\top+\mu I)^{-1}$, direct expansion gives
+\[
+ R f-u=(I-RD)(D-J)^\top z+R\big(f-q+r-(D-J)u\big).
+\]
+Here $\norm{I-RD}\le1$. In both uses below $\norm R\le2$ since the least row singular value of $J$ exceeds $.6$ and the perturbation is below $.1$. Integer sums check $\norm r<10^{-18}$. The displayed identity controls error with no appeal to floating-point stability.
+
+
+\partpage{PART C \quad / \quad 07 \quad / \quad ROUNDING}{The first and second enclosures}
+\sub{First update from a cubic sum}
+Use the real orthonormal basis $w_j e(tj)$ and $i w_j e(tj)$, $t\in\F$. At $t=0$ the columns are $6\delta\one$ and zero, where $F(w)=\delta\one$, $\delta=4(p-1)/(p(p+2))$. For $t\ne0$ the columns are $6/p$ times the real and negative imaginary parts of
+\[
+ \sum_{\substack{u_1+u_2+u_3=0\\
+ (3/2)v_1v_2v_3 u_1u_2u_3=t^4}} e(v\cdot u/6) .
+\]
+These formulas follow from [1, Part II, Section 1]. For each nonzero $u_1$ the equation for $u_2$ is quadratic. Using complex root errors below $2^{-60}$ and truncating the scaled sums to units of $2^{-60}$ costs at most $13\cdot2^{-60}$ per derivative entry. The Frobenius error is below $1.1\cdot10^{-14}$. The residual is exact.
+
+\texttt{initial.cpp} groups columns by $t^4$. The replay restores their multiplicities and verifies $\norm z,\norm u<1/30$. It synthesizes the proposed point with the same roots and $1/\sqrt p$ floored in units of $10^{-40}$. The synthesis errors are below $10^{-15}$ by bounding the matrix perturbation by its Frobenius norm, at most $4\sqrt{2p}\,2^{-60}$, and including the starting vector. Integer summation checks distance below $10^{-14}$ to $a_1$. The perturbation identity gives the first enclosure.
+
+\sub{Second update}
+At $a_1$ the evaluator below bounds residual error by $10^{-10}$ and derivative error by $2\cdot10^{-8}$. The approximate derivative norm is below $200$. The first enclosure and $H_0<750000$ increase the respective error bounds to $2\cdot10^{-10}$ and $10^{-7}$ at $x_1$. The replay checks $\norm z,\norm u<1/1100$ here and compares $a_1-u$ to $a_2$ within $10^{-9}$. Thus
+\[
+ \norm{y-a_2}
+ <10^{-9}+10^{-13}+3\cdot10^{-7}/1100+2(2\cdot10^{-10}+10^{-18})
+ <2\cdot10^{-9}.
+\]
+For both steps the replay proposes an inverse Cholesky factor $C$ rounded to $10^{-9}$. The proof of $\sigma_{\min}(J)>.6$ is the integer check $\fr{C(JJ^\top-.36I)C^\top-I}<10^{-3}$. The linear solves propose $z$ rounded to units of $10^{-23}$. Only the checked residuals matter.
+
+
+\partpage{PART C \quad / \quad 08 \quad / \quad LINEAR ALGEBRA}{Turning the enclosures into bounds}
+\sub{Shared coordinates}
+All iterates are fixed by dilations whose fourth power is one. The gradients are fixed as well, since the equations are invariant. Thus the full Gram can be computed in the isometric coordinates of the fixed subspace. For a label occurring $w'$ times, the isometric derivative column is the shared column divided by $\sqrt{w'}$.
+
+For rational arithmetic the evaluator divides the shared column by $k=1$ for $w'=1$ and $k=2$ otherwise. Denote this contracted derivative by $J_*$ before rounding. It is the isometric derivative followed on the input side by a contraction. To recover the isometric Gram at $a_1$, multiply each column outer product by $k^2/w'\in\{1,2\}$. A physical coordinate in the correction uses the multiplier $k/w'$ on the contracted column. These are the weights in \texttt{replay.py}. At $a_2$ we may retain the contraction, which only decreases the Gram.
+
+\sub{A certified inverse estimate}
+Write $J_0,q_0$ for the evaluator outputs at $a_2$ approximating $J_*,F(a_2)$. With a new rational matrix $C$ the verifier checks
+\[
+ \fr{CJ_0J_0^\top C^\top-I}<10^{-4},\qquad \fr C<10 .
+\]
+By the second enclosure the change of the contracted derivative after applying $C$ is bounded by $10(2\cdot10^{-8}+750000\cdot2\cdot10^{-9})$. Thus the squared least row singular value stays above $.94$. For the full Gram,
+\[
+ C G(y) C^\top\succeq .94 I,\qquad
+ G(y)^{-1}\preceq C^\top C/.94 .
+\]
+To control $C b$ one needs the derivative in the actual displacement. Both $a_2$ and $y$ are fixed by the dilations. Converting the contracted norm to the isometric one costs at most $\sqrt2$. Taylor's formula therefore gives
+\[
+ \norm{Cb-Cq_0}\le 10^{-9}
+ +\sqrt2(1.001)\cdot2\cdot10^{-9}
+ +5(750000)(2\cdot10^{-9})^2 < 5\cdot10^{-9}.
+\]
+For classes of size four this conversion has cost one. The same bound works for all four primes.
+
+Hence $U\le\fr{C^\top C}/.94$ and $E\le(\norm{Cq_0}+\text{error})/\sqrt{.94}$. To bound $d$ use the rounded quartic and $a_2$, adding $2\cdot10^{-7}$ in scaled distance for both enclosures of these two vectors.
+
+
+\partpage{PART C \quad / \quad 09 \quad / \quad INTEGER EVALUATION}{Values and derivatives at both centers}
+The following error bounds are for $1300\le p\le1500$ in this verifier. Write Q$m$ for units of $2^{-m}$. Round to nearest unless otherwise specified. Both dyadic centers $a$ are checked for $.99<\norm a^2\le1$, $p\sum |a_i|^4<5$ and real and imaginary coordinates below $.05$ in absolute value.
+
+\sub{Roots and Weyl coefficients}
+The root routine uses $2\pi=32\arctan(1/5)-8\arctan(1/239)$, with forty alternating terms each and floors at scale $10^{40}$. The angle error is below $2\cdot10^{-37}$. Evaluate the exponential through degree 70 on signed angles by descending Horner steps with the same floors. The extra error is bounded by $3.15^{71}/71!+\sqrt2 e^{3.15}10^{-40}$. Rounding to Q60 gives complex error below $2^{-60}$.
+
+The arrays $f=f_a$ are real because $a$ is even. Compute the midpoint products in Q63 and sum with Q60 roots, pairing opposite midpoints. The Q60 result has entrywise error below $\epsilon=1.7\cdot10^{-16}$, since the cost is at most $p2^{-63}+2\cdot2^{-60}$. The global Euclidean norm including rounding is below 39 by Weyl orthogonality. Each shift row has norm below $2.24$ by Parseval and the fourth-power check.
+
+\sub{The cubic product and its derivative}
+Put $l=-1-s$ and
+\[
+ g(u)=f(su)f(lu)+f(u/s)f(lu/s)+f(u/l)f(su/l).
+\]
+The uncentered sum is $\sum_u f(u)g(u)/3$. Round $g$ to Q60 and each shift sum of $fg$ to Q55. By telescoping the three factors and using Cauchy--Schwarz, the total error after exact centering and final rounding to $10^{-15}$ is at most
+\[
+ 16\big(3\cdot39^2\epsilon+p\cdot39\cdot2^{-61}/3
+             +p\,2^{-56}/3+5\cdot10^{-16}\big)<10^{-10}.
+\]
+For fixed shift $a'$ the row of $g$ has $\ell^1$ norm below $15.1$ and Euclidean error below $6(2.24)\epsilon+39\cdot2^{-61}<3\cdot10^{-15}$. Set $W(a',k)=\sum_b g(a',b)e(bk)$. Differentiation and relabeling give the uncentered derivative
+\[
+ 2\Rea\sum_{a',j} z_j\bar a_{j+a'} W(a',j+a'/2).
+\]
+For $\xi^4=1$ we have $f(\xi a',b)=f(a',\xi b)$. Thus shift representatives with multiplicities suffice on the fixed subspace.
+
+
+\partpage{PART C \quad / \quad 10 \quad / \quad INTEGER EVALUATION}{The Fourier calculation and error budget}
+\sub{Transforming a shift}
+Use $bk=b^2/2-(b-k)^2/2+k^2/2$ in $\F$ and padded length $4096$. The kernel has lags $1-p$ through $p-1$. Its transform is computed directly with rounded roots, summed at Q60 and then rounded to Q52. Its modulus is checked to be at most $240$ and its error is below
+$3000(3\cdot2^{-60}+2^{-119})+2^{-52}<9\cdot10^{-15}$.
+
+The input chirp in Q57 costs below $4\cdot10^{-16}$ in row norm relative to the rounded $g$. Forward radix-two stages have norm $\sqrt2$. Intermediate norm is below $1000$ by $64(15.1)$ plus rounding. Local error is at most $\sqrt2(1000\cdot2^{-60}+46\cdot2^{-57})<2\cdot10^{-15}$. The geometric sum of the twelve stages gives error below $4\cdot10^{-13}$. The Q48 kernel product costs at most
+\[
+ 240(4\cdot10^{-13})+1000(9\cdot10^{-15})+64\cdot2^{-48}<1.1\cdot10^{-10}.
+\]
+Inverse stages divide by two and have norm $1/\sqrt2$. Their intermediate norm stays below $241000$ and local error is below $241000\cdot2^{-60}+64\cdot2^{-48}<5\cdot10^{-13}$. Divide the product error by 64, sum the inverse errors geometrically and include the final chirp plus the input error. The resulting row error is below
+\[
+ \frac{1.1\cdot10^{-10}}{64}+\frac{5\cdot10^{-13}}{1-1/\sqrt2}
+ +39\cdot2^{-48}+1200\cdot2^{-60}+39(3\cdot10^{-15})<10^{-11}.
+\]
+Cauchy--Schwarz over shifts costs at most $2\sqrt p$ per derivative row in isometric coordinates. Include Q48 output, exact centering, conversion of shared columns and rounding to $10^{-11}$. The Frobenius error in either the contracted or isometric derivative is below
+\[
+ 16\big(2\cdot39\cdot10^{-11}+39(2^{-49}+5\cdot10^{-12})\big)<2\cdot10^{-8}.
+\]
+
+\sub{Integer ranges}
+The pair sums have absolute weight below $1.001$ in Q123. Q120 shift sums have absolute weight below $15.2$. Forward entries stay below $15.2$ by disjoint input paths. Inverse entries before halving are below $7400$ in Q48. For a shared derivative column, Cauchy--Schwarz bounds partial Q108 accumulations by $2\fr W$ up to rounding, where $\fr W\le3p$ by Parseval and $|f|\le1$. Thus even $12p+1$ fits Q48 for the emitted derivative. Signed 128-bit intermediates suffice. The replay also enables compiler overflow checks.
+
+
+\partpage{PART C \quad / \quad 11 \quad / \quad REPLAY}{Verifying the four claims}
+\sub{Run the certificates}
+Python 3.10 or later, NumPy and a 64-bit GNU C++ compiler with C++20 and OpenMP are needed. From the repository root:
+\begin{flushleft}
+\small\ttfamily
+cd Every\_Prime/code/two\_steps\\
+python3 -B replay.py
+\end{flushleft}
+For a single case append its prime, for example \texttt{python3 -B replay.py 1321}. The full replay can take several minutes. To add the independent numerical cross-check run \texttt{AUDIT=1 python3 -B replay.py}. The optional check evaluates all shifts and frequencies and differentiates the three factors separately along a fixed reproducible direction. This is a diagnostic. All acceptance tests in the proof use integer or rational comparisons.
+
+\sub{What each file does}
+\texttt{initial.cpp} evaluates the first derivative by the cubic sum. \texttt{count.cpp} evaluates the nonlinear data at both dyadic centers. \texttt{core.py} supplies the root intervals and the last matrix comparison. \texttt{replay.py} verifies the two updates and \texttt{constants.py} bounds the scalar errors. \texttt{moment.py} converts the final caps to the quantities on page C1. The auxiliary centers are not proposed as exact designs.
+
+The two-step trace comparison and the four applications here can be checked independently of the earlier averaged rank argument. All four use the same phase $c=1$. The calculations give no assertion that this phase is best or even sufficient in other dimensions.
+
+\sub{Sources and scope}
+[1] \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/blob/main/PhaseDesigns.pdf}{\emph{Cubic and quartic phases for Clifford orbit 3-designs}} (\emph{PhaseDesigns}). The line criterion is related to Zhu, Mao and Yi, \href{https://doi.org/10.1007/s00220-026-05583-8}{Proposition 6}.
+
+[2] Prior project draft \emph{Forcing a negative Clifford design resultant}, Sections 9--12A, and Part B above. The regularized update and integer evaluator are adapted from the project, with the original MIT notice. The four primes also have full-support certificates in the repository, so this part adds no new prime.
+
+\textbf{Open problem.} Establish $T_c<1$ for at least one class at each remaining prime, or obtain a different existence argument at the primes where this test is inconclusive.
+
+\par\endgroup
+
+%% ===== Part D
+\clearpage\setcounter{page}{1}\setcounter{equation}{0}\renewcommand{\thepage}{D\arabic{page}}
+\phantomsection\pdfbookmark[1]{D. Three frozen steps and dimension 4297}{partD}
+\begingroup
+\providecommand{\F}{}\renewcommand{\F}{\mathbb F_p}
+\providecommand{\C}{}\renewcommand{\C}{\mathbb C}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\one}{}\renewcommand{\one}{\mathbf1}
+\providecommand{\ket}{}\renewcommand{\ket}[1]{\lvert #1\rangle}
+\providecommand{\HH}{}\renewcommand{\HH}{H_{\rm Haar}}
+\providecommand{\ep}{}\renewcommand{\ep}{e_p}
+\providecommand{\Av}{}\renewcommand{\Av}{\mathop{\rm Av}}
+\providecommand{\Rea}{}\renewcommand{\Rea}{\operatorname{Re}}
+\providecommand{\ud}{}\renewcommand{\ud}{\mathrm d}
+\providecommand{\qed}{}\renewcommand{\qed}{\hfill$\square$}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\left\|#1\right\|}
+\providecommand{\eps}{}\renewcommand{\eps}{\epsilon}
+\providecommand{\smin}{}\renewcommand{\smin}{\sigma_{\min}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\NN}{}\renewcommand{\NN}{\mathcal N}
+\providecommand{\av}{}\renewcommand{\av}{\overline G}
+\providecommand{\ar}{}\renewcommand{\ar}{\mathcal A}
+\providecommand{\sym}{}\renewcommand{\sym}{\operatorname{sym}}
+\providecommand{\spn}{}\renewcommand{\spn}{\operatorname{span}}
+\providecommand{\rs}{}\renewcommand{\rs}{\mathcal R}
+\providecommand{\abs}{}\renewcommand{\abs}[1]{\left|#1\right|}
+\providecommand{\Frob}{}\renewcommand{\Frob}[1]{\norm{#1}_{\rm F}}
+\providecommand{\J}{}\renewcommand{\J}{J_c}
+
+\pdfbookmark[1]{Results}{bD}
+{\small\sffamily\bfseries\color{jade} PART D \quad / \quad THREE FROZEN STEPS\par}
+\vspace{6pt}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont\color{ink}Three quartic corrections and a\\certificate in dimension 4297\par}
+\vspace{8pt}
+{\sffamily\large\color{ink}A directional existence criterion for the remaining prime family\par}
+\vspace{5pt}
+We seek a pure state whose Clifford orbit has exactly the third moment of Haar measure. The project has previously studied $p=4297$. Here we certify a specific construction in that dimension using the same initial derivative in three consecutive corrections. We also give a criterion that allows a different correction length in each combination of equations. Its uniform verification remains open.
+
+\callout{\textbf{Finite result.} At $p=4297$, $c=5$, let $y$ be the exact third iterate defined on page D2. Write $A$ for its horizontal derivative and $f=F(y)$. Integer comparisons and analytic error bounds give
+\[
+ \boxed{\quad pAA^\top-512p^3ff^\top\succ4294I_{717}.\quad}
+\]
+A regular common zero is within $5\cdot10^{-7}$ of $y$. After normalization, its single Clifford orbit is an exact projective 3-design.}
+\sub{Bounds for the exact iterate}
+\begin{center}\renewcommand{\arraystretch}{1.23}
+\begin{tabular*}{.96\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
+\toprule
+Quantity & Definition & Certified bound\\\midrule
+Displacement & $\sqrt p\norm{y-w_c}$ & $<0.433$\\
+Residual & $\norm{F(y)}$ & $<2.5\cdot10^{-7}$\\
+Scaled residual & $p^{3/2}\norm{F(y)}$ & $<0.071$\\
+Least row singular value & $\smin(A)$ & $>1$\\
+\bottomrule
+\end{tabular*}\end{center}
+The proof at 4297 uses a coarse, independently verified Hessian bound. Its validity does not depend on the sharper character-sum estimates used to study large primes.
+
+\sub{Reading guide}
+Pages D2--D4 give the all-primes criterion and its limitations. Pages D5--D9 prove the finite result and specify its replay. The source, three dyadic centers and verifier are in \texttt{code/three\_corrections}. This verifies the proposed three-step inequality in an already studied dimension. The repository also has a full-support certificate at 4297, found and checked by a different method.
+\vfill
+{\small\color{ink}Prepared for the FatManLean project with ChatGPT (OpenAI) under human direction. The computation uses the project's sextics, quartic derivative and earlier integer evaluation method.}
+
+
+\partpage{PART D \quad / \quad 01 \quad / \quad THE EQUATIONS}{A fixed derivative and three corrections}
+Let $p=6r+1$ be prime and $e(t)=\exp(2\pi i t/p)$ on $\F$. In $\C^p$ use real derivatives and the inner product $\Rea(x^\dagger y)$. Take one triple $v=(1,s,-1-s)$ for each class up to permutation and nonzero common scaling, with $s\ne0,-1$. There are $n=r+1$ classes. Define
+\[
+ m_x(a,b)=\sum_{j\in\F}x_{j-a/2}\overline{x_{j+a/2}}e(bj),\qquad
+ F_v(x)=\sum_{u\in\F^2}\prod_{i=1}^3 m_x(v_i u)-\frac{3p}{p+2}\norm{x}^6.
+\]
+Each $F_v$ is a real homogeneous sextic. The line-test criterion [1, P1] identifies a nonzero common zero, after normalization, with a fiducial for an exact projective 3-design having equal weights on distinct Clifford orbit rays.
+\sub{The point to test}
+Start from $w=w_c$, $w_j=e(-cj^4)/\sqrt p$ with $c\ne0$. Use the fixed complex horizontal space $W=\{z:w^\dagger z=0\}$ as a real vector space. Put $J=DF(w)|_W$. The quartic summation [1, Part II, Section 1] gives
+\[
+ F(w)=\frac{4(p-1)}{p(p+2)}\one,\qquad
+ y_0=w,\qquad y_{i+1}=y_i-J^+ F(y_i)\quad(0\le i\le2).
+\]
+The symbol $+$ denotes the real Moore--Penrose inverse. There is no intermediate normalization. All iterates lie in $w+W$. For $y=y_3$ set
+\[
+ A=DF(y)|_W,\quad f=F(y),\quad g=p^{3/2}f,\quad S=p AA^\top,\quad d=\sqrt p\norm{y-w}.
+\]
+Any zero in $w+W$ is nonzero since its inner product with $w$ is one.
+\sub{A uniform question}
+Suppose $\norm{D^2 F(y+v)|_{W\times W}}\le K\sqrt p$ for $v\in W$ with $\norm v\le R/p$. Here $R,K>0$. For a real unit row combination $a\in\R^n$ put
+\[
+ s(a)=\sqrt{a^\top S a},\qquad b(a)=\abs{a^\top g}.
+\]
+The earlier matrix test $S\succeq32I+512gg^\top$ uses $K=128$ and a fixed scaled radius $1/16$. Its proof and a relaxation follow on page D3. The initial estimate on $J^+\one$ alone does not bound the derivative $A$ in all these directions.
+
+\partpage{PART D \quad / \quad 02 \quad / \quad DIRECTIONAL CONTROL}{Choosing the correction length by direction}
+\callout{\textbf{Theorem 1.} Under the Hessian hypothesis on page D2, a zero lies in $y+W$ within $R/p$ of $y$ if every unit $a$ satisfies
+\[
+ b(a)\le \Phi_{K,R}(s(a)):=\max_{0\le t\le R}(ts(a)-Kt^2/2)
+ =\begin{cases}
+ s(a)^2/(2K)&s(a)\le KR,\\
+ Rs(a)-KR^2/2&s(a)\ge KR .
+ \end{cases} \tag{1}
+\]
+This is sharp for a guarantee based solely on the value, derivative and a scalar Hessian bound for a general twice differentiable map.}
+\sub{Proof}
+On the closed unit ball of row combinations let $v(a)$ be the Euclidean projection of $A^\top a/(K\sqrt p)$ onto the radius-$R/p$ ball in $W$. The map is continuous, including at $A^\top a=0$. On the unit sphere its length is $t/p$ with $t=\min(s(a)/K,R)$. Taylor's inequality gives
+\[
+ p^{3/2} a^\top F(y+v(a))
+ \ge -b(a)+ts(a)-Kt^2/2\ge0.
+\]
+If the map $H(a)=F(y+v(a))$ has no zero, $a\mapsto-H(a)/\norm{H(a)}$ is a continuous self-map of the closed ball. Brouwer's theorem gives a fixed point on the sphere with $a^\top H(a)<0$, a contradiction. This proof also handles equality.
+\sub{What sharpness means}
+If (1) fails, change the sign of the offending $a$ so $a^\top g=-b(a)$. The map
+\[
+ v\longmapsto f+Av-\tfrac12 K\sqrt p\,\norm v^2a
+\]
+has the same value and differential at zero and obeys the same Hessian bound. Its projection on $a$ is strictly negative throughout the ball by the definition of $\Phi$. This example concerns general maps. The Clifford sextics have extra structure.\qed
+\sub{Comparison with the earlier test}
+When $K=128$, $R=1/8$, the earlier test gives $s^2\ge32+512b^2\ge(4+16b)^2$. Substituting $t=1/16$ proves (1). The optimized requirement is $s^2\ge256b$ for $b\le1$ and $s\ge8(b+1)$ for $b\ge1$. In particular directions perpendicular to $g$ have no separate fixed positive threshold. All intermediate directions still have to be checked.
+
+\partpage{PART D \quad / \quad 03 \quad / \quad SCALAR OPTIMIZATION}{An equivalent test with one free scalar}
+\textbf{Theorem 2.} Suppose $0<\norm g\le KR^2/2$. Then (1) is equivalent to each of
+\[
+ a^\top Sa\ge 2K\norm a\,\abs{a^\top g}\quad(a\in\R^n), \tag{2}
+\]
+\[
+ \boxed{\quad S\succeq tI+\frac{K^2}{t}gg^\top
+ \quad\text{for some }0<t\le K\norm g.\quad} \tag{3}
+\]
+The choice $t$ can depend on $p$ and $c$. If $g=0$, $y$ itself solves the equations.
+
+\textbf{Proof.} For unit $a$, $b(a)\le KR^2/2$ puts the inverse of $\Phi$ in the quadratic branch, giving (2). The arithmetic--geometric mean inequality gives (2) from (3). Conversely (2) forces $S$ positive definite. A nonzero null vector $u$ would have $u^\top g=0$ and $a=u+\epsilon g$ would violate (2) for sufficiently small $\epsilon>0$.
+
+Take $C=\min_{\norm a=1,\ a^\top g>0}a^\top Sa/(2a^\top g)\ge K$. Positivity ensures attainment at a vector $z$. The quadratic $a^\top Sa-2C a^\top g$ has minimum zero on the sphere. Put $\lambda=Cz^\top g>0$. Stationarity gives $Mz=Cg$ for $M=S-\lambda I$. For unit $a$ the difference from the minimum is $(a-z)^\top M(a-z)$. Reflect $z$ across the hyperplane orthogonal to any direction $u$ with $u^\top z\ne0$. The difference vector is a nonzero multiple of $u$, so $M\succeq0$ by continuity. Since $z^\top Mz=\lambda$, Cauchy--Schwarz gives $M\succeq C^2gg^\top/\lambda$. Scale the resulting bound on $S$ by $K/C\le1$ and take $t=Kz^\top g$.\qed
+
+\sub{How to apply this to the open family}
+For $p\ge4297$, $d\le.498$, $R=1/8$ the scaled distance from $w$ throughout the ball is below $.5$. One may take $K=148$ from [1, Section 5 and C4--C6A]. The horizontal quadratic coefficient is at most $51.31\sqrt p$ in norm. Polarize it and differentiate the symmetric higher coefficients twice. With $u=1/2$, the Hessian divided by $\sqrt p$ is at most
+\[
+ 102.62+\sqrt{n/p}\,(192u+48u^2+120u^3/\sqrt p+60u^4/p)<148.
+\]
+The $K=128$ comparison uses the earlier project estimate $41.4$ in place of $51.31$ and the same calculation. The $148$ version needs no such refinement.
+
+\sub{What remains to prove}
+For example, with $K=148$ and $R=1/8$, if $d\le.498$ and $\norm{g}\le1$, it suffices to establish $a^\top Sa\ge296\norm a\,|a^\top g|$ for all real $a$. The argument uses the derivative and residual of the same corrected state. A lower bound for an average of phase classes would not imply this comparison. A uniform proof still has to control $d$ and (1) for one phase at every remaining prime.
+
+\partpage{PART D \quad / \quad 04 \quad / \quad DIMENSION 4297}{From dyadic centers to the exact third iterate}
+Fix $p=4297$, $c=5$. The $a_i$ below are the three input vectors in \texttt{code/three\_corrections}. Their coordinates are Gaussian integers divided by $2^{60}$, constant on fourth-power classes. Write $a_0=w$. The integer replay on pages D6--D9 gives the following bounds.
+\begin{center}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{.98\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\toprule
+Initial horizontal derivative & $\smin(J)>1,\ \norm J<16$\\
+Derivative at $a_3$ & $\norm{DF(a_3)}<15.01,\quad \smin(DF(a_3)|_W)>1.019$\\
+Distances to $a_3$ & $\norm{a_1-a_3}<1/9500,\ \norm{a_2-a_3}<1/330000$\\
+Last residual & $\norm{F(a_3)}<1.602\cdot10^{-7}$\\
+\bottomrule
+\end{tabular*}\end{center}
+\sub{A local Hessian bound independent of the character estimates}
+For $\norm{x-a_3}\le1/8000$, $\norm x<1.001$ and $\max_{u\ne0}|m_x(u)|<.251$. The latter follows from the verified bound $1/4$ off the origin on the computed entries, their error on page D7 and the change at most $2.002/8000$ by unitarity. For paired inputs, $\norm{m_{z,t}}_2=\sqrt p\norm z\norm t$ by Fourier orthogonality. Each ordered pair of marked slots in a second derivative leaves one factor untouched. Cauchy--Schwarz on the other two off the origin, plus the value at zero and centering, gives
+\[
+ \norm{D^2F(x)}\le30\sqrt n\big(p\cdot.251\cdot1.001^2+4\cdot1.001^4\big)<950000=:H.
+\]
+\sub{Propagating enclosure errors}
+Write $E_i=\norm{y_i-a_i}$. Page D7 gives $E_1<10^{-13}$ and local update errors below $1.1\cdot10^{-12}+2\cdot10^{-10}$ for steps 2 and 3. The derivative norm on the segment from $a_i$ to $y_i$ is bounded by $15.01+H(\norm{a_i-a_3}+E_i)$. Since $\norm{J^+}<1$, propagation costs at most one plus this bound. Successively,
+\[
+ E_2<121 E_1+2.011\cdot10^{-10}<2.2\cdot10^{-10},\qquad
+ E_3<21 E_2+2.011\cdot10^{-10}<5\cdot10^{-9}.
+\]
+The segments stay inside the indicated ball. Hence $\smin(A)>1.019-HE_3>1$ and $\norm{f}<1.602\cdot10^{-7}+16E_3<2.5\cdot10^{-7}$. The distance check on page D6 gives $d<.433$. Thus $\norm g<.071$ and $S-512gg^\top\succ4294I$.
+
+Finally on the radius-$5\cdot10^{-7}$ ball of $\operatorname{ran} A^\top$, the map $v\mapsto v-A^+F(y+v)$ has derivative norm at most $.475$ and value at zero of norm below half the radius. Its fixed point gives a regular zero since the derivative of $F$ changes by at most $.475$.\qed
+
+\partpage{PART D \quad / \quad 05 \quad / \quad REPLAY DETAILS}{Initial derivative and linear solves}
+Write Q$k$ for units of $2^{-k}$. In \texttt{points.py}, $2\pi$ is computed by the Machin identity $32\arctan(1/5)-8\arctan(1/239)$ using 40 alternating terms and floors at scale $10^{40}$. The error is below $2\cdot10^{-37}$. Descending Horner evaluation of the exponential to degree 70 on signed angles costs at most $3.15^{71}/71!+\sqrt2 e^{3.15}10^{-40}$ plus angle error. After rounding to Q60 the complex error is below $2^{-60}$. The rounded $w$ uses $1/\sqrt p$ truncated at $10^{-40}$ and has vector error below $6\cdot10^{-17}$.
+\sub{Compressed horizontal basis}
+The group $L=\{k:k^4=1\}$ has order four. Dilations by $L$ fix the iterates and inputs and preserve each equation by relabeling Weyl indices. Thus all real gradients there are fixed by $L$. For one $t$ per nonzero fourth-power class use the columns
+\[
+ U_{jt}=\frac{w_j}{2}\sum_{k\in L}e(jkt)
+\]
+and their multiples by $i$. These are an orthonormal real basis of the fixed horizontal space by Fourier orthogonality. Opposite frequencies give real cosine sums. The implemented $\widehat U$ has operator error below $4\cdot10^{-15}$ by the Frobenius bound on the $4297\times1074$ complex array. Indeed the per-entry error is below $2\cdot2^{-60}$ using the coordinate rounding error at most $.73\cdot2^{-60}$ in $w$.
+\sub{Integer cubic sums}
+For $v=(1,s,-1-s)$ let $V_s=-s(1+s)$, $q=2t^4/(3c)$. By [1, Part II, Section 1] the two real columns of $J$ in this basis are $12/p$ times the real and negative imaginary parts of
+\[
+ B_v(q)=\sum_{u_1+u_2+u_3=0,\ V_s u_1u_2u_3=q} e(v\cdot u/6).
+\]
+Write $u=l(1,x,-1-x)$. Then $l^3=q/(V_sV_x)$ and the frequency is $k=(2+s+(2s+1)x)/6$. For $k\ne0$, sum roots indexed by the cube $k^3q/(V_sV_x)$. For $k=0$ count the possible $l$. There are at most $3(p-2)$ terms. Root errors and truncation give at most $37\cdot2^{-60}$ per real entry of $J_0$, hence $\norm{J_0-J}<4.1\cdot10^{-14}$.
+\sub{Displacement}
+The verifier checks $\sqrt p\norm{a_i-\widehat w}<.432$ for all three centers with the class multiplicities. Adding the enclosure and phase error yields the stated bound for $d$.
+
+\partpage{PART D \quad / \quad 06 \quad / \quad REPLAY DETAILS}{Verifying each step and each residual}
+\sub{Integer Gram comparisons}
+For $J_0$ and the projected derivative on page D8, round to multiples of $1/q_0$ with $q_0=2^{21}$, obtaining $B$. Rounding has Frobenius cost below $.0003$. With proposed triangular factors $L$ rounded on the same grid, the code checks
+\[
+ \Frob{BB^\top-\alpha I-LL^\top}<.01,\qquad
+ \alpha=\lfloor1.05q_0^2\rfloor/q_0^2 .
+\]
+A separate factor gives the same check for $225I-BB^\top$. Only this upper check is needed on the unprojected last derivative. These comparisons are exact. Every factor entry is bounded by 20, so signed 64-bit dot products suffice after scaling, since $2150\cdot20^2 q_0^2<2^{63}$. Squares of residuals use arbitrary precision. The lower check gives $\smin(B)>1.0198$ before the rounding and evaluation allowances.
+\sub{Local step defects}
+For each update let $b$ be the computed residual at the preceding center, using the exact initial formula rounded to $10^{-18}$ in step 1. For a dual proposal $v$ on the $10^{-24}$ grid, set $u=J_0^\top v$. Integer products check
+\[
+ \norm v,\norm u<.01,\quad \norm{J_0u-b}<10^{-14},\qquad
+ \norm{a_i-a_{i-1}+\widehat Uu}<\tau_i,
+\]
+using $\widehat w$ for $a_0$, with $\tau_1=10^{-14}$ and $\tau_2=\tau_3=10^{-12}$.
+Since $\norm{J^+}<1$ and $\norm J,\norm{J_0}<16$, the error replacing $J^+b$ by $u$ is at most $10^{-14}+(1+32)\cdot.01\cdot4.1\cdot10^{-14}$ by comparing $J^\top v$ with $u$ and $JJ^\top v$ with $b$. Include the $U,w$ errors and the input error to obtain the bounds on page D5.
+\sub{Weyl values at the centers}
+At each dyadic input $x$, the replay checks $.9999<\norm{x}^2<1.0001$ and $p\sum_j|x_j|^4<1.1$. The array $m_x$ is real by parity. The Q63 midpoint products summed with Q60 roots give Q60 entries with error $\epsilon<4.8\cdot10^{-16}$. Their global Euclidean norm is below 66. Each shift has norm below $1.05$ by Parseval and the fourth-power bound. Indeed summing over frequencies at fixed shift $a$ gives $p\sum_i |x_i|^2 |x_{i+a}|^2\le p\sum_i|x_i|^4$. The absolute weight of the summands before inserting roots is at most $\norm{x}^2$, so the error is at most $p2^{-63}+2.01\cdot2^{-60}$.
+
+\partpage{PART D \quad / \quad 07 \quad / \quad REPLAY DETAILS}{The last derivative and its error budget}
+Put $m=m_x$, $l=-1-s$ and $g_s(u)=m(su)m(lu)+m(u/s)m(lu/s)+m(u/l)m(su/l)$. The uncentered sum equals $\sum_u m(u)g_s(u)/3$. Round $g_s$ to Q60, then each shift sum of $mg_s$ to Q55. Telescoping the three factors and applying Cauchy--Schwarz bounds the total residual error, including exact centering and final rounding, by
+\[
+ 27(3\cdot66^2\epsilon+p\cdot66\cdot2^{-61}/3+p2^{-56}/3+5\cdot10^{-19})<2\cdot10^{-10}.
+\]
+The computed last residual has norm below $1.6\cdot10^{-7}$. For $Z(a,k)=\sum_b g_s(a,b)e(bk)$, the uncentered derivative is $2\Rea\sum_{a,j}z_j\bar x_{j+a}Z(a,j+a/2)$. The symmetry $m(ta,b)=m(a,tb)$ for $t\in L$ allows one shift per class with its multiplicity.
+\sub{Chirp transform}
+The identity $bk=b^2/2-(b-k)^2/2+k^2/2$ uses padded length $16384$. Each shift of $g_s$ has $\ell^1$ norm below $3.4$ and Euclidean error below $4\cdot10^{-15}$. The directly summed kernel at lags $1-p,\ldots,p-1$, rounded to Q51, has checked modulus at most 510 and error below $2.4\cdot10^{-14}$. The Q57 input chirp costs below $5\cdot10^{-16}$ in row norm. Each forward radix-two stage has norm $\sqrt2$, intermediate norm below 500 and local error below $2\cdot10^{-15}$. Summing 14 stages gives error below $7\cdot10^{-13}$. The Q48 kernel product costs below $4\cdot10^{-10}$. Inverse stages halve, with norm $1/\sqrt2$, intermediate norm below 260000 and local error below $8\cdot10^{-13}$. The final row error including chirps is below
+\[
+ 4\cdot10^{-10}/128+8\cdot10^{-13}/.292+66\cdot2^{-48}+2200\cdot2^{-60}+66\cdot4\cdot10^{-15}<8\cdot10^{-12}.
+\]
+\sub{Projection}
+Cauchy--Schwarz over shifts costs at most $2\sqrt p\norm x$ per derivative row. Divide shared gradient columns by the square roots of class sizes (1 or 2 as divisors) and subtract the centering derivative exactly before final rounding. Including Q48 output gives Frobenius error below $4\cdot10^{-8}$. Project away the weighted $\widehat w,i\widehat w$ columns by subtracting their outer products from the identity. Including this error costs below $10^{-6}$ overall. For the projected matrix, $\norm{\widehat w-w}<6\cdot10^{-17}$ and the first upper Gram check bounds the norm of the unprojected approximation by $15.01$. The Gram checks give the bounds on page D5. The detailed rational comparisons appear in \texttt{constants.py}.
+
+\partpage{PART D \quad / \quad 08 \quad / \quad REPRODUCIBILITY}{Independent replay and scope}
+\sub{Run the certificate}
+On a 64-bit Linux machine with Python 3.10 or newer, NumPy and GNU g++ with C++20 and OpenMP, run
+\begin{quote}\ttfamily
+cd Every\_Prime/code/three\_corrections\\
+python3 -B replay.py
+\end{quote}
+The default uses eight threads. Set \texttt{OMP\_NUM\_THREADS} to change this. Optional \texttt{SANITIZE=1} enables compiler checks for undefined behavior. No external data are required. The three JSON files store real parts followed by imaginary parts in increasing fourth-power order, scaled by $2^{60}$. The replay rebuilds the transforms and Gram comparisons. Floating-point solves propose integer witnesses. All acceptance comparisons are integer or rational.
+\sub{Integer range checks}
+The midpoint sums have absolute weight under $1.001$ at Q123. The three products for $g_s$ total below $3.01$ at Q120. Shift sums of $mg_s$ have absolute weight below $3.5$ there. Kernel sums use signed 128-bit integers before converting to Q51. Forward FFT entries are below $3.5$ by disjoint input paths. Inverse entries are below $1800$ after halving, from the kernel and forward bounds. The input to each halving has modulus below $3600$.
+ 
+The exact transform has $\Frob{Z}\le 3p\norm{x}^4$ by Parseval, $\norm m_2=\sqrt p\norm{x}^2$ and $\norm m_\infty\le\norm{x}^2$. For a shared coordinate, at most four ordered pairs per shift contribute. Their squared input weight over all shifts is bounded by $4\norm{x}^2$, including repeated shifts by symmetry. Cauchy--Schwarz then bounds each partial Q108 accumulation before doubling by $2\norm{x}\Frob{Z}$ plus rounding. Thus the signed 128-bit accumulator fits. For Q48 output use the sharper $\norm{g_s}_2\le 3(1.001^2+.251\cdot66)$, separating the origin, so $4\norm{x}\Frob{Z}<15000$. Signed 64-bit output suffices.
+\sub{References and limits}
+{\small [1] \href{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/blob/main/PhaseDesigns.pdf}{\emph{Cubic and quartic phases for Clifford orbit 3-designs}} (\emph{PhaseDesigns}), P1, Part II and Appendices C4--C6A. Its Part III and Part B above supply the optional $K=128$ comparison. The certificate uses neither that comparison nor an unproved uniform spectral estimate. The earlier project note \emph{A single Clifford orbit in dimension 4297} concerns the same prime. Independent mathematical review is pending.}
+
+\par\endgroup
+
+%% ===== Part E
+\clearpage\setcounter{page}{1}\setcounter{equation}{0}\renewcommand{\thepage}{E\arabic{page}}
+\phantomsection\pdfbookmark[1]{E. Directional corrections}{partE}
+\begingroup
+\providecommand{\F}{}\renewcommand{\F}{\mathbb F_p}
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\R}{}\renewcommand{\R}{\operatorname{Re}}
+\partpage{PART E \quad / \quad 01 \quad / \quad THE QUESTION}{Directional corrections at a quartic phase}
+Analysis and checks by ChatGPT (OpenAI) under human direction. The statements are draft arguments for review. The universal estimate remains open.
+
+Let $p=6r+1$ be prime, $e(t)=\exp(2\pi i t/p)$ and $w_j=e(-cj^4)/\sqrt p$ for $c\ne0$. Take one row for each $v=(1,s,-1-s)$ up to permutation and scaling, with no zero entries. There are $n=(p+5)/6$ rows. Put $V=v_1v_2v_3$, $d_i=v_{i+1}-v_{i+2}$ cyclically. As in Appendix C2 of \emph{PhaseDesigns}, write
+\[
+ A=h\mathbf1+qd-av/2,\qquad B=h\mathbf1+qd+av/2,\quad
+ F_v(x)=p\!\sum_{h,q,a\in\F}\prod_i x_{A_i}\bar x_{B_i}
+ -\frac{3p}{p+2}\norm{x}^6 .
+\]
+At $w$ the product has phase $e(hP)$, $P=3cVa(a-6q)(a+6q)$, by expanding fourth powers. Thus $F_v(w)=\delta=4(p-1)/(p(p+2))$.
+
+\sub{Which Newton step is being studied?}
+On $W=w^{\perp_{\mathbb C}}$ regarded as a real space put $J=DF(w)|_W$. Start with $y_0=w$, then take $H_k=-J^+F(y_k)$ and $y_{k+1}=y_k+H_k$. The same $J$ is used three times. If $J$ has full row rank and $u=y_k-w$, $H=H_k$, the exact Taylor coefficients $Q_j$ at $w$ satisfy
+\[
+ F(y_{k+1})=\sum_{j=2}^6[Q_j(u+H)-Q_j(u)] .
+\]
+Without full row rank add $(I-JJ^+)F(y_k)$. The quadratic difference is the symmetric polarization $Q_2[2u+H,H]$.
+
+\callout{\textbf{Target.} Prove $\sqrt p\,\norm{F(y_{k+1})}\le2\norm{F(y_k)}$ for $k=0,1,2$ at one phase per remaining prime. This would give $p^{3/2}\norm{F(y_3)}\le13.096/\sqrt p$ from $\sqrt p\norm{F(w)}\le1.637$ for $p>5011$. Page B1 also requires the displacement and the final singular-value tests.}
+
+\sub{Results in this part}
+Pages E2--E3 control all degrees on the three lines $P=0$, including the centering term. Pages E4--E6 classify the nonoscillating frequency pairs on $P\ne0$ and bound the other quadratic kernels. Page E7 reports diagnostics. No new prime certificate is claimed.
+
+\partpage{PART E \quad / \quad 02 \quad / \quad THE THREE LINES}{Exact cancellation of the constant phase}
+Write $F=D+N$ with $D$ the part from $P=0$ minus the entire centering term. Use normalized averages over $\F$, $g_j=p|x_j|^2$, $m=\E g=\norm{x}^2$, and $b_t=\E_j g_j e(-tj)$ for $t\ne0$, $b_0=0$.
+\sub{Proposition 1}
+For every $x$ and every row, including the isotropic one,
+\[
+ \boxed{D_v(x)=\frac{6m^3}{p+2}-\frac2p\E g^3+
+ 3\sum_{t\ne0} b_t b_{st}b_{-(1+s)t}.}
+\]
+\textbf{Proof.} On $a=0$ the triples coincide. For $a=6q$, $d_i-3v_i=2(v_{i+1}-v_i)$ and $d_i+3v_i=2(v_i-v_{i+2})$. The two triples are permutations of $h\mathbf1-2qd$ up to cyclic ordering (the differences here are entries of $-d$). For $a=-6q$ their roles reverse. After rescaling $q$, each line therefore contributes $\E_{h,q}\prod_i g_{h+qd_i}$. All three lines meet at $a=q=0$, so subtract $2\E g^3/p$.
+
+The $d_i$ are distinct since each difference is $\pm3v_j$. Fourier expansion leaves frequencies orthogonal to both $\mathbf1$ and $d$, hence multiples of $v$. The zero frequency gives $m^3$ per line. Subtracting the centering term gives the formula. $\square$
+
+\sub{An exact quadratic coefficient}
+For $x=w(1+\xi)$ coordinatewise, $\E\xi=0$, one has $m=1+\E|\xi|^2$. The last term of Proposition 1 starts in degree three. Expanding the first two terms shows that $DD(w)|_W=0$ and every row has the same quadratic coefficient
+\[
+ Q_{2,D}(w\xi)=3\delta\,\E|\xi|^2-\frac{24}{p}\E(\R\xi)^2 .
+\]
+In particular, for any horizontal $z,H$, polarization gives
+\[
+ \norm{Q_{2,D}[z,H]}\le
+ \sqrt n\,(24/p-3\delta)\norm z\norm H .
+\]
+This is a statement about the three lines. On $P\ne0$, linear terms survive and give the full horizontal derivative.
+
+\partpage{PART E \quad / \quad 03 \quad / \quad A UNIFORM ESTIMATE}{Bounding all degrees on the three lines}
+\textbf{Proposition 2.} Suppose $p\ge5011$, $x\in w+W$ and $\sqrt p\norm{x-w}\le1/2$. Then $\norm{DD(x)|_W}\le55/p$. If additionally $\max_j |x_j/w_j-1|\le1/20$, the constant can be reduced to $20.25$.
+
+\sub{Proof of the scalar part}
+Put $x=w\sigma$, $H=w\eta$ with $\E\eta=0$, $\E|\eta|^2=1$. Let $a$ be $3/2$ or $21/20$, respectively, so $|\sigma_j|\le a$ and $\norm{\sigma-1}_{L^2}\le1/(2\sqrt p)$ in normalized measure. For $C=6m^3/(p+2)-2\E g^3/p$, put $B=3pm^2/(p+2)$. Since $1\le m\le1+1/(4p)$, $2.998<B<3.001$. Direct differentiation gives
+\[
+ DC[H]=\frac{12}p\R\E\bar\eta\big[(B-|\sigma|^4)\sigma-(B-1)\big].
+\]
+For $|z|=r\le a$, the squared modulus of the bracket divided by $|z-1|^2$ is fractional linear in $\cos(\arg z)$. Its maximum is at an endpoint, allowing limits. At $z=r$ the absolute ratio is $|B-\sum_{i=0}^4r^i|$, at $z=-r$ it is $|B-(r^5+1)/(r+1)|$. The latter quotient inside the absolute value lies between zero and $\sum_{i=0}^4a^i$. Thus $L=\sum_{i=0}^4a^i-2.998$ bounds both (for the smaller $a$, use $(r^5+1)/(r+1)\ge1/(1+a)$ and $\sum r^i\ge1$). The scalar part costs $6L\sqrt{n/p}/p$ across rows.
+
+\sub{The trilinear part}
+Parseval gives $\norm b_2\le(a+1)/(2\sqrt p)$ by subtracting 1 from $g$, and $\norm{Db[H]}_2\le2a$. For sequences vanishing at zero,
+\[
+ \sum_{s\ne0,-1}\left|\sum_{t\ne0} f_t j_{st} k_{-(1+s)t}\right|^2
+ \le\norm f_2^2\norm j_2^2\norm k_2^2.
+\]
+Apply Cauchy--Schwarz in $t$, then use injectivity of $(s,t)\mapsto(st,-(1+s)t)$. The differentiated triple is invariant under row equivalences. Every class occurs at least twice, so its norm over representatives is at most $9\norm b_2^2\norm{Db[H]}_2/\sqrt2$. Using $\sqrt{n/p}<.409$ gives the two stated bounds. Integrate on a segment whose endpoints satisfy the hypotheses to bound its finite difference. $\square$
+
+\partpage{PART E \quad / \quad 04 \quad / \quad THE OSCILLATORY PART}{A cubic curve for each frequency pair}
+Let $x=w(1+\xi)$ and $U_t=\E_j\xi_j e(-tj)$ with $U_0=0$. List the six offsets in the order of the three inputs and three outputs:
+\[
+ L_i=qd_i-av_i/2,\quad L_{i+3}=qd_i+av_i/2\qquad(1\le i\le3).
+\]
+Use $U^{(i)}_t=U_t$ for an input, $\overline{U_{-t}}$ for an output. For $k\ne0$ define $C_k=\{(a,q): P(a,q)=-k\}$ and $N_k=|C_k|$, with row and phase understood.
+\sub{Proposition 3}
+The quadratic coefficient of $N$ is exactly
+\[
+ Q_{2,N,v}(w\xi)=\sum_{i<j}\sum_{t+b\ne0}U^{(i)}_t U^{(j)}_b K_{ij}(t,b),\qquad
+ K_{ij}(t,b)=\frac1p\sum_{C_{t+b}}e(tL_i+bL_j).
+\]
+Indeed two marks in the product give the factors above. Summation in $h$ imposes $P+t+b=0$ and supplies $p$ against the original $p^{-2}$. Set $K=0$ for $t+b=0$ throughout.
+\callout{For $t+b\ne0$ there are two cases. If $tL_i+bL_j=0$ identically, then $K=N_{t+b}/p$. Otherwise $|K|\le6/\sqrt p$. The first case is called resonant below.}
+\sub{Proof of the bounds}
+The projective closure $3cVa(a-6q)(a+6q)=-kz^3$ is smooth. Off infinity the $z$ derivative is nonzero, and at infinity the binary cubic has three distinct simple roots. It is a genus-one curve with three rational points at infinity. Hasse's bound yields $|N_k-(p-2)|\le2\sqrt p$.
+
+A nonzero linear form divided by $z$ has a simple pole at two or three of those points. At a common zero of numerator and denominator it is regular since $z$ vanishes simply. Simple poles rule out an Artin--Schreier difference over the algebraic closure. The additive character bound [1] is $2l\sqrt p$ for $l$ simple poles in genus one. Omitting any regular points at infinity costs at most $3-l$. Thus $2l\sqrt p+3-l\le6\sqrt p$. Division by $p$ proves the claim. $\square$
+
+{\small [1] J. M. Doumen, \emph{Some applications of coding theory in cryptography}, TU Eindhoven (2003), Prop. 5.4.4, p. 55. \href{https://doi.org/10.6100/IR564744}{DOI 10.6100/IR564744}.}
+
+\partpage{PART E \quad / \quad 05 \quad / \quad EXCEPTIONAL FREQUENCIES}{Only two rows carry resonances}
+\textbf{Proposition 4.} Let $p\equiv1\pmod3$ and $\omega$ be a primitive cube root in $\F$. Use representatives $v_R=(1,1,-2)$ and $v_I=(1,\omega,\omega^2)$. All resonances with nonzero slot frequencies lie in these two rows.
+
+\sub{Classification by determinants}
+Within either side the determinant is proportional to $v_i d_j-v_j d_i=\pm\sum_i v_i^2$ for distinct slots. It vanishes precisely for the isotropic row. There $d$ is proportional to $v$, so the three input offsets are scalar multiples $1,\omega,\omega^2$ of a common form, and likewise for the outputs. Orient each unordered pair so $v_i/v_j=\omega$. Then $b=-\omega t$.
+
+Across sides, the determinant for equal indices is proportional to $v_i d_i$, which vanishes just when the other two entries agree. For unequal indices it is proportional to $v_i d_j+v_j d_i=\pm2(v_i-v_j)v_k$ with $k$ the third index. Exactly three pairs occur for $v_R$, two interchanging the equal entries and one using the third index twice. The offsets are opposite, so $b=t$. This exhausts the fifteen pairs. $\square$
+
+\sub{Exact evaluation for the Newton directions}
+The corrections are even. Reversing all coordinates preserves $F$, fixes $w$ and preserves $W$, so the minimum-norm inverse always returns an even vector. Thus $U_{-t}=U_t$. With $R$ denoting the resonant quadratic part, $N_{-k}=N_k$ by negation, giving
+\[
+ R_R(w\xi)=\frac3p\sum_{t\ne0}N^{R}_{2t}|U_t|^2,\qquad
+ R_I(w\xi)=\frac6p\R\sum_{t\ne0}N^{I}_{(1-\omega)t} U_t U_{-\omega t}.
+\]
+Here superscripts specify the row used for counting. In particular $R_R$ is positive for nonzero even horizontal input, so cancellation cannot hold term by term for every pair. Up to an error at most $3(2/\sqrt p+2/p)\norm{w\xi}^2$, it is $3\norm{w\xi}^2$.
+\callout{For even horizontal $z,H$, Parseval and Cauchy--Schwarz give $\norm{R[z,H]}\le\sqrt{45}(1-2/p+2/\sqrt p)\norm z\norm H$. In a Newton difference take $z=2u+H$. The signed formulas retain more information than this upper bound.}
+
+\partpage{PART E \quad / \quad 06 \quad / \quad AGGREGATION}{A second moment and the unresolved sum}
+\sub{Proposition 5. A kernel bound without character estimates}
+For each row and each pair of distinct slots,
+\[
+ \sum_{t,b}|K_{ij}(t,b)|^2\le 3(p-1)(p-2)/p.
+\]
+Fix $k\ne0$. Group $C_k$ by $r=L_i-L_j$ and put $M_r=\sum_{C_k,\ L_i-L_j=r} e(kL_j)$. Then
+\[
+ \sum_t |K_{ij}(t,k-t)|^2=p^{-1}\sum_r|M_r|^2\le3N_k/p .
+\]
+Indeed the difference is a nonzero linear form. Within one side this follows from distinct $d_i$, across sides from distinct $d_i$ or $v_i\ne0$ for equal indices. A line meets the smooth cubic in at most three points. Parseval proves the display, and $\sum_{k\ne0}N_k=(p-1)(p-2)$ by excluding the three lines. $\square$
+
+\sub{A precise distinction between diagonal energy and cancellation}
+Write $z=w\xi$, $H=w\eta$ and use the slot coefficients $U$ and $T$ of $\xi$ and $\eta$. For each nonresonant index $\alpha=(i,j,t,b)$ in row $v$ put
+\[
+ a_{v\alpha}=K_{ij}(t,b)(U^{(i)}_t T^{(j)}_b+T^{(i)}_t U^{(j)}_b)/2.
+\]
+Proposition 3 and Parseval give, with no frequency flatness hypothesis,
+\[
+ E=\sum_{v,\alpha}|a_{v\alpha}|^2\le\frac{540n}{p}\norm z^2\norm H^2 .
+\]
+This follows by convexity of the squared modulus and summing both products for each of fifteen slot pairs. The full squared norm is
+\[
+ E+2\R\sum_v\sum_{\alpha<\beta}a_{v\alpha}\overline{a_{v\beta}}.
+\]
+The cross terms are signed. No independence of the coefficients is available, since the directions depend on the same phase as the kernels.
+\callout{\textbf{Remaining step.} Bound this correlated sum in the actual three directions, retaining the two resonant rows and the higher-degree differences. The coefficient estimate alone does not prove the proposed $1.8$ quadratic budget or the factor $2$ for the total residual.}
+
+\partpage{PART E \quad / \quad 07 \quad / \quad NUMERICAL CHECKS}{What the three steps show}
+All entries below are floating-point diagnostics with $c=1$. For step $k$, multiply the new residual and each difference by $\sqrt p/\norm{F(y_k)}$. The columns give its total norm, the norm of the full quadratic difference, and the two signed resonant contributions from page E5. The latter are components of the quadratic term, not quantities to add to it.
+\begin{center}
+\begin{tabular*}{.98\linewidth}{@{}l@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$p$&Step&Total&Quadratic&Repeated&Isotropic\\\midrule
+4441 & 1 & 1.068332 & 1.068094 & 0.398561 & -0.021324 \\
+4441 & 2 & 1.573386 & 1.572879 & 0.053052 & -0.009350 \\
+4441 & 3 & 1.588122 & 1.587264 & -0.002763 & -0.048039 \\
+5011 & 1 & 0.243218 & 0.243236 & 0.144875 & 0.000197 \\
+5011 & 2 & 0.298659 & 0.298625 & 0.068558 & -0.010107 \\
+5011 & 3 & 0.284754 & 0.284720 & 0.001353 & 0.003237 \\
+5113 & 1 & 1.049907 & 1.050249 & 0.385046 & 0.060017 \\
+5113 & 2 & 1.512810 & 1.513034 & 0.012854 & 0.026881 \\
+5113 & 3 & 1.527553 & 1.528327 & -0.073862 & 0.032573 \\
+\bottomrule\end{tabular*}
+\end{center}
+For example the repeated resonance at the first step for 5113 is about $0.38505$. The entire repeated row is about $0.38270$. At step three the resonance is negative and the whole row positive. Treating these terms as independent errors loses their signs.
+
+\sub{Checks and limitations}
+The file \texttt{check.py} compares the three-line formula with direct sums at 7, 13, 19, 31, 37, 73 and 97. The separate \texttt{fibers.py} expands all fifteen slot pairs at the same primes, using $c=2$ and random even horizontal perturbations. It checks the classification, kernel bounds, quadratic sum and resonances over 52 rows. The largest absolute discrepancy in the latter run was below $4\cdot10^{-15}$. Agreement at finite precision is a diagnostic only.
+
+The large-prime checks evaluate $F$ by Weyl correlations. Quadratic terms are extracted by even polynomial interpolation at multipliers $1,2,3$ with the constant term known. The resonance calculation counts $C_k$ by writing $q=ar$ and classifying $-3cV(1-36r^2)$ modulo cubes. The two programs do not certify rounding error. The small differences between components must not be read as exact intervals.
+
+\callout{\textbf{Scope.} The run at 5113 is a numerical probe, not a certificate. The programs are in \texttt{code/directional}.}
+
+\par\endgroup
+
+%% ===== Part F
+\clearpage\setcounter{page}{1}\setcounter{equation}{0}\renewcommand{\thepage}{F\arabic{page}}
+\phantomsection\pdfbookmark[1]{F. Phase averages}{partF}
+\begingroup
+\providecommand{\F}{}\renewcommand{\F}{\mathbb F_p}
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\R}{}\renewcommand{\R}{\operatorname{Re}}
+\providecommand{\av}{}\renewcommand{\av}{\mathop{\mathbb E}}
+\providecommand{\M}{}\renewcommand{\M}{\mathcal M}
+\providecommand{\C}{}\renewcommand{\C}{\mathbb C}
+\providecommand{\ind}{}\renewcommand{\ind}{\mathbf 1}
+\providecommand{\osc}{}\renewcommand{\osc}{\mathcal T}
+\partpage{PART F \quad / \quad 01 \quad / \quad THE QUESTION}{Phase averages and Newton directions}
+\textbf{Single Clifford orbits in prime dimension.} FatManLean research project.
+Draft arguments and computations prepared by ChatGPT under human direction.
+This part continues Part E.
+Independent mathematical review is pending.
+
+\sub{What can be bounded uniformly?}
+Let $p\equiv1\pmod3$ be prime. For the quartic phase $w_c(j)=e(-cj^4)/\sqrt p$,
+$e(t)=\exp(2\pi i t/p)$, write a perturbation as $w_c\xi$ coordinatewise. Let $Q_c(\xi)$ be the coefficient of $t^2$ in $F(w_c(1+t\xi))$ for real $t$. Its polarization is real bilinear. Use the normalized norm $\norm\xi^2=\E_j|\xi_j|^2$ and the ordinary Euclidean norm on row vectors. Define
+\[
+ \M=\E_{c\ne0} Q_c,\qquad Z_c=Q_c-\M .
+\]
+The same relative inputs are used for every $c$ in these definitions.
+\callout{\textbf{Result A.} For $p\ge5011$ on even, mean-zero relative inputs, the exact bilinear norm of $\M$ is
+\[
+ \sqrt{(3+6/(p-1)+b)^2+(-6p/(p-1)+b)^2+(n-2)b^2}<6.71,
+\]
+where $n=(p+5)/6$ and $b=12(p-1)/(p(p+2))-6/(p(p-1))$.}
+\smallskip
+
+\callout{\textbf{Result B.} For fixed relative inputs, including the same directions frozen at one phase, and $g=\gcd(4,p-1)$,
+\[
+ \big(\E_{c\ne0}\norm{Z_c[\xi,\eta]}^2\big)^{1/2}
+ \le(6\sqrt8+3\sqrt3+6\sqrt2)\sqrt{gp/(p-1)}\,\norm\xi\norm\eta .
+\]
+This estimate sums the correlated frequency pairs. Its constant is too large for the desired Newton inequality. It controls an average with fixed inputs.}
+\sub{The distinction that matters}
+For the actual Newton iterates the perturbations depend on $c$. Page F8 shows explicitly why the phase factors cancel in a different way then. Neither bound proves a one-orbit design for every prime. The numerical findings on page F9 are separate from the proofs.
+
+
+\partpage{PART F \quad / \quad 02 \quad / \quad EXACT AVERAGE}{Reducing the mean to correlations}
+Use the row representatives and variables of Part E. In each row $v=(1,s,-1-s)$ with nonzero entries write $d_i=v_{i+1}-v_{i+2}$ cyclically, $V=\prod v_i$,
+\[
+ L_i=qd_i-av_i/2,\quad L_{i+3}=qd_i+av_i/2,\quad
+ P=3Va(a-6q)(a+6q).
+\]
+There is no $c$ in $P$ here. The uncentered part of $F_v$ has factor $p^{-2}e(chP)$ in the sum over $h,a,q$ when the relative inputs are used. The six factors are $1+t\xi(h+L_i)$ for the first three and their conjugate versions for the last three. Write $B(h,a,q)$ for their quadratic coefficient. The centering term is $-3p\norm{w_c(1+t\xi)}^6/(p+2)$.
+
+Take $\xi$ even with mean zero. Put $f=\R\xi$, $t_0=\E|\xi|^2$, $A=\E f^2$, $T=|\xi(0)|^2$, $A_0=f(0)^2$, $\delta=4(p-1)/(p(p+2))$. Write $R,I$ for the repeated and isotropic rows and $\omega$ for a primitive cube root in $\F$. Define
+\[
+ S_v=\sum_{i<j\le3}\E_q f(qd_i)f(qd_j),\qquad
+ C=3\delta t_0-24A/p+\frac{6(T-t_0)+24(A_0-A)}{p(p-1)}.
+\]
+\sub{Lemma 1}
+With $e_R,e_I$ the coordinate unit vectors,
+\[
+ \boxed{\M(\xi)= C\ind-\frac{12 S}{p-1}
+ +\frac{3((p+1)t_0-T)}{p-1}e_R
+ +\frac{6p}{p-1}\R\E_j\xi(j)\xi(\omega j)\,e_I .}
+\]
+\textbf{Proof.} The contribution on $P=0$ including centering is $3\delta t_0-24A/p$ in each row by page E2. For $P\ne0$ the phase average is $(p\ind_{h=0}-1)/(p-1)$. Thus the rest is
+\[
+ \frac p{p-1}\E_{a,q}\ind_{P\ne0}\{B(0,a,q)-\E_h B(h,a,q)\}.
+\]
+First omit the indicator. For the average over all $h,a,q$ every pair of slots gives zero since $L_i-L_j$ is nonzero and the two arguments are independent uniform field elements. At $h=0$ only linearly dependent pairs survive.
+
+
+\partpage{PART F \quad / \quad 03 \quad / \quad DIAGONALIZATION}{The two exceptional rows and the common basis}
+The determinant test on page E5 gives three opposite mixed pairs in $R$ and six same-side pairs in $I$. Evenness and conjugation make their sums $3t_0$ and $6\R\E_j\xi(j)\xi(\omega j)$ respectively. All other pairs have independent arguments.
+
+Restore the indicator by subtracting the three lines and adding back twice the common origin. On each line the product reduces after reindexing to $\prod_{i=1}^3|1+t\xi(h+qd_i)|^2$. Its quadratic coefficient at $h=0$ averaged over $q$, less its average over $h,q$, equals
+\[
+ \ind_{v=R}(T-t_0)+4S_v.
+\]
+Indeed the $d_i$ are distinct and exactly one vanishes for the repeated row. At the common origin the corresponding difference is $3(T-t_0)+12(A_0-A)$. The line weights are $1/p$ and the origin weight is $1/p^2$ in the $(a,q)$ average. Substitution gives Lemma 1. $\square$
+
+\sub{Simultaneous diagonalization over the reals}
+Split into real and imaginary inputs. On each copy use the unit vector
+$u_0=(p\ind_{j=0}-1)/\sqrt{p-1}$ and the real character spaces of the nontrivial even multiplicative characters on $\F^\times$, extended by zero at 0. Conjugates form a single real space. Ordinary character orthogonality gives an orthogonal decomposition of the even mean-zero inputs. A symmetrized dilation by $r\ne0$ acts by $\R\chi(r)$ on the character space. Evaluation at zero vanishes there and is supported on $u_0$ alone.
+
+If one $d_i$ vanishes, its cross terms in $S$ vanish since $f$ has mean zero. Otherwise each pair is a dilation correlation. Thus all output rows are diagonal in this same decomposition, with a constant coefficient vector on each real block. There is no real-imaginary mixed term in Lemma 1.
+\callout{If the coefficient vectors are $m_B$ and the projections are $P_B$, then
+$\M[\xi,\eta]=\sum_B m_B\langle P_B\xi,P_B\eta\rangle_{\mathbb R}$.
+Cauchy--Schwarz bounds the bilinear norm by $\max_B\norm{m_B}$, attained with equal unit inputs in a maximizing block.}
+\sub{Which block maximizes?}
+For a nontrivial imaginary block put $a=\R\chi(\omega)\in\{1,-1/2\}$. Its vector is $b\ind+(3+6/(p-1))e_R-6pa\,e_I/(p-1)$. The larger norm is at $a=1$, realized by the character with exponent 6 relative to a generator for $p\ge5011$.
+
+
+\partpage{PART F \quad / \quad 04 \quad / \quad SHARP CONSTANT}{Proof that the other blocks are smaller}
+Let $p\ge5011$. The imaginary block just identified has $11.99<pb<12$. Its $R$ entry exceeds $3+17/p$, and its $I$ entry has absolute value at least $6-6/p$. Its squared norm therefore exceeds 45. For the upper bound the two absolute entries are at most $3+19/p$ and $6-5/p$, and the other $n-2<p/6$ entries are $b$. This gives
+\[
+ \norm{m_B}^2\le45+78/p+386/p^2<6.71^2 .
+\]
+\sub{Nontrivial real blocks}
+Here $t_0=A=1$, $T=A_0=0$, and $-12.02<pC<-12$. We have $S_R=1$, $S_I=3a$, and $|S_v|\le3$ otherwise. Thus the $R$ entry is $3-6/(p-1)+C$, the $I$ entry is $(6p-36)a/(p-1)+C$. Their absolute values are at most $3-18/p$ and $6-42/p$ (for $a=-1/2$ the latter entry has absolute value below 3). All other absolute entries are at most $49/p$. Hence the squared norm is bounded by
+\[
+ 45+(-612+2401/6)/p+(18^2+42^2)/p^2<45.
+\]
+\sub{The two blocks supported by the value at zero}
+For $u_0$ and $iu_0$, $T=p-1$ and $|C|\le18/p$ by substitution. The repeated row has the additional $6/(p-1)$ and, in the real case, $-12/(p-1)$ from $S_R$. Since $|S_v|\le3$, the absolute entries outside $I$ are at most $55/p$. The $I$ entry has magnitude at most $6+61/p$. The squared norm is at most $(6+61/p)^2+55^2/(6p)<45$. This proves Result A. $\square$
+
+\sub{An application to the first actual direction}
+In the classes $p\equiv7,19\pmod{24}$, Theorem A of \emph{PhaseDesigns} bounds the first horizontal correction $H$ by $.472/\sqrt p$. Write $\xi=H/w_c$. Since $\sqrt p\norm{F(w_c)}=\sqrt{pn}\,\delta>1.63$, the contribution from the fixed-input mean satisfies
+\[
+ \frac{\sqrt p\norm{\M(\xi)}}{\norm{F(w_c)}}\le
+ \frac{6.71\cdot.472^2}{1.63}<.918 .
+\]
+This estimate concerns one component of the first quadratic difference. It does not bound the centered component evaluated at that phase.
+
+\partpage{PART F \quad / \quad 05 \quad / \quad CENTERED CHANNELS}{One operator for each pair of slots}
+For a pair $i<j$ let $X$ be an arbitrary complex table on $\F^2$ with normalized norm $\norm X^2=p^{-2}\sum|X|^2$. At one row define
+\[
+ (T_cX)_v=p^{-2}\sum_{a,q,h} e(chP)X(h+L_i,h+L_j).
+\]
+Use $\widehat T_\chi=\E_{c\ne0}\chi(c)T_c$ for multiplicative characters, extended by zero at zero. Only nontrivial $\chi$ are considered below. Put $\gamma=\sum_{c\ne0}\chi(c)e(c)$, so $|\gamma|=\sqrt p$ by Gauss orthogonality. Then
+\[
+ (\widehat T_\chi X)_v=\frac{\gamma}{p^2(p-1)}\sum_{a,q}\overline\chi(P)Y(L_i,L_j),\quad
+ Y(A,B)=\sum_h\overline\chi(h)X(h+A,h+B).
+\]
+Use unnormalized Euclidean norms $|\cdot|_2$ on finite arrays in the following calculations. Fourier transformation in the common translation direction (separately for each $B-A$) has multiplier zero at zero and modulus $\sqrt p$ elsewhere. Hence $|Y|_2\le p^{3/2}\norm X$.
+
+\sub{Invertible pairs}
+Where $(a,q)\mapsto(A,B)=(L_i,L_j)$ is invertible, let $P_v^*(A,B)$ denote $P$ in these coordinates. Pick one representative $r$ of each point in $\mathbb P^1(\F)$ and put
+\[
+ W(r)=\sum_{\lambda\ne0}\overline\chi(\lambda^3)Y(\lambda r),\qquad
+ |W|_2\le\sqrt{p-1}\,p^{3/2}\norm X .
+\]
+The sum over $a,q$ is now the matrix with entries $\overline\chi(P_v^*(r))$ applied to $W$. The origin gives zero.
+
+\callout{\textbf{Projective bound.} For a single fixed pair the matrix on these rows has operator norm at most $\sqrt{mp}$, where $m=3$ for two slots on the same side and $m=2$ for opposite sides. Therefore these rows cost at most $\sqrt{mp/(p-1)}\norm X$ in a phase Fourier coefficient.}
+
+The key is that the three roots of each binary cubic form one fiber of a fixed map of degree three, or one fixed point and a fiber of degree two. The next page proves the claim without a pointwise estimate for character sums on curves.
+
+
+\partpage{PART F \quad / \quad 06 \quad / \quad PROJECTIVE BOUND}{Why the three roots can be grouped}
+On the three lines $P=0$, the two triples of offsets are proportional with the same common scaling to $d$ or to its opposite cyclic shifts. Explicitly they are $qd$ on $a=0$, and at $a=6q$ the entries are $-2qd_{i-1}$ on the input and $-2qd_{i+1}$ on the output. Reverse shifts at $-6q$. Invertibility makes the three projective roots distinct.
+
+\sub{Two slots on the same side}
+The roots are $[d_i:d_j]$ and its two cyclic companions. They share the image
+\[
+ \Phi_3[A:B]=[AB(A+B):(A-B)(2A+B)(A+2B)] .
+\]
+Both coordinates are invariant under $(A,B)\mapsto(B,-A-B)$, and have no common projective zero for $p\ge7$. The fiber is cut out by the determinant of this pair of forms with its image point. The determinant has degree three, hence the three listed roots account for the whole fiber.
+
+\sub{Opposite sides}
+Of the three ordered index pairs, one has equal indices, and the others are $(l,m)$ and $(m,l)$ for distinct indices. The roots are $[1:1]$, $[d_l:d_m]$ and $[d_m:d_l]$. The latter two form a fiber of
+\[
+ \Phi_2[A:B]=[A^2+B^2:AB].
+\]
+The same determinant argument applies, with one extra factor $A-B$. In both cases the row labels (image points) are distinct: a common fiber would identify two ordered ratios of distinct-index entries of $d$. Their sum determines the third entry up to the same overall scale, and $d$ determines $v$ up to permutation and scale since applying the difference map twice gives $-3v$ on the sum-zero plane.
+
+\sub{The matrix norm}
+Thus $P_v^*(r)$ is a nonzero row scalar times $\det(y_v,\Phi_m(r))$, times the extra linear factor in the mixed case. Here use homogeneous coordinate representatives. The complete projective matrix $H_{y,z}=\overline\chi(\det(y,z))$ satisfies $HH^*=pI$. The diagonal counts $p$ points, and for distinct rows the ratio of the two determinants traverses $\F^\times$ once away from their zeros. Taking selected rows cannot increase the norm. Each column is copied at most $m$ times and multiplied by scalars of modulus at most one. Cauchy--Schwarz gives $\sqrt{mp}$, proving the claim. $\square$
+
+
+\partpage{PART F \quad / \quad 07 \quad / \quad SINGULAR PAIRS}{The two exceptional row calculations}
+The determinant classification on page E5 leaves at most one singular row per pair. Write $A=L_i$, $L_j=sA$ with $s\ne1$, and let
+\[
+ D(A)=\sum_{a,q:\,L_i=A}\overline\chi(P(a,q)).
+\]
+The sum on page F5 becomes $\sum_A D(A)Y(A,sA)$. Since $(A,h)\mapsto(h+A,h+sA)$ is invertible, Cauchy--Schwarz gives $\sum_A|Y(A,sA)|^2\le(p-1)p^2\norm X^2$.
+
+\sub{Mixed pair in the repeated row}
+Exactly three mixed pairs are singular. The line $A=0$ is a factor of $P$ because the common slot vanishes on one of the three lines in the repeated row. Thus $D(0)=0$. On $A\ne0$ the remaining factors give a quadratic with distinct roots in the free variable. Its character sum is a Jacobi sum up to a phase, so $|D(A)|\le\sqrt p$ and $|D|_2^2\le p^2$.
+
+\sub{Same-side pair in the isotropic row}
+Here $d_i=\tau v_i$ with $\tau^2=-3$. Take independent coordinates $u=\tau q-a/2$, $v'=\tau q+a/2$. Then $v'^3-u^3=a(a^2-36q^2)/4$ and $A$ is a nonzero multiple of $u$ or $v'$. Thus $|D(0)|\le p-1$, while for $A\ne0$ it suffices to bound $\sum_x\bar\chi(1-x^3)$. If $\rho$ is cubic, the number of cube roots of $y$ is $1+\rho(y)+\bar\rho(y)$ including at zero. The constant term sums to zero, leaving two Jacobi sums, each of modulus at most $\sqrt p$. Hence $|D|_2^2\le5p^2$.
+
+For completeness, for nontrivial characters $\alpha,\beta$, the Jacobi sum $\sum_x\alpha(x)\beta(1-x)$ is the quotient of the two Gauss sums' product by the Gauss sum of $\alpha\beta$ when this product character is nontrivial (group the double sum by the sum of arguments). Otherwise $x/(1-x)$ gives modulus one.
+
+\sub{Combine disjoint rows in quadrature}
+Multiplying back the factor on page F5 gives a singular-row cost at most $\sqrt{p/(p-1)}\norm X$ in the mixed case and $\sqrt{5p/(p-1)}\norm X$ in the same-side case. Thus $\norm{\widehat T_\chi}\le\sqrt{jp/(p-1)}$ with $j=8$ for six same-side pairs, $j=3$ for three exceptional mixed pairs, and $j=2$ for six other mixed pairs.
+
+\partpage{PART F \quad / \quad 08 \quad / \quad PHASE DEPENDENCE}{Summing the channels and finding the limit}
+Let $U_sX(A,B)=X(sA,sB)$ for $s\ne0$. Changing variables in the defining sum yields
+\[
+ T_cU_s=T_{c/s^4},\qquad \widehat T_\chi U_s=\chi(s)^4\widehat T_\chi .
+\]
+Thus $\widehat T_\chi$ acts only on the simultaneous dilation subspace $U_sX=\chi^4(s)X$. Write $P_\theta$ for the orthogonal projection onto the subspace of character $\theta$. For each $\theta$ at most $g=\gcd(4,p-1)$ characters have fourth power $\theta$. By Parseval,
+\[
+ \E_c\norm{T_cX-\E_b T_bX}^2
+ =\sum_{\chi\ne1}\norm{\widehat T_\chi P_{\chi^4}X}^2
+ \le\frac{jgp}{p-1}\norm X^2 .
+\]
+All phase averages are over nonzero elements. The polarized slot table for $\xi,\eta$ is the average of the two outer products in either order, conjugating output slots. Its normalized norm is at most $\norm\xi\norm\eta$. The centering term is independent of $c$. Summing the fifteen root mean square bounds by the triangle inequality proves Result B. $\square$
+
+\sub{Why a varying Newton direction changes the problem}
+Write $X_c$ for a slot table built from two actual relative directions. The change of variable $j\mapsto sj$ permutes coordinates, takes $w_c$ to $w_{cs^4}$, preserves the sextics and carries the minimum-norm correction to the corresponding correction. Therefore $X_{cs^4}=U_sX_c$. The individual harmonics obey
+\[
+ \overline\chi(cs^4)\widehat T_\chi X_{cs^4}
+ =\overline\chi(c)\widehat T_\chi X_c .
+\]
+Each summand is unchanged along that orbit. In particular the orthogonality used for a fixed table cannot be invoked with $X_c$ inside the average.
+
+\callout{\textbf{The next analytical target.} For each step let $b_\chi=\overline\chi(c)\sum_{i<j}\widehat T_{ij,\chi}X_{ij,c}$. To bound the centered part at that phase one must also account for $2\R\sum_{\chi<\psi}\langle b_\chi,b_\psi\rangle$ among nontrivial characters (choose any order). Result B controls the diagonal sum for these tables frozen at $c$. It does not control this signed cross term.}
+
+\partpage{PART F \quad / \quad 09 \quad / \quad EXPERIMENTS}{The size of the mean at actual steps}
+At $c=1$ let $\xi=(2(y_k-w)+H_k)/w$ and $\eta=H_k/w$, using the frozen derivative of Part E. Evaluate $M=\M[\xi,\eta]$ and $Z=Z_1[\xi,\eta]$, both scaled by $\sqrt p/\norm{F(y_k)}$. Then $M+Z$ is the scaled quadratic difference. The cross column is $2\langle M,Z\rangle$, which is different from the internal harmonic cross term on page F8. The final column uses the whole residual, including higher orders.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{}r@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+$p$ &Step&$\norm M$&$\norm Z$&Cross&$\norm{M+Z}$&Total\\\midrule
+4441 & 1 & 0.39909 & 1.01228 & -0.04317 & 1.06809 & 1.06833 \\
+4441 & 2 & 0.05384 & 1.57060 & 0.00428 & 1.57288 & 1.57339 \\
+4441 & 3 & 0.04713 & 1.58234 & 0.01340 & 1.58726 & 1.58812 \\
+5011 & 1 & 0.14490 & 0.19263 & 0.00106 & 0.24324 & 0.24322 \\
+5011 & 2 & 0.06913 & 0.28888 & 0.00094 & 0.29863 & 0.29866 \\
+5011 & 3 & 0.00328 & 0.28495 & -0.00014 & 0.28472 & 0.28475 \\
+5113 & 1 & 0.38902 & 0.98008 & -0.00888 & 1.05025 & 1.04991 \\
+5113 & 2 & 0.03138 & 1.51164 & 0.00322 & 1.51303 & 1.51281 \\
+5113 & 3 & 0.08292 & 1.53124 & -0.01580 & 1.52833 & 1.52755 \\
+\bottomrule\end{tabular*}
+\end{center}
+At 5113 on step three, the exact mean formula evaluated numerically gives about $.083$ while the centered contribution has norm $1.531$. The mean part alone is too small to explain the observed contraction. A uniform proof must still bound the phase-specific contribution.
+\sub{Independent checks}
+\texttt{check.py} compares Lemma 1 with direct six-slot sums at all nonzero phases in six small fields. At four larger primes it enumerates the character blocks and compares the maximum with Result A. Rational arithmetic checks the scalar inequalities. \texttt{channels.py} constructs the full tensor operator on arbitrary tables for each slot pair at five primes through 37. It checks the projective fibers, singular rows, harmonic operator bounds and centered root mean square norms. \texttt{probe.py} uses the repository generator's Jacobian and Weyl sums to evaluate the table. See \texttt{code/phase\_averages}.
+
+\sub{Scope}
+These are finite-precision checks of the algebra, not interval proofs. The analytical bounds concern the mean and fixed-input phase variance. The desired three consecutive ratios, corrected-state displacement and derivative bounds remain open in general. The certificate coverage is unchanged.
+
+{\small Sources: Part E, Part B, Part D, Section 1, and Theorem A of \emph{PhaseDesigns}, Part II, for the application on page F4.}
+
+\par\endgroup
+
+%% ===== Part G
+\clearpage\setcounter{page}{1}\setcounter{equation}{0}\renewcommand{\thepage}{G\arabic{page}}
+\phantomsection\pdfbookmark[1]{G. Signed character correlations}{partG}
+\begingroup
+\providecommand{\F}{}\renewcommand{\F}{\mathbb F_p}
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\R}{}\renewcommand{\R}{\operatorname{Re}}
+\providecommand{\abs}{}\renewcommand{\abs}[1]{\left|#1\right|}
+\providecommand{\M}{}\renewcommand{\M}{\mathcal M}
+\providecommand{\Ci}{}\renewcommand{\Ci}{\mathcal C}
+\providecommand{\id}{}\renewcommand{\id}{\mathbf 1}
+\partpage{PART G \quad / \quad 01 \quad / \quad THE QUESTION}{Signed character correlations}
+\textbf{Single Clifford orbit designs in prime dimension.} FatManLean project.
+Argument, implementation and numerical study prepared by ChatGPT under human direction. Research draft for independent review. This part continues page F8.
+
+\sub{The question}
+At a quartic phase $c$, the quadratic error in a Newton step contains a sum of character components $b_j$. Its squared norm is the diagonal energy $D=\sum_j\norm{b_j}^2$ plus a signed cross term. Bounding the absolute value of every inner product separately loses the cancellation of interest.
+\[
+ \Ci=2\R\sum_{j<k}\langle b_j,b_k\rangle
+     =\norm{\sum_j b_j}^2-D.
+\]
+For the actual three directions at $p=5113$, the computed ratios $\Ci/D$ were $-3.49\%$, $+2.60\%$ and $-5.43\%$. This motivates a bound that tolerates either sign.
+
+\callout{\textbf{Conditional bound, proved on pages G2--G3.}
+For $p\ge5011$, if the normalized lag energy $V$ is at most 16 and the unpaired triple norm $\norm H_2$ is at most 165, then $|\Ci|<D/3$ for $D>0$. The argument uses no independence assumption. It works for the components of the actual direction at a chosen phase.}
+
+\sub{What this buys}
+After normalization as on page G4, the following is sufficient for the proposed one-step inequality:
+\[
+ V\le16,\qquad \norm H_2\le165,\qquad
+ \norm M+\tau+\sqrt{4D/3}\le2.
+\]
+Here $M$ is the fixed-input mean of the quadratic difference. The number $\tau$ includes everything in the new residual beyond that quadratic difference, including a linear defect if present.
+
+\sub{What remains open}
+There is no uniform proof of these hypotheses. In particular $H$ still involves correlations of the directions constructed from the original equations. The new bounds replace a pointwise signed sum by aggregate inequalities and provide a way to test them. Pages G5--G6 describe a fast transform. Pages G7--G8 report numerical checks. No certificate is claimed.
+
+
+\partpage{PART G \quad / \quad 02 \quad / \quad AN EXACT IDENTITY}{Separate triples containing an opposite pair}
+Put $m=p-1$. Index the phase characters by $j\in\mathbb Z/m$ using a generator of $\F^\times$. Set $b_0=0$. Throughout the note the inner product is linear in the first entry. For any fixed array $b$ of row vectors with $D>0$, define
+\[
+ a_t=\norm{\sum_j b_j e^{-2\pi ijt/m}}^2,\qquad
+ W_t=\sqrt p\,(a_t/D-1).
+\]
+The mean of $a_t$ is $D$ by Parseval, $\Ci=a_0-D$, and $W_t$ is real. Write
+\[
+ r_0=0,\qquad
+ r_s=\frac{\sqrt p}D\sum_j\langle b_{j+s},b_j\rangle\quad(s\ne0).
+\]
+Then $W_t=\sum_s r_s e^{-2\pi ist/m}$ and $r_{-s}=\bar r_s$. In particular
+\[
+ V=\sum_s|r_s|^2=\frac1m\sum_t W_t^2 .
+\]
+These are cyclic sums, with no extra factor in convolution of coefficient arrays.
+\sub{Lemma 1}
+Define the sum over ordered triples with no opposite pair by
+\[
+ H_s=\sum_{\substack{i+j+k=s\\ i+j,\,i+k,\,j+k\ne0}}r_i r_j r_k .
+\]
+Then
+\[
+ \boxed{(r*r*r)_s=H_s+3V r_s-(3-\id_{2s=0})|r_s|^2r_s .}
+\]
+\textbf{Proof.} For the condition $i+j=0$ alone, $k=s$, so the contribution is $Vr_s$. The same holds for each of the other two choices. In each pairwise intersection two indices equal $s$ and one equals $-s$, giving $|r_s|^2r_s$. All three conditions hold together exactly when $2s=0$ and the three indices are $s$. In this case $r_s$ is real. Inclusion--exclusion gives the formula. $\square$
+
+\callout{The order-two index $m/2$ must be retained. Counting three pairwise intersections without restoring the triple intersection would give an incorrect coefficient there. The formula also holds for $s=0$, since $r_0=0$.}
+
+
+\partpage{PART G \quad / \quad 03 \quad / \quad POINTWISE CONTROL}{A sufficient bound for either sign}
+\textbf{Theorem 2.} Let $h=\norm H_2$ with the unnormalized Euclidean norm. For every $t$,
+\[
+ |W_t^3-3VW_t|\le\sqrt{p-1}\,h+3 V^{3/2}. \tag{1}
+\]
+In particular, if $V\le16$, $h\le165$ and $p\ge5011$, then $|a_t-D|<D/3$ simultaneously for all $t$.
+\sub{Proof}
+Transform Lemma 1. The transform of $H$ has absolute value at most $\sqrt m\,h$ by Cauchy--Schwarz. The intersection correction has absolute value at most $3\sum_s|r_s|^3\le3V^{3/2}$. This gives (1). If $|W_t|\ge\sqrt p/3$, the function $x^3-3Vx$ is positive and increasing for $x\ge\sqrt p/3$ under the stated assumptions. Hence
+\[
+ \sqrt p\,(p/27-16)\le\sqrt{p-1}\,165+192 .
+\]
+This is impossible because $5011/27-16>165+192/70$ and $\sqrt p>70$. Taking $t=0$ bounds the signed sum. $\square$
+
+\sub{A sharper numerical comparison}
+Let $u$ be the largest nonnegative root of
+\[
+ u^3-3Vu=\sqrt{p-1}\,h+3V^{3/2}.
+\]
+The same argument gives $|\Ci|/D\le u/\sqrt p$. The replay software finds this root by monotone bisection on $[\sqrt V,\infty)$ with a finite upper bracket. If $V,h$ stay bounded with $p$, the resulting relative bound is $O(p^{-1/3})$.
+
+\sub{Why the third power is useful}
+Variance alone gives $|W_0|\le\sqrt{mV}$, which need not make $|\Ci|/D$ small even when $V$ is bounded. Cubing makes the left side grow faster than the Cauchy--Schwarz cost, provided one controls $h$. The terms arising from a pair of opposite indices have been removed exactly before the estimate is applied.
+
+\callout{Equation (1) is unconditional. A proof that $V$ and $h$ satisfy the displayed numerical caps for the Newton directions is still required. Computing them for finitely many primes does not supply this proof.}
+
+
+\partpage{PART G \quad / \quad 04 \quad / \quad APPLICATION}{The actual frozen Newton direction}
+Use the notation of Parts E and F. The initial vector is $w=w_c$, $w_c(j)=e(-cj^4)/\sqrt p$ with $e(t)=\exp(2\pi it/p)$. At the current point $y$ let $J$ be the original horizontal derivative at $w$ and $d=-J^+F(y)$. If the residual is zero there is nothing to prove. Otherwise put
+\[
+ s=\sqrt p/\norm{F(y)},\qquad
+ \xi=(2(y-w)+d)/w,\qquad \eta=s\,d/w.
+\]
+Division is coordinatewise. For each phase $b$ let $Q_b$ be the quadratic coefficient at $w_b$ in relative coordinates and use its symmetric real polarization.
+\[
+ M=\E_{b\ne0}Q_b[\xi,\eta],\qquad Z_b=Q_b[\xi,\eta]-M.
+\]
+The two arrays $\xi,\eta$ are frozen at the chosen $c$, also for this average. The polarization identity gives $Q_c[\xi,\eta]$ equal to the scaled quadratic difference. Put
+\[
+ \tau=\norm{sF(y+d)-Q_c[\xi,\eta]}.
+\]
+If $J$ has full row rank, only degrees three to six remain in this difference. Otherwise it includes $s(I-JJ^+)F(y)$.
+
+\sub{Fourier convention}
+Let $g$ generate $\F^\times$, $\chi_j(g^t)=\exp(2\pi ijt/m)$ and
+\[
+ b_j=\overline{\chi_j(c)}\,\E_{b\ne0}\chi_j(b)Z_b .
+\]
+Thus $a_t=\norm{Z_{cg^t}}^2$ in Lemma 1, and $D=\E_{b\ne0}\norm{Z_b}^2$. The bound on all $a_t$ includes the desired $t=0$ without any claim that the Newton input remains the same at the other phases.
+
+\sub{Corollary 3}
+Under Theorem 2's caps,
+\[
+ \frac{\sqrt p\norm{F(y+d)}}{\norm{F(y)}}\le\norm M+\tau+\sqrt{4D/3}.
+\]
+This follows from the triangle inequality. If $D=0$, $Z_c=0$ and one drops the last term without forming $r$. Proving this right side at most 2 at each of three consecutive steps for the same starting phase would establish the proposed residual bound. A complete existence proof via page B1 would still need the displacement and corrected derivative tests.
+
+\partpage{PART G \quad / \quad 05 \quad / \quad FAST TRANSFORM}{Computing every phase at once}
+The new implementation computes the centered quadratic and hence the full signed sum for one pair of relative inputs in $O(p^2\log p)$ arithmetic and $O(p^2)$ memory, given field tables and row representatives. Generating Newton inputs and evaluating the separate nonlinear tail are outside this complexity claim.
+
+\sub{Step 1. From a slot table to a projective array}
+Use the notation of pages F5--F7. A polarized slot table $X$ is a symmetrized outer product with conjugations on the output side. Fix $\chi\ne1$, put $\psi=\bar\chi$ extended by zero, and $\gamma=\sum_{c\ne0}\chi(c)e(c)$. The common translation sum and its projective version are
+\[
+ Y(A,B)=\sum_h\psi(h)X(h+A,h+B),\quad
+ W(A,B)=\sum_{\lambda\ne0}\psi(\lambda^3)Y(\lambda A,\lambda B).
+\]
+Here $W(A,B)$ is local notation for the transform, distinct from the real sequence $W_t$ of Lemma 1. Substituting $h=\lambda u$ yields
+\[
+ \boxed{W(r,r+1)=\sum_u\psi(u)C_{\psi^4}(r+u),\quad
+ C_\theta(x)=\sum_{\lambda\ne0}\theta(\lambda)X(\lambda x,\lambda(x+1)).}
+\]
+One multiplicative FFT per $x$ produces all $C_\theta$. One additive circular correlation per $\psi$ produces all $r$ on the projective chart $[r:r+1]$. The remaining point $[1:1]$ uses the diagonal of $X$ by additive correlation followed by direct summation over $\lambda$. Each stage costs at most $O(p^2\log p)$ over all characters.
+
+\sub{Step 2. The binary cubics}
+For a row $v$, two marked slots give linear forms $(A,B)=(L_i,L_j)$ in $(a,q)$. When independent, write $P=3Va(a-6q)(a+6q)$ in those coordinates as $\alpha U+\beta T$. Here $V=\prod v_i$ locally. The two forms from Part F are
+\[
+ (U,T)=\begin{cases}
+ (AB(A+B),(A-B)(2A+B)(A+2B))&\text{same side},\\
+ ((A-B)(A^2+B^2),(A-B)AB)&\text{opposite sides}.
+ \end{cases}
+\]
+The projective fiber argument on page F6 supplies this representation. The code solves for the two coefficients and checks them at additional points.
+
+\partpage{PART G \quad / \quad 06 \quad / \quad FAST TRANSFORM}{Recovering the rows and the signed sum}
+\sub{Step 3. One additive correlation for all regular rows}
+Take the representatives on page G5. Fold the array into
+\[
+ J_z=\sum_{T\ne0,\ U/T=z}\psi(T)W(A,B),\qquad
+ J_\infty=\sum_{T=0}\psi(U)W(A,B).
+\]
+For $\alpha\ne0$ the contribution is
+\[
+ \frac{\gamma}{p^2(p-1)}\psi(\alpha)
+ \left(J_\infty+\sum_z\psi(z+\beta/\alpha)J_z\right).
+\]
+For $\alpha=0$ the bracket and factor $\psi(\alpha)$ together are replaced by $\psi(\beta)\sum_z J_z$. These follow by homogeneity and multiplicativity. Since all regular rows use the same $J$, an additive FFT correlation gives every required shift.
+
+\sub{Step 4. Dependent pairs and assembly}
+For $B=sA$ put $D(t)=\sum_{L_i=t}\psi(P)$. Homogeneity gives $D(t)=\psi(t^3)D(1)$ when $t\ne0$. The unscaled answer is $D(0)Y(0,0)+D(1)W(1,s)$. With $r=1/(s-1)$ one has $W(1,s)=\psi(r^3)W(r,r+1)$. Both $D$ values come from counting powers of the field generator and applying a multiplicative FFT. Multiply the result by $\gamma/(p^2(p-1))$.
+
+There are three same-input pairs, their conjugate output contributions and nine mixed pairs. The code adds the conjugates with the character index reversed. The zero harmonic is set to zero. Transforming the resulting row vectors across characters produces the entire energy array $a_t$. The saved runs use $c=1$.
+
+\sub{Independent checks}
+For 7, 13, 19, 31, 37 and 73, \texttt{test.py} directly expands the defining six-slot product at every nonzero phase on random complex inputs. It compares those values after centering with the fast transform. It also sums all distinct character pairs explicitly, computes the lags both ways and enumerates all ordered triples without opposite pairs. The largest discrepancy across these checks was below $10^{-12}$. This is a floating-point consistency check.
+\callout{\textbf{Reproducibility.} The folder \texttt{code/signed} contains the energy arrays for all runs. The lightweight replay computes $V$, $h$, the cross term and the bound without rerunning the nonlinear generator or any certificate verification.}
+
+\partpage{PART G \quad / \quad 07 \quad / \quad NUMERICAL RESULTS}{Both signs occur in the computations}
+These are floating-point evaluations at $c=1$ of three successive corrections. The first two primes are controls. The last four are the first split primes beyond 5011 in the four classes $7,19,13,1$ modulo 24 respectively. The first column after step is diagonal energy. The next gives $100\Ci/D$. The budget is $\norm M+\tau+\sqrt{4D/3}$ and the last column is the directly evaluated scaled residual.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{}r@{\extracolsep{\fill}}rrrrrrr@{}}
+\toprule
+$p$&Step&$D$&Cross (\%)&$V$&$h$&Budget&Actual\\\midrule
+4441 & 1 & 1.0644 & -3.73 & 11.893 & 94.20 & 1.5987 & 1.0683\\
+4441 & 2 & 2.2702 & +8.66 & 12.177 & 118.36 & 1.8091 & 1.5734\\
+4441 & 3 & 2.2119 & +13.20 & 11.847 & 99.52 & 1.7793 & 1.5881\\
+\addlinespace[3pt]
+5011 & 1 & 0.0351 & +5.69 & 11.561 & 99.10 & 0.3621 & 0.2432\\
+5011 & 2 & 0.0860 & -2.94 & 11.988 & 99.12 & 0.4094 & 0.2987\\
+5011 & 3 & 0.0841 & -3.45 & 11.996 & 98.60 & 0.3397 & 0.2848\\
+\addlinespace[3pt]
+5023 & 1 & 0.0354 & +4.86 & 12.315 & 114.37 & 0.3636 & 0.2336\\
+5023 & 2 & 0.0844 & +7.08 & 11.864 & 99.87 & 0.3858 & 0.3014\\
+5023 & 3 & 0.0873 & +1.19 & 12.167 & 106.32 & 0.3627 & 0.2988\\
+\addlinespace[3pt]
+5059 & 1 & 0.0355 & -3.53 & 11.821 & 98.15 & 0.3644 & 0.2446\\
+5059 & 2 & 0.0855 & -5.65 & 12.202 & 104.58 & 0.3993 & 0.2902\\
+5059 & 3 & 0.0885 & -4.35 & 12.167 & 112.46 & 0.3546 & 0.2898\\
+\addlinespace[3pt]
+5077 & 1 & 0.1181 & -2.38 & 12.055 & 102.09 & 0.5867 & 0.3743\\
+5077 & 2 & 0.2655 & -5.05 & 12.117 & 104.96 & 0.6486 & 0.5022\\
+5077 & 3 & 0.2753 & +3.35 & 12.299 & 112.57 & 0.6150 & 0.5331\\
+\addlinespace[3pt]
+5113 & 1 & 0.9953 & -3.49 & 12.145 & 96.29 & 1.5480 & 1.0499\\
+5113 & 2 & 2.2271 & +2.60 & 11.716 & 105.50 & 1.7684 & 1.5128\\
+5113 & 3 & 2.4793 & -5.43 & 12.356 & 99.98 & 1.9154 & 1.5276\\
+\bottomrule\end{tabular*}\end{center}
+At 4441 the cutoff in Theorem 2 does not apply. The smaller root-bound ratio $u/\sqrt p$ from page G3 is numerically below one third for each of its steps. See \texttt{lags.log} for that column and for the mean and remainder norms.
+
+\sub{The tightest of the twelve new comparisons}
+For 5113 at step three, $D\simeq2.47931$, $\Ci\simeq-0.13460$, $\norm M\simeq0.08292$ and $\tau\simeq0.01430$. Substituting the permitted positive cross term $D/3$ in place of the computed negative one still gives a budget of $1.9154$. The actual ratio is about $1.5276$.
+
+\callout{These numbers test a sufficient condition. The tail is measured from the computed step itself, so the budget is not an independent prediction. No interval enclosure was performed for these new diagnostics.}
+
+
+\partpage{PART G \quad / \quad 08 \quad / \quad THE NEXT ESTIMATE}{What would establish a universal bound?}
+\sub{A version using the available margin}
+The fixed caps are sufficient, not necessary. Put $B=2-\norm M-\tau$. Suppose $B>0$ and $D>0$, and define $x=\sqrt p\,(B^2/D-1)$. A sufficient condition at that step is
+\[
+ x\ge\sqrt V,\qquad x^3-3Vx\ge\sqrt{p-1}\,h+3V^{3/2}.
+\]
+Indeed the upper root in (1) is then at most $x$ by monotonicity, so $a_0\le B^2$. This can be less demanding when the diagonal energy is small.
+
+\sub{The remaining analytic work}
+The calculations suggest prioritizing the following estimates for the actual inputs, without imposing a sign on the cross term.
+\begin{enumerate}
+\item Bound $V=p\,\E_t(a_t/D-1)^2$. In the twelve comparisons above 5011 its numerical range was $11.71$ to $12.36$ (rounded outward). A proof needs a concentration estimate for the phase energies of the frozen inputs.
+\item Bound the convolution over triples with no opposite pair. The observed maximum of $h$ in those twelve steps was below 115. Removing the paired terms proves an identity, not an upper bound on the rest. A bound on the sixth moment remains substantive.
+\item Control $D$, $M$ and $\tau$ together. The formula for $M$ and the fixed-input root mean square estimate are in Part F. Its general estimate on $D$ is too large to close the comparison here. The higher-degree tail and any failure of linear cancellation must be bounded independently for an analytic proof.
+\end{enumerate}
+
+\sub{Evidence and scope}
+The new code computes all $p-1$ phase energies for each of 18 directions. The saving comes from the two FFT correlations on pages G5 and G6. The selected-phase inputs stay fixed during this calculation. Recomputing the Newton directions at each comparison phase would change the sum and invalidate the use of Parseval here.
+
+Neither the universal three-step estimate nor the universal existence theorem has been proved.
+
+\par\endgroup
+
+%% ===== Part H
+\clearpage\setcounter{page}{1}\setcounter{equation}{0}\renewcommand{\thepage}{H\arabic{page}}
+\phantomsection\pdfbookmark[1]{H. Joint residuals}{partH}
+\begingroup
+\providecommand{\F}{}\renewcommand{\F}{\mathbb F_p}
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\R}{}\renewcommand{\R}{\operatorname{Re}}
+\providecommand{\sig}{}\renewcommand{\sig}{\sigma_{\min}}
+\providecommand{\var}{}\renewcommand{\var}{\operatorname{Var}}
+\providecommand{\rms}{}\renewcommand{\rms}{\operatorname{rms}}
+\providecommand{\abs}{}\renewcommand{\abs}[1]{\left|#1\right|}
+\partpage{PART H \quad / \quad 01 \quad / \quad THE QUESTION}{Joint residuals and cubic averages}
+\textbf{Single Clifford orbits in prime dimension.} FatManLean project. Analysis and checks prepared by ChatGPT under human direction. Draft for independent mathematical review.
+
+\sub{What changes in the proof strategy}
+Part G sought to bound each of three scaled Newton residual ratios by 2. Its sufficient test for the character cross term used a variance $V$ and an unpaired triple norm $h$. Existence only needs the last residual small enough for a local inverse argument. The product of the ratios determines that residual exactly. This allows a different comparison.
+
+\callout{\textbf{Theorem 1 (conditional).} For a split prime $p\ge5011$, at one quartic phase, the four bounds
+\[
+ \sig(J)\ge.75,\qquad \sig(A)\ge.50,\qquad
+ L\le36,\qquad B\le.60
+\]
+suffice for a regular common zero when all ratios are defined. Here $J,A$ are the initial and third horizontal derivatives. $L$ uses only the first two moments of one sum of phase energies, and $B$ controls the quadratic means and remaining errors. Definitions are on page H2.}
+
+This route removes the unpaired triple estimate, the separate per-step variance caps and the separate displacement hypothesis. It asks for stronger derivative information than the small singular-value thresholds in Parts B and D. The conditions of the two approaches are not equivalent.
+
+\sub{A separate analytical gain}
+\textbf{Theorem 2.} For split primes $p\ge5011$ and fixed horizontal inputs, the cubic coefficient has root mean square over quartic phases at most $75\sqrt p$ times the product of input norms. The previous row-by-row estimate gives $32\sqrt{np}$, of order $p$. The new proof uses an exact correlation identity for translations in the mixed cubic terms. Pages H4--H6 contain the argument.
+
+\sub{Why the phase matters}
+The correction is calculated at one phase $c$. A phase average in this part keeps that correction fixed in relative coordinates as the comparison phase varies. Recalculating the correction at each phase would invalidate the orthogonality argument. An exceptional value at $c$ is therefore the central risk.
+
+\sub{Where the proof still stops}
+Pages H7--H8 give one-step tests. In two residue classes the initial spectral hypothesis can be removed entirely. Pages H9--H10 compare the bounds against stored data and a new evaluation of the corrected derivative at 5113. The uniform spectral and phase-concentration estimates have not been established. Numerical checks do not extend the certified range beyond 5011.
+
+
+\partpage{PART H \quad / \quad 02 \quad / \quad DEFINITIONS}{One statistic for three corrections}
+Let $p\equiv1\pmod3$ be prime, $n=(p+5)/6$, $e(t)=\exp(2\pi i t/p)$ and $w_b(j)=e(-bj^4)/\sqrt p$. Use the homogeneous sextics $F$ of page E1. Fix $c\ne0$, $w=w_c$, $W=w^{\perp_{\mathbb C}}$ as a real space, and put
+\[
+ J=DF(w)|_W,\quad y_0=w,\quad d_i=-J^+F(y_i),\quad
+ y_{i+1}=y_i+d_i\quad(0\le i<3),\quad A=DF(y_3)|_W .
+\]
+Use least row singular values. If an earlier residual is zero, the desired design already exists since $w^*y_i=1$. The regularity conclusion below concerns the case of three defined nonzero-denominator steps.
+
+\sub{Separate out the quadratic error}
+Write $s_i=\sqrt p/\norm{F(y_i)}$ and $R_i=s_i\norm{F(y_{i+1})}$. Let $Q_b$ be the symmetric real bilinear coefficient of degree two at $w_b$ in relative coordinates, as in Part F. Fix the inputs
+\[
+ \xi_i=(2(y_i-w)+d_i)/w,\qquad \eta_i=s_i d_i/w
+\]
+coordinatewise. Average only over $b\in\F^\times$, keeping these same inputs.
+\[
+ M_i=\E_b Q_b[\xi_i,\eta_i],\quad
+ Z_i(b)=Q_b[\xi_i,\eta_i]-M_i,\quad
+ \tau_i=\norm{s_iF(y_{i+1})-Q_c[\xi_i,\eta_i]}.
+\]
+If $J$ has full row rank, $\tau_i$ is the norm of the scaled sum of the degree-three through degree-six differences. Indeed the linear part cancels $F(y_i)$ exactly. The quadratic difference follows by polarization.
+
+\sub{The combined bounds}
+Define
+\[
+ S(b)=\sum_{i=0}^2\norm{Z_i(b)}^2,\quad
+ L=\E S+\sqrt{(p-2)\var S},\qquad
+ B=\left(\sum_{i=0}^2(\norm{M_i}+\tau_i)^2\right)^{1/2}.
+\]
+The variance has denominator $p-1$, the full number of phases. For $m$ real values with mean $\mu$, any deviation $d$ is the negative sum of the other deviations. Thus $d^2\le(m-1)(m\var S-d^2)$, proving $S(c)\le L$ for $m=p-1$.
+\callout{The same $c$ occurs in all three steps. The Euclidean triangle inequality gives $\norm{(R_0,R_1,R_2)}_2\le\sqrt L+B$. It is unnecessary to estimate three separate maxima.}
+
+
+\partpage{PART H \quad / \quad 03 \quad / \quad EXISTENCE}{Proof of Theorem 1}
+Let $f_0=\norm{F(w)}=4\sqrt n(p-1)/(p(p+2))$, so $\sqrt p f_0\le1.637$ for $p\ge5011$. Page H2 gives $\norm{(R_0,R_1,R_2)}_2\le6.6$. Arithmetic--geometric mean yields
+\[
+ p^{3/2}\norm{F(y_3)}=f_0 R_0R_1R_2
+ \le\frac{1.637}{\sqrt p}\left(\frac{6.6}{\sqrt3}\right)^3<1.30 .
+\]
+Since $\norm{J^+}\le4/3$, $R_0\le6.6$ and $R_0R_1\le6.6^2/2$, we also obtain
+\[
+ \sqrt p\norm{y_3-w}\le\frac{4(1.637)}3
+ \left(1+\frac{6.6}{\sqrt p}+\frac{6.6^2}{2p}\right)<2.40.
+\]
+\sub{Curvature on the required neighborhood}
+For $x\in w+W$ and $u=\sqrt p\norm{x-w}$ the horizontal Hessian satisfies
+\[
+ \frac{\norm{D^2 F(x)|_{W\times W}}}{\sqrt p}
+ \le 103+\sqrt{n/p}\left(192u+48u^2+
+ \frac{120u^3}{\sqrt p}+\frac{60u^4}{p}\right).
+\]
+Indeed the quadratic coefficient costs $51.31\sqrt p$ before twice differentiating. The symmetric multilinear coefficients of degrees 3--6 cost $32\sqrt p,4p,6p,2p$ per row. Differentiate the finite Taylor polynomial twice, as on page D4. The variable $u$ is retained here instead of setting it to $1/2$. This gives $430\sqrt p$ as an upper bound for $u\le2.45$.
+
+\sub{Close the argument}
+On $\operatorname{ran}A^\top$ take $\rho=5.2/p^{3/2}$ and $T(v)=v-A^+F(y_3+v)$. On the closed radius-$\rho$ ball, $u<2.40+5.2/p<2.45$. We have $\norm{T(0)}<\rho/2$ and $\norm{DT(v)}\le860\sqrt p\norm v$ since $A^+A$ is the identity on this subspace. Thus the Lipschitz constant is at most $4472/p<1$. Radial integration gives $\norm{T(v)-T(0)}\le430\sqrt p\rho^2<\rho/2$.
+
+The ball maps into itself. At the fixed point $F(y_3+v)=0$ since $AA^+=I$. The horizontal derivative retains full row rank by perturbation. The component along $w$ stays one, so normalization is legitimate and gives a design by the orbit criterion. The general bound does not guarantee full support. $\square$
+
+
+\partpage{PART H \quad / \quad 04 \quad / \quad CUBIC TERMS}{A phase average for the next Taylor term}
+Use $\norm\xi^2=\E_j|\xi(j)|^2$ for relative inputs, so $\norm{w_b\xi}_2=\norm\xi$. For any three mean-zero relative inputs of unit norm, let $C_b$ be the polarized cubic coefficient of $F$ at $w_b$. Theorem 2 asserts
+\[
+ (\E_{b\ne0}\norm{C_b}_2^2)^{1/2}\le75\sqrt p \quad (p\ge5011).
+\]
+There is no parity assumption here. Since the perturbations are horizontal, the homogeneous centering term has no cubic part.
+
+\sub{Geometry of a marked triple}
+In each row take $v=(1,s,-1-s)$, $V_0=v_1v_2v_3$, $d_i'=v_{i+1}-v_{i+2}$ cyclically. For $h,q,a\in\F$ let $A'=h\mathbf1+qd'-av/2$ and $B'=A'+av$. Write $P=3V_0a(a-6q)(a+6q)$. Each choice of three marked slots contributes
+\[
+ T_b X=p^{-2}\sum_{h,q,a} e(bhP)X(X_1,X_2,X_3).
+\]
+The coordinates $X_j$ are selected entries of $A',B'$. The table $X$ is an outer product of three inputs with the output slots conjugated. Polarization averages their permutations. There are two pure choices and eighteen mixed ones.
+
+Set aside the isotropic row $v\cdot v=0$. Its entire cubic is bounded by $32\sqrt p$ using the multilinear estimate in \emph{PhaseDesigns}, Part III, Section 8. Else $B'=O_v A'$ with $O_v=I-2vv^\top/(v\cdot v)$, and $A'$ ranges freely. This proves invertibility for pure choices.
+
+For mixed choices exchange sides if necessary and arrange the marked entries as $X_1=A'_1$, $X_2=A'_2$, $X_3=B'_3$. Indeed a simultaneous permutation preserves the class. An output three-cycle $S$ replaces $O_v$ by $SO_v=O_{S^2v}$, since reflection reverses a three-cycle on the sum-zero plane and both sides fix $\mathbf1$. The phase is unchanged under such output permutation. With the resulting representative,
+\[
+ a=\frac{v_1X_1+v_2X_2+v_3X_3}{v_1v_2},\qquad
+ h=\frac{X_1+X_2+X_3-av_3}{3}.
+\]
+These follow from $v\cdot(A'+B')=0$. The third input entry is $X_3-av_3$, so the change of variables is invertible.
+
+
+\partpage{PART H \quad / \quad 05 \quad / \quad MIXED TRIPLES}{Cancellation along a common translation}
+In the nonisotropic rows put $\norm X^2=p^{-3}\sum |X|^2$. A unit outer product has $\norm X=1$. Use $|\cdot|_2$ for unnormalized array norms.
+
+\sub{The mean of each marked term}
+The average phase factor is $(p\mathbf1_{hP=0}-1)/(p-1)$. The unrestricted sum of $|X|$ is at most $p^3$ by invertibility. The exceptional locus is the union of four planes. On each plane the three marked entries span its dual, and none vanishes identically. On $h=0$ each has a nonzero $a$ coefficient. On the other planes $h$ is free.
+
+Take two independent entries. The normalized second moment of the product of their two factors on this plane equals one by independence. The remaining factor also has second moment one. Cauchy--Schwarz bounds the sum of $|X|$ on each plane by $p^2$. Thus the absolute mean per row is at most $(4p^3+p^3)/(p^2(p-1))=5p/(p-1)$ for a unit outer product.
+
+\sub{A nontrivial character}
+For a nontrivial multiplicative character $\chi$, let $\psi=\bar\chi$ extended by zero and $\gamma=\sum_{b\ne0}\chi(b)e(b)$. Gauss orthogonality gives $|\gamma|=\sqrt p$. Then
+\[
+ (\widehat T_\chi X)_v=\E_{b\ne0}\chi(b)(T_b X)_v
+ =\frac{\gamma}{p^2(p-1)}\sum_{h,q,a}\psi(hP)X(X_1,X_2,X_3).
+\]
+Write $(X_1,X_2,X_3)=(t+u,t+r,t)$. By page H4, $P$ is independent of $t$ and $h=t+\ell_v(u,r)$, where the coefficient of $u$ is $(1-v_3/v_2)/3$. This coefficient distinguishes rows because the ratio fixes $v$ up to scaling.
+
+For distinct rows $v,v'$ the sum over $t$ of $\psi(t+\ell_v)\overline{\psi(t+\ell_{v'})}$ equals $p-1$ if the shifts agree and $-1$ otherwise. In the latter case the ratio runs over the field except 1, omitting the pole. Exactly $p$ pairs $(u,r)$ give agreement. Including the two $P$ factors costs at most one in modulus. The Gram matrix of these unscaled kernels has diagonal bounded by $p^3$ and off-diagonal modulus at most $2p^2$.
+
+\callout{The maximum absolute row sum bounds the Gram norm. Since $|X|_2=p^{3/2}\norm X$, putting back the prefactor gives
+$\norm{\widehat T_\chi X}_2\le\sqrt{p(1+2n/p)}\,p\,\norm X/(p-1)$ for each mixed choice.}
+
+
+\partpage{PART H \quad / \quad 06 \quad / \quad PURE TRIPLES}{Projective fibers and summation}
+For three entries on the input side write them as $(h+A,h+B,h-A-B)$. The pair $(A,B)$ is an invertible linear change of $(a,q)$. Exchanging the sides reverses the phase and leaves the estimates unchanged. Write $P_v^*(A,B)$ for $P$ after this change and put
+\[
+ Y(A,B)=\sum_h\psi(h)X(h+A,h+B,h-A-B).
+\]
+Cauchy--Schwarz gives $|Y|_2\le p^2\norm X$. Choose one representative $r$ of each point of $\mathbb P^1(\F)$. The array $D(r)=\sum_{\lambda\ne0}\psi(\lambda^3)Y(\lambda r)$ has $|D|_2\le\sqrt{p-1}\,p^2\norm X$. The remaining sum is the matrix $\psi(P_v^*(r))$ applied to $D$.
+
+\sub{The same-side bound from pages F5--F6}
+The three projective roots are the cyclic pairs of entries of $d'$. They are distinct by invertibility. They constitute a fiber of
+\[
+ [A:B]\longmapsto [AB(A+B):(A-B)(2A+B)(A+2B)].
+\]
+Indeed both cubics are invariant under $(A,B)\mapsto(B,-A-B)$ and have no common projective root. The fiber equation is cubic. Distinct rows have distinct fiber labels since an ordered pair determines $d'$ up to scale, then $v$ up to scale and permutation.
+
+Thus the matrix is a restriction of $H_{y,z}=\psi(\det(y,z))$ on projective points, with columns copied at most three times and unit row and column factors. Here $HH^*=pI$ by taking ratios of distinct linear forms. Its restricted, repeated version has norm at most $\sqrt{3p}$. Including the prefactor gives $\norm{\widehat T_\chi X}_2\le\sqrt3\,p\,\norm X/\sqrt{p-1}$.
+
+\sub{Summing characters without a factor of the group size}
+Simultaneous dilation $U_sX(x)=X(sx)$ gives $T_bU_s=T_{b/s^4}$, so $\widehat T_\chi U_s=\chi(s)^4\widehat T_\chi$. Each operator uses only the orthogonal component of character $\chi^4$, repeated at most four times. By Parseval the centered mean square is at most $4kp(p/(p-1))^2\norm X^2$, with $k=3$ for pure and $1.4$ for mixed choices.
+
+For unit products add $25n(p/(p-1))^2$ for the squared mean. Since $\sqrt{n/p}<.409$, the two root mean squares are at most $4.1\sqrt p$ and $3.2\sqrt p$. Polarization averages permutations. Sum over marks by the triangle inequality, then add the isotropic row in quadrature. The constant is at most $\sqrt{(2\cdot4.1+18\cdot3.2)^2+32^2}<75$. $\square$
+
+
+\partpage{PART H \quad / \quad 07 \quad / \quad ASYMPTOTIC ROUTE}{What one correction would require}
+Consider the split primes tending to infinity. Suppose that at one phase $c$ per prime the minimum-norm correction satisfies $Jd_0=-F(w)$ and $\sqrt p\norm{d_0}=O(1)$, and that $\sig(DF(y_1)|_W)$ stays bounded away from zero. A uniform initial gap is sufficient for the first two conditions. Freeze $\xi=d_0/w$ at this phase. Define
+\[
+ G_b=s_0\big(Q_b[\xi,\xi]+C_b[\xi,\xi,\xi]\big),\qquad E_b=\norm{G_b}_2^2.
+\]
+\callout{\textbf{Conditional corollary.} Under these assumptions, $\E_b E_b=O(1)$. If also $\var_b E_b=o(p)$, an exact design exists for every sufficiently large split prime. This statement supplies no numerical cutoff.}
+
+\sub{Second moment and exceptional phases}
+We have $s_0=O(p)$ and $\norm\xi=O(p^{-1/2})$. The first correction is even because inversion fixes $w$ and the equations, hence fixes the minimum-norm solution. Horizontality gives mean zero. Part F bounds the quadratic root mean square by $O(\norm\xi^2)$ on such inputs. Theorem 2 bounds the cubic by $O(\sqrt p\,\norm\xi^3)$ in the same sense. This proves the asserted mean bound.
+
+The inequality on page H2 now gives $\max_b E_b=o(p)$ under the variance hypothesis. Conversely, $\E E_b^2\le(\max E_b)\E E_b$, so this hypothesis is equivalent here to excluding a spike of order $p$ anywhere. The mean alone allows a bounded number of such spikes, possibly including $c$.
+
+\sub{Controlling the rest at the chosen phase}
+For unit horizontal $z$, the fourth coefficient in each row is at most $31\sqrt p$. Indeed in the Weyl expansion $f_w+\ell_z+f_z$ of \emph{PhaseDesigns}, C6A, use $\norm{f_w}_{\infty,*}\le 2/\sqrt p$ off zero (the cubic exponential sum bound), $\norm{f_z}_2=\sqrt p$ and $\norm{\ell_z}_4\le2\sqrt2$. The three terms of type $f_z^2 f_w$ cost $6\sqrt p$ off zero and the three of type $\ell_z^2 f_z$ cost $24\sqrt p$ by H\"older. Zero together with centering costs at most 6.
+
+With the page H3 bounds for degrees five and six, the scaled terms of degrees four through six cost $O(1),O(1),O(p^{-1/2})$ respectively after summing rows in quadrature. Thus $s_0\norm{F(y_1)}=o(\sqrt p)$ and $\norm{F(y_1)}=o(p^{-1/2})$. On a $p^{-1/2}$ ball about $y_1$ the Hessian is $O(\sqrt p)$ by page H3. For nonzero residual apply its contraction argument at $y_1$ with radius $2\norm{F(y_1)}/\sig(DF(y_1)|_W)$. The Lipschitz constant tends to zero. $\square$
+
+\sub{An explicit mean bound for the next page}
+For $p\equiv7,19\pmod{24}$, Part F gives a quadratic root mean square constant below 44 by adding $6.71^2$ to $(6\sqrt8+3\sqrt3+6\sqrt2)^2\,2p/(p-1)$ before taking the square root. Thus page H8 gives the unconditional estimate
+\[
+ (\E_b E_b)^{1/2}\le(44\cdot.472^2+75\cdot.472^3)/1.63<11 .
+\]
+This bounds the average for the frozen correction at any starting phase.
+
+
+\partpage{PART H \quad / \quad 08 \quad / \quad ONE CORRECTION}{Two classes need no initial spectral gap}
+Suppose $p\ge5011$ and $p\equiv7,19\pmod{24}$. Theorem A of \emph{PhaseDesigns} already gives the linear consistency and size assumptions on page H7 for every $c$. Indeed the averaged Gram matrix equals $JJ^\top/36$ in these classes. Its rank-one lower bound $\mathbf1\mathbf1^\top/K_p$, with $K_p=p(2p-1)/(4(p-1))$, puts $\mathbf1$ in its range. Applying the bound to the pseudoinverse times $\mathbf1$ yields
+\[
+ Jd_0=-F(w),\qquad p\norm{d_0}^2\le p\delta^2 K_p/36
+ =\frac{(p-1)(2p-1)}{9(p+2)^2}<2/9,\qquad \delta=f_0/\sqrt n .
+\]
+\callout{\textbf{Finite test.} It suffices that $\sig(DF(y_1)|_W)\ge2$ and $R_0\le\sqrt{p/15000}$ at one phase. These two inequalities remain to be proved uniformly.}
+
+\sub{Proof and two ways to bound the ratio}
+Use radius $t/\sqrt p$, $t=.013$, about $y_1$. The scaled distance to $w$ is below $.472+t<.5$, so page H3 gives Hessian norm below $148\sqrt p$. The fixed inverse map of page H3 at $y_1$ has Lipschitz constant at most $148t/2<1$. It maps the ball into itself by radial integration since
+\[
+ \sqrt p\norm{F(y_1)}=f_0 R_0\le 1.637/\sqrt{15000}<2t-74t^2 .
+\]
+The fixed point gives a regular zero. For any real phase array $a$ put $\Lambda(a)=\E a+\sqrt{(p-2)\var a}$. Two valid upper bounds on $R_0$ are
+\[
+ U_1=\sqrt{\Lambda(\norm{Z_0}^2)}+\norm{M_0}+\tau_0,
+ \qquad U_2=\sqrt{\Lambda(E)}+.422 .
+\]
+The first uses page H2. The second uses page H7 and $a_*=.472$. Since $\sqrt p f_0>1.63$, the scaled cost beyond cubic is at most
+$\frac{.409}{1.63}(31a_*^4+6a_*^5+2a_*^6/70)<.422$.
+
+\begin{center}
+\begin{tabular*}{.88\linewidth}{@{}r@{\extracolsep{\fill}}rrr@{}}
+\toprule
+$p$ & $U_1$ from stored data & $\sqrt{p/15000}$ & Measured $R_0$\\\midrule
+5011 &.53875&.57799&.24322\\
+5023 &.54575&.57868&.23364\\
+5059 &.54388&.58075&.24459\\
+\bottomrule
+\end{tabular*}
+\end{center}
+At 5023 the measured corrected singular value was $3.03806$ at $c=1$. Thus both parts of the finite test pass numerically there. These are floating-point comparisons. The table uses the measured remainder for $U_1$ and does not evaluate $U_2$.
+
+
+\partpage{PART H \quad / \quad 09 \quad / \quad STORED DATA}{How much room is there in the joint test?}
+All six calculations use $c=1$. Each uses all $p-1$ comparison phases with the three pairs of inputs held fixed. The statistic $S$ here involves centered quadratic terms only. The first-step statistic on page H7 includes the cubic term and is different.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{}r@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$p$ & $\E S$ & $\sqrt{(p-2)\var S}$ & $L$ & $B$ & $\sqrt L+B$\\
+\midrule
+4441 &5.54652&11.60516&17.15168&.41791&4.55937\\
+5011 &.20519&.46677&.67196&.16210&.98184\\
+5023 &.20710&.44873&.65583&.15626&.96609\\
+5059 &.20950&.47632&.68582&.15957&.98771\\
+5077 &.65896&1.42646&2.08542&.19744&1.64154\\
+5113 &5.70169&12.23307&17.93476&.41029&4.64524\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The control at 4441 is outside the stated range of Theorem 1. For the other five primes, the largest computed $L$ is below 18 against a sufficient cap of 36. The comparison still requires the two derivatives. The measured higher-order error inside $B$ uses the computed residual, so this test is not an independent prediction.
+
+\sub{From the sum to the product}
+Let $U=\sqrt L+B$ and $e_3=p^{3/2}\norm{F(y_3)}$. The product comparison is $e_3\le f_0(U/\sqrt3)^3$. Here are the values computed from the stored records.
+\begin{center}
+\begin{tabular*}{.87\linewidth}{@{}r@{\extracolsep{\fill}}rrr@{}}
+\toprule
+$p$ & $(U/\sqrt3)^3$ & Comparison for $e_3$ & Measured $e_3$\\
+\midrule
+4441&18.24036&.446919&.065406\\
+5011&.18215&.004202&.000477\\
+5023&.17353&.003998&.000485\\
+5059&.18544&.004257&.000472\\
+5077&.85128&.019508&.002297\\
+5113&19.29041&.440499&.055403\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sub{Reproduction and precision}
+The script \texttt{aggregate.py} computes the mean and variance using exact rational arithmetic on the 18 stored binary64 arrays. A separate Fourier calculation checks both. The means and higher-order errors for $B$ come from the decimal records in \texttt{signed/lags.log}. Exact arithmetic on rounded inputs cannot certify the underlying sextic evaluations. The script also verifies the scalar constants on pages H3 and H6 by rational comparisons.
+
+
+\partpage{PART H \quad / \quad 10 \quad / \quad DERIVATIVE TEST}{A smaller matrix to study at the corrected state}
+Let $D=(A-J)J^+$, an $n$ by $n$ matrix. If $\sig(J)\ge.75$, the following is a sufficient replacement for the second spectral hypothesis in Theorem 1:
+\[
+ \norm D_{S_4}=\big(\operatorname{tr}((DD^\top)^2)\big)^{1/4}\le1/3 .
+\]
+Indeed $AJ^+=I+D$ and $\norm D_{\rm op}\le\norm D_{S_4}$. The right inverse $J^+(I+D)^{-1}$ then has norm at most $(4/3)/(1-1/3)=2$. This proves $\sig(A)\ge.5$. The argument requires prior control of $J^+$. It gives no lower bound on $\sig(J)$ by itself.
+
+\sub{Numerical test at 5113}
+The probe differentiates the Weyl triple sums at $y_3$ on the original horizontal space. It groups shifts under multiplication by fourth roots of unity. The initial derivative is evaluated separately by the cubic fiber formula. The following are floating-point values.
+\begin{center}
+\begin{tabular*}{.93\linewidth}{@{}l@{\extracolsep{\fill}}rr@{}}
+\toprule
+Quantity & Computed & Sufficient test\\\midrule
+Initial $\sig(J)$&1.076778&$\ge.75$\\
+Corrected $\sig(A)$&1.077170&$\ge.50$\\
+$\norm D_{\rm op}$&.072297&$\le1/3$\\
+$\norm D_{S_4}$&.160472&$\le1/3$\\
+$\norm D_{\rm F}$&.607276&optional\\
+$\sqrt p\norm{y_3-w}$&.458420&derived $<2.40$\\
+$p^{3/2}\norm{F(y_3)}$&.055403&derived $<1.30$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The fourth norm suffices in this example where the Frobenius estimate would exceed $1/3$. Two random even horizontal directions at each of 97 and 5113 gave derivative discrepancies below $1.2\cdot10^{-12}$ against extrapolated centered differences. At 97 the two implementations of $J$ also agreed to within $10^{-8}$ in Frobenius norm.
+
+\sub{Checks on the cubic proof}
+For $p=7,13,19,31,37,43$, \texttt{cubic.py} checks the cyclic changes of representatives and the mixed Gram estimate for every nontrivial character. The largest off-diagonal magnitude divided by $p^2$ was below 1.031. Direct cubic slot sums and polynomial interpolation agreed to within $1.5\cdot10^{-13}$ on the sampled inputs.
+
+\callout{\textbf{Open problem.} Prove simultaneous bounds at a selected phase. Neither the fixed-input average nor the numerical derivative tests establish them uniformly.}
+
+\par\endgroup
+
+%% ===== Part I
+\clearpage\setcounter{page}{1}\setcounter{equation}{0}\renewcommand{\thepage}{I\arabic{page}}
+\phantomsection\pdfbookmark[1]{I. An explicit correction}{partI}
+\begingroup
+\providecommand{\F}{}\renewcommand{\F}{\mathbb F_p}
+\providecommand{\E}{}\renewcommand{\E}{\mathbb E}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\lVert #1\rVert}
+\providecommand{\R}{}\renewcommand{\R}{\operatorname{Re}}
+\providecommand{\sig}{}\renewcommand{\sig}{\sigma_{\min}}
+\providecommand{\var}{}\renewcommand{\var}{\operatorname{Var}}
+\providecommand{\rms}{}\renewcommand{\rms}{\operatorname{rms}}
+\providecommand{\abs}{}\renewcommand{\abs}[1]{\left|#1\right|}
+\partpage{PART I \quad / \quad 01 \quad / \quad THE QUESTION}{An explicit correction at the chosen phase}
+\textbf{Single Clifford orbits in prime dimension.} FatManLean project. Mathematical argument and computations by ChatGPT under human direction. Research draft for independent review.
+
+\sub{Why change the correction?}
+Part H used the shortest solution of an increasing system of linear equations. Its dependence on the inverse matrix made direct character estimates difficult. Here we deliberately leave a small linear error. This permits a formula involving a single multiplicative transform and one row of the derivative. An elliptic curve calculation bounds the error at the actual phase.
+
+\callout{\textbf{Theorem 1.} Let $p\ge5011$ be prime, $p\equiv7,19\pmod{24}$, and take any $c\ne0$. At the quartic state $w=w_c$, the explicit horizontal vector $h_1$ of page I3 satisfies
+\[
+ \sqrt p\norm{h_1}<1/3,\qquad
+ \frac{\sqrt p}{\norm{F(w)}}\norm{F(w)+Jh_1}<.571 .
+\]
+The second quantity tends to $1/2$. For $h_{4/5}$ the same displacement bound holds with linear error below $.520$. Neither construction requires a matrix inverse.}
+
+\sub{A result that applies to all split primes}
+For every prime $p\equiv1\pmod3$, Theorem 2 estimates the sum of squared off-diagonal entries in each column of the averaged Gram matrix. The limits are $1/6$ for nonisotropic columns and $1/3$ for the isotropic column. The estimate is uniform in the chosen column. It applies to the actual Gram matrix in the two classes of Theorem 1.
+
+\sub{Status of the existence problem}
+Page I7 reduces existence in the two classes to a bound on the nonlinear remainder and a singular-value test at one explicit state. Both pass numerically at 5023. Neither has been proved uniformly. In the other two split classes the average across phases still needs to be replaced by an estimate at an individual phase.
+
+The calculations are diagnostics and certify no new prime.
+
+
+\partpage{PART I \quad / \quad 02 \quad / \quad CONVENTIONS}{The derivative and its phase average}
+Write $m=p-1$, $n=(p+5)/6$, $e(t)=\exp(2\pi i t/p)$ and $w_c(j)=p^{-1/2}e(-cj^4)$. Use the homogeneous equations of \emph{PhaseDesigns}, Part III, Section 1. For $v=(1,s,-1-s)$ with nonzero entries let
+\[
+ f_x(a,b)=\sum_j x_{j-a/2}\overline{x_{j+a/2}}e(bj),\quad
+ F_v(x)=\sum_{u\in\F^2}\prod_{i=1}^3 f_x(v_i u)-\frac{3p}{p+2}\norm x^6 .
+\]
+Take one representative up to scale and permutation. Write $U=1+s+s^2$, $V=-s(1+s)$, $T=U^3/V^2$. The repeated row $R$ has $s=1$ and the isotropic row $I$ has $U=0$. Their multiplicities among the $s$ are 3 and 2, respectively, and every other row occurs six times. Let $a_v=\mathbf1_{v=R}$.
+
+\sub{Input identities}
+Put $W=w_c^{\perp_{\mathbb C}}$ with its real Euclidean metric, $J=DF(w_c)|_W$, and $G=\E_c JJ^\top/36$ over $c\ne0$. In the notation of \emph{PhaseDesigns}, Part III, Section 1 and \emph{PhaseDesigns}, Part II, Sections 1--2,
+\[
+ M_v(z)=\#\{x:1+(x^3-Ux)/V=z\},\quad M_v(0)=M_v(2)=3-a_v ,
+\]
+\[
+ D_v(z)=M_v(z)-(p-3+a_v)/m\quad(z\ne0),\quad b_v=2-pa_v,
+ \qquad pG=DD^\top+bb^\top/(pm).
+\]
+Also $F(w_c)=\delta\mathbf1$, $\delta=4m/(p(p+2))$. When $p\equiv3\pmod4$, dilation and conjugation give $JJ^\top=36G$ for each $c$.
+
+\sub{Coordinates for an explicit correction}
+Write $h(j)=w_c(j)\sum_{k\ne0}z_k e(kj)$. Then $\norm h=\norm z_2$. For multiplicative characters put $\gamma_\chi=\sum_{u\ne0}\chi(u)e(u/6)$, $A_\chi=\gamma_\chi^3/p$, and define the real-linear derivative using
+\[
+ K(t)=\frac1m\sum_{\chi\ne1} A_\chi\bar\chi(t),\quad
+ B_v(t)=b_v/m+\sum_{u\ne0}M_v(u)K(tu),\qquad t_k=2k^4/(3c).
+\]
+In these conventions the cubic count formula used by Part H is
+$ (Jh)_v=(6/p)\R\sum_{k\ne0}B_v(t_k)z_k$. Page I8 describes a direct check independent of the count formula.
+
+\sub{A formula without character indices}
+Expanding the Gauss cube and summing characters gives
+\[
+ K(t)=\frac1p\sum_{xyz=t} e((x+y+z)/6)+\frac{1}{pm}
+ \qquad (t\ne0).
+\]
+Indeed the trivial character has Gauss sum $-1$. Thus the centered correction on the next page is specified by an ordinary three-variable Kloosterman sum.
+
+
+\partpage{PART I \quad / \quad 03 \quad / \quad THE CONSTRUCTION}{Concentrate the linear error in one row}
+Assume $p\equiv7,19\pmod{24}$. As $k$ varies, $t_k$ runs twice over one quadratic coset. Negation interchanges the cosets. Since $\gamma_{\bar\chi}=\chi(-1)\overline{\gamma_\chi}$, we have $K(-t)=\overline{K(t)}$, and similarly for $B_v$. Thus summing a real part of the product below over $k$ equals summing it over the entire multiplicative group.
+
+\sub{The centered vector}
+Gauss orthogonality gives $|A_\chi|^2=p$ for $\chi\ne1$. Consequently
+\[
+ \sum_{t\ne0} K(tu)\overline{K(2t)}=p(\mathbf1_{u=2}-1/m),\qquad
+ \sum_{t\ne0}K(t)=0 .
+\]
+Take $h_0$ with coefficients $z_k=-\delta m\,\overline{K(2t_k)}/(12p)$. Using $D_v(2)=p(2-a_v)/m$ gives
+\[
+ F(w)+Jh_0=(\delta/2)e_R,\qquad
+ \norm{h_0}^2=\frac{\delta^2m(p-2)}{144p}.
+\]
+This vector alone leaves a single linear discrepancy. The full group identity would fail for a general fourth-power coset when $-1$ is a square.
+
+\sub{Use just the repeated row}
+For $0\le\lambda\le1$, put $g=G_{RR}=1-3/p-4/p^2$ by page I4 and define
+\[
+ \boxed{h_\lambda=h_0-\frac{\lambda\delta}{72g}J^\top e_R.}
+ \qquad F(w)+Jh_\lambda=\frac\delta2\left(e_R-\lambda Ge_R/g\right).
+\]
+Since $\langle h_0,J^\top e_R\rangle=-\delta/2$, the exact squared distance is
+\[
+ p\norm{h_\lambda}^2
+ =\frac{m^2}{9p(p+2)^2}\left(\frac{m(p-2)}p+
+             \frac{2\lambda+\lambda^2}{g}\right)<1/9 .
+\]
+Indeed $g>.999$ for $p\ge5011$, so the bracket is below $p+2$.
+The second term of $h_\lambda$ is $O(p^{-1})$ in norm. Its effect on the linear error is comparable to the entire remaining error. The off-diagonal size of $Ge_R$ therefore matters.
+
+\sub{Computing the state}
+The $k$th complex coefficient of $J^\top e_R$ is $(6/p)\overline{B_R(t_k)}$. The script \texttt{construct.py} forms the candidate with one row and a constant number of Fourier transforms on arrays of lengths $m$ and $p$. It uses linear storage. The full numerical diagnostic on page I8 also builds the other rows to measure the corrected singular value.
+
+
+\partpage{PART I \quad / \quad 04 \quad / \quad THE GRAM MATRIX}{Collision counts are elliptic curve traces}
+\textbf{Theorem 2.} For every split prime and each row $v$,
+\[
+ \sum_{u\ne v}G_{uv}^2=
+ \begin{cases}
+ 1/6+O(p^{-1/2}) & v\ne I,\\
+ 1/3+O(p^{-1/2}) & v=I .
+ \end{cases}
+\]
+The constants are absolute. Pages I5--I6 give explicit estimates before taking the limit.
+
+\sub{The exact formula}
+Let $C_{uv}=\sum_z M_u(z)M_v(z)$. For distinct rows this is the affine point count of the projective cubic
+\[
+ V_v(X^3-U_u XZ^2)=V_u(Y^3-U_v YZ^2).
+\]
+There are $\nu_{uv}=\#\{r:r^3=V_u/V_v\}\in\{0,3\}$ points at infinity. All are smooth. An affine singularity would require $3X^2=U_u$, $3Y^2=U_v$ and then $T_u=T_v$. Equal labels imply the same row by \emph{PhaseDesigns}, Part III, Section 2. Thus the cubic is smooth of genus one, with the point $(0,0,1)$. Put $t_{uv}=p+1-\nu_{uv}-C_{uv}$, so $|t_{uv}|\le2\sqrt p$.
+
+Expanding the centered count formula on page I2 gives, for $u\ne v$,
+\[
+ pG_{uv}=-t_{uv}-\nu_{uv}-d_{uv}-4/p,\qquad
+ d_{uv}=\begin{cases}1&R\in\{u,v\},\\3&\text{otherwise}.\end{cases}
+\]
+Indeed subtract $M_u(0)M_v(0)$ and $(p-M_u(0))(p-M_v(0))/m$ from $C_{uv}$, then add $b_ub_v/(pm)$.
+
+\sub{Diagonal entries}
+If $U_v\ne0$, the collision equation at the same row factors into the diagonal and $X^2+XY+Y^2=U_v$. The latter has $p-1$ points since $-3$ is a square. The intersection has $1+\eta(3U_v)$ points for the quadratic character $\eta$. Hence $C_{vv}=2p-2-\eta(3U_v)$. For $I$ it is $3p-2$ by cube counting. Substitution gives
+\[
+ pG_{vv}+4/p=\begin{cases}
+ p-3&v=R,\\
+ 2p-6&v=I,\\
+ p-6-\eta(3U_v)&\text{otherwise}.
+ \end{cases}
+\]
+
+
+\partpage{PART I \quad / \quad 05 \quad / \quad SECOND MOMENT}{Varying a row with a fixed nonisotropic column}
+Fix $v\ne I$ and let $k$ be its multiplicity, 3 or 6. Vary $u=(1,s,-1-s)$ on the projective line, removing $0,-1,\infty$ and the $k$ parameters equivalent to $v$. The open curve $B$ has $p-2-k$ rational points. The cubics of page I4 give a smooth proper family of elliptic curves over $B$.
+\callout{\textbf{Trace estimate.} Writing $t_s=t_{uv}$, we have
+\[
+ \left|\sum_{s\in B(\F)}(t_s^2-p)\right|\le 3(k+1)p^{3/2}.
+\]}
+
+\sub{Checking geometric monodromy}
+Project from $(0,0,1)$ by writing $Y=rX$. The resulting double cover has equation
+\[
+ (X/Z)^2=\frac{V_v U_u-V_u U_v r}{V_v-V_u r^3}.
+\]
+Over a finite extension of the geometric function field, divide $r$ by a cube root of $V_v/V_u$. The branch points are now the three cube roots of unity and a fourth point with cube $T_u/T_v$. The latter varies nontrivially. A fixed fractional linear map sends the first three to $0,1,\infty$. After at most a quadratic twist the family becomes a pullback of the Legendre family by a nonconstant parameter.
+
+The Legendre family has geometric monodromy $\mathrm{SL}_2$ [1]. A finite separable cover restricts to a finite-index subgroup after shrinking the open curve. Its Zariski closure still contains the connected group $\mathrm{SL}_2$. Purely inseparable extensions do not affect the \'etale fundamental group. The geometric determinant is trivial, proving the claim for the original family.
+
+\sub{Weight and dimension}
+Use $\mathcal H=R^1\pi_*\mathbb Q_2$ for the family $\pi$. Wild inertia acts trivially since its pro-$p$ image in $\mathrm{GL}_2(\mathbb Z_2)$ is trivial by reduction modulo 2 and $p\ge7$. The sheaf $\mathrm{Sym}^2\mathcal H$ is tame, of rank 3 and pure of weight 2. Its trace is $t_s^2-p$. There are no geometric coinvariants, so $H_c^2=0$, and $H_c^0=0$ by affineness and lissity. The Euler characteristic formula gives $\dim H_c^1=3((k+3)-2)$. The trace formula and Deligne's weight bound [2,3] now give the displayed inequality.
+
+
+\partpage{PART I \quad / \quad 06 \quad / \quad MULTIPLICITIES}{From the family back to the design equations}
+Changing representatives scales the variables on page I4, hence preserves the traces. For $v\ne I$, passing from the $s$-sum to six copies of each distinct row adds four copies of the isotropic trace squared, and three of the repeated one if $v\ne R$. Each costs at most $4p$. Page I5 therefore implies
+\[
+ \sum_{u\ne v}t_{uv}^2=p^2/6+O(p^{3/2}),\qquad
+ \sum_{u\ne R}t_{uR}^2\le(p^2+11p+12p^{3/2})/6 .
+\]
+Since the additive terms beside $t_{uv}$ on page I4 are bounded, the first estimate gives Theorem 2 for these columns.
+
+\sub{The fixed isotropic column}
+Here $V_I=1$. Let $\chi$ have order three, extend nontrivial characters by zero, and put $J_*=\sum_z(\eta\bar\chi)(z)\chi(1-z)$, of modulus $\sqrt p$ by the Gauss sum quotient. For $U=U_u\ne0$,
+\[
+ \sum_x\chi(x^3-Ux)
+ =\sum_y(1+\eta(y))\bar\chi(y)\chi(y-U)
+ =-1+\eta(U)J_* .
+\]
+The first equality uses $y=x^2$ and $\chi(x)=\bar\chi(x^2)$. Scale by $U$ and use $\chi(-1)=1$ for the second. Cube counting in $Y^3=(X^3-UX)/V_u$, including the points at infinity, gives $t_{uI}=-2\eta(U)\R(\bar\chi(V_u)J_*)$.
+
+On squaring, the constant term is $2p$. The remaining sum over $s$ is bounded by $2p(\sqrt p+2)$, since $\sum_s\chi(-s(1+s))$ is a Jacobi sum of modulus $\sqrt p$ and two isotropic parameters are removed. Adding three copies of $R$ and dividing by six proves Theorem 2 also for $I$. $\square$
+
+\sub{The constant for the explicit correction}
+Write $b_*=\norm{G_{\ne R,R}}_2/g$. The triangle inequality and $n-1=m/6$ give
+\[
+ b_*\le\frac1g\left(\sqrt{\frac{1+12/\sqrt p+11/p}{6}}
+              +\frac{4+4/p}{\sqrt{6p}}\right).
+\]
+The scaled linear error in Theorem 1 is exactly
+$\sqrt{p/(4n)}\sqrt{(1-\lambda)^2+\lambda^2 b_*^2}$.
+Use $g>.999$, $\sqrt p>70$ and $p/(4n)<1.5$ for both constants there. Theorem 2 gives $b_*\to1/\sqrt6$, proving the limit. $\square$
+
+
+\partpage{PART I \quad / \quad 07 \quad / \quad LOCAL EXISTENCE}{What is left at this explicit state?}
+Take $p,c$ as in Theorem 1 and set $y=w+h_\lambda$, $A=DF(y)|_W$. Use the scaled nonlinear remainder
+\[
+ N_\lambda=\frac{\sqrt p}{\norm{F(w)}}\norm{F(y)-F(w)-Jh_\lambda}.
+\]
+\callout{\textbf{Conditional test.} A regular solution exists if $\sig(A)\ge2$ at the same state and either $\lambda=1$, $N_1\le1/3$, or $\lambda=4/5$, $N_{4/5}\le.38$. Neither pair has been proved uniformly. Use $\lambda=4/5$: the condition on $N_1$ fails at many primes (page I8).}
+
+\sub{Proof}
+The triangle inequality and Theorem 1 give $\sqrt p\norm{F(y)}/\norm{F(w)}<.905$. On the horizontal ball of radius $t/\sqrt p$ about $y$, $t=.021$, the scaled distance to $w$ is below $u=.355$. The horizontal Hessian norm divided by $\sqrt p$ is bounded by
+\[
+ 66.2+\sqrt{n/p}\left(192u+\frac{372u^2}{\sqrt p}
+              +\frac{120u^3}{\sqrt p}+\frac{60u^4}{p}\right)<95 .
+\]
+Here the quadratic bound is \emph{PhaseDesigns}, Part III, Section 8 in the single-phase class. The four higher coefficients cost $32\sqrt p,31\sqrt p,6p,2p$ per row. For the improved fourth coefficient see page H7. Its estimate holds after symmetrization because the polarized Weyl matrix coefficient has $\ell^2$ norm at most $\sqrt p$ for unit inputs by orthogonality. The zero and centering term polarizes by inner products. Twice differentiating gives the displayed factors.
+
+Use $T(z)=z-A^+F(y+z)$ on the ball in $\operatorname{ran}A^\top$. Its Lipschitz constant is at most $95t/2<1$. Radial integration gives a self-map because
+\[
+ \sqrt p\norm{F(y)}<1.637\cdot.905/70.78<2t-95t^2/2 .
+\]
+At the fixed point $F=0$ by $AA^+=I$. The derivative keeps full row rank since $95t<2$, and the component along $w$ remains one. Normalize and apply the orbit criterion. $\square$
+
+\sub{A narrower target for large primes}
+For $h_0$ alone, the scaled linear error stays bounded by $\sqrt{1.5}$. If the sum of the quadratic and cubic terms at $h_0$ is $o(p^{-1/2})$ in row norm, the orders four through six are already $O(p^{-1})$ by the bounds above. A uniform positive corrected singular value would then give contraction for all sufficiently large primes in these classes, as on page H7. The input $h_0$ is now explicit.
+
+
+\partpage{PART I \quad / \quad 08 \quad / \quad REPLAY}{Testing the selected phase}
+All calculations here take $c=1$ and $\lambda=1$. The linear column is the scaled norm from Theorem 1. The total is $\sqrt p\norm{F(y)}/\norm{F(w)}$, which includes the signed interaction between the two errors.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{}r@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+$p$&$\sqrt p\norm{h_1}$&Linear&$N_1$&Total\\\midrule
+103&.32398&.57349&.34439&.73585\\
+499&.33134&.44732&.36221&.55278\\
+1039&.33237&.51713&.34677&.64019\\
+2011&.33284&.52486&.33078&.61908\\
+3019&.33300&.50604&.33834&.62066\\
+5023&.33313&.48917&.32786&.59596\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Only 5023 in this table is in the stated range. There $\sig(A)\simeq3.03768$. Extrapolated directional differences on two even directions agree with the derivative to within $1.2\cdot10^{-12}$ in norm. The nonlinear term is just under the ceiling $1/3$ of the test with $\lambda=1$. This is a different input from the minimum-norm step of Part H.
+
+\callout{\textbf{Which $\lambda$ to use.} Claude (Anthropic) computed both nonlinear terms at the first 24 primes $p\equiv7,19\pmod{24}$ from 5011 through 5779, $c=1$. $N_1$ lies in $[.3197,.3528]$ and exceeds $1/3$ at \textbf{16 of the 24}, 5011 included. $N_{4/5}$ lies in $[.3196,.3527]$, below $.38$ at \textbf{all 24}. The realistic target is therefore $N_{4/5}\le.38$ with $\sig(A)\ge2$ at $\lambda=4/5$. These are floating-point values (\texttt{checks/explicit\_state.log}). They do not test $\sig(A)$.}
+\sub{Checks and limits}
+\texttt{check.py} uses integer cubic counts and rational bounds. It checks every column at all 50 split primes through 600 and eight larger examples. The repeated-column calculation at 5023 independently gives $.489170409$. The separate \texttt{direct.py} differentiates the six-slot expansion and checks the correction before any nonlinear iteration. The bound on the family of elliptic curves uses theorems about sheaves. A finite check cannot verify the monodromy argument. The direct derivative test covered 168 phase choices across 12 primes, with a maximum discrepancy below $5.2\cdot10^{-15}$ in the complex coefficients.
+
+\sub{References for the trace estimate}
+{\small [1] N. M. Katz, \href{https://web.math.princeton.edu/~nmk/mellin218.pdf}{\emph{Convolution and Equidistribution}}, discussion of the Legendre family and geometric monodromy, citing Weil II, 3.5.5.
+
+[2] N. M. Katz, \href{https://web.math.princeton.edu/~nmk/Katz-GKM.pdf}{\emph{Gauss Sums, Kloosterman Sums, and Monodromy Groups}}, Chapter 2, trace and Euler--Poincar\'e formulas on curves.
+
+[3] P. Deligne, \emph{La conjecture de Weil II}, Publ. Math. IH\'ES 52 (1980), 137--252, especially 3.3.1. The estimate uses weight 2 in cohomological degree 1.}
+
+
+\par\endgroup
+
+%% ===== Part J
+\clearpage\setcounter{page}{1}\setcounter{equation}{0}\renewcommand{\thepage}{J\arabic{page}}
+\phantomsection\pdfbookmark[1]{J. Routes that fail, and earlier results}{partJ}
+\begingroup
+\providecommand{\F}{}\renewcommand{\F}{\mathbb F_p}
+\providecommand{\C}{}\renewcommand{\C}{\mathbb C}
+\providecommand{\R}{}\renewcommand{\R}{\mathbb R}
+\providecommand{\one}{}\renewcommand{\one}{\mathbf1}
+\providecommand{\ket}{}\renewcommand{\ket}[1]{\lvert #1\rangle}
+\providecommand{\HH}{}\renewcommand{\HH}{H_{\rm Haar}}
+\providecommand{\ep}{}\renewcommand{\ep}{e_p}
+\providecommand{\Av}{}\renewcommand{\Av}{\mathop{\rm Av}}
+\providecommand{\Rea}{}\renewcommand{\Rea}{\operatorname{Re}}
+\providecommand{\ud}{}\renewcommand{\ud}{\mathrm d}
+\providecommand{\qed}{}\renewcommand{\qed}{\hfill$\square$}
+\providecommand{\norm}{}\renewcommand{\norm}[1]{\left\|#1\right\|}
+\providecommand{\eps}{}\renewcommand{\eps}{\epsilon}
+\providecommand{\smin}{}\renewcommand{\smin}{\sigma_{\min}}
+\providecommand{\tr}{}\renewcommand{\tr}{\operatorname{tr}}
+\providecommand{\NN}{}\renewcommand{\NN}{\mathcal N}
+\providecommand{\av}{}\renewcommand{\av}{\overline G}
+\providecommand{\ar}{}\renewcommand{\ar}{\mathcal A}
+\providecommand{\sym}{}\renewcommand{\sym}{\operatorname{sym}}
+\providecommand{\spn}{}\renewcommand{\spn}{\operatorname{span}}
+\providecommand{\rs}{}\renewcommand{\rs}{\mathcal R}
+\providecommand{\abs}{}\renewcommand{\abs}[1]{\left|#1\right|}
+\providecommand{\repo}{}\renewcommand{\repo}{https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs}
+\providecommand{\rev}{}\renewcommand{\rev}{406cf9de3b4dda8fbf235d716c3a24fe0d9804e3}
+\providecommand{\fs}{}\renewcommand{\fs}{Full_Support_1303_2503}
+\providecommand{\git}{}\renewcommand{\git}[2]{\href{\repo/blob/\rev/#1}{#2}}
+\providecommand{\note}{}\renewcommand{\note}[1]{{\color{jade}\sffamily\bfseries #1}}
+\providecommand{\Z}{}\renewcommand{\Z}{\mathbb Z}
+\providecommand{\Q}{}\renewcommand{\Q}{\mathbb Q}
+\partpage{PART J \quad / \quad 01 \quad / \quad RESTRICTED FIDUCIALS}{The five-character question}
+The proposed space is spanned by the indicator of zero, the trivial multiplicative character, the quadratic character and the two cubic characters. Extend multiplicative characters by zero at the origin. With $g_0$ any primitive root modulo $p$, the entire space is
+\[
+ z(0)=t,\qquad z(g_0^j)=a_{j\bmod3}+(-1)^j b .
+\]
+The three $a_i$ allow arbitrary values on cubic classes. The same alternating term $b$ is used in all three. This is a different constraint from constancy on cosets of the \emph{subgroup of order six}, where the number of free classes grows with $p$.
+
+\begin{center}\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+\toprule
+Primes & What is certified & Method\\\midrule
+7, 13, 19 & Real solution in the space & Rational contraction\\
+31, 37, 43 & Complex solution in the space & Rational contraction\\
+271, 313 & No solution even over $\C$ in the space & Polynomial identity\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\sub{Exact equations for all eight tests}
+For each representative $v=(1,s,-1-s)$ put
+\[
+ R_s(z)=\sum_{\substack{A,B\in\F^3,\ B-A\in\F v\\v\cdot(A+B)=0}}
+  \prod_{i=1}^3 z(A_i)\overline{z(B_i)},\qquad
+ N=|t|^2+\tfrac{p-1}{3}\sum_i|a_i|^2+(p-1)|b|^2.
+\]
+The norm is $N=\norm z^2$. The design equations are $(p+2)R_s-3N^3=0$. To impose normalization, the positive certificates solve $N-1=0$ and $(p+2)R_s-3=0$.
+\sub{How the positive cases are proved}
+Fix the global phase to take $t$ real. The file \texttt{code/character\_space/character\_span.py} records integer centers of denominator $10^{28}$ and the active real coordinates for each prime. Keeping the others fixed gives a square differential. Denote this system by $H$ and the exact inverse at a center $q$ by $L$.
+
+On the sup-norm box of radius $\rho=10^{-14}$ every amplitude has modulus at most one. A unit sup-norm perturbation changes any amplitude by at most four. A sextic has 30 ordered second markings and each $R_s$ has $p^3$ terms. Hence $480(p+2)p^3$ bounds the second derivative, including the smaller norm equation. The replay proves
+\[
+ \norm{LH(q)}_\infty\le\rho/4,\qquad
+ \norm L_\infty\,480(p+2)p^3\rho<1/2 .
+\]
+The map $u\mapsto u-LH(u)$ therefore contracts the box into itself.
+
+\partpage{PART J \quad / \quad 02 \quad / \quad EXACT EXCLUSIONS}{Why the same formula fails at 271 and 313}
+For each of these two primes the verifier supplies integers $w_s$ and $D>0$. Expanding in the five variables and their conjugates gives the exact identity
+\[
+ \sum_s w_s\big((p+2)R_s-3N^3\big)
+  =D\left(\sum_{0\le i<j\le2}|a_i-a_j|^2+9|b|^2\right)^3 .
+\]
+The file constructs a histogram of the ordered triples by discrete-log class. It combines the weighted histograms and compares every coefficient on both sides with integers. This also checks coefficients absent from one side. Thus a common zero in this space must have $b=0$ and $a_0=a_1=a_2=a$.
+
+\sub{Eliminating the two remaining amplitudes}
+Normalize so $|t|^2+(p-1)|a|^2=1$. For a primitive cube root $\omega\in\F$ the isotropic representative is $(1,\omega,\omega^2)$. Its orthogonal complement is spanned by that vector and $(1,1,1)$. The line equation therefore has the form
+\[
+ R_*=\sum_{h\in\F}
+ \left|\sum_{\ell\in\F}z(h+\ell)z(h+\omega\ell)z(h+\omega^2\ell)\right|^2 .
+\]
+For $h=0$ the inner sum is $t^3+(p-1)a^3$. For $h\ne0$ exactly three distinct choices of $\ell$ include a zero, giving $(p-3)a^3+3ta^2$.
+
+If $|t|\ge2/3$, then $(p-1)|a|^3\le1/\sqrt{p-1}<1/16$. Keeping the term at zero yields
+\[
+ R_*\ge\big((2/3)^3-1/16\big)^2>3/(p+2).
+\]
+If $|t|<2/3$, then $|a|>2/(3\sqrt{p-1})$. For $p\ge271$ we have
+$\frac23(1-2/(p-1))-2/\sqrt{p-1}>1/2$, so $(p-3)|a|-2>\sqrt{p-1}/2$. The other $p-1$ terms give
+\[
+ R_*\ge(p-1)|a|^4\big((p-3)|a|-2\big)^2>4/81>3/(p+2).
+\]
+Both contradict the isotropic equation.\qed
+\callout{\textbf{Scope.} The exclusions apply to this fixed five-dimensional complex space. The repository already provides unrestricted design certificates at both primes. The successful small cases cannot justify the proposed formula for all primes.}
+
+\partpage{PART J \quad / \quad 03 \quad / \quad CHECKING THE PROPOSALS}{The terms missing from paired Parseval}
+These checks concern proposed arguments. The count factorization of \emph{PhaseDesigns} already centers the rows correctly. With $C,T,U,V$ as in \emph{PhaseDesigns}, Part III, Sections 1--2, put
+\[
+ M_v(z)=\#\{t:1+(t^3-Ut)/V=z\},\qquad
+ D_v(z)=M_v(z)-\frac{1}{p-1}\sum_{a\ne0}M_v(a)\quad(z\ne0).
+\]
+Here $D$ contains the $r$ nonisotropic rows. For real $y$ on their labels write $y_R$ for the coefficient at $27/4$, $\eta$ for the quadratic character and
+\[
+ \alpha_\chi=\frac1{\sqrt{p-1}}\sum_T y_T\bar\chi(T),\qquad
+ \lambda_\chi=\sum_{u\ne0}C(u)\bar\chi(u).
+\]
+The correct identity, with each unordered pair taken once, is
+\begin{align*}
+ \frac{\norm{D^\top y}^2}{p}
+ &=\frac1p\sum_{\{\chi,\chi\eta\}}
+   |\lambda_\chi\alpha_\chi+\lambda_{\chi\eta}\alpha_{\chi\eta}|^2\\
+ &\quad+\frac1p\left|\sum_T(1+\eta(T))y_T\right|^2
+ -\frac1{p-1}\left|2\sum_T y_T-y_R\right|^2 .
+\end{align*}
+For $z\ne1$ substitute $(z-1)^2/T$ into $C$ and count each nonzero square twice. Projection onto the squares pairs $\chi$ with $\chi\eta$. The isolated column $z=1$ supplies the second term. The sum over all $z$ of each $M_v(z)-1$ is zero. Deleting $z=0$ and centering therefore remove the last term, by $M_v(0)=3-\one_{v=R}$.
+
+\sub{Why unit phases cannot replace the multipliers}
+The moduli $|\lambda_\chi|$ are 1 for orders $1,2,3$ and $\sqrt p$ otherwise. For the constant unit vector $y_T=1/\sqrt r$, the trivial coefficient is $1/\sqrt6$. The quadratic coefficient is $O(1/p)$ and the cubic and sextic coefficients are $O(p^{-1/2})$ by \emph{PhaseDesigns}, Part III, Section 4. Replacing every $\lambda_\chi/\sqrt p$ by its phase adds $1/6+O(1/p)$ to the paired sum. Dropping the last two terms then adds $-1/6+2/3+O(1/p)$.
+\callout{\textbf{Independent numerical comparison at 4297.} Direct centering and the full identity both give $0.999318198$ to nine places. The phases alone give $1.665624696$. The discrepancy tends to $2/3$, so it cannot be hidden in a uniform $O(1/p)$ remainder.}
+\sub{Two residue checks}
+The class $p\equiv1\pmod{24}$ does not force either of two proposed simplifications. At $97$, $2^{24}\equiv-1$, so 2 is not a fourth power. At $73$, $(-1)^9=-1$, so $-1$ is not an eighth power. These are immediate cyclic-group tests.
+
+\partpage{PART J \quad / \quad 04 \quad / \quad CHECKING THE PROPOSALS}{What the inverse does to the isotropic row}
+Let $J=J_c$ have full row rank, and place the isotropic row last. Partition the normalized Gram matrix as
+\[
+ G_c=JJ^\top/36=\begin{pmatrix}B&b\\ b^\top&g_*\end{pmatrix}.
+\]
+Then $\norm{J^+h}^2=h^\top G_c^{-1}h/36$ for every coefficient vector $h$. For the last coordinate vector the effective divisor is
+\[
+ \boxed{\quad \norm{J^+e_*}^{-1}=6\sqrt{g_*-b^\top B^{-1}b}.\quad}
+\]
+Block elimination gives this Schur complement. The row length $6\sqrt{g_*}$ alone is correct only when $b=0$. A general Hessian output also has cross terms.
+
+\sub{All four phase classes at 4297}
+The table uses floating-point Fourier evaluation of the quartic derivative and compares its average with the integer count formula. Write $\eta_0=\norm{J^+F(w_c)}$.
+\begin{center}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular*}{\linewidth}{@{}r@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+$c$ & $\smin(J)$ & $\norm{J^\top e_*}$ & $\norm{J^+e_*}^{-1}$ & $\sqrt p\,\eta_0$\\\midrule
+1 & 1.090899 & 8.379677 & 4.803402 & .439842\\
+5 & 1.085910 & 8.429368 & 4.715944 & .431381\\
+11 & 1.081059 & 8.704211 & 5.169040 & .449490\\
+25 & 1.096825 & 8.412037 & 4.847325 & .432121\\\bottomrule
+\end{tabular*}
+\end{center}
+The averaged value $6\sqrt{\lambda_{\min}(\av)}$ is about $3.043972$. Using it for one phase would overstate the least singular value in all four cases. The two computations of $\av$ agree entrywise to within $2\cdot10^{-14}$ in this run.
+
+\sub{The missing Newton estimate}
+For $\mathcal W=\operatorname{ran}J^\top$, the fixed-inverse contraction on the radius-$2\eta_0$ ball needs control of $J^+D^2F$ there on $\mathcal W$. A uniform bilinear bound $\omega$ with $2\eta_0\omega<1$ suffices. A center-only diagnostic cannot supply that supremum. In particular, raw numerical curvature around 66 is not evidence for a $66\sqrt p$ spike.
+
+Even if $\eta_0=O(p^{-1/2})$ and $\omega=O(\sqrt p)$, multiplication yields only $O(1)$. At $c=5$ the scaled radius $2\sqrt p\,\eta_0$ is about $.863$. The remainder bound (4) of \emph{PhaseDesigns}, Part II, covers $.062$ and bounds a remainder there. The corrected-state proof in Part D avoids this mismatch.
+
+\partpage{PART J \quad / \quad 05 \quad / \quad AN EXACT COUNTEREXAMPLE}{Four moments cannot force a gap}
+At $p=4297$ define $m_k=\tr((\av-I)^k)$. Reconstructing $\av$ from the integer counts of \emph{PhaseDesigns}, Part III, Section 1, and using $Z=p^2(\av-I)$ gives the following exact values. The script \texttt{compare.py} in \texttt{code/character\_space} computes $\tr Z^3$ and $\tr Z^4$ by inner products with $Z^2$.
+{\small\begin{align*}
+ m_1&=-7165/18464209,\\
+ m_2&=41072198970586101/340927013995681,\\
+ m_3&=9278610710811804235283/6294947640162179081329,\\
+ m_4&=4524072387727787792228465297405/116231228872011268453086653761.
+\end{align*}}
+\sub{A singular matrix with exactly the same data}
+Construct the spectrum of a shifted matrix $H-I$ by taking $-1,1$, three zeros, and 178 copies of each of four numbers. There are $717$ eigenvalues. The four numbers must have power sums $q_k=(m_k-1-(-1)^k)/178$ for $k=1,\ldots,4$. Set
+\[
+ c_0=1,\qquad c_j=-j^{-1}\sum_{k=1}^j c_{j-k}q_k,\qquad
+ Q(X)=\sum_{j=0}^4 c_jX^{4-j}.
+\]
+By Newton's identities the roots have precisely the required power sums. Evaluating with fractions gives signs $+,-,+,-,+$ at $-.58,-.35,0,.35,.58$ respectively. There are four real roots in the four disjoint intervals. Thus $H\succeq0$ has a zero eigenvalue and exactly the four specified shifted moments.
+
+\sub{The null vector can be spread out}
+Give the isotropic coordinate eigenvalue 2. On the other 716 coordinates use the real Fourier basis. Give the alternating unit vector eigenvalue zero, the constant and one sine-cosine pair eigenvalue 1, and 89 frequency pairs to each shifted root $1+\xi$. The kernel has squared $\ell^1$ norm 716 on a unit vector. Every entry of $H-\operatorname{diag}(1,\ldots,1,2)$ has magnitude at most $.58+1/716<38.18/\sqrt{4297}$. This meets the broad individual-phase entry bound for $d=4$.
+
+Replacing $-1$ by $-1+\epsilon$ and adjusting the power sums preserves the strict sign changes for sufficiently small $\epsilon>0$. Positive definite examples can therefore have arbitrarily small gap. This construction matches four moments and coarse bounds. It does not assert that $H$ is a Clifford Gram matrix or satisfies the stronger count identities.
+\callout{\textbf{What this rules out.} Even exact knowledge of the first four moments together with this delocalization test cannot supply a positive lower bound at 4297. A proof using the arithmetic structure of the label set could still succeed.}
+
+\partpage{PART J \quad / \quad 06 \quad / \quad SIGN AND CONTINUATION}{Which signs actually matter}
+\sub{A plane containing a zero has zero resultant}
+If $x=At\ne0$ solves $F(x)=0$, then $\operatorname{Res}_t F(At)=0$ on that plane. Homogeneity also gives $DF(x)x=6F(x)=0$, so the square restricted Jacobian has zero determinant. A regular zero in the ambient space instead allows a \emph{nearby} plane with negative resultant, by the crossing argument in C1 of \emph{PhaseDesigns}.
+
+For a generic plane with no intersections at infinity for the first $n-1$ rows, the Poisson product gives the parity of real intersections where the last row is \emph{negative}. Nonreal conjugate pairs have positive product. Merely counting all real intersections misses the sign. Replacing the first $n-1$ rows by differences with the last one makes $w_c$ an intersection, but the last value there is $+\delta$. It contributes no negative factor. A deformation from a positive reference still needs an odd number of sign-changing crossings.
+
+\sub{What earlier calculations do establish}
+\textbf{Degree and Incidence.} At 19 the oriented degree on the four-dimensional real sixth-root invariant space is $-12$. Every complex vector outside it admits an adjustment in that space giving a design after normalization. An asymmetric determinant test works at $7,13,19$. For each of 95 split primes through 1201, some fixed real $p\times n$ matrix $A$ works for every prescribed nonzero imaginary part $y$, in the sense that some $At+iy$ normalizes to a design. The incidence note proves optimality of $n$ real directions and reducedness of the complexified intersections for $p\ge37$.
+
+\textbf{Sign and Cancellation.} The full negative sign was certified at 1213. A separate selection theorem for $p\ge1213$ finds $\max(1,\lfloor m/h\rfloor)$ rows from any pool of $m\ge1$ ordinary rows with a regular common zero within $.14/\sqrt p$ of some phase and a negative resultant for that subsystem. Here $h=25,34,50$ respectively for $p\bmod24=7$ or $19$, $13$, and $1$. This allows selection from a large pool. Appendix A7 of \emph{PhaseDesigns} treats prescribed small sets.
+
+\sub{Why the phase average still leaves a choice}
+Even the exact positive matrix $B=\av$ alone cannot guarantee one good phase. Take $U$ with columns the two normalized indicators of disjoint sets of size $\lfloor n/2\rfloor$. Put $X=U(U^\top B^{-1}U)^{-1/2}$. Then $B^{-1/2}X$ has orthonormal columns. The pair
+\[
+ B\ \pm\ (1-\epsilon)X\,\operatorname{diag}(1,-1)X^\top
+\]
+has mean $B$ and both matrices approach singularity as $\epsilon\downarrow0$. Each entry changes by at most $\norm B/\lfloor n/2\rfloor$. Additional structure of the actual phases is essential.
+
+\partpage{PART J \quad / \quad 07 \quad / \quad EARLIER DRAFTS}{Results of the earlier drafts}
+These drafts are in \texttt{earlier/} with their programs. They keep the prime counts and credits of their own dates.
+
+\textbf{Prime phases and quartic correction.} For split primes $p\ge19$, changing only the zero coordinate of a cubic phase cannot work, even with a complex change. The quartic orbit moment is $(1-4/p^2)H+(4/p^2)S$, with $H$ Haar and $S$ the stabilizer moment. Earlier proofs give real fiducials through 523 and continuous families of maximal orbits of size $p^3(p^2-1)$ in the ranges proved there. At 577 a fixed-inverse map fails to preserve its proposed ball, while normalized adaptive Newton iteration from the quartic phase converges. This does not rule out a finite number of fixed steps.
+
+\textbf{Continuation and curvature.} There are 41 certified regular paths, including 1033. A singular point at 7 still permits descent, and at 13 a singular family reaches the target. At a positive minimum of the squared error, write $A$ for the fixed residual combination of tangent Hessians and $P$ for projection onto the derivative row space. With $\beta=\norm{PA}_{\rm F}^2/\tr(A^2)$ and $\kappa=(2p-2)\tr(A^4)/\tr(A^2)^2$ the notes give
+\[
+ \kappa>12(2\sqrt3-3),\qquad
+ 0<\beta\le1/4\ \Longrightarrow\ \kappa>12(1/\beta-3+3\beta).
+\]
+At 73 a positive restricted minimum has 65 negative full-space directions. Sixfold full-support examples cover the 25 split primes through 257 and six additional primes from 1039 to 1093. The cancellation note bounds the full Hessian by $236,181,163$ times $\sqrt p$ on balls of radii $1,.5,.33$ divided by $\sqrt p$, respectively.
+
+
+\par\endgroup
+
+\end{document}

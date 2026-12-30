@@ -4,7 +4,7 @@
 
 [Statement and proof](Full-Support-Certificates.pdf) · [Fast generator and verifier](engine/README.md) · [LaTeX source](Full-Support-Certificates.tex) · [Replay log](exact_replay.jsonl) · [Toward every prime](#toward-every-prime-numerical)
 
-**Research draft.** Independent review is pending. With the rest of this repository, every prime from 5 through 5022 has a single-orbit 3-design. The first open case is 5023. The folder keeps its original name; the certificates from 2521 on were added after the first 77, and the 42 from 4297 on came on 29 December 2026 with the [V6 research update](../Research_V6/README.md).
+**Research draft.** Independent review is pending. With the rest of this repository, every prime from 5 through 5022 has a single-orbit 3-design. The first open case is 5023. The folder keeps its original name; the certificates from 2521 on were added after the first 77, and the 42 from 4297 on were added on 29 December 2026.
 
 ## Check it
 
@@ -77,6 +77,6 @@ A proof for every prime in a residue class needs a uniform lower bound on that s
 
 [toward_every_prime/reduction](toward_every_prime/reduction/README.md) reduces the spectral bound for $p \equiv 7, 19 \pmod{24}$ to one inequality for an explicit finite-field matrix, checked numerically for every prime of the class up to 30000 and at primes up to 10⁶. Its [note](toward_every_prime/reduction/Reduction-Note.pdf) states the conditional theorem. Its main result is conditional: if one affine-invariant Kantorovich inequality holds for every prime p ≡ 1 (mod 3) above the certified range, at the quartic phase (or the quintic phase when p ≢ 1 mod 5), then every prime has a single-orbit 3-design. The inequality needs no spectral gap of fixed size, and its measured value falls like 1/√p in every residue class. It is not proved.
 
-The [V6 research update](../Research_V6/README.md) goes further by other routes: it proves that the averaged derivative has full rank at every prime p ≡ 1 (mod 3), gives several weaker sufficient tests at a corrected state, and, for p ≡ 7, 19 (mod 24), writes down an explicit correction whose linear error is bounded at every prime. The universal statement is still open.
+Two papers go further by other routes. [PhaseDesigns](../PhaseDesigns.pdf), Part III, proves that the averaged derivative has full rank at every prime p ≡ 1 (mod 3). [Toward every prime](../Every_Prime/README.md) gives sufficient tests at a corrected state and, for p ≡ 7, 19 (mod 24), an explicit correction whose linear error is bounded at every prime p ≥ 5011. The universal statement is still open.
 
 Run `python3 -B check_large.py 9973` (about 17 minutes, 3.3 GB of memory), `python3 -B sigma_scan.py 9721` or `python3 -B limit_law.py 7759` inside that folder. They need NumPy and GCC with OpenMP.

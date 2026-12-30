@@ -1,6 +1,0 @@
-p=37 d=2: avg G eig [0.4116,1.9531] grad 40.68 ThmB+ frac 0.8370 (cap 0.954); col sums noniso 0.0748..0.1988 iso 0.1176; Grep 0.915997 vs 0.915997; Giso 1.834916 vs 1.834916
-p=73 d=4: avg G eig [0.2785,2.2567] grad 38.19 ThmB+ frac 0.9163 (cap 0.971); col sums noniso 0.1044..0.2488 iso 0.3735; Grep 0.958153 vs 0.958153; Giso 1.917058 vs 1.917058
-p=103 d=1: avg G eig [0.3757,2.1797] grad 37.27 ThmB+ frac 0.8196 (cap 0.927); col sums noniso 0.0912..0.2659 iso 0.3153; Grep 0.970497 vs 0.970497; Giso 1.941371 vs 1.941371
-p=499 d=1: avg G eig [0.2713,2.2754] grad 36.22 ThmB+ frac 0.8239 (cap 0.927); col sums noniso 0.1209..0.1971 iso 0.3359; Grep 0.993972 vs 0.993972; Giso 1.987960 vs 1.987960
-p=1213 d=2: avg G eig [0.2676,2.2787] grad 36.11 ThmB+ frac 0.8894 (cap 0.954); col sums noniso 0.1413..0.1970 iso 0.3246; Grep 0.997524 vs 0.997524; Giso 1.995051 vs 1.995051
-p=1231 d=1: avg G eig [0.2769,2.2835] grad 36.22 ThmB+ frac 0.8236 (cap 0.927); col sums noniso 0.1404..0.1921 iso 0.3297; Grep 0.997560 vs 0.997560; Giso 1.995123 vs 1.995123

@@ -1,6 +1,0 @@
-{"p": 4327, "PASS": true, "margin": 0.48532811601361847, "motion": 1.6010731075168963e-14, "defect": 3.786455028119663e-12, "variation": 0.014671883982595096, "radius": 6.410696722497653e-14, "equations": 722, "full_support": true, "moduli": 7, "seconds": 776.8}
-PASS 1 primes: 4327 to 4327; minimum margin 0.485328; all coordinates nonzero
-
-real	12m57.001s
-user	72m20.776s
-sys	0m14.237s

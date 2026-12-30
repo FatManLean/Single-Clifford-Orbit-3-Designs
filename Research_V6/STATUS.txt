@@ -1,7 +1,0 @@
-Single Clifford orbit designs | Extension through 5011
-Exact new certificates: 40 of 40
-Passed: [4339, 4357, 4363, 4423, 4441, 4447, 4483, 4507, 4513, 4519, 4549, 4561, 4567, 4591, 4597, 4603, 4621, 4639, 4651, 4657, 4663, 4723, 4729, 4759, 4783, 4789, 4801, 4813, 4831, 4861, 4903, 4909, 4933, 4951, 4957, 4969, 4987, 4993, 4999, 5011]
-Remaining: []
-Original PDFs and embedded files are preserved unchanged. The results here supersede their earlier coverage statements. Primes congruent to 2 modulo 3 use the cubic theorem. Independent review pending.
-Extract the included fast toolkit and run python3 -B engine/verify.py ../extension/cert_4339.json from its folder for a replay.
-The extension used the accelerated verifier only. This archive contains the original 4327 materials and the extension, not the historical repository corpus.

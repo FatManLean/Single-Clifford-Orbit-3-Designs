@@ -1,6 +1,6 @@
 # Fast generator and exact verifier
 
-These programs find and check full-support certificates about five to forty times faster than the earlier code. They produced every certificate in [`../certs`](../certs) from 4297 on. ChatGPT (GPT-6 Astra, OpenAI) wrote the generator, the kernel and the verifier; Claude moved them here, wrote `verify_all.py` and `kernel_test.py`, and generated the certificate for 4297. The unmodified toolkit is in [`Research_V6/speed`](../../Research_V6/speed), with its own [note](../../Research_V6/Certificate-4327.pdf) and logs.
+These programs find and check full-support certificates about five to forty times faster than the earlier code. They produced every certificate in [`../certs`](../certs) from 4297 on. ChatGPT (GPT-6 Astra, OpenAI) wrote the generator, the kernel and the verifier; Claude moved them here, wrote `verify_all.py` and `kernel_test.py`, and generated the certificate for 4297. [`receipts.jsonl`](receipts.jsonl) has the exact-check receipt and the SHA-256 of each certificate from 4339 through 5011. [`logs`](logs) has the timing and test records. The toolkit as delivered is in the Git history (commit `848d1ff`, folder `Research_V6/speed`).
 
 You need x86-64 Linux with AVX-512 IFMA (Intel Ice Lake or later, AMD Zen 4 or later), Python 3.10 or later, NumPy, SciPy (generator only) and GCC with OpenMP.
 
