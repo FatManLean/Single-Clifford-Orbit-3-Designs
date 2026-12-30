@@ -19,3 +19,8 @@ import CliffordOrbit
 #print axioms CliffordOrbit.paperMap_wc
 #print axioms CliffordOrbit.sqrt_mul_norm_paperMap_wc
 #print axioms CliffordOrbit.exists_fiducial_of_transfer_tests_wc
+#print axioms CliffordOrbit.lineTestD_wq
+#print axioms CliffordOrbit.fderiv_redResidual_wc
+#print axioms CliffordOrbit.norm_Φp
+#print axioms CliffordOrbit.fderiv_paperMap_Φp
+#print axioms CliffordOrbit.exists_fiducial_paper

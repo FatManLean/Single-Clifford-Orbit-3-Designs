@@ -7,3 +7,5 @@ import CliffordOrbit.Paper
 import CliffordOrbit.Corollary
 import CliffordOrbit.Conditional
 import CliffordOrbit.Quartic
+import CliffordOrbit.Derivative
+import CliffordOrbit.Horizontal

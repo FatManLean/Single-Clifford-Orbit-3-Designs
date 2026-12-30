@@ -5,7 +5,7 @@ This folder is a Lean 4 project with Mathlib. It holds four results so far:
 1. **Every prime $p \equiv 2 \pmod 3$** ([`TwoModThree.lean`](CliffordOrbit/TwoModThree.lean)): one explicit unit vector passes every line test of [PhaseDesigns.pdf](../PhaseDesigns.pdf), Part I. No prime is checked one at a time.
 2. **Local existence for every prime** ([`Existence.lean`](CliffordOrbit/Existence.lean), [`Certificate.lean`](CliffordOrbit/Certificate.lean)): explicit bounds at one state give an exact fiducial, for any prime. See [below](#local-existence-for-every-prime).
 3. **Part K, Theorem 3** ([`TransferTest.lean`](CliffordOrbit/TransferTest.lean)): the six-column transfer test of page K5, which certifies $G \succ bI$ from small matrices. See [below](#part-k-theorem-3).
-4. **The conditional theorem for $p \equiv 7, 19 \pmod{24}$** ([`Rows.lean`](CliffordOrbit/Rows.lean), [`Paper.lean`](CliffordOrbit/Paper.lean), [`Corollary.lean`](CliffordOrbit/Corollary.lean), [`Conditional.lean`](CliffordOrbit/Conditional.lean), [`Quartic.lean`](CliffordOrbit/Quartic.lean)): pages I2, I7, K5 and K6 of [Toward every prime](../Every_Prime/Every-Prime.pdf), assembled. The paper's own map $F$ is defined in Lean as written. Every input that the paper does not prove, or that Lean cannot yet formalize, is a named hypothesis. See [below](#the-conditional-theorem-for-p--7-19-mod-24).
+4. **The conditional theorem for $p \equiv 7, 19 \pmod{24}$** ([`Rows.lean`](CliffordOrbit/Rows.lean), [`Paper.lean`](CliffordOrbit/Paper.lean), [`Corollary.lean`](CliffordOrbit/Corollary.lean), [`Conditional.lean`](CliffordOrbit/Conditional.lean), [`Quartic.lean`](CliffordOrbit/Quartic.lean), [`Derivative.lean`](CliffordOrbit/Derivative.lean), [`Horizontal.lean`](CliffordOrbit/Horizontal.lean)): pages I2, I7, K5 and K6 of [Toward every prime](../Every_Prime/Every-Prime.pdf), assembled. The paper's own map $F$ is defined in Lean as written. Every input that the paper does not prove, or that Lean cannot yet formalize, is a named hypothesis. See [below](#the-conditional-theorem-for-p--7-19-mod-24).
 
 The first, second and fourth have the prime $p$ as a variable. The third is a statement about real matrices of any size.
 
@@ -101,13 +101,13 @@ Before the Lean proof, the statement was tested on 1,584 random instances where 
 | --- | --- | --- |
 | `hcover`: the rows cover every $s \ne 0, -1$ up to permutation and scaling | I2 | true for the paper's choice of one representative per class |
 | `hw`: $\lVert w\rVert = 1$ | I2 | **proved in Lean** for $w_c$ (`norm_wc`) |
-| `hΦ`: $\lVert\Phi\rVert \le 1$ | I2 | true for an orthonormal basis |
+| `hΦ`: $\lVert\Phi\rVert \le 1$ | I2 | **proved in Lean** for the paper's basis $d_t, i\,d_t$ (`norm_Φp`) |
 | `hdisp`: $\sqrt p\,\lVert h\rVert < 1/3$ | Theorem 1, I3 | proved in the paper, not formalized |
 | `hlin`: $\sqrt p\,\lVert F(w) + Jh\rVert \le .52\,\lVert F(w)\rVert$ | Theorem 1 | proved in the paper by a monodromy and weight argument, which Mathlib cannot express yet |
 | `hFw`: $\sqrt p\,\lVert F(w)\rVert \le 1.637$ | I2, I7 | **proved in Lean** for $w_c$ with at most $(p+5)/6$ rows (`sqrt_mul_norm_paperMap_wc`) |
 | `hHess`: horizontal Hessian $\le 95\sqrt p$ on the ball of radius $.021/\sqrt p$ | I7, *PhaseDesigns* Part III §8 | proved in the paper, not formalized |
-| `hA`: $J + \Delta$ is the derivative at $y$ | K6 | the definition of $\Delta$ |
-| `hG`: $JJ^\top = 36G$ with $G = \begin{pmatrix} L + U_0C_0U_0^\top & B \\ B^\top & D \end{pmatrix}$ | I2, K2–K4 | proved in the paper for these two classes, not formalized |
+| `hA`: $J + \Delta$ is the derivative at $y$ | K6 | **proved in Lean**: $J$ is the derivative at $w_c$ (`fderiv_paperMap_Φp`) and $\Delta$ is defined as the change from $w_c$ to $y$ |
+| `hG`: $JJ^\top = 36G$ with $G = \begin{pmatrix} L + U_0C_0U_0^\top & B \\ B^\top & D \end{pmatrix}$ | I2, K2–K4 | proved in the paper for these two classes; in Lean $J$ is now the explicit matrix of cubic sums, and computing $JJ^\top$ is the next step |
 | `hL`, `hD`, `hS`, `hH`, `hHK`: Theorem 3's tests with $b = .16$, including the core bound $L \succeq aI$ | K5, K7 | checked exactly at the 24 primes from 5011 to 5779; **open for all primes** |
 | `hN`: $N_{4/5} \le .38$ | I7, K6 | **open**; .328 at 5023 in floating point |
 | `hR`: $R \le 16/625$ | K6 | **open**; about .0156 at 5023 in floating point |
@@ -115,6 +115,8 @@ Before the Lean proof, the statement was tested on 1,584 random instances where 
 So the theorem reduces existence at these primes to the three open inequalities in bold, plus inputs that the paper proves but that are not yet formalized. The congruence class enters only through those inputs, so it is not a hypothesis of the Lean theorem. The bound $p \ge 4900$ gives $\sqrt p \ge 70$, which is all the arithmetic of page I7 needs; the paper's range is $p \ge 5011$.
 
 **The quartic state** ([`Quartic.lean`](CliffordOrbit/Quartic.lean)). For every prime $p \ge 5$, every $c \ne 0$ and every row $s \ne 0, -1$, `lineTest_wq` proves $R_s(w_c) = (3p-2)/p^2$ for $w_c(j) = e(-cj^4)/\sqrt p$. Hence $F_v(w_c) = \delta = 4(p-1)/(p(p+2))$ in every row (`paperRow_wq`), as page I2 states. With $J = h\mathbf 1 + qd$, $d = (1+2s, -2-s, 1-s)$, the quartic phases of a pair combine to $e(3cs(s+1)\,a h(36q^2 - a^2))$, so the sum over $h$ keeps exactly the $3p - 2$ pairs with $a = 0$ or $q = \pm a/6$. `exists_fiducial_of_transfer_tests_wc` is the conditional theorem at $w = w_c$, with these two hypotheses removed.
+
+**The derivative at the quartic state** ([`Derivative.lean`](CliffordOrbit/Derivative.lean), [`Horizontal.lean`](CliffordOrbit/Horizontal.lean)). This is *PhaseDesigns*, Part II, Section 1. For $t \ne 0$ put $d_t(j) = w_c(j)e(tj)$ and $B_v(q) = \sum_{u_1+u_2+u_3=0,\ C(v)C(u)=q} e(v\cdot u/6)$ with $C(u) = u_1u_2u_3$. `lineTestD_wq` proves that the line test changes at rate $(3/p^2)(\alpha B + \overline{\alpha B})$ along $\alpha d_t$, with $B = B_v(2t^4/(3c))$. Each of the six marked positions of a pair reduces to the same cubic sum, after reparametrizing, rescaling by $\pm t$ and permuting. So the paper's map has derivative $6\operatorname{Re}B/p$ along $d_t$ and $-6\operatorname{Im}B/p$ along $i\,d_t$ (`fderiv_redResidual_wc`). The vectors $d_t, i\,d_t$ are an orthonormal basis (`norm_Φp`, by Parseval), and in this basis the derivative at $w_c$ is the explicit matrix `Jp` (`fderiv_paperMap_Φp`). `exists_fiducial_paper` is the conditional theorem in these coordinates: $w = w_c$, $\Phi$ is the paper's basis, $J$ is `Jp`, and $\Delta$ is the actual change of the derivative from $w_c$ to $y = w_c + \Phi h$.
 
 Two shorter versions are in the same file: `exists_fiducial_of_K6` assumes $G \succ .16\,I$ directly in place of Theorem 3's tests, and `exists_fiducial_of_I7` assumes a right inverse of norm at most $1/2$ in place of $G$ and $R$.
 
@@ -128,7 +130,7 @@ lake build
 lake env lean Check.lean  # prints the axioms the theorem uses
 ```
 
-[check.log](check.log) is the output of the last two commands here. Every theorem listed there, including `exists_fiducial`, `exists_fiducial_of_certificate`, `transfer_test`, `right_inverse_K6`, `exists_fiducial_of_transfer_tests` and `exists_fiducial_of_transfer_tests_wc`, depends only on `[propext, Classical.choice, Quot.sound]`.
+[check.log](check.log) is the output of the last two commands here. Every theorem listed there, including `exists_fiducial`, `exists_fiducial_of_certificate`, `transfer_test`, `right_inverse_K6`, `exists_fiducial_of_transfer_tests`, `exists_fiducial_of_transfer_tests_wc` and `exists_fiducial_paper`, depends only on `[propext, Classical.choice, Quot.sound]`.
 
 These are Lean's three standard axioms. The files use no `sorry`, no `native_decide` and no added axioms. Lean is 4.24.0 ([lean-toolchain](lean-toolchain)), Mathlib is the tag v4.24.0, and [lake-manifest.json](lake-manifest.json) pins every dependency.
 
