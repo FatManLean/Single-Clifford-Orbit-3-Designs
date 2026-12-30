@@ -46,4 +46,4 @@ The numeric audit works from the rational centers using Weyl sums and central di
 
 In the dimension 73 files the nonzero labels are indexed by powers of 5. In all cases the zero label comes first and the next class contains 1. The integer programs use real coordinates. Floating point proposes inverses and subspaces. The exact inequalities after quantization determine acceptance.
 
-The software and research data retain their separate licensing terms. See LICENSE and LICENSE-MIT. This archive is a standalone research supplement.
+Everything in this folder, programs included, is licensed under CC BY 4.0. See LICENSE. This archive is a standalone research supplement.

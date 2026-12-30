@@ -13,7 +13,6 @@ def check_inventory():
         '.zenodo.json',
         'CITATION.cff',
         'LICENSE',
-        'LICENSE-MIT',
         'PhaseChecks.py',
         'PhaseDesigns.pdf',
         'PhaseDesigns.tex',

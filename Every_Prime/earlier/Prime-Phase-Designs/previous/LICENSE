@@ -1,37 +1,17 @@
-Licensing for One Clifford orbit in 53 prime dimensions
-======================================================
+One Clifford orbit in 53 prime dimensions
 
-FatManLean grants the following licenses to the extent of the rights
-FatManLean holds in this distribution.
-
-Software
---------
-All project Python and C source files (*.py and *.c), including the
-verification programs and the hybrid49 experiment, use the MIT License.
-The full terms are in LICENSE-MIT.
-
-Research data
--------------
-The numerical and verification data are licensed under Creative Commons
-Attribution 4.0 International (CC BY 4.0).
-https://creativecommons.org/licenses/by/4.0/
-Legal terms: https://creativecommons.org/licenses/by/4.0/legalcode.en
-
-This covers witnesses.json, verification.txt, midpoint.txt, audit.txt,
-Dense_Check/centers.json, Dense_Check/results.txt, the numerical files in
-Dense_Check/source-vectors.zip, and Dense_Check/hybrid49/htables_49.json.
+Everything in this folder, including the manuscripts, LaTeX sources,
+Markdown texts, programs and data, is licensed by FatManLean under
+Creative Commons Attribution 4.0 International (CC BY 4.0), the same
+license as the rest of the repository. The full terms are in the LICENSE
+file at the top of the repository and at
+https://creativecommons.org/licenses/by/4.0/legalcode.en
 
 Suggested attribution:
-FatManLean (2026), One Clifford orbit in 53 prime dimensions, research data.
+FatManLean (2026), One Clifford orbit in 53 prime dimensions.
 https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
-When sharing covered data, retain appropriate credit, the license link
-and any existing notices, and indicate changes. No claim is made to
-exclusive rights in facts, mathematical results or public-domain material.
-
-Manuscripts and notes
----------------------
-The PDF manuscripts, their LaTeX sources and the Markdown texts are
-outside these grants. No additional reuse license is granted here for
-those works. Third-party material remains subject to its own terms.
+Third-party material remains subject to its own terms. No claim is made
+to exclusive rights in facts, mathematical results or public-domain
+material.

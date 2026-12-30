@@ -1,5 +1,5 @@
 from mean import setup,optimum
-"""Numerical directional diagnostics adapted from the enclosed MIT toolkit."""
+"""Numerical directional diagnostics adapted from the enclosed toolkit."""
 import time
 start=time.perf_counter()
 import os,sys,subprocess,json,math,ctypes as ct

@@ -47,6 +47,6 @@ OPENBLAS_NUM_THREADS=1 python3 -B experiment.py
 
 The optional discovery program quartic/search.py also uses SciPy. All certificate inputs are already supplied. The paper is typeset with pdfLaTeX from [Quartic-Correction.tex](Quartic-Correction.tex).
 
-The prior/ folder contains the earlier manuscript and its unmodified verification package, including the 53-prime data from [FatManLean's repository](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/tree/be94faa9bbb1348565289c967c9135f7405657ff). The present verifier adapts the earlier MIT-licensed code. The earlier package has its own instructions. Its files are unnecessary for running the new checks.
+The prior/ folder contains the earlier manuscript and its unmodified verification package, including the 53-prime data from [FatManLean's repository](https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs/tree/be94faa9bbb1348565289c967c9135f7405657ff). The present verifier adapts the earlier code. Everything here is under CC BY 4.0; see LICENSE. The earlier package has its own instructions. Its files are unnecessary for running the new checks.
 
 FatManLean directed the work. ChatGPT developed the mathematical arguments, programs and manuscript. Wolfram Language checked selected constants. The source paper and additional references are listed in the manuscript. Replaying the calculations is separate from independent mathematical review.

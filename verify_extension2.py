@@ -8,7 +8,7 @@ The first command requires full coverage. The second checks the specified
 inclusive interval. A range may be supplied with the full file or a subset.
 
 Second extension, generated with Claude for the FatManLean project. Same format,
-support size and checks as verify_extension.py. See LICENSE-MIT.
+support size and checks as verify_extension.py. See LICENSE (CC BY 4.0).
 """
 import argparse
 import json

@@ -89,4 +89,4 @@ The exact tests of Part K were rerun at 5023 and 5743 with identical output.
 
 The notes as they were delivered, before this reorganization, are in the Git history: folder `Research_V6` of commit `848d1ff`.
 
-ChatGPT (GPT-6 Astra, OpenAI) wrote the eleven parts and their programs under FatManLean's direction. Claude (Anthropic) reviewed, corrected and arranged them. The text is under CC BY 4.0 and the code under the MIT license ([LICENSE](../LICENSE)).
+ChatGPT (GPT-6 Astra, OpenAI) wrote the eleven parts and their programs under FatManLean's direction. Claude (Anthropic) reviewed, corrected and arranged them. The text and the code are under CC BY 4.0 ([LICENSE](../LICENSE)).

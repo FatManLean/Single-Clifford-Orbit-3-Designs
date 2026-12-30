@@ -1,5 +1,5 @@
 """Numerical diagnostics for the extension certificates. Not part of the proof.
-Needs NumPy and SciPy. Generated with Claude for the FatManLean project. See LICENSE-MIT.
+Needs NumPy and SciPy. Generated with Claude for the FatManLean project. See LICENSE (CC BY 4.0).
 For each record: support pattern statistics, coefficient statistics, singular values of the
 square active Jacobian and of the full Jacobian at the rounded center, float residuals,
 and the exact contraction margins when supplied in a rows file.

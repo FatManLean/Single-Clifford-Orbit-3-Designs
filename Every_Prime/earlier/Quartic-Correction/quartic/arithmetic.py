@@ -1,4 +1,4 @@
-"""Integer routines adapted from the FatManLean dense verifier, MIT."""
+"""Integer routines adapted from the FatManLean dense verifier, CC BY 4.0."""
 from itertools import permutations
 
 L = 10**12  # box radius 1/L

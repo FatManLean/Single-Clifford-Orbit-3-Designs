@@ -4,7 +4,7 @@ _H=_P(__file__).resolve().parents
 sys.path.insert(0,str(_H[1]/'phase_averages'));sys.path.insert(0,str(_H[1]/'explicit_correction'))
 
 from mean import setup,optimum
-"""Numerical directional diagnostics adapted from the enclosed MIT toolkit."""
+"""Numerical directional diagnostics adapted from the enclosed toolkit."""
 import time
 start=time.perf_counter()
 import os,sys,subprocess,json,math,ctypes as ct

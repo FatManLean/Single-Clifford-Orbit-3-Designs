@@ -1,17 +1,17 @@
 Real solutions and the Clifford design resultant
 
-To the extent of rights held by FatManLean, the Python and C++ software
-in this distribution is available under the MIT License in LICENSE-MIT.
-The research data, including the numerical inputs and
-calculation logs, are available under Creative Commons Attribution 4.0
-International (CC BY 4.0).
-https://creativecommons.org/licenses/by/4.0/
+Everything in this folder, including the manuscripts, LaTeX sources,
+Markdown texts, programs and data, is licensed by FatManLean under
+Creative Commons Attribution 4.0 International (CC BY 4.0), the same
+license as the rest of the repository. The full terms are in the LICENSE
+file at the top of the repository and at
 https://creativecommons.org/licenses/by/4.0/legalcode.en
 
-Credit FatManLean, Real solutions and the Clifford design resultant, research
-data, and identify changes when redistributing data. The earlier work in
-prior/ retains its existing notices and attribution.
+Suggested attribution:
+FatManLean (2026), Real solutions and the Clifford design resultant.
+https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
-The PDF manuscripts, LaTeX sources and Markdown texts are outside these
-grants. Third-party material remains subject to its own terms. No
-exclusive rights in mathematical facts or results are claimed.
+Third-party material remains subject to its own terms. No claim is made
+to exclusive rights in facts, mathematical results or public-domain
+material.

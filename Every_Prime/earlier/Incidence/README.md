@@ -50,4 +50,4 @@ The scripts need no online input. The 49 centers specify dyadic starting points.
 | derivative.py, derivative.txt | Numerical comparison of one directional derivative per sampled dimension and runtime checks in the integer kernel. |
 | replay.py, SHA256SUMS | Verification driver and integrity manifest excluding itself. |
 | prior/Degree.zip | Previous note and nested earlier research archives, each with its own verification instructions and notices. The new driver checks the prior archive digest. Prior numerical proofs are separate. |
-| LICENSE, LICENSE-MIT | Terms for software and research data. |
+| LICENSE | CC BY 4.0 terms for everything in this folder. |
