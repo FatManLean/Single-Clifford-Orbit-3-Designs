@@ -24,3 +24,6 @@ import CliffordOrbit
 #print axioms CliffordOrbit.norm_Φp
 #print axioms CliffordOrbit.fderiv_paperMap_Φp
 #print axioms CliffordOrbit.exists_fiducial_paper
+#print axioms CliffordOrbit.sum_fourth_power
+#print axioms CliffordOrbit.Jp_mul_transpose
+#print axioms CliffordOrbit.exists_fiducial_gram

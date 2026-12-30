@@ -1,5 +1,5 @@
 $ lake build
-Build completed successfully (2446 jobs).
+Build completed successfully (2447 jobs).
 $ lake env lean Check.lean
 'CliffordOrbit.exists_fiducial' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CliffordOrbit.lineTest_yfun_one' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -24,3 +24,6 @@ $ lake env lean Check.lean
 'CliffordOrbit.norm_Φp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CliffordOrbit.fderiv_paperMap_Φp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CliffordOrbit.exists_fiducial_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.sum_fourth_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.Jp_mul_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.exists_fiducial_gram' depends on axioms: [propext, Classical.choice, Quot.sound]

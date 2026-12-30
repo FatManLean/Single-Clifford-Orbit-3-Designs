@@ -9,3 +9,4 @@ import CliffordOrbit.Conditional
 import CliffordOrbit.Quartic
 import CliffordOrbit.Derivative
 import CliffordOrbit.Horizontal
+import CliffordOrbit.Gram
