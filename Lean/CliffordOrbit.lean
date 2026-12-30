@@ -6,3 +6,4 @@ import CliffordOrbit.Rows
 import CliffordOrbit.Paper
 import CliffordOrbit.Corollary
 import CliffordOrbit.Conditional
+import CliffordOrbit.Quartic

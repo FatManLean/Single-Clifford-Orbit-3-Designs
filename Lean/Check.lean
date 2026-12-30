@@ -15,3 +15,7 @@ import CliffordOrbit
 #print axioms CliffordOrbit.exists_fiducial_of_I7
 #print axioms CliffordOrbit.exists_fiducial_of_K6
 #print axioms CliffordOrbit.exists_fiducial_of_transfer_tests
+#print axioms CliffordOrbit.lineTest_wq
+#print axioms CliffordOrbit.paperMap_wc
+#print axioms CliffordOrbit.sqrt_mul_norm_paperMap_wc
+#print axioms CliffordOrbit.exists_fiducial_of_transfer_tests_wc
