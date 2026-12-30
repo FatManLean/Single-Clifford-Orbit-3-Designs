@@ -13,6 +13,7 @@
 - A [Lean 4 proof](Lean/README.md), checked with Mathlib, that for every prime $p \ge 5$ with $p \equiv 2 \pmod 3$ one explicit unit vector passes every line test of [Theorem 1](PhaseDesigns.pdf), with $p$ a variable. It uses only Lean's standard axioms. The criterion that turns the line tests into the 3-design property is the published one of Zhu et al., cited and not formalized.
 - The existence step of [Toward every prime](Every_Prime/Every-Prime.pdf), page I7, is also [proved in Lean](Lean/README.md#local-existence-for-every-prime) for every prime: explicit bounds at one state give an exact fiducial. This is the first piece of a conditional theorem for $p \equiv 1 \pmod 3$.
 - [Part K's Theorem 3](Lean/README.md#part-k-theorem-3), the six-column transfer test, is proved in Lean as well.
+- The [conditional theorem for $p \equiv 7, 19 \pmod{24}$](Lean/README.md#the-conditional-theorem-for-p--7-19-mod-24) is assembled in Lean from pages I2, I7, K5 and K6, for the paper's own map $F$. It reduces existence at these primes to three open inequalities (Theorem 3's tests with the core bound, $N_{4/5} \le .38$ and $R \le 16/625$) and to inputs the paper proves that are not yet formalized, each a named hypothesis.
 
 **What changed on 29 December 2026**
 

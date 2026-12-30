@@ -2,3 +2,7 @@ import CliffordOrbit.TwoModThree
 import CliffordOrbit.Existence
 import CliffordOrbit.Certificate
 import CliffordOrbit.TransferTest
+import CliffordOrbit.Rows
+import CliffordOrbit.Paper
+import CliffordOrbit.Corollary
+import CliffordOrbit.Conditional

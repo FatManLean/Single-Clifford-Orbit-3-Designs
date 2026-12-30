@@ -82,7 +82,7 @@ The exact tests of Part K were rerun at 5023 and 5743 with identical output. Eve
 
 [`lean/Radius.lean`](lean/Radius.lean) proves in Lean 4 the scalar step of the two-vector test on page M12: its conditions on the radius can be met exactly when $Ce<h(m-h)$ with $h=\min(d,m/2,CT)$. It was the first formal piece of the project. The geometric inputs and the all-primes bounds are not formalized. See its [README](lean/README.md).
 
-The existence step of page I7 is proved in Lean, for every prime, in [`../Lean`](../Lean/README.md#local-existence-for-every-prime): explicit bounds at one state give an exact fiducial. Part K's Theorem 3, the six-column transfer test, is proved there too, for real matrices of any size. Connecting both to the three conditions of Part K, through the corollary on page K6, is the next formal step.
+The existence step of page I7 is proved in Lean, for every prime, in [`../Lean`](../Lean/README.md#local-existence-for-every-prime): explicit bounds at one state give an exact fiducial. Part K's Theorem 3, the six-column transfer test, is proved there too, for real matrices of any size. Both are connected, through the corollary on page K6, in a [conditional theorem for $p \equiv 7, 19 \pmod{24}$](../Lean/README.md#the-conditional-theorem-for-p--7-19-mod-24). It is stated for the map $F$ of page I2, and every input not proved in Lean is a named hypothesis.
 
 ## Earlier drafts
 

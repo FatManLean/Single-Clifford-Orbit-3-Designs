@@ -1,12 +1,13 @@
 # Lean 4 proofs
 
-This folder is a Lean 4 project with Mathlib. It holds three results so far:
+This folder is a Lean 4 project with Mathlib. It holds four results so far:
 
 1. **Every prime $p \equiv 2 \pmod 3$** ([`TwoModThree.lean`](CliffordOrbit/TwoModThree.lean)): one explicit unit vector passes every line test of [PhaseDesigns.pdf](../PhaseDesigns.pdf), Part I. No prime is checked one at a time.
-2. **Local existence for every prime** ([`Existence.lean`](CliffordOrbit/Existence.lean), [`Certificate.lean`](CliffordOrbit/Certificate.lean)): the existence step on page I7 of [Toward every prime](../Every_Prime/Every-Prime.pdf). Explicit bounds at one state give an exact fiducial. This is the first piece of the conditional theorem for $p \equiv 1 \pmod 3$; see [below](#local-existence-for-every-prime).
+2. **Local existence for every prime** ([`Existence.lean`](CliffordOrbit/Existence.lean), [`Certificate.lean`](CliffordOrbit/Certificate.lean)): explicit bounds at one state give an exact fiducial, for any prime. See [below](#local-existence-for-every-prime).
 3. **Part K, Theorem 3** ([`TransferTest.lean`](CliffordOrbit/TransferTest.lean)): the six-column transfer test of page K5, which certifies $G \succ bI$ from small matrices. See [below](#part-k-theorem-3).
+4. **The conditional theorem for $p \equiv 7, 19 \pmod{24}$** ([`Rows.lean`](CliffordOrbit/Rows.lean), [`Paper.lean`](CliffordOrbit/Paper.lean), [`Corollary.lean`](CliffordOrbit/Corollary.lean), [`Conditional.lean`](CliffordOrbit/Conditional.lean)): pages I2, I7, K5 and K6 of [Toward every prime](../Every_Prime/Every-Prime.pdf), assembled. The paper's own map $F$ is defined in Lean as written. Every input that the paper does not prove, or that Lean cannot yet formalize, is a named hypothesis. See [below](#the-conditional-theorem-for-p--7-19-mod-24).
 
-The first two have the prime $p$ as a variable. The third is a statement about real matrices of any size.
+The first, second and fourth have the prime $p$ as a variable. The third is a statement about real matrices of any size.
 
 ## The theorem
 
@@ -53,7 +54,7 @@ The lemmas follow Part I of the paper.
 
 Then some unit vector has every line test equal to $3/(p+2)$. The proof is the contraction argument of page I7: $x \mapsto x - B(F x)$ maps the ball inside $y + \operatorname{range} B$ to itself and contracts it ([`exists_zero_of_newton`](CliffordOrbit/Existence.lean), with the quadratic Taylor bound of the paper's radial integration). The zero is not $0$ because $t < \lVert y\rVert$, and every line test is real, so normalizing gives the fiducial.
 
-**What this does not yet include.** For $p \equiv 7, 19 \pmod{24}$ the paper supplies these inputs at the state $y = w + h_{4/5}$ from the core inequality, the matrix test of Part K, $\lVert A - J\rVert_{S_4} \le .4$ and $N_{4/5} \le .38$. Part K's Theorem 3 is now formalized ([below](#part-k-theorem-3)). Still to formalize: its corollary on page K6, which turns $G \succ bI$ and the Schatten bound into the singular-value bound used here, and the conversion between the paper's normalization and this residual map. Two inputs on that route cannot be formalized with Mathlib as it stands and will enter as stated hypotheses: Part I's Theorem 1, whose proof uses a monodromy and weight argument, and the curvature bound 95 from PhaseDesigns, Part III, Section 8.
+For $p \equiv 7, 19 \pmod{24}$ these inputs are assembled from the paper's in the [conditional theorem](#the-conditional-theorem-for-p--7-19-mod-24).
 
 ## Part K, Theorem 3
 
@@ -83,6 +84,37 @@ The proof follows the paper's two steps but works with quadratic forms instead o
 
 Before the Lean proof, the statement was tested on 1,584 random instances where all three tests held. $G \succ bI$ held in every one, and so did $W_0^\top X^{-1} W_0 \preceq H$.
 
+## The conditional theorem for p ≡ 7, 19 (mod 24)
+
+`CliffordOrbit.exists_fiducial_of_transfer_tests` ([`Conditional.lean`](CliffordOrbit/Conditional.lean)) concludes, for a prime $p \ge 4900$, that some unit vector has every line test equal to $3/(p+2)$. It is stated for the paper's own map $F$ (`paperMap`), restricted to the horizontal space through the state $y = w + h$. The paper takes $w = w_c$, $h = h_{4/5}$, $J = DF(w)|_W$, $A = DF(y)|_W$ and $\Delta = A - J$, with $W = w^{\perp_{\mathbb C}}$ given by an orthonormal basis $\Phi$. The Lean theorem holds for any $w$, $\Phi$, $h$, $J$, $\Delta$ that meet its hypotheses.
+
+**Proved in Lean, with no hypotheses beyond the statement:**
+
+- `paperRow_eq` ([`Paper.lean`](CliffordOrbit/Paper.lean)): page I2's row $F_v(x) = \sum_{u \in \mathbb F_p^2} \prod_i f_x(v_i u) - \frac{3p}{p+2}\lVert x\rVert^6$, with $f_x(a,b) = \sum_j x_{j-a/2}\overline{x_{j+a/2}}\,e(bj)$, equals $p\,R_v(x) - \frac{3p}{p+2}\lVert x\rVert^6$. So the paper's map is the line-test residual, scaled by $p$ (`paperMap_eq`). It is smooth (`contDiff_redResidual`).
+- `lineTest_of_reflTransGen` ([`Rows.lean`](CliffordOrbit/Rows.lean)): permuting or scaling the direction $v$ leaves every line test unchanged, for every vector. So one row per class, as in the paper, is enough: a zero of the reduced map passes every line test (`fiducial_of_redResidual_zero`).
+- `right_inverse_K6` ([`Corollary.lean`](CliffordOrbit/Corollary.lean)): the corollary on page K6. If $JJ^\top = 36G$, $G \succ .16\,I$ and $R = \sum_{u,v}\left(\sum_j \Delta_{uj}\Delta_{vj}\right)^2 \le 16/625$, then $A = J + \Delta$ has a right inverse of norm at most $1/2$, that is $\sigma(A) \ge 2$. The steps are $\lVert J^\top g\rVert^2 \ge 36b\lVert g\rVert^2$ and $\lVert \Delta^\top g\rVert^4 \le R\lVert g\rVert^4$; `right_inverse_of_gram` is the general version.
+- `exists_fiducial_of_I7` ([`Conditional.lean`](CliffordOrbit/Conditional.lean)): the argument of page I7. The Hessian bound gives the Lipschitz constant of the derivative, $\lVert B\rVert\cdot 95\sqrt p\cdot t/\sqrt p \le .9975 < 1$ with $t = .021$, and the residual at $y$ is small enough for the contraction.
+
+**Hypotheses of the theorem.** The theorem assumes each of these; the last column says where each stands.
+
+| Hypothesis in Lean | Paper | Status |
+| --- | --- | --- |
+| `hcover`: the rows cover every $s \ne 0, -1$ up to permutation and scaling | I2 | true for the paper's choice of one representative per class |
+| `hw`, `hΦ`: $\lVert w\rVert = 1$, $\lVert\Phi\rVert \le 1$ | I2 | elementary for $w_c$ and an orthonormal basis |
+| `hdisp`: $\sqrt p\,\lVert h\rVert < 1/3$ | Theorem 1, I3 | proved in the paper, not formalized |
+| `hlin`: $\sqrt p\,\lVert F(w) + Jh\rVert \le .52\,\lVert F(w)\rVert$ | Theorem 1 | proved in the paper by a monodromy and weight argument, which Mathlib cannot express yet |
+| `hFw`: $\sqrt p\,\lVert F(w)\rVert \le 1.637$ | I2, I7 | proved in the paper from $F(w) = \delta\mathbf 1$, not formalized |
+| `hHess`: horizontal Hessian $\le 95\sqrt p$ on the ball of radius $.021/\sqrt p$ | I7, *PhaseDesigns* Part III §8 | proved in the paper, not formalized |
+| `hA`: $J + \Delta$ is the derivative at $y$ | K6 | the definition of $\Delta$ |
+| `hG`: $JJ^\top = 36G$ with $G = \begin{pmatrix} L + U_0C_0U_0^\top & B \\ B^\top & D \end{pmatrix}$ | I2, K2–K4 | proved in the paper for these two classes, not formalized |
+| `hL`, `hD`, `hS`, `hH`, `hHK`: Theorem 3's tests with $b = .16$, including the core bound $L \succeq aI$ | K5, K7 | checked exactly at the 24 primes from 5011 to 5779; **open for all primes** |
+| `hN`: $N_{4/5} \le .38$ | I7, K6 | **open**; .328 at 5023 in floating point |
+| `hR`: $R \le 16/625$ | K6 | **open**; about .0156 at 5023 in floating point |
+
+So the theorem reduces existence at these primes to the three open inequalities in bold, plus inputs that the paper proves but that are not yet formalized. The congruence class enters only through those inputs, so it is not a hypothesis of the Lean theorem. The bound $p \ge 4900$ gives $\sqrt p \ge 70$, which is all the arithmetic of page I7 needs; the paper's range is $p \ge 5011$.
+
+Two shorter versions are in the same file: `exists_fiducial_of_K6` assumes $G \succ .16\,I$ directly in place of Theorem 3's tests, and `exists_fiducial_of_I7` assumes a right inverse of norm at most $1/2$ in place of $G$ and $R$.
+
 ## Check it
 
 You need [elan](https://github.com/leanprover/elan). From this folder:
@@ -93,17 +125,11 @@ lake build
 lake env lean Check.lean  # prints the axioms the theorem uses
 ```
 
-[check.log](check.log) is the output of the last two commands here:
-
-```
-'CliffordOrbit.exists_fiducial' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CliffordOrbit.exists_fiducial_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
-'CliffordOrbit.Transfer.transfer_test' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
+[check.log](check.log) is the output of the last two commands here. Every theorem listed there, including `exists_fiducial`, `exists_fiducial_of_certificate`, `transfer_test`, `right_inverse_K6` and `exists_fiducial_of_transfer_tests`, depends only on `[propext, Classical.choice, Quot.sound]`.
 
 These are Lean's three standard axioms. The files use no `sorry`, no `native_decide` and no added axioms. Lean is 4.24.0 ([lean-toolchain](lean-toolchain)), Mathlib is the tag v4.24.0, and [lake-manifest.json](lake-manifest.json) pins every dependency.
 
-The build here compiled the needed part of Mathlib from source, about 2,200 files, because the prebuilt download was not reachable. With the download, `lake build` should only need to compile this project's file, which takes about a minute here.
+The build here compiled the needed part of Mathlib from source, about 2,200 files, because the prebuilt download was not reachable. With the download, `lake build` should only need to compile this project's files, which takes a few minutes here. The slowest proofs are `det_ne` and `pair_eval` in `TwoModThree.lean` (20 and 15 field computations); the 64-case count `kappa_sum` takes under 2 seconds.
 
 Before writing the Lean proof, every step was checked numerically: the exact formula for $R_s(y_1)$ by brute force at $p = 5, 11, 17$, and all 64 subset contributions at $p = 11, 17, 23$ for every $s$.
 

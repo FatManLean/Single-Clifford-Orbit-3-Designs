@@ -1,8 +1,17 @@
 $ lake build
-Build completed successfully (2438 jobs).
+Build completed successfully (2442 jobs).
 $ lake env lean Check.lean
 'CliffordOrbit.exists_fiducial' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CliffordOrbit.lineTest_yfun_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CliffordOrbit.exists_zero_of_newton' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CliffordOrbit.exists_fiducial_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CliffordOrbit.Transfer.transfer_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.lineTest_of_reflTransGen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.exists_fiducial_of_horizontal_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.paperRow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.paperMap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.Corollary.right_inverse_of_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.Corollary.right_inverse_K6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.exists_fiducial_of_I7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.exists_fiducial_of_K6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.exists_fiducial_of_transfer_tests' depends on axioms: [propext, Classical.choice, Quot.sound]

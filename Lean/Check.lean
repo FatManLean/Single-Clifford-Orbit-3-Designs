@@ -6,3 +6,12 @@ import CliffordOrbit
 #print axioms CliffordOrbit.exists_zero_of_newton
 #print axioms CliffordOrbit.exists_fiducial_of_certificate
 #print axioms CliffordOrbit.Transfer.transfer_test
+#print axioms CliffordOrbit.lineTest_of_reflTransGen
+#print axioms CliffordOrbit.exists_fiducial_of_horizontal_certificate
+#print axioms CliffordOrbit.paperRow_eq
+#print axioms CliffordOrbit.paperMap_eq
+#print axioms CliffordOrbit.Corollary.right_inverse_of_gram
+#print axioms CliffordOrbit.Corollary.right_inverse_K6
+#print axioms CliffordOrbit.exists_fiducial_of_I7
+#print axioms CliffordOrbit.exists_fiducial_of_K6
+#print axioms CliffordOrbit.exists_fiducial_of_transfer_tests
