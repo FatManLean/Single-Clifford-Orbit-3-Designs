@@ -62,3 +62,5 @@ import CliffordOrbit
 #print axioms CliffordOrbit.cone_sum
 #print axioms CliffordOrbit.frob_le_gram
 #print axioms CliffordOrbit.kernel_cs
+#print axioms CliffordOrbit.lineTestD2_wq
+#print axioms CliffordOrbit.secondLine_wc

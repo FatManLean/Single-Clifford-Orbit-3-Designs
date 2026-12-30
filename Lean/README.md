@@ -146,6 +146,15 @@ For $p \equiv 3 \pmod 4$, let $h_0$ have coordinates $z_t = -\delta m\,\overline
 
 **Curvature, stage 1** ([`Curvature.lean`](CliffordOrbit/Curvature.lean)). The second derivative of $c \mapsto F(y + \Phi c)$ is symmetric with values in a Euclidean space, so its norm is the largest value on the diagonal (`norm_le_of_diag`, by polarization). On the diagonal it is a second derivative along a line. `fderiv2_redResidual_apply` computes it: row $v$ is $p\,(\operatorname{Re} R''_v - \tfrac{3}{p+2}(6m_0m_1^2 + 6m_0^2m_2))$. Here $R''_v$ (`lineTestD2`) marks two of the six slots of each admissible pair, and $m_0 + m_1t + m_2t^2 = \lVert z + ty\rVert^2$. `hHess_of_lines` turns the curvature hypothesis into a bound on these explicit sums. The bound itself is the next stage. Numerically the Hessian at $w_c$ has norm about $58$ at $p = 67$ and $103$, far below $95\sqrt p$.
 
+**Curvature, stage 2** ([`HessKernel.lean`](CliffordOrbit/HessKernel.lean)). Write a horizontal vector as $w_c g$ with $g(x) = \sum_t \alpha_t e(tx)$. `lineTestD2_wq` puts the second variation at $w_c$ in kernel form, with $\kappa = 3cs(s+1)a(36q^2 - a^2)$, $X_k = qd_k - v_ka/2$ and $Y_k = qd_k + v_ka/2$:
+$$pR''_v = 2\Big(\sum_{i,j}\sum_{t,t'} \alpha_t\overline{\alpha_{t'}}M_{ij}(t,t') + \sum_{i<j}\sum_{t,t'}\alpha_t\alpha_{t'}S_{ij}(t,t') + \sum_{i<j}\sum_{t,t'}\overline{\alpha_t\alpha_{t'}}\,S'_{ij}(t,t')\Big).$$
+The kernels are:
+- $M_{ij}(t,t') = p^{-1}\sum_{\kappa + t - t' = 0} e(tX_i - t'Y_j)$;
+- $S_{ij}(t,t') = p^{-1}\sum_{\kappa + t + t' = 0} e(tX_i + t'X_j)$;
+- $S'_{ij}(t,t') = p^{-1}\sum_{\kappa - t - t' = 0} e(-tY_i - t'Y_j)$.
+
+The proof sums over the free coordinate $h$ of each admissible pair, as for the first derivative. `secondLine_wc` gives the Hessian rows at $w_c$ in these coordinates, with the centering term $-18p/(p+2)\lVert a\rVert^2$. Next comes stage 3: Gram bounds for these kernels across rows, by `cone_sum` and point counts.
+
 **Curvature, counting tools** ([`Cone.lean`](CliffordOrbit/Cone.lean)). These are the pieces that turn Gram entries into point counts.
 - `re_sum_fourth`: identity (3) of the transfer note. For $p \equiv 3 \pmod 4$, $\operatorname{Re}\sum_{\lambda \ne 0} e(D\lambda^4) = p[D = 0] - 1$.
 - `cone_sum`: for a set $V$ closed under nonzero scalings and a phase $\varphi$ homogeneous of degree 4, $(p-1)\operatorname{Re}\sum_{x \in V} e(\varphi(x)) = p\,\#\{x \in V : \varphi(x) = 0\} - \#V$.
