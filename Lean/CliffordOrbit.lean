@@ -19,3 +19,4 @@ import CliffordOrbit.I7General
 import CliffordOrbit.Kernel
 import CliffordOrbit.HZero
 import CliffordOrbit.LinearH0
+import CliffordOrbit.Curvature

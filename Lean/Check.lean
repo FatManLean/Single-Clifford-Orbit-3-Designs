@@ -54,3 +54,7 @@ import CliffordOrbit
 #print axioms CliffordOrbit.exists_fiducial_h0
 #print axioms CliffordOrbit.constants_h0_paper
 #print axioms CliffordOrbit.constants_h0_T13
+#print axioms CliffordOrbit.norm_le_of_diag
+#print axioms CliffordOrbit.fderiv2_redResidual_apply
+#print axioms CliffordOrbit.norm_fderiv2_le_of_lines
+#print axioms CliffordOrbit.hHess_of_lines
