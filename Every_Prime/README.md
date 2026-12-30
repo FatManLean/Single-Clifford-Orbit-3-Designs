@@ -65,7 +65,7 @@ Claude (Anthropic) read all of the ChatGPT notes behind this paper and behind Pa
 
 ## Earlier drafts
 
-[`earlier`](earlier) keeps nine drafts with their programs and data. Their prime counts are out of date; page J7 and Section 06 of Part J list the results that still matter. Some replay scripts expect the previous draft unpacked in a `prior` folder, in the order Prime-Phase-Designs, Quartic-Correction, Quartic-Rank, Continuation, Curvature, Degree, Incidence. These older programs were not rerun when the folder was added.
+[`earlier`](earlier) keeps nine drafts with their programs and data. Their prime counts are out of date; page J7 and Section 06 of Part J list the results that still matter. Some replay scripts expect the previous draft unpacked in a `prior` folder, in the order Prime-Phase-Designs, Quartic-Correction, Quartic-Rank, Continuation, Curvature, Degree, Incidence. The checksum list in a draft can name a `prior/*.zip` that is not here: it is the previous draft, already in the folder beside it. These older programs were not rerun when the folder was added.
 
 | Draft | Subject |
 | --- | --- |
