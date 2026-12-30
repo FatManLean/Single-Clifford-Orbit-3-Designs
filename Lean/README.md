@@ -155,6 +155,11 @@ The kernels are:
 
 The proof sums over the free coordinate $h$ of each admissible pair, as for the first derivative. `secondLine_wc` gives the Hessian rows at $w_c$ in these coordinates, with the centering term $-18p/(p+2)\lVert a\rVert^2$. Next comes stage 3: Gram bounds for these kernels across rows, by `cone_sum` and point counts.
 
+**Curvature, stage 3 (started)** ([`LineCubic.lean`](CliffordOrbit/LineCubic.lean)).
+- `card_line_level_le`: a line meets a level set $\kappa = \lambda \ne 0$ in at most three points.
+- `parseval_full`: Parseval for the additive characters.
+- `frob_level`: every kernel above, restricted to $\kappa \ne 0$, has Frobenius norm$^2$ at most $3p$, provided its line condition holds. This bounds the diagonal of the Gram matrix across rows. Numerically the diagonal is at most $1.9p$.
+
 **Curvature, counting tools** ([`Cone.lean`](CliffordOrbit/Cone.lean)). These are the pieces that turn Gram entries into point counts.
 - `re_sum_fourth`: identity (3) of the transfer note. For $p \equiv 3 \pmod 4$, $\operatorname{Re}\sum_{\lambda \ne 0} e(D\lambda^4) = p[D = 0] - 1$.
 - `cone_sum`: for a set $V$ closed under nonzero scalings and a phase $\varphi$ homogeneous of degree 4, $(p-1)\operatorname{Re}\sum_{x \in V} e(\varphi(x)) = p\,\#\{x \in V : \varphi(x) = 0\} - \#V$.

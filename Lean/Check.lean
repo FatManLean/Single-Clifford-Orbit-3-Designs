@@ -64,3 +64,6 @@ import CliffordOrbit
 #print axioms CliffordOrbit.kernel_cs
 #print axioms CliffordOrbit.lineTestD2_wq
 #print axioms CliffordOrbit.secondLine_wc
+#print axioms CliffordOrbit.card_line_level_le
+#print axioms CliffordOrbit.parseval_full
+#print axioms CliffordOrbit.frob_level
