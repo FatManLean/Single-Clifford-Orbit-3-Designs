@@ -7,7 +7,7 @@ starts from equal amplitudes with random signs, follows a continuation path to a
 solution of the line-test equations, rounds to the integer center, makes one exact
 Newton correction, builds the preconditioner C and checks the record with verify.check.
 The first eight records (1009 to 1087) used two further exact correction steps.
-Generated with Claude for the FatManLean project. See LICENSE (CC BY 4.0)."""
+Generated with Claude for the FatManLean project. See LICENSE (Apache 2.0)."""
 import sys, json, time
 import numpy as np
 import verify as v

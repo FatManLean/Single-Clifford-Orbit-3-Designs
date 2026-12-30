@@ -65,4 +65,4 @@ The last two output columns bound these two left sides, rounded upward in units 
 - [A second set of exact existence certificates](Second-Certificates.pdf) contains the proof. The [LaTeX source](Second-Certificates.tex) is included.
 - [Mixed tests](mixed-tests.md) gives a separate criterion for odd squarefree dimensions.
 - [Replay the numerical experiment](hybrid49/README.md) for dimension 49. This optional computation uses NumPy and a C compiler.
-- [License terms](../LICENSE): everything, programs included, is under CC BY 4.0.
+- [License terms](../LICENSE): everything, programs included, is under Apache 2.0.

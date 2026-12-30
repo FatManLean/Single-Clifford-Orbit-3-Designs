@@ -1,4 +1,4 @@
-/* Even-center exact replay kernel. Adapted from FatManLean exactV.c (CC BY 4.0).
+/* Even-center exact replay kernel. Adapted from FatManLean exactV.c (Apache 2.0).
    The IFMA transforms and initial table use the original arithmetic.
    Each derivative transform handles eight ratio classes and one shift.
    Output in binary: n values, then two n-by-npos derivative arrays, +I and -I.

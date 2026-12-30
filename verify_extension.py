@@ -7,7 +7,7 @@ The first command requires full coverage. The second checks the specified
 inclusive interval. A range may be supplied with the full file or a subset.
 
 Based on the FatManLean extension generated with Claude. The release adds
-coverage, support size and command-line checks. See LICENSE (CC BY 4.0).
+coverage, support size and command-line checks. See LICENSE (Apache 2.0).
 """
 import argparse
 import json

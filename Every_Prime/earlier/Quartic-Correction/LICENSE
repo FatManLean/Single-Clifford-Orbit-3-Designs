@@ -2,15 +2,15 @@ Can the quartic state always be corrected?
 
 Everything in this folder, including the manuscripts, LaTeX sources,
 Markdown texts, programs and data, is licensed by FatManLean under
-Creative Commons Attribution 4.0 International (CC BY 4.0), the same
-license as the rest of the repository. The full terms are in the LICENSE
-file at the top of the repository and at
-https://creativecommons.org/licenses/by/4.0/legalcode.en
+the Apache License, Version 2.0, the same license as the rest of the
+repository. The full terms are in the LICENSE file at the top of the
+repository and at
+https://www.apache.org/licenses/LICENSE-2.0
 
 Suggested attribution:
 FatManLean (2026), Can the quartic state always be corrected?.
 https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs
-CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
 
 Third-party material remains subject to its own terms. No claim is made
 to exclusive rights in facts, mathematical results or public-domain

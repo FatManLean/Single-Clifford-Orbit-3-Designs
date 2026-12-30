@@ -6,7 +6,7 @@ the analytic identities are floating-point diagnostics and cannot certify a
 uniform sign. The Weyl derivative and leading pairs are adapted from the
 FatManLean project (continuation.py and rank/curves.py).
 """
-# Copyright (c) 2026 FatManLean. Licensed under CC BY 4.0; see LICENSE.
+# Copyright (c) 2026 FatManLean. Licensed under Apache 2.0; see LICENSE.
 
 import os
 os.environ['OPENBLAS_NUM_THREADS'] = '1'

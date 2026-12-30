@@ -102,4 +102,4 @@ The existence step of page I7 is proved in Lean, for every prime, in [`../Lean`]
 
 The notes as they were delivered, before this reorganization, are in the Git history: folder `Research_V6` of commit `848d1ff`.
 
-ChatGPT (GPT-6 Astra, OpenAI) wrote the thirteen parts and the Lean file and their programs under FatManLean's direction. Claude (Anthropic) reviewed, corrected and arranged them. The text and the code are under CC BY 4.0 ([LICENSE](../LICENSE)).
+ChatGPT (GPT-6 Astra, OpenAI) wrote the thirteen parts and the Lean file and their programs under FatManLean's direction. Claude (Anthropic) reviewed, corrected and arranged them. The text and the code are under Apache 2.0 ([LICENSE](../LICENSE)).

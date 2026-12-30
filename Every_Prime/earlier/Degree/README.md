@@ -51,4 +51,4 @@ python3 -B audit.py
 
 The large centers are dyadic approximations. The fixed-point estimates prove nearby exact solutions. The proof does not depend on the random search that located the centers. Printed decimal diagnostics are for convenience. The current replay checks this supplement only.
 
-Everything in this folder, programs included, is licensed under CC BY 4.0; see LICENSE.
+Everything in this folder, programs included, is licensed under Apache 2.0; see LICENSE.

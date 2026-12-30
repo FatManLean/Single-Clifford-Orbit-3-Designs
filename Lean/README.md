@@ -173,4 +173,4 @@ Before writing the Lean proof, every step was checked numerically: the exact for
 
 ## Credit and license
 
-Written by Claude (Anthropic) for FatManLean, 30 December 2026. The mathematics is Part I of [PhaseDesigns.pdf](../PhaseDesigns.pdf). The project's other Lean file, the radius lemma of Part N, is in [Every_Prime/lean](../Every_Prime/lean/README.md). License: [CC BY 4.0](../LICENSE).
+Written by Claude (Anthropic) for FatManLean, 30 December 2026. The mathematics is Part I of [PhaseDesigns.pdf](../PhaseDesigns.pdf). The project's other Lean file, the radius lemma of Part N, is in [Every_Prime/lean](../Every_Prime/lean/README.md). License: [Apache 2.0](../LICENSE).

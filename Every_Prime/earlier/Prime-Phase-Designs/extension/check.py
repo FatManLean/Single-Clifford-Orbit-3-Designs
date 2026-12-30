@@ -1,5 +1,5 @@
 """Exact dense checks for the remaining residue class from 258 through 523.
-Adapted from FatManLean's Dense_Check/check_dense.py at be94faa, CC BY 4.0.
+Adapted from FatManLean's Dense_Check/check_dense.py at be94faa, Apache 2.0.
 Default pure Python. Pass --fast for the optional GMP evaluator.
 """
 import argparse

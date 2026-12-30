@@ -52,4 +52,4 @@ Lean proofs. Keep all three geometric inputs visible as goals. Never turn
 them into axioms or treat finite samples as a proof for arbitrary p.
 No all-primes bound, topology proof or large-scale tactic search is claimed.
 
-Written by ChatGPT (OpenAI) as Part N of its 29 December 2026 delivery. It is under CC BY 4.0, like the rest of the repository ([LICENSE](../../LICENSE)).
+Written by ChatGPT (OpenAI) as Part N of its 29 December 2026 delivery. It is under Apache 2.0, like the rest of the repository ([LICENSE](../../LICENSE)).
