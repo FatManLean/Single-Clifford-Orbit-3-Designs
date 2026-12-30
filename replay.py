@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parent
 
 def check_inventory():
     check_manifest(ROOT, {
+        '.zenodo.json',
+        'CITATION.cff',
         'LICENSE',
         'LICENSE-MIT',
         'PhaseChecks.py',
