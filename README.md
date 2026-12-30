@@ -11,6 +11,7 @@
 **What changed on 30 December 2026**
 
 - A [Lean 4 proof](Lean/README.md), checked with Mathlib, that for every prime $p \ge 5$ with $p \equiv 2 \pmod 3$ one explicit unit vector passes every line test of [Theorem 1](PhaseDesigns.pdf), with $p$ a variable. It uses only Lean's standard axioms. The criterion that turns the line tests into the 3-design property is the published one of Zhu et al., cited and not formalized.
+- The existence step of [Toward every prime](Every_Prime/Every-Prime.pdf), page I7, is also [proved in Lean](Lean/README.md#local-existence-for-every-prime) for every prime: explicit bounds at one state give an exact fiducial. This is the first piece of a conditional theorem for $p \equiv 1 \pmod 3$.
 
 **What changed on 29 December 2026**
 

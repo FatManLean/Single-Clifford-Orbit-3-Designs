@@ -1,6 +1,9 @@
-# Lean 4: every prime p ≡ 2 (mod 3)
+# Lean 4 proofs
 
-This folder is a Lean 4 project with Mathlib. It checks, for every prime $p \ge 5$ with $p \equiv 2 \pmod 3$ at once, that one explicit unit vector passes every line test of [PhaseDesigns.pdf](../PhaseDesigns.pdf), Part I. The prime is a variable in the proof. No prime is checked one at a time.
+This folder is a Lean 4 project with Mathlib. It holds two results so far, both with the prime $p$ as a variable:
+
+1. **Every prime $p \equiv 2 \pmod 3$** ([`TwoModThree.lean`](CliffordOrbit/TwoModThree.lean)): one explicit unit vector passes every line test of [PhaseDesigns.pdf](../PhaseDesigns.pdf), Part I. No prime is checked one at a time.
+2. **Local existence for every prime** ([`Existence.lean`](CliffordOrbit/Existence.lean), [`Certificate.lean`](CliffordOrbit/Certificate.lean)): the existence step on page I7 of [Toward every prime](../Every_Prime/Every-Prime.pdf). Explicit bounds at one state give an exact fiducial. This is the first piece of the conditional theorem for $p \equiv 1 \pmod 3$; see [below](#local-existence-for-every-prime).
 
 ## The theorem
 
@@ -37,6 +40,18 @@ The lemmas follow Part I of the paper.
 5. `lineTest_yfun_one`: the result is $R_s(y_1) = 2p^2 + 12pu + 9pu^2 + 20u^3 + 15u^4 + 6u^5 + u^6$ for every $s \ne 0, -1$.
 6. `exists_root`, `exists_fiducial`: choose $u$ and normalize.
 
+## Local existence for every prime
+
+`CliffordOrbit.exists_fiducial_of_certificate` holds for every prime $p$, in either residue class. The residual map sends $z \in \mathbb C^p$ to the vector of $\operatorname{Re} R_s(z) - \frac{3}{p+2}\lVert z\rVert^6$ over the rows $s \ne 0, -1$, with Euclidean norms on both sides. Suppose that at a state $y$:
+
+- $A$ is a linear map with a right inverse $B$;
+- on the closed ball of radius $t$ about $y$, the derivative of the residual map stays within $M\lVert x - y\rVert$ of $A$;
+- $\lVert B\rVert M t < 1$, $\lVert B(\text{residual}(y))\rVert \le t - \lVert B\rVert M t^2/2$ and $t < \lVert y\rVert$.
+
+Then some unit vector has every line test equal to $3/(p+2)$. The proof is the contraction argument of page I7: $x \mapsto x - B(F x)$ maps the ball inside $y + \operatorname{range} B$ to itself and contracts it ([`exists_zero_of_newton`](CliffordOrbit/Existence.lean), with the quadratic Taylor bound of the paper's radial integration). The zero is not $0$ because $t < \lVert y\rVert$, and every line test is real, so normalizing gives the fiducial.
+
+**What this does not yet include.** For $p \equiv 7, 19 \pmod{24}$ the paper supplies these inputs at the state $y = w + h_{4/5}$ from the core inequality, the matrix test of Part K, $\lVert A - J\rVert_{S_4} \le .4$ and $N_{4/5} \le .38$. That link is the next part to formalize: Part K's Theorem 3 and its corollary, and the conversion between the paper's normalization and this residual map. Two inputs on that route cannot be formalized with Mathlib as it stands and will enter as stated hypotheses: Part I's Theorem 1, whose proof uses a monodromy and weight argument, and the curvature bound 95 from PhaseDesigns, Part III, Section 8.
+
 ## Check it
 
 You need [elan](https://github.com/leanprover/elan). From this folder:
@@ -51,9 +66,10 @@ lake env lean Check.lean  # prints the axioms the theorem uses
 
 ```
 'CliffordOrbit.exists_fiducial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.exists_fiducial_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-These are Lean's three standard axioms. The file uses no `sorry`, no `native_decide` and no added axioms. Lean is 4.24.0 ([lean-toolchain](lean-toolchain)), Mathlib is the tag v4.24.0, and [lake-manifest.json](lake-manifest.json) pins every dependency.
+These are Lean's three standard axioms. The files use no `sorry`, no `native_decide` and no added axioms. Lean is 4.24.0 ([lean-toolchain](lean-toolchain)), Mathlib is the tag v4.24.0, and [lake-manifest.json](lake-manifest.json) pins every dependency.
 
 The build here compiled the needed part of Mathlib from source, about 2,200 files, because the prebuilt download was not reachable. With the download, `lake build` should only need to compile this project's file, which takes about a minute here.
 
