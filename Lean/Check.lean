@@ -35,3 +35,8 @@ import CliffordOrbit
 #print axioms CliffordOrbit.gram_identity
 #print axioms CliffordOrbit.Gbar_eq_counts
 #print axioms CliffordOrbit.exists_fiducial_counts
+#print axioms CliffordOrbit.exists_fiducial_blocks
+#print axioms CliffordOrbit.exists_fiducial_of_I7_gen
+#print axioms CliffordOrbit.exists_fiducial_blocks_gen
+#print axioms CliffordOrbit.constants_paper
+#print axioms CliffordOrbit.constants_T13

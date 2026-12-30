@@ -14,3 +14,5 @@ import CliffordOrbit.Counts
 import CliffordOrbit.GramIdentity
 import CliffordOrbit.Generated
 import CliffordOrbit.Scaled
+import CliffordOrbit.Blocks
+import CliffordOrbit.I7General
