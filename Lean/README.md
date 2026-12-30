@@ -5,7 +5,7 @@ This folder is a Lean 4 project with Mathlib. It holds four results so far:
 1. **Every prime $p \equiv 2 \pmod 3$** ([`TwoModThree.lean`](CliffordOrbit/TwoModThree.lean)): one explicit unit vector passes every line test of [PhaseDesigns.pdf](../PhaseDesigns.pdf), Part I. No prime is checked one at a time.
 2. **Local existence for every prime** ([`Existence.lean`](CliffordOrbit/Existence.lean), [`Certificate.lean`](CliffordOrbit/Certificate.lean)): explicit bounds at one state give an exact fiducial, for any prime. See [below](#local-existence-for-every-prime).
 3. **Part K, Theorem 3** ([`TransferTest.lean`](CliffordOrbit/TransferTest.lean)): the six-column transfer test of page K5, which certifies $G \succ bI$ from small matrices. See [below](#part-k-theorem-3).
-4. **The conditional theorem for $p \equiv 7, 19 \pmod{24}$** ([`Rows.lean`](CliffordOrbit/Rows.lean), [`Paper.lean`](CliffordOrbit/Paper.lean), [`Corollary.lean`](CliffordOrbit/Corollary.lean), [`Conditional.lean`](CliffordOrbit/Conditional.lean), [`Quartic.lean`](CliffordOrbit/Quartic.lean), [`Derivative.lean`](CliffordOrbit/Derivative.lean), [`Horizontal.lean`](CliffordOrbit/Horizontal.lean), [`Gram.lean`](CliffordOrbit/Gram.lean)): pages I2, I7, K5 and K6 of [Toward every prime](../Every_Prime/Every-Prime.pdf), assembled. The paper's own map $F$ is defined in Lean as written. Every input that the paper does not prove, or that Lean cannot yet formalize, is a named hypothesis. See [below](#the-conditional-theorem-for-p--7-19-mod-24).
+4. **The conditional theorem for $p \equiv 7, 19 \pmod{24}$** ([`Rows.lean`](CliffordOrbit/Rows.lean), [`Paper.lean`](CliffordOrbit/Paper.lean), [`Corollary.lean`](CliffordOrbit/Corollary.lean), [`Conditional.lean`](CliffordOrbit/Conditional.lean), [`Quartic.lean`](CliffordOrbit/Quartic.lean), [`Derivative.lean`](CliffordOrbit/Derivative.lean), [`Horizontal.lean`](CliffordOrbit/Horizontal.lean), [`Gram.lean`](CliffordOrbit/Gram.lean), [`Counts.lean`](CliffordOrbit/Counts.lean), [`GramIdentity.lean`](CliffordOrbit/GramIdentity.lean)): pages I2, I7, K5 and K6 of [Toward every prime](../Every_Prime/Every-Prime.pdf), assembled. The paper's own map $F$ is defined in Lean as written. Every input that the paper does not prove, or that Lean cannot yet formalize, is a named hypothesis. See [below](#the-conditional-theorem-for-p--7-19-mod-24).
 
 The first, second and fourth have the prime $p$ as a variable. The third is a statement about real matrices of any size.
 
@@ -107,7 +107,7 @@ Before the Lean proof, the statement was tested on 1,584 random instances where 
 | `hFw`: $\sqrt p\,\lVert F(w)\rVert \le 1.637$ | I2, I7 | **proved in Lean** for $w_c$ with at most $(p+5)/6$ rows (`sqrt_mul_norm_paperMap_wc`) |
 | `hHess`: horizontal Hessian $\le 95\sqrt p$ on the ball of radius $.021/\sqrt p$ | I7, *PhaseDesigns* Part III §8 | proved in the paper, not formalized |
 | `hA`: $J + \Delta$ is the derivative at $y$ | K6 | **proved in Lean**: $J$ is the derivative at $w_c$ (`fderiv_paperMap_Φp`) and $\Delta$ is defined as the change from $w_c$ to $y$ |
-| `hG`: $JJ^\top = 36G$ with $G = \begin{pmatrix} L + U_0C_0U_0^\top & B \\ B^\top & D \end{pmatrix}$ | I2, K2–K4 | half **proved in Lean**: $JJ^\top = 36\bar G$ for $p \equiv 3 \pmod 4$ and every $c \ne 0$ (`Jp_mul_transpose`). Still assumed: that $\bar G$ has Part K's block form (the Gram identity of *PhaseDesigns* Part II §2, and pages K2–K4) |
+| `hG`: $JJ^\top = 36G$ with $G = \begin{pmatrix} L + U_0C_0U_0^\top & B \\ B^\top & D \end{pmatrix}$ | I2, K2–K4 | mostly **proved in Lean**: $JJ^\top = 36\bar G$ for $p \equiv 3 \pmod 4$ (`Jp_mul_transpose`) and $\bar G = p^{-1}DD^\top + bb^\top/(p^2(p-1))$ from cubic counts (`Gbar_eq_counts`). Still assumed: that this count matrix has Part K's block form (pages K2–K4) |
 | `hL`, `hD`, `hS`, `hH`, `hHK`: Theorem 3's tests with $b = .16$, including the core bound $L \succeq aI$ | K5, K7 | checked exactly at the 24 primes from 5011 to 5779; **open for all primes** |
 | `hN`: $N_{4/5} \le .38$ | I7, K6 | **open**; .328 at 5023 in floating point |
 | `hR`: $R \le 16/625$ | K6 | **open**; about .0156 at 5023 in floating point |
@@ -120,7 +120,29 @@ So the theorem reduces existence at these primes to the three open inequalities 
 
 **The Gram matrix** ([`Gram.lean`](CliffordOrbit/Gram.lean)). Page I2 says that for $p \equiv 3 \pmod 4$ the matrix $JJ^\top/36$ is the same for every phase and equals its average $\bar G$, with $\bar G_{uv} = p^{-2}\sum_{q \ne 0} \operatorname{Re}(B_u(q)\overline{B_v(q)})$. `Jp_mul_transpose` proves this. The key step, `sum_fourth_power`, holds because $t \mapsto \kappa t^{(p-1)/2+4}$ permutes the nonzero residues and agrees with $\kappa t^4$ up to sign. `exists_fiducial_gram` is the conditional theorem with the hypothesis on $J$ replaced by the block form of $\bar G$, and with $p \equiv 3 \pmod 4$ now an explicit hypothesis.
 
+**The Gram identity** ([`Counts.lean`](CliffordOrbit/Counts.lean), [`GramIdentity.lean`](CliffordOrbit/GramIdentity.lean)). This is *PhaseDesigns*, Part II, Section 2, equation (1): $\sum_{q \ne 0} B_u(q)\overline{B_w(q)} = p\sum_{z \ne 0} D_u(z)\overline{D_w(z)} + b_u\overline{b_w}/(p-1)$. Here $M_v(z) = \#\{t : \prod_i(1 + t/v_i) = z\}$, $D_v(z) = M_v(z) - (p-3+a_v)/(p-1)$, $b_v = 2 - pa_v$, and $a_v$ counts equal entries of $v$. The proof is the paper's multiplicative Fourier transform, using Mathlib's Dirichlet characters:
+- `gs_mul_conj`: the Gauss sums have $|g_\chi|^2 = p$;
+- `Bhat_ne`: the transform of $B_v$ at $\chi \ne 1$ is $(g_\chi^3/p)\sum_z \bar\chi(z)M_v(z)$;
+- `Bsum_zero`, `sum_Bsum_ne`: the trivial mode is $b_v$, from three lines through the origin;
+- `parseval_char`: Parseval on $\mathbb F_p^\times$.
+
+`gram_identity` is the identity above, and `Gbar_eq_counts` is its real form for $\bar G$. `exists_fiducial_counts` is the conditional theorem with the block-form hypothesis on this explicit count matrix.
+
 Two shorter versions are in the same file: `exists_fiducial_of_K6` assumes $G \succ .16\,I$ directly in place of Theorem 3's tests, and `exists_fiducial_of_I7` assumes a right inverse of norm at most $1/2$ in place of $G$ and $R$.
+
+## Transfer v2 (Astra)
+
+Nine files were prepared by Astra (ChatGPT, under FatManLean's direction) and are included as written: [`Seed.lean`](CliffordOrbit/Seed.lean), [`Formula.lean`](CliffordOrbit/Formula.lean), [`Scaled.lean`](CliffordOrbit/Scaled.lean), [`Box.lean`](CliffordOrbit/Box.lean), [`Fast.lean`](CliffordOrbit/Fast.lean), [`AllPrimes.lean`](CliffordOrbit/AllPrimes.lean), [`Generated.lean`](CliffordOrbit/Generated.lean), [`Small.lean`](CliffordOrbit/Small.lean) and [`Three.lean`](CliffordOrbit/Three.lean). Their namespace is `CliffordOrbit.Fast`. They build with the rest of the project, and `lake env lean CheckFast.lean` reproduces Astra's log [check-fast.log](check-fast.log) exactly. Every result uses only Lean's standard axioms.
+
+- **Proved:**
+  - `residual_seed` and `scaled_seed`: $F(w_c) = \delta\mathbf 1$ and $\sqrt p\,\lVert F(w_c)\rVert \le 1.637$. These are independent proofs of what `Quartic.lean` proves.
+  - `box_zero` and `verified`: a box certificate in the supremum norm (an active-coordinate contraction test) gives an exact full-support zero and an exact fiducial.
+  - `binary` and `ternary`: the line-test statement for $p = 2$, which is vacuous, and an explicit vector for $p = 3$.
+  - `first_linear`: the first-order cancellation of one frozen correction step.
+- **Conditional:**
+  - `all_primes_of_certificates` gives every prime, assuming that each split prime $p \ge 5$ has a valid certificate (`SplitCertificates`).
+  - `all_primes_of_formula` assumes instead that the prescribed generator produces one (`UniformRun`).
+  - Neither assumption is proved. They restate the existence problem for $p \equiv 1 \pmod 3$ as the existence of a certificate, and the remaining goal is shown in Astra's diagnostic as `∃ w, Generated w`.
 
 ## Check it
 
@@ -130,9 +152,10 @@ You need [elan](https://github.com/leanprover/elan). From this folder:
 lake exe cache get        # downloads prebuilt Mathlib for v4.24.0
 lake build
 lake env lean Check.lean  # prints the axioms the theorem uses
+lake env lean CheckFast.lean  # Astra's Transfer v2 files
 ```
 
-[check.log](check.log) is the output of the last two commands here. Every theorem listed there, including `exists_fiducial`, `exists_fiducial_of_certificate`, `transfer_test`, `right_inverse_K6`, `exists_fiducial_of_transfer_tests`, `exists_fiducial_of_transfer_tests_wc`, `exists_fiducial_paper` and `exists_fiducial_gram`, depends only on `[propext, Classical.choice, Quot.sound]`.
+[check.log](check.log) is the output of the last two commands here. Every theorem listed there, including `exists_fiducial`, `exists_fiducial_of_certificate`, `transfer_test`, `right_inverse_K6`, `exists_fiducial_of_transfer_tests`, `exists_fiducial_of_transfer_tests_wc`, `exists_fiducial_paper`, `exists_fiducial_gram` and `exists_fiducial_counts`, depends only on `[propext, Classical.choice, Quot.sound]`.
 
 These are Lean's three standard axioms. The files use no `sorry`, no `native_decide` and no added axioms. Lean is 4.24.0 ([lean-toolchain](lean-toolchain)), Mathlib is the tag v4.24.0, and [lake-manifest.json](lake-manifest.json) pins every dependency.
 

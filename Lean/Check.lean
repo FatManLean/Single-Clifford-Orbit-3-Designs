@@ -27,3 +27,11 @@ import CliffordOrbit
 #print axioms CliffordOrbit.sum_fourth_power
 #print axioms CliffordOrbit.Jp_mul_transpose
 #print axioms CliffordOrbit.exists_fiducial_gram
+#print axioms CliffordOrbit.Bsum_zero
+#print axioms CliffordOrbit.Mcount_zero
+#print axioms CliffordOrbit.gs_mul_conj
+#print axioms CliffordOrbit.parseval_char
+#print axioms CliffordOrbit.Bhat_ne
+#print axioms CliffordOrbit.gram_identity
+#print axioms CliffordOrbit.Gbar_eq_counts
+#print axioms CliffordOrbit.exists_fiducial_counts

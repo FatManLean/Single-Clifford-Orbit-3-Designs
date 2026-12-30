@@ -10,3 +10,7 @@ import CliffordOrbit.Quartic
 import CliffordOrbit.Derivative
 import CliffordOrbit.Horizontal
 import CliffordOrbit.Gram
+import CliffordOrbit.Counts
+import CliffordOrbit.GramIdentity
+import CliffordOrbit.Generated
+import CliffordOrbit.Scaled

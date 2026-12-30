@@ -1,0 +1,79 @@
+def CliffordOrbit.Fast.AllLines : Prop :=
+∀ (p : ℕ) [inst : Fact (Nat.Prime p)], Good p
+def CliffordOrbit.Fast.Good : (p : ℕ) → [Fact (Nat.Prime p)] → Prop :=
+fun p [Fact (Nat.Prime p)] =>
+  ∃ z, ∑ i, Complex.normSq (z i) = 1 ∧ ∀ (s : ZMod p), s ≠ 0 → s ≠ -1 → CliffordOrbit.lineTest s z = 3 / (↑p + 2)
+def CliffordOrbit.Fast.SplitCertificates : Prop :=
+∀ (p : ℕ) [inst : Fact (Nat.Prime p)], 5 ≤ p → p % 3 = 1 → Nonempty (Witness p ((p + 5) / 6))
+def CliffordOrbit.Fast.UniformRun : Prop :=
+∀ (q : ℕ) [inst : Fact (Nat.Prime q)], 5 ≤ q → q % 3 = 1 → ∃ w, Generated w
+def CliffordOrbit.Fast.Generated : {p n : ℕ} → [hp : Fact (Nat.Prime p)] → Witness p n → Prop :=
+fun {p n} [Fact (Nat.Prime p)] w =>
+  ∃ c B rnd steps,
+    c ≠ 0 ∧
+      (∀ (i : Fin n), w.rows i ≠ 0 ∧ w.rows i ≠ -1) ∧
+        (∀ (t : ℝ), |↑(rnd t) - t| ≤ 1 / 2) ∧
+          frozen w.rows c B ∧ w.X = encode rnd w.K (proposal w.rows c B rnd w.K (steps + 1))
+structure CliffordOrbit.Fast.Witness (p n : ℕ) [Fact (Nat.Prime p)] : Type
+number of parameters: 3
+fields:
+  CliffordOrbit.Fast.Witness.K : ℕ
+  CliffordOrbit.Fast.Witness.X : ZMod p → ℤ × ℤ
+  CliffordOrbit.Fast.Witness.rows : Fin n → ZMod p
+  CliffordOrbit.Fast.Witness.cover : ∀ (s : ZMod p),
+      s ≠ 0 → s ≠ -1 → ∃ r, Relation.ReflTransGen CliffordOrbit.RowStep s (self.rows r)
+  CliffordOrbit.Fast.Witness.P : RVec n →L[ℝ] State p
+  CliffordOrbit.Fast.Witness.active : ∀ (x : RVec n) (i : ZMod p), ‖self.P x i‖ ≤ 2 * ‖x‖
+  CliffordOrbit.Fast.Witness.C : RVec n →L[ℝ] RVec n
+  CliffordOrbit.Fast.Witness.r : ℝ
+  CliffordOrbit.Fast.Witness.M : ℝ
+  CliffordOrbit.Fast.Witness.N : ℝ
+  CliffordOrbit.Fast.Witness.full : ∀ (i : ZMod p), 2 * self.r < ‖center self.K self.X i‖
+  CliffordOrbit.Fast.Witness.motion : 4 * ‖self.C (system self.rows (center self.K self.X) self.P 0)‖ ≤ self.r
+  CliffordOrbit.Fast.Witness.margin : ‖ContinuousLinearMap.id ℝ (RVec n) -
+            self.C.comp (fderiv ℝ (system self.rows (center self.K self.X) self.P) 0)‖ +
+        ‖self.C‖ * bound p self.M self.N * self.r <
+      1 / 2
+  CliffordOrbit.Fast.Witness.variation : ∀ x ∈ Metric.closedBall 0 self.r,
+      ‖fderiv ℝ (system self.rows (center self.K self.X) self.P) x -
+            fderiv ℝ (system self.rows (center self.K self.X) self.P) 0‖ ≤
+        bound p self.M self.N * self.r
+constructor:
+  CliffordOrbit.Fast.Witness.mk {p n : ℕ} [Fact (Nat.Prime p)] (K : ℕ) (X : ZMod p → ℤ × ℤ) (rows : Fin n → ZMod p)
+    (cover : ∀ (s : ZMod p), s ≠ 0 → s ≠ -1 → ∃ r, Relation.ReflTransGen CliffordOrbit.RowStep s (rows r))
+    (P : RVec n →L[ℝ] State p) (active : ∀ (x : RVec n) (i : ZMod p), ‖P x i‖ ≤ 2 * ‖x‖) (C : RVec n →L[ℝ] RVec n)
+    (r M N : ℝ) (full : ∀ (i : ZMod p), 2 * r < ‖center K X i‖) (motion : 4 * ‖C (system rows (center K X) P 0)‖ ≤ r)
+    (margin :
+      ‖ContinuousLinearMap.id ℝ (RVec n) - C.comp (fderiv ℝ (system rows (center K X) P) 0)‖ + ‖C‖ * bound p M N * r <
+        1 / 2)
+    (variation :
+      ∀ x ∈ Metric.closedBall 0 r,
+        ‖fderiv ℝ (system rows (center K X) P) x - fderiv ℝ (system rows (center K X) P) 0‖ ≤ bound p M N * r) :
+    Witness p n
+CliffordOrbit.Fast.residual_seed {p : ℕ} [hp : Fact (Nat.Prime p)] (h5 : 5 ≤ p) (s c : ZMod p) (hs : s ≠ 0)
+  (hm : s ≠ -1) (hc : c ≠ 0) :
+  (CliffordOrbit.paperRow (CliffordOrbit.vdir s) (seed c)).re = 4 * (↑p - 1) / (↑p * (↑p + 2))
+CliffordOrbit.Fast.first_linear {p n : ℕ} [hp : Fact (Nat.Prime p)] (rows : Fin n → ZMod p) (c : ZMod p)
+  (B : RVec n →L[ℝ] State p) (hf : frozen rows c B) (rounder : ℝ → ℤ) (K : ℕ) :
+  values rows (seed c) + (fderiv ℝ (values rows) (seed c)) (proposal rows c B rounder K 1 - seed c) = 0
+CliffordOrbit.Fast.verified {p n : ℕ} [hp : Fact (Nat.Prime p)] (h5 : 5 ≤ p) (w : Witness p n) :
+  ∃ x ∈ Metric.closedBall 0 w.r,
+    (∀ (i : ZMod p), (center w.K w.X + w.P x) i ≠ 0) ∧ CliffordOrbit.redResidual w.rows (center w.K w.X + w.P x) = 0
+CliffordOrbit.Fast.all_primes_of_certificates (h : SplitCertificates) : AllLines
+CliffordOrbit.Fast.all_primes_of_formula (runs : UniformRun) : AllLines
+'CliffordOrbit.Fast.box_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.Fast.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.Fast.raw_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.Fast.mass_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.Fast.residual_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.Fast.seed_not_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.Fast.first_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.Fast.first_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.Fast.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.Fast.ternary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.Fast.all_primes_of_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.Fast.all_primes_of_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+CliffordOrbit.Fast.scaled_seed {p n : ℕ} [hp : Fact (Nat.Prime p)] (h : 4900 ≤ p) (hn : 6 * n ≤ p + 5)
+  (rows : Fin n → ZMod p) (valid : ∀ (i : Fin n), rows i ≠ 0 ∧ rows i ≠ -1) (c : ZMod p) (hc : c ≠ 0) :
+  √↑p * ‖CliffordOrbit.paperMap rows (seed c)‖ ≤ 1637 / 1000
+'CliffordOrbit.Fast.scaled_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
