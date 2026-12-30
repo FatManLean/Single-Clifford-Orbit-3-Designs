@@ -102,8 +102,8 @@ Before the Lean proof, the statement was tested on 1,584 random instances where 
 | `hcover`: the rows cover every $s \ne 0, -1$ up to permutation and scaling | I2 | true for the paper's choice of one representative per class |
 | `hw`: $\lVert w\rVert = 1$ | I2 | **proved in Lean** for $w_c$ (`norm_wc`) |
 | `hΦ`: $\lVert\Phi\rVert \le 1$ | I2 | **proved in Lean** for the paper's basis $d_t, i\,d_t$ (`norm_Φp`) |
-| `hdisp`: $\sqrt p\,\lVert h\rVert < 1/3$ | Theorem 1, I3 | proved in the paper, not formalized |
-| `hlin`: $\sqrt p\,\lVert F(w) + Jh\rVert \le .52\,\lVert F(w)\rVert$ | Theorem 1 | proved in the paper by a monodromy and weight argument, which Mathlib cannot express yet |
+| `hdisp`: $\sqrt p\,\lVert h\rVert < 1/3$ | Theorem 1, I3 | **proved in Lean** for the paper's first correction $h_0$ (`sqrt_mul_norm_h0`); the step from $h_0$ to $h_{4/5}$ is not yet formalized |
+| `hlin`: $\sqrt p\,\lVert F(w) + Jh\rVert \le .52\,\lVert F(w)\rVert$ | Theorem 1 | proved in the paper by a monodromy and weight argument, which Mathlib cannot express yet. **Proved in Lean** for $h_0$: $F(w_c) + Jh_0 = (\delta/2)a$, which is zero off the repeated row (`paperMap_add_Jp_h0`). The bound for $h_{4/5}$ remains |
 | `hFw`: $\sqrt p\,\lVert F(w)\rVert \le 1.637$ | I2, I7 | **proved in Lean** for $w_c$ with at most $(p+5)/6$ rows (`sqrt_mul_norm_paperMap_wc`) |
 | `hHess`: horizontal Hessian $\le 95\sqrt p$ on the ball of radius $.021/\sqrt p$ | I7, *PhaseDesigns* Part III §8 | proved in the paper, not formalized |
 | `hA`: $J + \Delta$ is the derivative at $y$ | K6 | **proved in Lean**: $J$ is the derivative at $w_c$ (`fderiv_paperMap_Φp`) and $\Delta$ is defined as the change from $w_c$ to $y$ |
@@ -127,6 +127,14 @@ So the theorem reduces existence at these primes to the three open inequalities 
 - `parseval_char`: Parseval on $\mathbb F_p^\times$.
 
 `gram_identity` is the identity above, and `Gbar_eq_counts` is its real form for $\bar G$. `exists_fiducial_counts` is the conditional theorem with the block-form hypothesis on this explicit count matrix.
+
+**The explicit correction $h_0$** ([`Kernel.lean`](CliffordOrbit/Kernel.lean), [`HZero.lean`](CliffordOrbit/HZero.lean)). This is page I3 of [Toward every prime](../Every_Prime/Every-Prime.pdf). Put $m = p - 1$, $\gamma_\chi = \sum_u \chi(u)e(u/6)$ and $K(t) = m^{-1}\sum_{\chi \ne 1} (\gamma_\chi^3/p)\,\bar\chi(t)$.
+- `Bsum_kernel`: $B_v(t) = b_v/m + \sum_u M_v(u)K(tu)$ for $t \ne 0$, by Fourier inversion on $\mathbb F_p^\times$.
+- `kernel_parseval`: $\sum_q K(uq)\overline{K(wq)} = p([u = w] - 1/m)$ for $u, w \ne 0$.
+- `conj_Kk`, `sum_Kk`, `Mcount_two`: $\overline{K(t)} = K(-t)$, $\sum_t K(t) = 0$ and $M_v(2) = M_v(0)$.
+- `sum_Bsum_conj_Kk`: $\sum_{q \ne 0} B_v(q)\overline{K(2q)} = p^2(2 - a_v)/m$.
+
+For $p \equiv 3 \pmod 4$, let $h_0$ have coordinates $z_t = -\delta m\,\overline{K(2q_t)}/(12p)$ on $d_t$, with $q_t = 2t^4/(3c)$. Then `paperMap_add_Jp_h0` proves $F(w_c) + Jh_0 = (\delta/2)a$: the correction cancels $F(w_c)$ on every row except the repeated one, where half is left. `norm_sq_h0` proves $\lVert h_0\rVert^2 = \delta^2 m(p-2)/(144p)$, and `sqrt_mul_norm_h0` gives $\sqrt p\,\lVert h_0\rVert < 1/3$ for every $p \ge 5$.
 
 **Free constants** ([`Blocks.lean`](CliffordOrbit/Blocks.lean), [`I7General.lean`](CliffordOrbit/I7General.lean)). `exists_fiducial_blocks_gen` is the conditional theorem with every constant free:
 - the transfer-test threshold $b'$ with $s^2 \le 36b'$;

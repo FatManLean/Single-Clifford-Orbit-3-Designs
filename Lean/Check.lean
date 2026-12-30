@@ -40,3 +40,10 @@ import CliffordOrbit
 #print axioms CliffordOrbit.exists_fiducial_blocks_gen
 #print axioms CliffordOrbit.constants_paper
 #print axioms CliffordOrbit.constants_T13
+#print axioms CliffordOrbit.Bsum_kernel
+#print axioms CliffordOrbit.kernel_parseval
+#print axioms CliffordOrbit.conj_Kk
+#print axioms CliffordOrbit.sum_Bsum_conj_Kk
+#print axioms CliffordOrbit.paperMap_add_Jp_h0
+#print axioms CliffordOrbit.norm_sq_h0
+#print axioms CliffordOrbit.sqrt_mul_norm_h0
