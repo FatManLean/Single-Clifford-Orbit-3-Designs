@@ -83,3 +83,10 @@ import CliffordOrbit
 #print axioms CliffordOrbit.Z_M_22
 #print axioms CliffordOrbit.Z_S_12
 #print axioms CliffordOrbit.Z_Sp_01
+#print axioms CliffordOrbit.rows_injective
+#print axioms CliffordOrbit.card_excRows_le
+#print axioms CliffordOrbit.frob_family
+#print axioms CliffordOrbit.weighted_form_bound
+#print axioms CliffordOrbit.gram_MkerN
+#print axioms CliffordOrbit.norm_secondLine_wc_le
+#print axioms CliffordOrbit.norm_hess_wc_le
