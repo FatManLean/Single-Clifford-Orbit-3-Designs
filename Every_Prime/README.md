@@ -81,4 +81,4 @@ Claude (Anthropic) read all of the ChatGPT notes behind this paper and behind Pa
 
 The notes as they were delivered, before this reorganization, are in the Git history: folder `Research_V6` of commit `848d1ff`.
 
-ChatGPT (GPT-6 Astra, OpenAI) wrote the ten parts and their programs under FatManLean's direction. Claude (Anthropic) reviewed, corrected and arranged them. Code is under the [MIT license](../LICENSE-MIT).
+ChatGPT (GPT-6 Astra, OpenAI) wrote the ten parts and their programs under FatManLean's direction. Claude (Anthropic) reviewed, corrected and arranged them. The text is under CC BY 4.0 and the code under the MIT license ([LICENSE](../LICENSE)).

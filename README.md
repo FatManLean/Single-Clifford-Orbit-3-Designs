@@ -14,7 +14,7 @@
 - [PhaseDesigns](PhaseDesigns.pdf) has a new Part III. It proves that the averaged derivative has full rank at every prime $p \equiv 1 \pmod 3$, and it lowers the error left after one explicit step from .958, .970, .981 to .927, .954, .971.
 - A new paper, [Toward every prime](Every_Prime/Every-Prime.pdf), collects the tests that would settle the open cases and says which parts are proved.
 
-**Cite this work:** FatManLean (2026), *Exact projective 3-designs from a single Clifford orbit*, Zenodo, [doi.org/10.5281/zenodo.25695471](https://doi.org/10.5281/zenodo.25695471). This DOI always leads to the newest archived version. Version 1.0.0 (27 December 2026, every prime through 4296) has its own DOI, [10.5281/zenodo.25695472](https://doi.org/10.5281/zenodo.25695472). Licenses differ by file; see [LICENSE](LICENSE).
+**Cite this work:** FatManLean (2026), *Exact projective 3-designs from a single Clifford orbit*, Zenodo, [doi.org/10.5281/zenodo.25695471](https://doi.org/10.5281/zenodo.25695471). This DOI always leads to the newest archived version. Version 1.0.0 (27 December 2026, every prime through 4296) has its own DOI, [10.5281/zenodo.25695472](https://doi.org/10.5281/zenodo.25695472). Papers and data are CC BY 4.0 and code is MIT; see [LICENSE](LICENSE).
 
 ## Which primes are covered?
 
@@ -201,4 +201,4 @@ Claude also generated the full-support numerical inputs, selected variable indic
 
 ## Reuse and release
 
-The Python and C programs use the [MIT License](LICENSE-MIT). The research data use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE) for scope, exclusions and suggested attribution. The [arXiv checklist](SUBMISSION.md) covers author identification, AI disclosure, responsibility and endorsement.
+The papers, notes and data use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): anyone may share, adapt and build on them with credit. The programs use the [MIT License](LICENSE-MIT). See [LICENSE](LICENSE) for the suggested attribution. The [arXiv checklist](SUBMISSION.md) covers author identification, AI disclosure, responsibility and endorsement.

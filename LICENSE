@@ -4,37 +4,34 @@ Licensing for Single-Clifford-Orbit-3-Designs
 FatManLean grants the following licenses to the extent of the rights
 FatManLean holds in this distribution.
 
-Software
---------
-All project Python and C source files (*.py and *.c), including the
-verification programs and the hybrid49 experiment, use the MIT License.
-The full terms are in LICENSE-MIT.
-
-Research data
--------------
-The numerical and verification data are licensed under Creative Commons
-Attribution 4.0 International (CC BY 4.0).
+Papers, notes and data: CC BY 4.0
+---------------------------------
+Everything in this repository that is not software is licensed under
+Creative Commons Attribution 4.0 International (CC BY 4.0). That covers
+the PDF manuscripts, their LaTeX sources, the Markdown texts, the
+certificates and all other numerical and verification data.
 https://creativecommons.org/licenses/by/4.0/
 Legal terms: https://creativecommons.org/licenses/by/4.0/legalcode.en
 
-This covers witnesses.json, witnesses_ext.json, witnesses_ext2_part1.json,
-witnesses_ext2_part2.json, extension2.txt, seeds_ext2.json, diagnostics_ext.json, diagnostics_ext.csv,
-diagnostics_ext-summary.txt, verification.txt,
-midpoint.txt, audit.txt, Dense_Check/centers.json, Dense_Check/results.txt,
-the numerical files in Dense_Check/source-vectors.zip, and
-Dense_Check/hybrid49/htables_49.json.
+You may copy, share, translate, adapt and build on these works for any
+purpose. Give credit, link to the license and say what you changed.
 
 Suggested attribution:
-FatManLean (2026), Single-Clifford-Orbit-3-Designs, research data.
-https://github.com/FatManLean/Single-Clifford-Orbit-3-Designs
+FatManLean (2026), Exact projective 3-designs from a single Clifford
+orbit. https://doi.org/10.5281/zenodo.25695471
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
-When sharing covered data, retain appropriate credit, the license link
-and any existing notices, and indicate changes. No claim is made to
-exclusive rights in facts, mathematical results or public-domain material.
+Software: MIT
+-------------
+All program source files (*.py, *.c and *.cpp) use the MIT License.
+The full terms are in LICENSE-MIT.
 
-Manuscripts and notes
----------------------
-The PDF manuscripts, their LaTeX sources and the Markdown texts are
-outside these grants. No additional reuse license is granted here for
-those works. Third-party material remains subject to its own terms.
+Earlier drafts
+--------------
+The drafts in Every_Prime/earlier contain older license notices that
+leave out their manuscripts. This file replaces those exclusions: the
+manuscripts and notes there are also under CC BY 4.0.
+
+Third-party material remains subject to its own terms. No claim is made
+to exclusive rights in facts, mathematical results or public-domain
+material.
