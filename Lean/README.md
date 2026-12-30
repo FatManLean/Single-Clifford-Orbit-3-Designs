@@ -1,9 +1,12 @@
 # Lean 4 proofs
 
-This folder is a Lean 4 project with Mathlib. It holds two results so far, both with the prime $p$ as a variable:
+This folder is a Lean 4 project with Mathlib. It holds three results so far:
 
 1. **Every prime $p \equiv 2 \pmod 3$** ([`TwoModThree.lean`](CliffordOrbit/TwoModThree.lean)): one explicit unit vector passes every line test of [PhaseDesigns.pdf](../PhaseDesigns.pdf), Part I. No prime is checked one at a time.
 2. **Local existence for every prime** ([`Existence.lean`](CliffordOrbit/Existence.lean), [`Certificate.lean`](CliffordOrbit/Certificate.lean)): the existence step on page I7 of [Toward every prime](../Every_Prime/Every-Prime.pdf). Explicit bounds at one state give an exact fiducial. This is the first piece of the conditional theorem for $p \equiv 1 \pmod 3$; see [below](#local-existence-for-every-prime).
+3. **Part K, Theorem 3** ([`TransferTest.lean`](CliffordOrbit/TransferTest.lean)): the six-column transfer test of page K5, which certifies $G \succ bI$ from small matrices. See [below](#part-k-theorem-3).
+
+The first two have the prime $p$ as a variable. The third is a statement about real matrices of any size.
 
 ## The theorem
 
@@ -50,7 +53,35 @@ The lemmas follow Part I of the paper.
 
 Then some unit vector has every line test equal to $3/(p+2)$. The proof is the contraction argument of page I7: $x \mapsto x - B(F x)$ maps the ball inside $y + \operatorname{range} B$ to itself and contracts it ([`exists_zero_of_newton`](CliffordOrbit/Existence.lean), with the quadratic Taylor bound of the paper's radial integration). The zero is not $0$ because $t < \lVert y\rVert$, and every line test is real, so normalizing gives the fiducial.
 
-**What this does not yet include.** For $p \equiv 7, 19 \pmod{24}$ the paper supplies these inputs at the state $y = w + h_{4/5}$ from the core inequality, the matrix test of Part K, $\lVert A - J\rVert_{S_4} \le .4$ and $N_{4/5} \le .38$. That link is the next part to formalize: Part K's Theorem 3 and its corollary, and the conversion between the paper's normalization and this residual map. Two inputs on that route cannot be formalized with Mathlib as it stands and will enter as stated hypotheses: Part I's Theorem 1, whose proof uses a monodromy and weight argument, and the curvature bound 95 from PhaseDesigns, Part III, Section 8.
+**What this does not yet include.** For $p \equiv 7, 19 \pmod{24}$ the paper supplies these inputs at the state $y = w + h_{4/5}$ from the core inequality, the matrix test of Part K, $\lVert A - J\rVert_{S_4} \le .4$ and $N_{4/5} \le .38$. Part K's Theorem 3 is now formalized ([below](#part-k-theorem-3)). Still to formalize: its corollary on page K6, which turns $G \succ bI$ and the Schatten bound into the singular-value bound used here, and the conversion between the paper's normalization and this residual map. Two inputs on that route cannot be formalized with Mathlib as it stands and will enter as stated hypotheses: Part I's Theorem 1, whose proof uses a monodromy and weight argument, and the curvature bound 95 from PhaseDesigns, Part III, Section 8.
+
+## Part K, Theorem 3
+
+`CliffordOrbit.Transfer.transfer_test`, for real matrices with rows and columns indexed by any finite types:
+
+```lean
+theorem transfer_test (L : Matrix ι ι ℝ) (U₀ : Matrix ι κ ℝ) (C₀ : Matrix κ κ ℝ)
+    (B : Matrix ι μ ℝ) (D : Matrix μ μ ℝ) (Q : Matrix ι γ ℝ) (a b c : ℝ)
+    (hab : b < a) (hc : c ≠ 0) (hC₀ : C₀ᵀ = C₀)
+    (hL : (L - a • 1).PosSemidef) (hD : (D - b • 1).PosDef)
+    (hS : (Smat L Q a b).PosDef)
+    (hH : (Hmat L Q (fromCols U₀ (c • B)) a b).PosDef)
+    (hHK : ((Hmat L Q (fromCols U₀ (c • B)) a b)⁻¹ +
+      fromBlocks C₀ 0 0 (-(c ^ 2)⁻¹ • (D - b • 1)⁻¹)).PosDef) :
+    (fromBlocks (L + U₀ * C₀ * U₀ᵀ) B Bᵀ D - b • 1).PosDef
+```
+
+In the paper's notation: $G = \begin{pmatrix} L + U_0C_0U_0^\top & B \\ B^\top & D \end{pmatrix}$, $W_0 = [U_0, cB]$ and $K_b = \operatorname{diag}(C_0, -c^{-2}(D - bI)^{-1})$, with $c = p^2$ in the paper. `Smat` is $S = Q^\top(L - aI)(L - bI)Q$ and `Hmat` is $H = (W_0^\top W_0 - T^\top S^{-1} T)/(a - b)$ with $T = Q^\top(L - aI)W_0$. If $L \succeq aI$, $b < a$, $D \succ bI$, $S \succ 0$, $H \succ 0$ and $H^{-1} + K_b \succ 0$, then $G \succ bI$.
+
+The paper takes $Q = [W_0, LW_0, \ldots, L^{k-1}W_0]$ with $k = 1$ or $2$ and assumes $0 < b$. The Lean theorem allows any matrix $Q$ and any $b < a$, so the paper's statement is a special case. It also states $C_0^\top = C_0$, which holds for the paper's coefficient matrix.
+
+The proof follows the paper's two steps but works with quadratic forms instead of the square roots $X^{-1/2}$, $X = L - bI$:
+
+- `quad_le_H`: completing the square with $M = S^{-1}T$ gives $W_0^\top X^{-1} W_0 \preceq H$;
+- `quad_Hinv_le`: Cauchy–Schwarz in the $X$ form then gives $u^\top H^{-1} u \le v^\top X v$ for $u = W_0^\top v$;
+- `transfer_test`: completing the square in the last block bounds the quadratic form of $G - bI$ below by $v^\top X v + u^\top K_b u \ge u^\top(H^{-1} + K_b)u$, and each case is strictly positive.
+
+Before the Lean proof, the statement was tested on 1,584 random instances where all three tests held. $G \succ bI$ held in every one, and so did $W_0^\top X^{-1} W_0 \preceq H$.
 
 ## Check it
 
@@ -67,6 +98,7 @@ lake env lean Check.lean  # prints the axioms the theorem uses
 ```
 'CliffordOrbit.exists_fiducial' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CliffordOrbit.exists_fiducial_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliffordOrbit.Transfer.transfer_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 These are Lean's three standard axioms. The files use no `sorry`, no `native_decide` and no added axioms. Lean is 4.24.0 ([lean-toolchain](lean-toolchain)), Mathlib is the tag v4.24.0, and [lake-manifest.json](lake-manifest.json) pins every dependency.
