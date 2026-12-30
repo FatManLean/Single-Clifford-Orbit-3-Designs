@@ -146,6 +146,12 @@ For $p \equiv 3 \pmod 4$, let $h_0$ have coordinates $z_t = -\delta m\,\overline
 
 **Curvature, stage 1** ([`Curvature.lean`](CliffordOrbit/Curvature.lean)). The second derivative of $c \mapsto F(y + \Phi c)$ is symmetric with values in a Euclidean space, so its norm is the largest value on the diagonal (`norm_le_of_diag`, by polarization). On the diagonal it is a second derivative along a line. `fderiv2_redResidual_apply` computes it: row $v$ is $p\,(\operatorname{Re} R''_v - \tfrac{3}{p+2}(6m_0m_1^2 + 6m_0^2m_2))$. Here $R''_v$ (`lineTestD2`) marks two of the six slots of each admissible pair, and $m_0 + m_1t + m_2t^2 = \lVert z + ty\rVert^2$. `hHess_of_lines` turns the curvature hypothesis into a bound on these explicit sums. The bound itself is the next stage. Numerically the Hessian at $w_c$ has norm about $58$ at $p = 67$ and $103$, far below $95\sqrt p$.
 
+**Curvature, counting tools** ([`Cone.lean`](CliffordOrbit/Cone.lean)). These are the pieces that turn Gram entries into point counts.
+- `re_sum_fourth`: identity (3) of the transfer note. For $p \equiv 3 \pmod 4$, $\operatorname{Re}\sum_{\lambda \ne 0} e(D\lambda^4) = p[D = 0] - 1$.
+- `cone_sum`: for a set $V$ closed under nonzero scalings and a phase $\varphi$ homogeneous of degree 4, $(p-1)\operatorname{Re}\sum_{x \in V} e(\varphi(x)) = p\,\#\{x \in V : \varphi(x) = 0\} - \#V$.
+- `frob_le_gram`: Gram row sums bound $\sum_k |\sum_v g_vK_{vk}|^2$.
+- `kernel_cs`: Cauchy–Schwarz for a kernel.
+
 **Free constants** ([`Blocks.lean`](CliffordOrbit/Blocks.lean), [`I7General.lean`](CliffordOrbit/I7General.lean)). `exists_fiducial_blocks_gen` is the conditional theorem with every constant free:
 - the transfer-test threshold $b'$ with $s^2 \le 36b'$;
 - $R \le r^4$ with $r < s$;

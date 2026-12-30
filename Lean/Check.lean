@@ -58,3 +58,7 @@ import CliffordOrbit
 #print axioms CliffordOrbit.fderiv2_redResidual_apply
 #print axioms CliffordOrbit.norm_fderiv2_le_of_lines
 #print axioms CliffordOrbit.hHess_of_lines
+#print axioms CliffordOrbit.re_sum_fourth
+#print axioms CliffordOrbit.cone_sum
+#print axioms CliffordOrbit.frob_le_gram
+#print axioms CliffordOrbit.kernel_cs
